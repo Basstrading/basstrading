@@ -75,7 +75,7 @@
       z.style.display = "none";
       const n = document.createElement("div"); n.className = "bt-paiement";
       n.style.cssText = "border:1px solid #d9e2ec;border-radius:8px;padding:16px;margin:10px 0;font:15px/1.5 sans-serif;color:#1d2433;background:#f7fafc";
-      n.innerHTML = R.offre ? "🔒 <b>Paiement sécurisé par PayPal</b> — carte bancaire acceptée, même sans compte PayPal. Clique sur le bouton ci-dessous pour finaliser."
+      n.innerHTML = R.offre ? "🔒 <b>Paiement sécurisé</b> — carte bancaire acceptée. Clique sur le bouton ci-dessous pour finaliser."
                             : "Cette offre n'est plus disponible en ligne. Écris-moi à <a href='mailto:contact@basstrading.fr'>contact@basstrading.fr</a>.";
       z.parentElement.insertBefore(n, z);
     };

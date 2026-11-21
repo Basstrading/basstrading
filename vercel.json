@@ -34,13 +34,33 @@
       "statusCode": 301
     },
     {
+      "source": "/avignon/paypal",
+      "destination": "/avignon/#inscription",
+      "statusCode": 301
+    },
+    {
+      "source": "/avignon/paypal/",
+      "destination": "/avignon/#inscription",
+      "statusCode": 301
+    },
+    {
+      "source": "/malaga/paypal-special",
+      "destination": "/avignon/#inscription",
+      "statusCode": 301
+    },
+    {
+      "source": "/malaga/paypal-special/",
+      "destination": "/avignon/#inscription",
+      "statusCode": 301
+    },
+    {
       "source": "/malaga/paypal",
-      "destination": "/avignon/paypal/",
+      "destination": "/avignon/#inscription",
       "statusCode": 301
     },
     {
       "source": "/malaga/paypal/",
-      "destination": "/avignon/paypal/",
+      "destination": "/avignon/#inscription",
       "statusCode": 301
     },
     {

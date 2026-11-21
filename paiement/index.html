@@ -27,7 +27,7 @@ input{width:100%;padding:13px;border-radius:8px;border:1px solid #374151;backgro
 <body>
 <div class="container">
   <div class="card" id="c"><p class="sub">Chargement de l'offre…</p></div>
-  <div class="garanties"><span>🔒 Paiement sécurisé par PayPal</span><span>✅ Garantie 30 jours</span><span>⚡ Accès immédiat</span></div>
+  <div class="garanties"><span>🔒 Paiement sécurisé</span><span>✅ Garantie 30 jours</span><span>⚡ Accès immédiat</span></div>
 </div>
 <script>
 const API = "https://api.basstrading.fr";
@@ -46,20 +46,48 @@ const prix = cents => (cents / 100).toLocaleString("fr-FR", {minimumFractionDigi
   c.innerHTML = `${o.mode !== "live" ? `<div class="essai">Mode essai : aucun vrai paiement n'est effectué.</div>` : ""}
     <h1>${esc(o.titre)}</h1><div class="prix" id="total">${prix(o.prix_cents)}${o.echeances !== 1 ? `<span style="font-size:18px;color:#9ca3af"> / mois</span>` : ""}</div>
     <p class="sub">${o.echeances > 1 ? `${o.echeances} mensualités de ${prix(o.prix_cents)}, soit ${prix(o.prix_cents * o.echeances)} au total. Le prélèvement s'arrête tout seul après la dernière.`
-      : o.echeances === 0 ? "Prélèvement mensuel, résiliable à tout moment depuis ton compte PayPal." : "Paiement en une fois, ou en 4 fois sans frais avec PayPal."}</p>
+      : o.echeances === 0 ? (o.stripe ? "Prélèvement mensuel, résiliable à tout moment sur simple e-mail à contact@basstrading.fr." : "Prélèvement mensuel, résiliable à tout moment depuis ton compte PayPal.")
+      : o.stripe ? "Paiement en une fois par carte bancaire." : "Paiement en une fois, ou en 4 fois sans frais avec PayPal."}</p>
     ${o.bump ? `<label class="bump" style="display:flex;gap:10px;align-items:flex-start;border:2px dashed #f59e0b;border-radius:10px;padding:14px;margin:14px 0;cursor:pointer;background:rgba(245,158,11,.08);color:inherit">
       <input type="checkbox" id="bump" style="width:20px;height:20px;margin-top:2px;flex:0 0 auto" ${u0.get("ajout") === "1" ? "checked" : ""}>
       <span><b style="color:#f59e0b">Oui, je le veux !</b> Ajouter « ${esc(o.bump.titre)} » à ma commande pour <b>${prix(o.bump.prix_cents)}</b> de plus.</span></label>` : ""}
     <label for="e">Ton adresse email (elle ouvrira ton accès)</label><input id="e" type="email" autocomplete="email" placeholder="ton@email.com">
     <label for="p">Ton prénom</label><input id="p" autocomplete="given-name" maxlength="60" placeholder="Prénom">
-    ${o.paypal_plan_id ? "" : `<div data-pp-message data-pp-amount="${(o.prix_cents/100).toFixed(2)}" data-pp-style-text-color="white" style="margin-top:16px"></div>`}
+    ${o.paypal_plan_id || o.stripe ? "" : `<div data-pp-message data-pp-amount="${(o.prix_cents/100).toFixed(2)}" data-pp-style-text-color="white" style="margin-top:16px"></div>`}
     <div id="pp"></div><div class="msg" id="m"></div>`;
+  if (o.stripe) return afficherStripe(o);
   const s = document.createElement("script");
   s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(o.paypal_client_id)}&currency=EUR&locale=fr_FR` +
     (o.paypal_plan_id ? "&vault=true&intent=subscription&components=buttons" : "&components=buttons,messages&enable-funding=paylater");
   s.onload = () => afficherBoutons(o);
   document.head.appendChild(s);
 })();
+
+// Paiement par carte sur la page sécurisée de Stripe (compte F&S PARTNERS) ; l'accès s'ouvre par le webhook.
+function afficherStripe(o) {
+  const m = document.getElementById("m"), u = new URLSearchParams(location.search);
+  if (u.get("email")) document.getElementById("e").value = u.get("email");
+  if (u.get("prenom")) document.getElementById("p").value = u.get("prenom");
+  const bump = () => !!(o.bump && document.getElementById("bump").checked);
+  if (o.bump) { const maj = () => document.getElementById("total").textContent = prix(o.prix_cents + (bump() ? o.bump.prix_cents : 0));
+    document.getElementById("bump").onchange = maj; maj(); }
+  const btn = document.createElement("button");
+  btn.textContent = o.echeances === 1 ? "Payer par carte bancaire" : "Valider mon paiement mensuel par carte";
+  btn.style.cssText = "width:100%;padding:15px;border:0;border-radius:8px;background:#f59e0b;color:#111;font:inherit;font-size:17px;font-weight:800;cursor:pointer";
+  btn.onclick = async () => {
+    const email = document.getElementById("e").value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { m.className = "msg err"; m.textContent = "Indique ton adresse email avant de payer."; return; }
+    btn.disabled = true; m.className = "msg"; m.textContent = "Ouverture du paiement sécurisé…";
+    try {
+      const r = await fetch(API + "/paiement/stripe", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({offre: o.slug, email, prenom: document.getElementById("p").value.trim(), bump: bump() ? o.bump.slug : "", suite})});
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.url) throw new Error(d.detail || "");
+      location.href = d.url;
+    } catch (err) { btn.disabled = false; m.className = "msg err"; m.textContent = err.message || "Le paiement n'a pas pu s'ouvrir. Aucun montant n'a été prélevé, réessaie."; }
+  };
+  document.getElementById("pp").appendChild(btn);
+}
 
 function afficherBoutons(o) {
   const m = document.getElementById("m");
