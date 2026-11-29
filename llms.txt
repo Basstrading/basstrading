@@ -95,6 +95,7 @@
 - [Topstep avis : règles, drawdown et payout expliqués (2026)](https://basstrading.fr/blog/topstep/): Topstep expliqué par un trader futures : Combine, perte maximale suiveuse, cohérence 55 %, payouts depuis la France et méthode pour passer l'évaluation.
 - [TQQQ : l'ETF x3 sur le Nasdaq-100 expliqué simplement](https://basstrading.fr/blog/tqqq-etf-levier/): TQQQ : comment l'ETF x3 du Nasdaq-100 fonctionne vraiment, pourquoi il perd quand le marché hésite, et ce qui le distingue d'un micro-future MNQ.
 - [Tradeify avis 2026 : règles, drawdown, payouts et pièges](https://basstrading.fr/blog/tradeify/): Mon avis sur Tradeify : comptes Growth, Select et Lightning, prix, drawdown, cohérence, payouts et accès depuis la France, vérifiés le 20/11/2026.
+- [TradingView : gratuit ou payant, quel abonnement pour les futures ?](https://basstrading.fr/blog/tradingview/): TradingView gratuit ou payant ? Plans, prix 2026, données CME à 7 €, courtiers futures et limites pour lire le volume : mon avis de trader Nasdaq.
 - Formation liée : [Toutes les formations de Bass](https://basstrading.fr/formations/), plus de 250 leçons vidéo, du débutant au Market Profile avancé.
 
 ### Futures du Nasdaq et plateformes
