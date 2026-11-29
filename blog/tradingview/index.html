@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TradingView : gratuit ou payant, quel abonnement pour les futures ? — BASS Trading</title>
+  <meta name="description" content="TradingView gratuit ou payant ? Plans, prix 2026, données CME à 7 €, courtiers futures et limites pour lire le volume : mon avis de trader Nasdaq.">
+  <meta property="og:title" content="TradingView : gratuit ou payant, quel abonnement pour les futures ? — BASS Trading">
+  <meta property="og:description" content="TradingView gratuit ou payant ? Plans, prix 2026, données CME à 7 €, courtiers futures et limites pour lire le volume : mon avis de trader Nasdaq.">
+  <meta property="og:image" content="https://basstrading.fr/blog/tradingview/blog-tradingview-1.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basstrading.fr/blog/tradingview/blog-tradingview-1.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://basstrading.fr/blog/tradingview/">
+  <meta property="og:site_name" content="BASS Trading">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Footprint trading : lire un footprint chart (guide + outils)">
+  <meta name="twitter:description" content="Lire un footprint chart : bid × ask, delta, imbalances, absorption. Les outils footprint comparés (Sierra, ATAS, TradingView) et 3 lectures sur le Nasdaq.">
+  <link rel="canonical" href="https://basstrading.fr/blog/tradingview/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","@id":"https://basstrading.fr/blog/tradingview/#article","headline":"TradingView : gratuit ou payant, quel abonnement pour les futures ?","description":"TradingView gratuit ou payant ? Plans, prix 2026, données CME à 7 €, courtiers futures et limites pour lire le volume : mon avis de trader Nasdaq.","datePublished":"2026-11-29","dateModified":"2026-11-29","inLanguage":"fr-FR","image":"https://basstrading.fr/blog/tradingview/blog-tradingview-1.webp","mainEntityOfPage":"https://basstrading.fr/blog/tradingview/","isPartOf":{"@type":"WebSite","@id":"https://basstrading.fr/#website","name":"BASS Trading","url":"https://basstrading.fr/"},"author":{"@type":"Person","@id":"https://basstrading.fr/#sebastien-constant","name":"Sébastien Constant","url":"https://basstrading.fr/auteur/sebastien-constant/"},"publisher":{"@type":"Organization","@id":"https://basstrading.fr/#organisation","name":"BASS Trading","url":"https://basstrading.fr/","logo":{"@type":"ImageObject","url":"https://basstrading.fr/images/logo-basstrading.png","width":512,"height":512}}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://basstrading.fr"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://basstrading.fr/blog/"},{"@type":"ListItem","position":3,"name":"TradingView pour les futures","item":"https://basstrading.fr/blog/tradingview/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"TradingView est-il vraiment gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le plan Basic est gratuit sans limite de durée : 1 graphique par onglet, 2 indicateurs par graphique et 3 alertes de prix (page des tarifs relevée le 24/11/2026). Les futures du CME y sont affichés avec 10 minutes de retard. Pour apprendre et préparer tes niveaux, c'est suffisant ; pour décider pendant la séance, il faut des données en temps réel."}},{"@type":"Question","name":"Quel abonnement TradingView prendre pour trader les futures Nasdaq ?","acceptedAnswer":{"@type":"Answer","text":"Pour débuter, le plan gratuit. Si tu suis le Nasdaq tous les jours, Essential (12,95 € par mois affichés le 24/11/2026) apporte 2 graphiques par onglet, 5 indicateurs, le rejeu à la minute et, d'après la page des tarifs, le profil de volume et le footprint. Ajoute le paquet de données CME en temps réel (7 € par mois pour un non-professionnel)."}},{"@type":"Question","name":"Combien coûtent les données en temps réel du Nasdaq sur TradingView ?","acceptedAnswer":{"@type":"Answer","text":"La page CME de TradingView indique que les données du groupe CME sont gratuites avec 10 minutes de retard, et que le temps réel (CME, CBOT, NYMEX, COMEX) coûte 7 € par mois pour un utilisateur non professionnel. Ce montant s'ajoute à ton abonnement TradingView, gratuit ou payant. Vérifie le tarif du jour sur la page officielle."}},{"@type":"Question","name":"Peut-on passer des ordres sur les futures depuis TradingView ?","acceptedAnswer":{"@type":"Answer","text":"Oui, en connectant un courtier compatible. La liste officielle de TradingView cite notamment Tradovate, NinjaTrader, AMP Futures, TradeStation, Interactive Brokers et WH SelfInvest pour les futures. C'est le courtier qui exécute l'ordre et garde ton argent. Vérifie-le sur les listes de l'AMF et assure-toi qu'il s'agit bien de futures, pas de CFD."}},{"@type":"Question","name":"Qu'est-ce que le paper trading sur TradingView ?","acceptedAnswer":{"@type":"Answer","text":"C'est un compte d'entraînement intégré : tu passes des ordres fictifs depuis le graphique avec un capital virtuel, sans courtier ni argent réel. Il sert à apprendre à poser un ordre, un stop et un objectif. Pour qu'il soit utile, trade-le avec des données en temps réel et une taille de position réaliste, comme en réel."}},{"@type":"Question","name":"TradingView suffit-il pour faire de l'order flow ?","acceptedAnswer":{"@type":"Answer","text":"Pour une première approche, oui : volume, profils de volume, scripts de delta et Volume Footprint, listés dès Essential sur la page des tarifs. Pour lire l'agressivité transaction par transaction et le carnet d'ordres en séance, une plateforme spécialisée est plus adaptée. C'est pour cela que je prépare mes niveaux sur un graphique simple mais que j'exécute sur Sierra Chart."}}]}
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bk:#1D1D1F;--bk2:#111;--bk3:#0A0A0A;--g1:#6E6E73;--g2:#86868B;--g3:#D2D2D7;--g4:#F5F5F7;--wh:#FBFBFD;--pure:#FFF;--green:#00B67A;--blue:#0066FF}
+    html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+    body{font-family:'DM Sans',sans-serif;color:var(--bk);background:var(--pure);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+    .preloader{position:fixed;inset:0;background:var(--bk3);z-index:10001;display:flex;align-items:center;justify-content:center}
+    .pre-word{font-family:'Outfit',sans-serif;font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:16px;text-transform:uppercase;color:var(--pure);overflow:hidden}
+    .pre-word span{display:inline-block;transform:translateY(110%);opacity:0}
+    .pre-line{width:0;height:1px;background:rgba(255,255,255,.3);margin-top:20px}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,245,247,.85);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid rgba(0,0,0,.04);transition:background .4s}
+    .nav-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase;color:var(--bk)}
+    .nav-links{display:flex;gap:28px;list-style:none}.nav-links a{font-size:.74rem;font-weight:500;letter-spacing:.3px;color:var(--g1);transition:color .3s}.nav-links a:hover{color:var(--bk)}
+    .nav-cta{padding:8px 20px;background:var(--bk);color:var(--pure);border:none;border-radius:980px;font-size:.72rem;font-weight:600;transition:all .3s;cursor:pointer;text-decoration:none;display:inline-block}.nav-cta:hover{background:var(--bk2)}
+    .blog-hero{padding:160px 48px 80px;background:var(--g4);position:relative;overflow:hidden}
+    .blog-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,var(--g4));pointer-events:none}
+    .blog-hero-inner{max-width:720px;margin:0 auto}
+    .breadcrumb{display:flex;gap:8px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+    .breadcrumb a,.breadcrumb span{font-size:.68rem;font-weight:500;letter-spacing:.3px;color:var(--g2);transition:color .3s}.breadcrumb a:hover{color:var(--bk)}.breadcrumb .sep{color:var(--g3)}
+    .blog-hero-cat{display:inline-block;padding:5px 14px;border:1px solid rgba(0,102,255,.15);border-radius:980px;font-size:.6rem;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+    .blog-hero-title{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--bk);margin-bottom:20px}
+    .blog-hero-desc{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-bottom:28px}
+    .blog-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .blog-meta-author{display:flex;align-items:center;gap:10px}
+    .blog-meta-avatar{width:36px;height:36px;border-radius:50%;background:var(--bk3);overflow:hidden;flex-shrink:0}.blog-meta-avatar img{width:100%;height:100%;object-fit:cover}
+    .blog-meta-name{font-size:.78rem;font-weight:600;color:var(--bk)}.blog-meta-role{font-size:.65rem;color:var(--g2)}
+    .blog-meta-sep{width:1px;height:24px;background:var(--g3)}
+    .blog-meta-info{font-size:.7rem;color:var(--g2)}.blog-meta-info span{margin-right:16px}
+    .toc{position:sticky;top:90px;background:var(--pure);border:1px solid rgba(0,0,0,.04);border-radius:14px;padding:24px;margin-bottom:32px}
+    .toc-title{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.5px;color:var(--bk);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .toc ol{list-style:none;counter-reset:toc}.toc li{counter-increment:toc}
+    .toc li a{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:.76rem;color:var(--g1);transition:color .3s;border-bottom:1px solid rgba(0,0,0,.03)}.toc li a:hover{color:var(--blue)}
+    .toc li a::before{content:counter(toc,decimal-leading-zero);font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:700;color:var(--g3);min-width:18px}
+    .toc li:last-child a{border-bottom:none}.toc li a.active{color:var(--blue);font-weight:600}.toc li a.active::before{color:var(--blue)}
+    .article-wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;max-width:1020px;margin:0 auto;padding:60px 48px 120px}
+    .article-sidebar{position:relative}.article-body{max-width:700px}
+    .article-body h2{font-family:'Outfit',sans-serif;font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:800;line-height:1.1;letter-spacing:-1px;color:var(--bk);margin:56px 0 16px;padding-top:20px}.article-body h2:first-of-type{margin-top:0}
+    .article-body h3{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.25;letter-spacing:-.3px;color:var(--bk);margin:36px 0 10px}
+    .article-body p{font-size:.9rem;color:var(--g1);line-height:1.85;margin-bottom:18px}
+    .article-body strong{color:var(--bk);font-weight:600}
+    .article-body ul,.article-body ol{margin:0 0 20px 0;padding-left:20px}
+    .article-body li{font-size:.88rem;color:var(--g1);line-height:1.8;margin-bottom:6px}.article-body li strong{color:var(--bk)}
+    .article-body blockquote{margin:28px 0;padding:20px 24px;background:var(--g4);border-left:3px solid var(--bk);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--g1);line-height:1.8;font-style:italic}
+    .article-body blockquote strong{color:var(--bk);font-style:normal}
+    .article-body hr{border:none;border-top:1px solid var(--g4);margin:48px 0}
+    .info-box{margin:28px 0;padding:24px;background:rgba(0,102,255,.03);border:1px solid rgba(0,102,255,.08);border-radius:14px}
+    .info-box-title{font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .info-box p{font-size:.82rem;color:var(--g1);line-height:1.7;margin-bottom:0}
+    .key-concept{margin:32px 0;padding:28px;background:var(--bk3);border-radius:16px;color:var(--pure)}
+    .key-concept-label{font-size:.55rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:10px}
+    .key-concept h4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}
+    .key-concept p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:0}
+    .compare-table{width:100%;margin:24px 0 28px;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+    .compare-table th{background:var(--bk3);color:var(--pure);font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:14px 16px;text-align:left}
+    .compare-table td{padding:12px 16px;font-size:.82rem;color:var(--g1);line-height:1.6;border-bottom:1px solid rgba(0,0,0,.04);background:var(--pure)}
+    .compare-table tr:last-child td{border-bottom:none}.compare-table td:first-child{font-weight:600;color:var(--bk)}
+    .cta-card{margin:48px 0;padding:40px;background:var(--bk3);border-radius:20px;text-align:center;position:relative;overflow:hidden}
+    .cta-card::before{content:'';position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,102,255,.08) 0%,transparent 70%);pointer-events:none}
+    .cta-card-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px}
+    .cta-card h3{font-family:'Outfit',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;color:var(--pure);letter-spacing:-.5px;margin-bottom:8px}
+    .cta-card p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:380px;margin:0 auto 24px}
+    .cta-card .btn-p{background:var(--pure);color:var(--bk)}.cta-card .btn-p:hover{box-shadow:0 8px 30px rgba(255,255,255,.15)}
+    .faq-sec{padding:80px 48px 100px;background:var(--g4)}
+    .faq-list{max-width:680px;margin:40px auto 0}.fi{border-bottom:1px solid rgba(0,0,0,.06)}
+    .fq{width:100%;text-align:left;padding:18px 0;background:none;border:none;font-size:.85rem;font-weight:600;font-family:'DM Sans',sans-serif;color:var(--bk);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px;transition:color .3s}.fq:hover{color:var(--g1)}
+    .fq-icon{width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.04);display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:all .4s;flex-shrink:0;color:var(--g2)}
+    .fa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}.fa.open{max-height:280px;padding-bottom:14px}
+    .fa p{font-size:.8rem;color:var(--g1);line-height:1.7;margin-bottom:0}.fi.active .fq-icon{background:var(--bk);color:var(--pure);transform:rotate(45deg)}
+    .related-sec{padding:80px 48px;background:var(--pure);border-top:1px solid var(--g4)}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1060px;margin:40px auto 0}
+    .related-card{display:block;padding:28px;background:var(--g4);border-radius:16px;transition:all .4s;text-decoration:none;color:var(--bk)}
+    .related-card:hover{background:var(--pure);box-shadow:0 8px 30px rgba(0,0,0,.06);transform:translateY(-2px)}
+    .related-cat{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+    .related-card h3{font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;line-height:1.3;letter-spacing:-.3px;margin-bottom:8px}
+    .related-card p{font-size:.78rem;color:var(--g1);line-height:1.6;margin-bottom:14px}
+    .related-link{font-size:.72rem;font-weight:600;color:var(--blue);letter-spacing:.3px}
+    .footer{background:var(--bk3);color:var(--pure);padding:56px 48px 28px}
+    .ft-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:48px;flex-wrap:wrap;gap:32px}
+    .ft-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase}
+    .ft-cols{display:flex;gap:80px}
+    .ft-col-title{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:12px}
+    .ft-col a{display:block;font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .3s}.ft-col a:hover{color:var(--pure)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:.6rem;color:rgba(255,255,255,.2)}
+    .ft-bottom a{color:rgba(255,255,255,.2);transition:color .3s;margin-left:20px}.ft-bottom a:hover{color:rgba(255,255,255,.5)}
+    .disclaimer{padding:12px 48px;background:var(--bk3);font-size:.58rem;color:rgba(255,255,255,.12);text-align:center;line-height:1.6;border-top:1px solid rgba(255,255,255,.03)}
+    .sec-center{text-align:center;max-width:680px;margin:0 auto}
+    .sec-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--g2);margin-bottom:10px}
+    .sec-title{font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px;color:var(--bk);margin-bottom:16px}
+    .btn-p{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--bk);color:var(--pure);border-radius:980px;font-size:.85rem;font-weight:600;transition:all .3s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;text-decoration:none}
+    .btn-p:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+    .btn-p svg{width:13px;height:13px;transition:transform .3s}.btn-p:hover svg{transform:translateX(3px)}
+    .reading-progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9999;width:0;transition:width .1s linear}
+    @media(max-width:900px){.nav{padding:14px 20px}.nav-links{display:none}.blog-hero{padding:120px 20px 60px}.article-wrap{grid-template-columns:1fr;padding:40px 20px 80px}.article-sidebar{display:none}.related-grid{grid-template-columns:1fr}.related-sec,.faq-sec{padding:60px 20px}.ft-cols{flex-direction:column;gap:28px}.footer{padding:40px 20px 20px}.disclaimer{padding:10px 16px}.cta-card{padding:28px 20px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .article-body a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500}.article-body a:hover{text-decoration-thickness:2px}
+</style>
+<style>/* 28/10/2026 : débordement mobile (colonne de grille sans min-width) */.article-wrap>*,.article-layout>*{min-width:0}.article-body table,.compare-table{display:block;overflow-x:auto;max-width:100%}.article-body pre{overflow-x:auto}.article-body img{max-width:100%;height:auto}</style>
+<style>/* 25/11/2026 : h4 passés en h3 (niveaux de titres sans saut), même rendu */.article-body h3.hh4{font-family:inherit;font-size:1em;font-weight:700;color:inherit;margin:0;line-height:inherit}.key-concept h3.hh4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader"><div style="text-align:center"><div class="pre-word"><span>B</span><span>A</span><span>S</span><span>S</span></div><div class="pre-line" id="preLine"></div></div></div>
+<div class="reading-progress" id="readingProgress"></div>
+
+<nav class="nav" id="nav">
+  <a href="https://basstrading.fr" class="nav-logo">BASS</a>
+  <ul class="nav-links">
+    <li><a href="https://basstrading.fr/#methode">Méthode</a></li>
+    <li><a href="https://basstrading.fr#resultats">Résultats</a></li>
+    <li><a href="https://basstrading.fr#avis">Avis</a></li>
+    <li><a href="https://basstrading.fr#faq">FAQ</a></li>
+    <li><a href="/formations/">Formations</a></li>
+    <li><a href="https://basstrading.fr/blog/">Blog</a></li>
+  </ul>
+  <a href="https://basstrading.fr/p/formation-offerte/?src=blog-tradingview-menu" class="nav-cta">Formation offerte</a>
+</nav>
+<main id="contenu">
+
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="https://basstrading.fr">Accueil</a><span class="sep">/</span>
+      <a href="https://basstrading.fr/blog/">Blog</a><span class="sep">/</span>
+      <span>TradingView pour les futures</span>
+    </nav>
+    <div class="blog-hero-cat">Plateformes</div>
+    <h1 class="blog-hero-title">TradingView : gratuit ou payant, quel abonnement pour les futures ?</h1>
+    <p class="blog-hero-desc">TradingView, utilisé selon l&#39;éditeur par plus de 100 millions de traders et d&#39;investisseurs, a une version gratuite qui suffit pour apprendre. Pour les futures Nasdaq, deux choses comptent : des données CME en temps réel (7 € par mois) et un abonnement adapté à ce que tu lis vraiment. Voici ce que je conseille, plan par plan, et là où TradingView s&#39;arrête.</p>
+    <div class="blog-meta">
+      <div class="blog-meta-author">
+        <div class="blog-meta-avatar"><img src="../../images/bass-presenting.jpg" alt="Sébastien Constant" loading="lazy"></div>
+        <div><div class="blog-meta-name"><a href="/auteur/sebastien-constant/" rel="author" style="color:inherit;text-decoration:none">Sébastien Constant</a></div><div class="blog-meta-role">Trader & Formateur Order Flow</div></div>
+      </div>
+      <div class="blog-meta-sep"></div>
+      <div class="blog-meta-info"><span>Novembre 2026</span><span>18 min de lecture</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="article-wrap">
+  <aside class="article-sidebar">
+    <div class="toc">
+      <div class="toc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg> Sommaire</div>
+      <ol>
+        <li><a href="#tradingview-c-est-quoi-exactement">TradingView, c&#39;est quoi exactement ?</a></li>
+        <li><a href="#tradingview-est-il-gratuit-ce-que-permet">TradingView est-il gratuit ? Ce que permet vraiment le plan Basic</a></li>
+        <li><a href="#quel-abonnement-tradingview-choisir-comp">Quel abonnement TradingView choisir ? Comparatif des plans</a></li>
+        <li><a href="#les-futures-cme-sur-tradingview-donnees-">Les futures CME sur TradingView : données différées ou temps réel ?</a></li>
+        <li><a href="#peut-on-trader-les-futures-directement-d">Peut-on trader les futures directement depuis TradingView ?</a></li>
+        <li><a href="#ce-que-tradingview-fait-tres-bien-pour-u">Ce que TradingView fait très bien pour un trader de futures</a></li>
+        <li><a href="#les-limites-de-tradingview-quand-tu-veux">Les limites de TradingView quand tu veux lire le volume</a></li>
+        <li><a href="#comment-utiliser-tradingview-pour-debute">Comment utiliser TradingView pour débuter sur le Nasdaq : ma configuration</a></li>
+        <li><a href="#les-erreurs-que-je-vois-le-plus-souvent-">Les erreurs que je vois le plus souvent chez les débutants sur TradingView</a></li>
+        <li><a href="#tradingview-sierra-chart-ou-gocharting-q">TradingView, Sierra Chart ou GoCharting : quelle plateforme pour les futures ?</a></li>
+        <li><a href="#avantages-inconvenients-et-paper-trading">Avantages, inconvénients et paper trading : à qui s&#39;adresse TradingView ?</a></li>
+        <li><a href="#en-resume-par-quoi-commencer-ce-soir">En résumé : par quoi commencer ce soir</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <article class="article-body">
+    <h2 id="tradingview-c-est-quoi-exactement">TradingView, c&#39;est quoi exactement ?</h2>
+    <p>Tu viens d&#39;ouvrir TradingView, tu vois cinq formules d&#39;abonnement, des centaines d&#39;indicateurs, un bouton « Trader » et un bandeau qui te propose un essai. Tu te demandes si la version gratuite suffit, quel plan prendre pour les futures, et si tu peux passer tes ordres depuis là. Je réponds à chacune de ces questions, avec les chiffres de la page des tarifs.</p>
+<p>TradingView est une plateforme de graphiques en ligne, utilisable dans le navigateur, sur ordinateur et sur téléphone, qui affiche les cours de nombreux actifs (futures, actions, indices, devises), propose des indicateurs, des alertes et des outils de dessin, et peut se connecter à un courtier pour passer des ordres. Selon la <a href="https://www.tradingview.com/about/">présentation de l&#39;éditeur</a>, elle est utilisée par plus de 100 millions de traders et d&#39;investisseurs dans le monde.</p>
+<p>C&#39;est d&#39;abord un outil d&#39;analyse graphique. Ce n&#39;est pas un courtier : TradingView ne garde pas ton argent et n&#39;exécute pas tes ordres lui-même. Quand tu « trades depuis TradingView », c&#39;est ton courtier qui reçoit l&#39;ordre, TradingView sert d&#39;interface.</p>
+<h3>Pourquoi tout le monde commence par là</h3>
+<p>Quand je présente le matériel de base à un débutant, je lui dis qu&#39;il lui faut un ordinateur, un logiciel et un courtier. Pour le logiciel, comme je le dis dans ma vidéo pour les débutants : « Par exemple, vous avez « Tradingview » qui est très connu » (<a href="https://www.youtube.com/watch?v=aZF8dXoMEKE&amp;t=696s">à 11 min 36 s</a>). Il est connu pour de bonnes raisons :</p>
+<ul><li>il s&#39;ouvre dans un navigateur, sans installation ;</li><li>l&#39;interface est claire, on apprend à l&#39;utiliser en dix minutes ;</li><li>la version gratuite donne déjà accès aux graphiques des futures, des actions, des indices et des devises ;</li><li>la communauté publie des milliers de scripts et d&#39;idées.</li></ul>
+<p>L&#39;application mobile existe, mais je te déconseille de travailler sur ton téléphone. Dans la même vidéo, je le dis sans détour : « je déconseille tout ce qui est tablette et téléphone portable » (<a href="https://www.youtube.com/watch?v=aZF8dXoMEKE&amp;t=673s">à 11 min 13 s</a>). Le téléphone sert à vérifier une alerte, pas à analyser un marché.</p>
+<p>Commençons par la question que tout le monde pose : peut-on s&#39;en servir sans payer ?</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/tradingview/blog-tradingview-1.webp" alt="Écran de trading affichant plusieurs graphiques de marchés financiers en noir et blanc, ambiance d&#39;analyse avant une séance" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">TradingView sert d&#39;abord à analyser et préparer : l&#39;exécution passe toujours par un courtier.<br><span style="font-size:.85em">Photo : <a href="https://commons.wikimedia.org/wiki/File:Stock_market_charts_illustration.jpg" rel="noopener" target="_blank">Unknown author</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener license" target="_blank">CC0</a></span></figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="tradingview-est-il-gratuit-ce-que-permet">TradingView est-il gratuit ? Ce que permet vraiment le plan Basic</h2>
+    <p>Oui, TradingView a une version gratuite sans limite de durée : le plan Basic. Tu crées un compte, et tu as accès aux graphiques de tous les marchés, sans carte bancaire. Les limites portent sur la quantité des fonctionnalités, pas sur l&#39;accès.</p>
+<p>Selon la <a href="https://www.tradingview.com/pricing/">page des tarifs de TradingView</a> relevée le 24/11/2026, le plan Basic donne :</p>
+<ul><li>1 graphique par onglet (tu ne peux pas afficher le Nasdaq en 1 minute et en 5 minutes côte à côte sur le même écran) ;</li><li>2 indicateurs par graphique au maximum ;</li><li>3 alertes de prix ;</li><li>un rejeu des séances limité aux unités de temps journalières et au-dessus (« Historical data by day and higher timeframes : All »). Le rejeu à la minute, celui qui sert pour le Nasdaq en 1 minute, demande un plan payant ;</li><li>de la publicité, les plans payants étant les seuls marqués « No ads ».</li></ul>
+<h3>Deux indicateurs, est-ce assez ?</h3>
+<p>Pour apprendre, oui, et c&#39;est même une bonne contrainte. Un débutant qui a dix indicateurs à l&#39;écran ne regarde plus le prix. Avec deux places, tu es obligé de choisir ce qui compte.</p>
+<p>Si j&#39;avais seulement deux places, je mettrais le VWAP de la séance et le volume. Le VWAP te dit où se trouve le prix moyen pondéré par les volumes du jour, donc si les acheteurs ou les vendeurs ont la main depuis l&#39;ouverture. Je détaille comment le régler pas à pas dans mon guide du <a href="https://basstrading.fr/blog/vwap-tradingview/">VWAP sur TradingView</a>.</p>
+<h3>Le vrai piège du gratuit : les données</h3>
+<p>La limite la plus importante du plan Basic n&#39;est pas dans le tableau des fonctions. Sur les futures du CME, les cours gratuits sont différés de 10 minutes. Tu peux apprendre à lire un graphique avec un retard, tu ne peux pas trader avec. C&#39;est l&#39;objet d&#39;une partie entière plus bas.</p>
+<p>Le plan gratuit suffit donc pour apprendre. Mais à partir de quand faut-il payer, et quel plan ?</p>
+
+    <hr>
+
+    <h2 id="quel-abonnement-tradingview-choisir-comp">Quel abonnement TradingView choisir ? Comparatif des plans</h2>
+    <p>Pour un débutant qui apprend les futures, le plan Basic suffit ; pour un trader qui suit le Nasdaq tous les jours, Essential couvre déjà l&#39;essentiel, y compris le rejeu à la minute et le footprint ; Plus et Premium servent à suivre plusieurs marchés ou à remonter plus loin dans l&#39;historique. Voici les chiffres affichés sur la <a href="https://www.tradingview.com/pricing/">page des tarifs</a> le 24/11/2026, en prix mensuel affiché pour la France.</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Plan</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Prix affiché / mois</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Graphiques, indicateurs, alertes</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Basic</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">gratuit</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">1 graphique, 2 indicateurs, 3 alertes</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Essential</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">12,95 €</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">2 graphiques, 5 indicateurs, 20 alertes</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Plus</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">29,95 €</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">4 graphiques, 10 indicateurs, 100 alertes</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Premium</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">59,95 €</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">8 graphiques, 25 indicateurs, 400 alertes</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Ultimate</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">199,95 €</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">16 graphiques, 50 indicateurs, 1 000 alertes</td></tr></tbody></table></div>
+<p>Ces prix étaient affichés pendant la période des promotions de fin d&#39;année et la page indique une économie supplémentaire en paiement annuel. Vérifie toujours le prix du jour sur la page officielle avant de payer : TradingView change régulièrement ses formules et ses tarifs.</p>
+<p>Voici mon conseil, plan par plan.</p>
+<h3>Basic : pour apprendre</h3>
+<p>Tu découvres les futures, tu apprends à lire une bougie, un niveau, un volume. Tu n&#39;as pas besoin de plus. Garde ton argent pour ta formation et pour ton capital.</p>
+<h3>Essential : pour suivre un seul marché sérieusement</h3>
+<p>Deux graphiques côte à côte (par exemple le Nasdaq en 1 minute et en 30 minutes), cinq indicateurs, et le rejeu à la minute sur 180 jours d&#39;historique d&#39;après la page des tarifs. Le rejeu est l&#39;outil d&#39;entraînement le plus sous-estimé : tu remontes à l&#39;ouverture d&#39;une séance passée et tu la rejoues bougie par bougie, sans connaître la suite.</p>
+<p>La même page liste aussi le « Volume footprint » et le « Volume profile » parmi les fonctions Orderflow dès Essential. Le footprint avait été <a href="https://www.tradingview.com/blog/en/new-chart-type-volume-footprint-44399/">annoncé en mai 2024</a> pour Premium ; sur la page des tarifs, relevée le 24/11/2026, il est listé dès Essential. Pour un trader particulier qui suit un seul marché, cette offre d&#39;entrée de gamme suffit largement.</p>
+<h3>Plus, Premium, Ultimate : seulement pour un besoin précis</h3>
+<p>Plus donne quatre graphiques par onglet : Nasdaq, S&amp;P 500, et deux unités de temps. Utile si tu compares le Nasdaq et le <a href="https://basstrading.fr/blog/sp-500-futures-es-mes/">S&amp;P 500 futures</a> pour savoir lequel mène la danse, avec un historique à la minute porté à 365 jours.</p>
+<p>Premium (8 graphiques, 25 indicateurs) et Ultimate (16 graphiques, 1 000 alertes) s&#39;adressent à des utilisateurs qui surveillent des dizaines de marchés. Si tu n&#39;as pas un besoin précis qu&#39;Essential ne couvre pas, ne monte pas : ce n&#39;est pas le plan qui fait le trader.</p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p><b>À retenir</b></p>
+<ul><li>Le plan gratuit suffit pour apprendre, sans limite de durée.</li><li>Essential est le bon premier abonnement si tu suis le Nasdaq tous les jours.</li><li>Aucun plan n&#39;inclut les données en temps réel des futures : elles se paient à part.</li><li>Le prix d&#39;un plan ne rend personne meilleur trader : la méthode, si.</li></ul></aside>
+<p>Ce dernier point est capital, parce que la vraie dépense cachée n&#39;est pas l&#39;abonnement. C&#39;est la donnée.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/tradingview/blog-tradingview-2.webp" alt="Quel abonnement TradingView selon ton niveau : Basic pour apprendre, Essential pour suivre le Nasdaq avec footprint, Plus pour plusieurs marchés" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Monte d&#39;un plan seulement quand un besoin précis l&#39;exige.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="les-futures-cme-sur-tradingview-donnees-">Les futures CME sur TradingView : données différées ou temps réel ?</h2>
+    <p>Sur TradingView, les cours des futures du CME (dont le Nasdaq NQ et MNQ) sont gratuits avec 10 minutes de retard ; le temps réel coûte 7 € par mois pour un utilisateur non professionnel, en plus de l&#39;abonnement. C&#39;est écrit noir sur blanc sur la <a href="https://www.tradingview.com/cme/">page CME de TradingView</a> : « All CME Group&#39;s data is available for free on TradingView with a 10-minute delay ».</p>
+<h3>Pourquoi 10 minutes de retard rendent le trading impossible</h3>
+<p>Sur le Nasdaq futures, je travaille en 1 minute. En 10 minutes, le marché a eu le temps de casser un niveau, de revenir, et de repartir. Trader avec un graphique différé, c&#39;est conduire en regardant une photo de la route prise il y a dix minutes.</p>
+<p>Pour apprendre à lire un graphique, analyser une séance passée ou préparer tes niveaux le soir, le différé suffit. Dès que tu veux prendre une décision pendant la séance, même sur un compte de démonstration, il te faut le temps réel. Sinon tu t&#39;entraînes sur une information fausse et tu prends de mauvaises habitudes.</p>
+<h3>Que couvre le paquet à 7 € ?</h3>
+<p>Le paquet affiché couvre les quatre marchés du groupe CME : CME, CBOT, NYMEX et COMEX. Pour un trader d&#39;indices, cela comprend le Nasdaq (NQ et MNQ), le S&amp;P 500 (ES et MES) et le Dow Jones, mais aussi l&#39;or, le pétrole et les taux. Le tarif est réservé aux non-professionnels.</p>
+<p>Sur le graphique, NQ1! désigne le contrat E-mini Nasdaq-100 en continu et MNQ1! son Micro, dix fois plus petit, celui que je conseille aux débutants. Si la différence entre les deux (taille du point, du tick, risque par contrat) n&#39;est pas claire pour toi, lis d&#39;abord mon guide sur le <a href="https://basstrading.fr/blog/nasdaq-futures-nq-mnq/">Nasdaq futures NQ et MNQ</a> : c&#39;est la base avant de regarder un seul graphique.</p>
+<p>Avoir les cours en temps réel ne signifie pas que TradingView te montre tout ce que je regarde pendant une séance. Le prix et le volume par bougie, oui. Ce qui se passe à l&#39;intérieur de la bougie, qui agresse qui, c&#39;est une autre histoire. On y vient après une question qui revient sans cesse : peut-on passer ses ordres directement depuis TradingView ?</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/tradingview/blog-tradingview-3.webp" alt="Données des futures CME sur TradingView : gratuites avec 10 minutes de retard ou temps réel à 7 euros par mois" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Le temps réel des futures CME s&#39;ajoute à l&#39;abonnement, même gratuit.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="peut-on-trader-les-futures-directement-d">Peut-on trader les futures directement depuis TradingView ?</h2>
+    <p>Oui, à condition de relier TradingView à un courtier compatible : l&#39;ordre part de TradingView, mais c&#39;est le courtier qui l&#39;exécute et qui garde ton argent. TradingView n&#39;est pas un courtier.</p>
+<p>La <a href="https://www.tradingview.com/brokers/">liste officielle des courtiers connectés</a> indique plusieurs courtiers qui proposent les futures, parmi lesquels Tradovate, NinjaTrader, AMP Futures, TradeStation, Interactive Brokers et WH SelfInvest. Je ne te recommande aucun nom ici et je n&#39;ai aucun lien d&#39;affiliation : le bon courtier dépend de ton pays, de ton capital et de tes frais. Pour y voir plus clair, j&#39;ai détaillé mon <a href="https://basstrading.fr/blog/ninjatrader-avis/">avis sur NinjaTrader</a> et mon <a href="https://basstrading.fr/blog/tradovate-avis/">avis sur Tradovate</a>. Pour une carte de chaleur du carnet d&#39;ordres, regarde mon guide de <a href="https://basstrading.fr/blog/bookmap-heatmap/">Bookmap et de sa heatmap</a> ou mon <a href="https://basstrading.fr/blog/motivewave-avis/">avis sur MotiveWave</a>.</p>
+<h3>Le réflexe avant d&#39;ouvrir un compte</h3>
+<p>Avant de choisir un courtier, va sur le site de l&#39;AMF, qui publie des <a href="https://www.amf-france.org/fr/espace-epargnants/proteger-son-epargne/listes-noires-et-mises-en-garde">listes noires de sites et de sociétés non autorisés</a>, mises à jour en continu (les dernières entrées datent du 23/11/2026). Un courtier qui n&#39;apparaît dans aucun registre officiel, qui te promet des gains ou qui t&#39;appelle pour te pousser à déposer plus, c&#39;est non.</p>
+<p>Attention aussi à la confusion fréquente : beaucoup de « courtiers » qui s&#39;affichent sur TradingView proposent des CFD, pas des futures. Un CFD sur le Nasdaq n&#39;est pas le contrat NQ du CME : c&#39;est un contrat passé avec le courtier, avec ses propres prix et ses propres frais. Je ne trade que les futures, sur un marché réglementé et centralisé.</p>
+<h3>Exécuter sur TradingView : mon avis</h3>
+<p>Passer un ordre depuis TradingView est pratique : tu cliques sur le graphique, tu poses ton stop et ton objectif visuellement. Pour un débutant qui trade un Micro de temps en temps, c&#39;est suffisant.</p>
+<p>Moi, je n&#39;exécute pas mes trades sur TradingView. Je trade le Nasdaq futures en 1 minute sur Sierra Chart, avec le Market Profile, le VWAP, le CVD et le carnet d&#39;ordres. Quel que soit le logiciel, ton stop est posé avant d&#39;entrer : mon guide sur le <a href="https://basstrading.fr/blog/stop-loss-trading/">stop loss en trading</a> te montre où le placer.</p>
+<p>Le trading de contrats à terme comporte un risque élevé de perte, pouvant dépasser la mise initiale. Contenu éducatif, pas un conseil en investissement.</p>
+
+    <hr>
+
+    <h2 id="ce-que-tradingview-fait-tres-bien-pour-u">Ce que TradingView fait très bien pour un trader de futures</h2>
+    <p>TradingView est excellent pour préparer ta séance, marquer tes niveaux, suivre le VWAP et le profil de volume, et t&#39;entraîner en rejouant les séances passées. Voici comment je l&#39;utiliserais si c&#39;était mon seul outil.</p>
+<h3>1. Préparer tes niveaux le soir</h3>
+<p>La veille, tu marques le plus haut et le plus bas de la séance précédente, sa clôture, et les zones où le marché a passé le plus de temps. Ce travail ne demande pas le temps réel : le plan gratuit et les données différées suffisent. Un trader qui arrive à l&#39;ouverture sans ses niveaux réagit ; un trader qui les a préparés attend.</p>
+<h3>2. Le VWAP de séance</h3>
+<p>Le VWAP est intégré à TradingView, gratuitement. Je le regarde à chaque séance pour savoir si le marché accepte les prix au-dessus ou en dessous de la moyenne du jour. Pourquoi les institutionnels le suivent et comment je l&#39;utilise : tout est dans mon article <a href="https://basstrading.fr/blog/vwap-trading/">VWAP trading</a>.</p>
+<h3>3. Le profil de volume</h3>
+<p>TradingView propose des outils de profil de volume : sur une plage choisie à la main (<a href="https://www.tradingview.com/support/solutions/43000707985-fixed-range-volume-profile-drawing-tool/">Fixed Range</a>), sur la partie visible du graphique, ou par séance. Ils te montrent à quels prix il s&#39;est échangé le plus de contrats, donc où se trouvent le point de contrôle et la zone de valeur.</p>
+<p>Attention au plan : la page des tarifs range « Volume profile » dans les fonctions Orderflow à partir d&#39;Essential, et ne le liste pas pour Basic. En gratuit, ne compte donc pas dessus. La page ne détaille pas laquelle des variantes (séance, plage visible, plage fixe) est incluse dans chaque plan : vérifie-le avant de payer.</p>
+<p>C&#39;est très proche de ce que je lis avec le Market Profile. Comme je l&#39;explique dans ma vidéo sur la loi normale : « c&#39;est vraiment quelque chose qui est là et qui te montre en temps réel, avec un flux réel, d&#39;accord, tous les échanges qu&#39;il y a eu » (<a href="https://www.youtube.com/watch?v=C5c92AXjQm4&amp;t=565s">à 9 min 25 s</a>). Ce n&#39;est pas un indicateur qui calcule une prévision : c&#39;est la photo de là où le marché a fait affaire.</p>
+<p>La différence entre le profil construit par le temps et celui construit par le volume est détaillée dans <a href="https://basstrading.fr/blog/market-profile-vs-volume-profile/">Market Profile vs Volume Profile</a>, et la lecture de la zone de valeur dans mon guide de la <a href="https://basstrading.fr/blog/value-area-trading/">value area</a>.</p>
+<h3>4. Les alertes</h3>
+<p>Tu poses une alerte sur un niveau préparé la veille, et tu n&#39;as plus besoin de fixer l&#39;écran pendant une heure. L&#39;alerte sonne (elle arrive aussi sur ton mobile), tu regardes, tu décides. Trois alertes gratuites, c&#39;est peu, mais c&#39;est assez pour tes trois niveaux principaux.</p>
+<h3>5. Le rejeu des séances (bar replay)</h3>
+<p>Tu choisis une date, tu caches la suite, et tu fais avancer le marché bougie par bougie. C&#39;est le meilleur moyen de t&#39;entraîner à prendre une décision sans connaître la fin. Note chaque décision avant de faire avancer le graphique : sinon ton cerveau triche. Rappel : à la minute, il demande un plan payant ; en Basic, il se limite au journalier et au-dessus.</p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p><b>À retenir</b></p>
+<ul><li>Préparation, VWAP, profil de volume, alertes et rejeu : TradingView fait tout cela très bien.</li><li>Le gratuit suffit pour la préparation ; le rejeu à la minute demande un plan payant.</li><li>Le profil de volume est l&#39;outil le plus utile pour un trader de futures, bien avant les oscillateurs, mais il est listé à partir d&#39;Essential, pas en Basic.</li></ul></aside>
+<p>Alors pourquoi ne pas tout faire sur TradingView ? Parce qu&#39;il y a une chose que je dois voir pendant la séance, et que TradingView montre mal.</p>
+
+    <hr>
+
+    <h2 id="les-limites-de-tradingview-quand-tu-veux">Les limites de TradingView quand tu veux lire le volume</h2>
+    <p>TradingView te montre combien il s&#39;est échangé ; il te montre beaucoup moins bien qui a agressé qui, et presque pas ce qui attend dans le carnet. Pour lire l&#39;order flow sur le Nasdaq en 1 minute, c&#39;est là que tout se joue.</p>
+<h3>Le volume ne suffit pas</h3>
+<p>Un gros volume sur une bougie verte ne te dit pas si ce sont des acheteurs agressifs qui ont poussé le prix, ou des vendeurs passifs qui ont tout absorbé avant un retournement. C&#39;est pour cela que je regarde le delta cumulé (CVD). Dans ma vidéo sur cet indicateur, je le résume ainsi : « Il va te permettre de voir en temps réel l&#39;agressivité des acheteurs et des vendeurs » (<a href="https://www.youtube.com/watch?v=IGaGUCBAD6g&amp;t=3s">à 0 min 3 s</a>).</p>
+<p>Sur TradingView, il existe des scripts de delta et de CVD publiés par la communauté, ainsi que le graphique Volume Footprint, listé dès Essential. Mais un delta calculé sur des bougies n&#39;est pas un delta calculé transaction par transaction, et selon le script, tu ne sais pas toujours ce qui est réellement mesuré. Je préfère utiliser un outil dont je connais le calcul.</p>
+<h3>Le footprint : utile, mais pas mon outil</h3>
+<p>Le Volume Footprint de TradingView affiche, à l&#39;intérieur de chaque bougie, le volume par niveau de prix, le point de contrôle et le delta. Pour quelqu&#39;un qui veut voir à quoi ressemble l&#39;intérieur d&#39;une bougie, c&#39;est une bonne porte d&#39;entrée. J&#39;ai écrit un guide dédié au <a href="https://basstrading.fr/blog/footprint-tradingview/">footprint sur TradingView</a>.</p>
+<p>Ce n&#39;est pas ce que je regarde pour décider : je lis le Market Profile, le VWAP, le CVD et le carnet d&#39;ordres. Ne paie pas un plan uniquement parce qu&#39;une vidéo t&#39;a dit que le footprint était « le secret » : tant que tu ne sais pas le lire, il t&#39;embrouille.</p>
+<h3>Le carnet d&#39;ordres</h3>
+<p>Le carnet d&#39;ordres montre les ordres en attente à l&#39;achat et à la vente, prix par prix. TradingView n&#39;a pas été conçu au départ pour le lire comme une plateforme spécialisée. Si tu veux savoir jusqu&#39;où tu peux aller sur TradingView pour lire le flux, j&#39;ai testé ce qui est possible dans mon article sur l&#39;<a href="https://basstrading.fr/blog/flux-ordres-tradingview/">order flow sur TradingView</a>.</p>
+<h3>Pourquoi j&#39;exécute sur Sierra Chart</h3>
+<p>C&#39;est exactement pour cela que je trade sur Sierra Chart : le Market Profile en temps réel, le VWAP, le CVD calculé sur les transactions réelles et le carnet d&#39;ordres, au même endroit, au moment où je clique. TradingView reste un excellent outil de préparation ; il n&#39;est pas l&#39;outil où je lis le flux pendant la séance.</p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p><b>À retenir</b></p>
+<ul><li>Volume par bougie : TradingView le fait bien.</li><li>Agressivité (delta, CVD) : possible avec des scripts ou le footprint, avec des limites de calcul.</li><li>Carnet d&#39;ordres : ce n&#39;est pas la force de TradingView.</li><li>Le meilleur outil est celui qui te montre ce dont TA méthode a besoin.</li></ul></aside>
+<p>Si tu veux voir comment j&#39;assemble ces lectures pendant une vraie séance, avec le Market Profile, le VWAP et le carnet d&#39;ordres, je le montre dans ma <a href="https://basstrading.fr/l/d9q-0g">formation offerte</a>. C&#39;est la suite logique de cet article.</p>
+
+    <hr>
+
+    <h2 id="comment-utiliser-tradingview-pour-debute">Comment utiliser TradingView pour débuter sur le Nasdaq : ma configuration</h2>
+    <p>Un graphique propre, deux unités de temps, le VWAP, le volume, un profil de volume de séance, et tes niveaux de la veille : rien de plus. Voici la mise en place en cinq étapes.</p>
+<h3>Étape 1 : choisis le bon contrat</h3>
+<p>Tape MNQ1! dans la recherche. C&#39;est le Micro Nasdaq, la version la plus accessible pour apprendre. Active le paquet temps réel du CME si tu veux suivre la séance en direct, sinon garde en tête que tu regardes le passé.</p>
+<h3>Étape 2 : règle l&#39;heure et la séance</h3>
+<p>Règle le fuseau horaire sur Paris (en bas à droite du graphique). Le cœur de la séance américaine commence à 15 h 30, heure de Paris. Si tu ne sais pas encore quelles heures travailler, mon guide des <a href="https://basstrading.fr/blog/horaires-futures-nasdaq-heure-paris/">horaires des futures Nasdaq en heure de Paris</a> te donne le détail, y compris les semaines de décalage entre l&#39;heure d&#39;été européenne et américaine.</p>
+<h3>Étape 3 : deux unités de temps</h3>
+<p>Une unité de contexte (30 minutes ou 1 heure) pour voir où se situe la séance dans la semaine. Une unité d&#39;exécution (1 à 5 minutes) pour voir la réaction du prix sur tes niveaux. En plan gratuit, tu passes de l&#39;une à l&#39;autre ; en Essential, tu les mets côte à côte.</p>
+<h3>Étape 4 : trois outils, pas plus</h3>
+<ul><li>le VWAP de la séance ;</li><li>le volume sous les bougies ;</li><li>un profil de volume de séance, à partir du plan Essential (il n&#39;est pas listé en Basic).</li></ul>
+<p>Supprime le reste. Les moyennes mobiles croisées, les RSI empilés et les « indicateurs magiques » achetés sur internet ne t&#39;apprennent rien sur qui contrôle le marché.</p>
+<h3>Étape 5 : tes niveaux et tes alertes</h3>
+<p>Trace le plus haut, le plus bas et la clôture de la veille, plus la zone de valeur. Pose une alerte sur les deux niveaux les plus proches du prix. Puis tu attends : pendant une semaine, ne prends aucun trade, note simplement ce que fait le prix quand il touche un de tes niveaux (il traverse, rebondit ou hésite).</p>
+<p>Cette configuration simple évite déjà la plupart des erreurs. Mais il y en a quelques-unes que je vois revenir sans arrêt.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/tradingview/blog-tradingview-4.webp" alt="Configuration TradingView conseillée pour débuter sur le Nasdaq futures en cinq étapes" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Un graphique propre apprend plus que dix indicateurs.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="les-erreurs-que-je-vois-le-plus-souvent-">Les erreurs que je vois le plus souvent chez les débutants sur TradingView</h2>
+    <p>L&#39;erreur numéro un n&#39;est pas technique : c&#39;est de croire que le bon abonnement ou le bon script va remplacer une méthode. Voici les quatre que je corrige le plus souvent.</p>
+<h3>1. Trader sur des données différées sans le savoir</h3>
+<p>Le débutant ouvre NQ1!, voit le prix bouger, et pense qu&#39;il est en direct. Il prend une décision sur un graphique en retard de 10 minutes. Regarde l&#39;indication « D » ou le message de données différées sur ton graphique : s&#39;il est là, tu n&#39;es pas en temps réel.</p>
+<h3>2. Acheter des scripts « qui donnent les entrées »</h3>
+<p>Un script qui affiche des flèches « achat » et « vente » sur l&#39;historique a toujours l&#39;air parfait, parce qu&#39;il est réglé sur le passé. Avant de payer quoi que ce soit, rejoue dix séances avec le mode replay et note ce que les flèches auraient fait en direct.</p>
+<h3>3. Confondre CFD et futures</h3>
+<p>Tu relies TradingView à un courtier qui te propose « NAS100 » : ce n&#39;est pas le contrat futures du CME. Les frais, les horaires et le fonctionnement ne sont pas les mêmes. Vérifie ce que tu achètes vraiment.</p>
+<h3>4. Monter de plan trop tôt</h3>
+<p>Payer 59,95 € par mois pour des fonctions que tu n&#39;utilises pas, c&#39;est payer pour te compliquer la vie. Commence gratuit, passe en Essential quand le rejeu à la minute ou le profil de volume te manque vraiment.</p>
+<p>Quand les résultats ne viennent pas, la tentation est de changer de logiciel. Le problème est rarement le logiciel : un trader sans plan de trading perd de la même façon partout. Et TradingView n&#39;est pas le seul choix : comment se compare-t-il aux autres ?</p>
+
+    <hr>
+
+    <h2 id="tradingview-sierra-chart-ou-gocharting-q">TradingView, Sierra Chart ou GoCharting : quelle plateforme pour les futures ?</h2>
+    <p>TradingView est le meilleur choix pour apprendre et préparer ; une plateforme spécialisée comme Sierra Chart est plus adaptée pour lire l&#39;order flow en séance. Entre les deux, des outils comme GoCharting proposent un footprint dans le navigateur.</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Plateforme</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Points forts et limites</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Usage idéal</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">TradingView</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">très facile, version gratuite, profils de volume ; delta et carnet limités</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">apprendre, préparer</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Sierra Chart</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Market Profile, CVD et carnet complets ; exigeant, payant</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">exécuter en séance</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">GoCharting</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">facile, gratuit limité, footprint inclus</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">découvrir l&#39;order flow</td></tr></tbody></table></div>
+<h3>Comment choisir</h3>
+<p>Pose-toi une seule question : qu&#39;est-ce que ta méthode a besoin de voir au moment où tu cliques ?</p>
+<ul><li>Si ta méthode repose sur des niveaux, le VWAP et le volume par bougie, TradingView suffit très bien, même pour trader.</li><li>Si ta méthode repose sur l&#39;agressivité des acheteurs et des vendeurs, le Market Profile en direct et le carnet d&#39;ordres, il te faut un outil dédié. C&#39;est mon cas.</li><li>Si tu veux découvrir le footprint sans installer de logiciel, regarde mon <a href="https://basstrading.fr/blog/gocharting-avis/">avis sur GoCharting</a> avant de payer un plan TradingView pour cela.</li></ul>
+<p>Ce n&#39;est pas une recommandation universelle : c&#39;est ce qui correspond à ma façon de trader. Ton outil doit suivre ta méthode, jamais l&#39;inverse. Il existe le trading qui te correspond, avec les outils qui le servent.</p>
+<p>Le trading de contrats à terme comporte un risque élevé de perte, pouvant dépasser la mise initiale. Contenu éducatif, pas un conseil en investissement.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/tradingview/blog-tradingview-5.webp" alt="Règle pour choisir sa plateforme de futures : préparer sur TradingView, exécuter là où l&#39;on lit le flux d&#39;ordres" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Ton outil doit suivre ta méthode, jamais l&#39;inverse.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="avantages-inconvenients-et-paper-trading">Avantages, inconvénients et paper trading : à qui s&#39;adresse TradingView ?</h2>
+    <p>TradingView s&#39;adresse d&#39;abord aux traders particuliers qui veulent un outil d&#39;analyse simple, complet et multi-marchés ; il convient moins à ceux dont la méthode repose sur la lecture fine du flux d&#39;ordres. Voici mon bilan honnête.</p>
+<h3>Les avantages</h3>
+<ul><li>Un seul outil pour de nombreux actifs : futures, actions, indices, forex, matières premières, cryptomonnaies.</li><li>Aucune installation : le navigateur suffit, ton espace de travail te suit d&#39;un ordinateur à l&#39;autre.</li><li>Des outils de dessin très soignés, des alertes fiables et le rejeu des séances.</li><li>Une communauté immense, avec des scripts et des idées publiés chaque jour.</li></ul>
+<h3>Les inconvénients</h3>
+<ul><li>Les données temps réel des futures se paient à part, même avec un abonnement.</li><li>La lecture du flux reste limitée : delta par scripts, footprint calculé sur des données de bougies, carnet d&#39;ordres peu exploitable.</li><li>Le bruit : les idées publiées par la communauté ne sont pas vérifiées. Beaucoup de stratégies affichées comme « gagnantes » ne sont que des dessins faits après coup.</li></ul>
+<h3>Le paper trading : t&#39;entraîner sans argent réel</h3>
+<p>TradingView propose un compte d&#39;entraînement intégré, le paper trading : tu passes des ordres fictifs depuis le graphique, avec un capital virtuel, sans relier de courtier. C&#39;est un bon système pour apprendre à poser un ordre, un stop et un objectif sans risquer un euro.</p>
+<p>Deux règles pour bien l&#39;utiliser :</p>
+<ul><li>Trade-le en temps réel, pas sur du différé : sinon tes décisions sont prises sur un marché qui n&#39;existe plus.</li><li>Prends la même taille que celle que tu prendrais en réel. Un compte fictif de 100 000 $ sur lequel tu prends cinq NQ ne t&#39;apprend rien, à part de mauvaises habitudes.</li></ul>
+<h3>Pour qui, en une phrase</h3>
+<ul><li>Tu débutes : TradingView gratuit, en paper trading, sans hésiter.</li><li>Tu trades le Nasdaq chaque jour avec niveaux et VWAP : Essential plus les données CME en temps réel.</li><li>Tu veux lire l&#39;agressivité et le carnet en séance : TradingView pour préparer, une plateforme spécialisée pour exécuter.</li></ul>
+<p>Il reste à tout résumer et à te donner ta première action concrète.</p>
+
+    <hr>
+
+    <h2 id="en-resume-par-quoi-commencer-ce-soir">En résumé : par quoi commencer ce soir</h2>
+    <p>TradingView est le meilleur point de départ pour apprendre les futures, à condition de savoir ce qu&#39;il ne fait pas. Les cinq points à garder :</p>
+<ul><li>Le plan Basic est gratuit et suffit pour apprendre : 1 graphique, 2 indicateurs, 3 alertes.</li><li>Les futures CME sont différés de 10 minutes en gratuit ; le temps réel coûte 7 € par mois en plus de l&#39;abonnement.</li><li>Essential (12,95 € par mois affichés le 24/11/2026) est le bon premier abonnement si tu suis le Nasdaq chaque jour, surtout pour le rejeu à la minute.</li><li>TradingView n&#39;est pas un courtier : vérifie ton courtier sur les listes de l&#39;AMF, et ne confonds pas CFD et futures.</li><li>Pour lire l&#39;agressivité et le carnet en séance, une plateforme spécialisée fait mieux ; c&#39;est pourquoi j&#39;exécute sur Sierra Chart.</li></ul>
+<h3>Ta prochaine action</h3>
+<p>Ce soir, ouvre un compte Basic, tape MNQ1!, règle le fuseau sur Paris, ajoute le VWAP et le volume, et trace les trois niveaux de la séance d&#39;aujourd&#39;hui : plus haut, plus bas, clôture. Demain, regarde simplement ce que le prix fait en les touchant, sans trader.</p>
+<p>Quand tu voudras aller plus loin et régler le VWAP comme je le lis en séance, la suite logique est mon guide du <a href="https://basstrading.fr/blog/vwap-tradingview/">VWAP sur TradingView</a>.</p>
+
+    <p><a href="https://www.youtube.com/watch?v=aZF8dXoMEKE" target="_blank" rel="noopener">▶ Voir la vidéo de Sébastien sur ce sujet</a></p>
+
+    <div class="cta-card cta-aimant">
+      <div class="cta-card-label">Gratuit</div>
+      <h3>Tu viens de lire la théorie. Regarde-⁠la en vrai.</h3>
+      <p>Je trade une séance complète sur le Nasdaq et je dis à voix haute ce que je regarde. 35 minutes, gratuit.</p>
+      <a href="https://basstrading.fr/p/formation-offerte/?src=blog-tradingview" class="btn-p">Je regarde la séance →</a>
+    </div>
+    
+  </article>
+</div>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="sec-center"><div class="sec-label">FAQ</div><h2 class="sec-title">Questions fréquentes</h2></div>
+  <div class="faq-list">
+    <div class="fi"><button class="fq" onclick="tf(this)">TradingView est-il vraiment gratuit ? <span class="fq-icon">+</span></button><div class="fa"><p>Oui. Le plan Basic est gratuit sans limite de durée : 1 graphique par onglet, 2 indicateurs par graphique et 3 alertes de prix (page des tarifs relevée le 24/11/2026). Les futures du CME y sont affichés avec 10 minutes de retard. Pour apprendre et préparer tes niveaux, c&#39;est suffisant ; pour décider pendant la séance, il faut des données en temps réel.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quel abonnement TradingView prendre pour trader les futures Nasdaq ? <span class="fq-icon">+</span></button><div class="fa"><p>Pour débuter, le plan gratuit. Si tu suis le Nasdaq tous les jours, Essential (12,95 € par mois affichés le 24/11/2026) apporte 2 graphiques par onglet, 5 indicateurs, le rejeu à la minute et, d&#39;après la page des tarifs, le profil de volume et le footprint. Ajoute le paquet de données CME en temps réel (7 € par mois pour un non-professionnel).</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Combien coûtent les données en temps réel du Nasdaq sur TradingView ? <span class="fq-icon">+</span></button><div class="fa"><p>La page CME de TradingView indique que les données du groupe CME sont gratuites avec 10 minutes de retard, et que le temps réel (CME, CBOT, NYMEX, COMEX) coûte 7 € par mois pour un utilisateur non professionnel. Ce montant s&#39;ajoute à ton abonnement TradingView, gratuit ou payant. Vérifie le tarif du jour sur la page officielle.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Peut-on passer des ordres sur les futures depuis TradingView ? <span class="fq-icon">+</span></button><div class="fa"><p>Oui, en connectant un courtier compatible. La liste officielle de TradingView cite notamment Tradovate, NinjaTrader, AMP Futures, TradeStation, Interactive Brokers et WH SelfInvest pour les futures. C&#39;est le courtier qui exécute l&#39;ordre et garde ton argent. Vérifie-le sur les listes de l&#39;AMF et assure-toi qu&#39;il s&#39;agit bien de futures, pas de CFD.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Qu&#39;est-ce que le paper trading sur TradingView ? <span class="fq-icon">+</span></button><div class="fa"><p>C&#39;est un compte d&#39;entraînement intégré : tu passes des ordres fictifs depuis le graphique avec un capital virtuel, sans courtier ni argent réel. Il sert à apprendre à poser un ordre, un stop et un objectif. Pour qu&#39;il soit utile, trade-le avec des données en temps réel et une taille de position réaliste, comme en réel.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">TradingView suffit-il pour faire de l&#39;order flow ? <span class="fq-icon">+</span></button><div class="fa"><p>Pour une première approche, oui : volume, profils de volume, scripts de delta et Volume Footprint, listés dès Essential sur la page des tarifs. Pour lire l&#39;agressivité transaction par transaction et le carnet d&#39;ordres en séance, une plateforme spécialisée est plus adaptée. C&#39;est pour cela que je prépare mes niveaux sur un graphique simple mais que j&#39;exécute sur Sierra Chart.</p></div></div>
+  </div>
+</section>
+
+<!-- Related -->
+<section class="related-sec">
+  <div class="sec-center"><div class="sec-label">Continuer la lecture</div><h2 class="sec-title">Articles connexes</h2></div>
+  <div class="related-grid">
+    <a href="/blog/market-profile-guide-complet/" class="related-card"><div class="related-cat">Guide</div><h3>Market Profile : le guide complet pour débutants</h3><p>Value Area, POC, types de journées — tout pour commencer.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/order-flow-trading-france/" class="related-card"><div class="related-cat">Méthode</div><h3>Order Flow Trading : pourquoi personne ne l'enseigne en France</h3><p>Le carnet d'ordres et le flux institutionnel décryptés.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/sierra-chart-configuration/" class="related-card"><div class="related-cat">Tutoriel</div><h3>Sierra Chart : configuration complète</h3><p>Le setup pas à pas pour le Market Profile et le Footprint.</p><span class="related-link">Lire &rarr;</span></a>
+  </div>
+</section>
+
+</main>
+<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Trouver sa méthode de trading</h2><ul><li class="pil"><a href="/blog/methode-de-trading/">Méthode de trading : 4 profils pour trouver celle qui te va</a></li><li class=""><a href="/blog/types-trading-differences/">Les Types de Trading : Lequel Choisir Selon Ton Profil ? (2026)</a></li><li class=""><a href="/blog/debuter-trading-zero-guide/">Débuter le trading de zéro : par où commencer (guide 2026)</a></li><li class=""><a href="/blog/devenir-trader-sans-diplome/">Devenir trader sans diplôme ni formation : 5 étapes réalistes</a></li><li class=""><a href="/blog/livre-trading/">Livre trading : les meilleurs pour apprendre (et l'ordre)</a></li><li class=""><a href="/blog/formation-trading/">Formation trading : contenu, prix, CPF et pièges à éviter</a></li><li class=""><a href="/blog/formation-trading-gratuite/">Formation trading gratuite : ce qu'on apprend sans payer</a></li><li class=""><a href="/blog/quelle-formation-trading-choisir/">Meilleure formation trading en ligne : 7 critères pour choisir</a></li><li class=""><a href="/blog/arnaque-trading/">Arnaque au trading : les 7 pièges et que faire si tu es victime</a></li><li class=""><a href="/blog/apex-trader-funding/">Apex Trader Funding avis : règles 4.0, drawdown et payouts (2026)</a></li><li class=""><a href="/blog/bookmap-heatmap/">Bookmap : lire la heatmap, prix réels et avis de trader</a></li><li class=""><a href="/blog/cfd-trading/">CFD : c'est quoi, comment ça marche, et CFD ou futures ?</a></li><li class=""><a href="/blog/deepcharts-avis/">DeepCharts avis : prix, Mac, MBO et limites (2026)</a></li><li class=""><a href="/blog/effet-de-levier-trading/">Effet de levier en trading : calcul, risques et quel levier choisir</a></li><li class=""><a href="/blog/fibonacci-trading/">Fibonacci trading : niveaux, tracé et ce qui tient vraiment</a></li><li class=""><a href="/blog/flux-ordres-tradingview/">Order flow sur TradingView : ce qu'on voit vraiment (et ses limites)</a></li><li class=""><a href="/blog/ftmo/">FTMO avis : règles futures, drawdown et payouts (2026)</a></li><li class=""><a href="/blog/gocharting-avis/">GoCharting : mon avis sur l'order flow dans le navigateur</a></li><li class=""><a href="/blog/ichimoku-trading/">Ichimoku : comment lire le nuage, ses signaux et ses limites</a></li><li class=""><a href="/blog/krach-boursier/">Krach boursier : comment ça se passe et que faire en trading</a></li><li class=""><a href="/blog/lucid-trading/">Lucid Trading avis : règles, drawdown et payout (2026)</a></li><li class=""><a href="/blog/methode-wyckoff/">Méthode Wyckoff : accumulation, distribution et spring</a></li><li class=""><a href="/blog/motivewave-avis/">MotiveWave avis : prix, version gratuite, Mac et order flow</a></li><li class=""><a href="/blog/price-action-trading/">Price action : ce que c'est, et ce que la bougie ne montre pas</a></li><li class=""><a href="/blog/quantower-avis/">Quantower avis : version gratuite, footprint, Mac et prix (2026)</a></li><li class=""><a href="/blog/rsi-trading/">RSI trading : réglages, divergences et limites (guide)</a></li><li class=""><a href="/blog/stochastique-trading/">Stochastique : calcul, réglages, divergences et limites (guide)</a></li><li class=""><a href="/blog/take-profit-trading/">Take profit : où placer ton objectif sur les futures (exemples MNQ)</a></li><li class=""><a href="/blog/topstep/">Topstep avis : règles, drawdown et payout expliqués (2026)</a></li><li class=""><a href="/blog/tqqq-etf-levier/">TQQQ : l'ETF x3 sur le Nasdaq-100 expliqué simplement</a></li><li class=""><a href="/blog/tradeify/">Tradeify avis 2026 : règles, drawdown, payouts et pièges</a></li></ul><div class="serie-o"><a href="/formations/">Toutes les formations de Bass</a> : plus de 250 leçons vidéo, du débutant au Market Profile avancé. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-tradingview">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
+<footer class="footer">
+  <div class="ft-top"><div class="ft-logo">BASS</div><div class="ft-cols">
+    <div class="ft-col"><div class="ft-col-title">Programme</div><a href="/formations/">Toutes les formations</a><a href="https://basstrading.fr/#methode">Méthode</a><a href="https://basstrading.fr/#programme">Programme</a><a href="https://basstrading.fr/p/formation-offerte/?src=blog-tradingview-pied">Formation offerte</a></div>
+    <div class="ft-col"><div class="ft-col-title">Ressources</div><a href="/blog/market-profile-guide-complet/">Market Profile</a><a href="/blog/footprint-chart-trading/">Footprint Chart</a><a href="/blog/order-flow-trading-france/">Order Flow</a></div>
+  </div></div>
+  <div class="ft-bottom"><span>&copy; 2026 BASS — Sébastien Constant</span><div><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/cgv/">CGV</a><a href="mailto:contact@basstrading.fr">Contact</a></div></div>
+</footer>
+<div class="disclaimer">Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Ce site ne constitue pas un conseil en investissement.</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+const tl=gsap.timeline();
+tl.to('.pre-word span',{y:0,opacity:1,duration:.5,stagger:.1,ease:'power3.out',delay:.3}).to('#preLine',{width:'80px',duration:.7,ease:'power2.inOut'},'<+.2').to('.preloader',{yPercent:-100,duration:.8,ease:'power3.inOut',delay:.4}).set('.preloader',{display:'none'}).to('#nav',{opacity:1,y:0,duration:.5},'<+.1');
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('readingProgress').style.width=(window.scrollY/h*100)+'%'});
+const tocLinks=document.querySelectorAll('.toc a');const sections=Array.from(tocLinks).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});tocLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+function tf(b){const i=b.closest('.fi'),a=b.nextElementSibling,o=i.classList.contains('active');document.querySelectorAll('.fi').forEach(x=>{x.classList.remove('active');x.querySelector('.fa').classList.remove('open')});if(!o){i.classList.add('active');a.classList.add('open')}}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})});
+</script>
+<script src="/v.js" defer></script>
+</body>
+</html>
