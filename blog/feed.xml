@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-11-29T00:00:00Z</updated>
+  <updated>2026-11-30T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Prop firm futures : laquelle choisir selon ton profil de trader</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/prop-firm-futures/"/>
+    <id>https://basstrading.fr/blog/prop-firm-futures/</id>
+    <published>2026-11-30T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>Prop firm futures : drawdown, consistance, coût réel, taille de compte, plateformes. Comment choisir les règles qui collent à ta façon de trader.</summary>
+  </entry>
   <entry>
     <title>TradingView : gratuit ou payant, quel abonnement pour les futures ?</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/tradingview/"/>
