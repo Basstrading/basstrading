@@ -1,0 +1,66 @@
+/* Pages du tunnel après achat (/commande/…) : même charte que /marketprofile/ (Outfit + DM Sans, noir, blanc, vert). */
+:root{--bk:#1D1D1F;--bk3:#0A0A0A;--g1:#6E6E73;--g2:#86868B;--g3:#D2D2D7;--g4:#F5F5F7;--wh:#FBFBFD;--green:#00B67A;--blue:#0066FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wh);color:var(--bk);font:17px/1.65 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.btn,.prix,.etapes b{font-family:'Outfit',system-ui,sans-serif}
+.w{max-width:680px;margin:0 auto;padding:0 20px}
+section{padding:44px 0}
+h2{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:0 0 18px;letter-spacing:-.02em}
+h3{font-size:20px;margin:0 0 8px}
+p{margin:0 0 16px}
+.noir{background:var(--bk3);color:var(--wh)}
+.noir .doux{color:var(--g2)}
+.gris{background:var(--g4)}
+.doux{color:var(--g1)}
+.haut{background:var(--bk3);color:var(--wh);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;font:600 13px 'Outfit',sans-serif}
+.haut b{letter-spacing:4px;font-weight:900;font-size:16px}
+.haut span{color:var(--g2)}
+.progres{display:flex;gap:6px;margin:0 0 22px}
+.progres i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.18)}
+.progres i.ok{background:var(--green)}
+.sur{display:inline-block;font:600 13px 'Outfit',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+.grand{font-size:clamp(30px,7vw,48px);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px}
+.grand em{font-style:normal;color:var(--green)}
+.chapo{font-size:19px;color:var(--g3)}
+.alerte{background:rgba(0,182,122,.12);border:1px solid rgba(0,182,122,.45);border-radius:14px;padding:14px 16px;font-size:16px;margin:0 0 22px}
+.alerte b{color:var(--green)}
+.btn{display:block;width:100%;text-align:center;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:18px 20px;border-radius:14px;box-shadow:0 10px 30px rgba(0,182,122,.35)}
+.btn small{display:block;font:500 14px 'DM Sans',sans-serif;opacity:.9;margin-top:2px}
+.non{display:block;text-align:center;margin:18px 0 0;font-size:15px;color:var(--g1);text-decoration:underline;text-underline-offset:3px}
+.noir .non{color:var(--g2)}
+.rassure{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--g2);margin-top:12px}
+.boite{background:#fff;border:2px solid var(--bk);border-radius:22px;padding:26px 20px;margin:20px 0}
+.coche{list-style:none;padding:0;margin:0 0 20px}
+.coche li{padding:10px 0 10px 32px;border-bottom:1px solid var(--g4);position:relative;font-size:16px}
+.coche li::before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
+.prix{text-align:center;font-size:58px;font-weight:800;letter-spacing:-.03em;margin:4px 0 0;line-height:1}
+.prix small{display:block;font:500 15px 'DM Sans',sans-serif;color:var(--g1);letter-spacing:0;margin-top:8px}
+.modules{margin:22px 0;padding:0;list-style:none}
+.modules>li{background:#fff;border:1px solid var(--g3);border-radius:16px;padding:18px 18px 10px;margin:0 0 12px}
+.modules .tag{font:700 13px 'Outfit',sans-serif;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.modules ol,.modules ul{font-size:15px;margin:8px 0;padding-left:20px}
+.modules li li{margin:3px 0}
+.modules .neuf{color:var(--green);font-weight:700}
+.cote{display:grid;grid-template-columns:1fr;gap:12px;margin:22px 0}
+.cote>div{border-radius:16px;padding:18px}
+.cote .avant{background:#fff;border:1px solid var(--g3)}
+.cote .apres{background:var(--bk3);color:var(--wh)}
+.cote ul{margin:0;padding-left:18px;font-size:15px}
+.cite{border-left:4px solid var(--green);padding:6px 0 6px 16px;margin:22px 0;font-size:19px;font-family:'Outfit',sans-serif;font-weight:600;line-height:1.35}
+.cite span{display:block;font:500 14px 'DM Sans',sans-serif;color:var(--g1);margin-top:6px}
+.garantie{display:flex;gap:16px;align-items:flex-start;background:var(--g4);border-radius:18px;padding:20px;margin:22px 0}
+.sceau{flex:none;width:72px;height:72px;border-radius:50%;background:var(--bk3);color:var(--wh);display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 24px/1 'Outfit',sans-serif}
+.sceau span{font-size:10px;font-weight:600;letter-spacing:.08em;margin-top:3px}
+.etapes{list-style:none;counter-reset:e;padding:0;margin:20px 0}
+.etapes li{counter-increment:e;position:relative;padding:4px 0 18px 52px}
+.etapes li::before{content:counter(e);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;font:800 18px/36px 'Outfit',sans-serif;text-align:center}
+.etapes b{display:block;font-size:18px}
+.acompleter{border:2px dashed #E5A100;background:#FFF8E1;color:#5C4400;border-radius:14px;padding:14px 16px;margin:16px 0;font-weight:700}
+details{border-bottom:1px solid var(--g3);padding:14px 0}
+summary{cursor:pointer;font:600 17px 'Outfit',sans-serif;list-style:none}
+summary::after{content:"+";float:right;color:var(--g1)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;font-size:16px}
+.pied{font-size:13px;color:var(--g2);text-align:center;padding:28px 20px 48px}
+.pied a{color:inherit}
+@media (min-width:640px){.cote{grid-template-columns:1fr 1fr}section{padding:60px 0}}

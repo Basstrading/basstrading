@@ -61,6 +61,7 @@ b,strong{font-weight:700}
 .btn{display:block;width:100%;text-align:center;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:20px 24px;border-radius:14px;box-shadow:0 10px 30px rgba(0,182,122,.35);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn small{display:block;font:500 14px 'DM Sans',sans-serif;opacity:.9;margin-top:2px}
+.option{font-size:15px;background:var(--g4);border-radius:12px;padding:12px 14px;margin:18px 0 0;text-align:center}
 .rassure{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--g2);margin-top:12px}
 .preuves{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:34px 0 0}
 .preuves div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 10px;text-align:center}
@@ -134,10 +135,10 @@ details p{margin:12px 0 0;font-size:17px}
       <p><b>Prix :</b> 57 €, en une fois, accès illimité, garantie 30 jours.</p>
       <p><b>Par qui :</b> <a href="/auteur/sebastien-constant/">Sébastien « Bass » Constant</a>, trader sur les futures du Nasdaq, plus de dix ans d'expérience des marchés.</p>
     </div>
-    <a class="btn" href="/paiement/?offre=market-profile">J'apprends à lire le marché<small>57 €, accès immédiat</small></a>
+    <a class="btn" data-offre="market-profile" href="/paiement/?offre=market-profile">J'apprends à lire le marché<small>57 €, accès immédiat</small></a>
     <a class="btn2" href="#programme">Voir le programme complet (16 leçons)</a>
     <div class="preuves">
-      <div><span class="chiffre">1 300+</span><span>traders ont suivi cette formation</span></div>
+      <div><span class="chiffre">1 400+</span><span>traders ont acheté cette formation</span></div>
       <div><span class="chiffre">4,8/5</span><span><a class="lien" href="https://fr.trustpilot.com/review/iftrading.fr" target="_blank" rel="noopener">131 avis Trustpilot</a> (relevé du 26/10/2026)</span></div>
       <div><span class="chiffre">16</span><span>leçons vidéo, dont 3 séances commentées</span></div>
     </div>
@@ -204,7 +205,7 @@ details p{margin:12px 0 0;font-size:17px}
     <div class="bass"><div class="rond">B</div><div><h2 style="margin:0">Je suis Bass.</h2><span class="doux">Trader sur les futures du Nasdaq. <a href="/auteur/sebastien-constant/">Mon parcours</a></span></div></div>
     <p>Le Market Profile, c'est la première chose que j'ouvre le matin. Avant les news. Avant le moindre ordre.</p>
     <p>Et j'apprends à des traders à s'en servir. En ligne, et en salle, à Avignon, où ils viennent cinq jours pour trader à côté de moi.</p>
-    <p>Cette formation, c'est la première marche de tout ce que j'enseigne. <b>1 473 personnes l'ont achetée.</b></p>
+    <p>Cette formation, c'est la première marche de tout ce que j'enseigne. <b>Plus de 1 400 traders l'ont achetée.</b></p>
     <p>Ne me crois pas sur parole. Écoute-les.</p>
     <div class="temos">
       <div class="temo"><div class="yt" data-id="xGhvjg1om4g" style="background-image:url(https://i.ytimg.com/vi/xGhvjg1om4g/hqdefault.jpg)"></div><p>« Je sentais qu'il y avait quelque chose de caché derrière les bougies. Je repars avec quelque chose de très simple. »</p><div class="qui">Frédérique, élève à Malaga</div></div>
@@ -254,7 +255,7 @@ details p{margin:12px 0 0;font-size:17px}
     <p>Pense à ton dernier trade perdant. Celui où tu étais sûr de toi.</p>
     <p>Il t'a coûté combien ?</p>
     <p>Cette formation coûte moins que ça. Et elle sert à chaque séance, pendant des années.</p>
-    <p>Pour situer : mon programme complet sur le Market Profile, celui de mes élèves les plus avancés, c'est 2 990 €. Cette formation en est la première marche. Elle est à 57 €, et elle l'est depuis 2025.</p>
+    <p>Elle est à 57 €, et elle l'est depuis 2025.</p>
     <p>Pourquoi si peu ? Parce que je préfère que tu me juges sur pièces. Tu vois comment j'enseigne, tu vois si ça change ta lecture. Et si un jour tu veux aller plus loin avec moi, tu le sauras.</p>
     <div class="boite">
       <ul>
@@ -263,8 +264,9 @@ details p{margin:12px 0 0;font-size:17px}
         <li>Accès illimité, à ton rythme, dans ton espace élève</li>
         <li>Garantie 30 jours : remboursé sur un simple mail</li>
       </ul>
-      <div class="prix">57 €<small>En une fois. Pas d'abonnement. Accès immédiat.</small></div>
-      <div style="margin-top:22px"><a class="btn" href="/paiement/?offre=market-profile">J'apprends à lire le marché<small>57 €, accès immédiat</small></a></div>
+      <div class="prix">57 €<small>TTC, en une fois. Pas d'abonnement. Accès immédiat.</small></div>
+      <p class="option">En option sur la page de paiement : <b>une séance de coaching perso avec moi</b>, en individuel, pour 97 € de plus. Tu coches la case si tu la veux. Sinon, tu ne paies que les 57 €.</p>
+      <div style="margin-top:22px"><a class="btn" data-offre="market-profile" href="/paiement/?offre=market-profile">J'apprends à lire le marché<small>57 €, accès immédiat</small></a></div>
       <div class="rassure"><span>🔒 Paiement sécurisé</span><span>⚡ Accès immédiat</span><span>↩️ Garantie 30 jours</span></div>
     </div>
 
@@ -328,16 +330,16 @@ details p{margin:12px 0 0;font-size:17px}
     <p>Tu peux y voir les mêmes bougies qu'hier.</p>
     <p>Ou tu peux y voir où le marché a accepté d'échanger, et ce qu'il fait quand le prix s'en éloigne.</p>
     <p>C'est la même séance. Ce n'est pas la même lecture.</p>
-    <a class="btn" href="/paiement/?offre=market-profile">Je commence la formation<small>57 € · garantie 30 jours</small></a>
-    <p class="ps" style="margin-top:34px"><b>P.S.</b> Si tu ne lis qu'une ligne : 1 473 traders ont pris cette formation, elle coûte 57 €, et tu as 30 jours pour te faire rembourser si elle ne change pas ta lecture du marché.</p>
+    <a class="btn" data-offre="market-profile" href="/paiement/?offre=market-profile">Je commence la formation<small>57 € · garantie 30 jours</small></a>
+    <p class="ps" style="margin-top:34px"><b>P.S.</b> Si tu ne lis qu'une ligne : plus de 1 400 traders ont pris cette formation, elle coûte 57 €, et tu as 30 jours pour te faire rembourser si elle ne change pas ta lecture du marché.</p>
   </div>
 </section>
 </main>
 
 
-<div class="pied">BASS Trading · Formation Market Profile · <a href="/formations/">Toutes les formations</a> · <a href="/auteur/sebastien-constant/">Sébastien Constant</a> · <a href="/blog/">Blog</a> · <a href="mailto:contact@basstrading.fr">contact@basstrading.fr</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/cgv/">CGV</a><br>Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures.</div>
+<div class="pied">BASS Trading · Site édité par F&amp;S PARTNERS · Prix TTC · Formation Market Profile · <a href="/formations/">Toutes les formations</a> · <a href="/auteur/sebastien-constant/">Sébastien Constant</a> · <a href="/blog/">Blog</a> · <a href="mailto:contact@basstrading.fr">contact@basstrading.fr</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/cgv/">CGV</a><br>Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures.</div>
 
-<div class="flottant" id="flottant"><a href="/paiement/?offre=market-profile">J'apprends à lire le marché · 57 €</a></div>
+<div class="flottant" id="flottant"><a data-offre="market-profile" href="/paiement/?offre=market-profile">J'apprends à lire le marché · 57 €</a></div>
 
 <script>
 // Vidéos YouTube : chargées au clic seulement (page légère sur mobile).
@@ -352,6 +354,7 @@ new IntersectionObserver(([e]) => { offreVisible = e.isIntersecting; maj(); }).o
 const maj = () => flottant.classList.toggle('on', scrollY > innerHeight * 1.2 && !offreVisible);
 addEventListener('scroll', maj, { passive: true });
 </script>
+<script src="/liens-paiement.js" defer></script>
 <script src="/v.js" defer></script>
 </body>
 </html>

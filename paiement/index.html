@@ -33,7 +33,7 @@ input{width:100%;padding:13px;border-radius:8px;border:1px solid #374151;backgro
 const API = "https://api.basstrading.fr";
 const slug = new URLSearchParams(location.search).get("offre") || "";
 // Venu d'un tunnel : après paiement, on enchaîne sur l'étape suivante du tunnel (remerciement, offre complémentaire).
-const suite = (s => s && /^https:\/\/basstrading\.fr\/t\/[a-z0-9_-]+\/?$/i.test(s) ? s : "")(new URLSearchParams(location.search).get("suite"));
+const suite = (s => s && /^https:\/\/basstrading\.fr\/(t|commande)\/[a-z0-9_-]+\/?$/i.test(s) ? s : "")(new URLSearchParams(location.search).get("suite"));
 const c = document.getElementById("c");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, x => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
 const prix = cents => (cents / 100).toLocaleString("fr-FR", {minimumFractionDigits: cents % 100 ? 2 : 0}) + " €";
