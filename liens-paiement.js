@@ -3,7 +3,7 @@
 // Aujourd'hui : liens Stripe de F&S PARTNERS (l'accès élève s'ouvre encore à la main après paiement).
 // Plus tard (branche paiement-fs-2111 en ligne) : remplacer chaque lien par
 //   '/paiement/?offre=<slug>&suite=https://basstrading.fr/commande/<étape suivante>/'  → accès ouvert automatiquement.
-// Le 57 € inclut, sur la page de paiement Stripe, l'option « séance de coaching perso avec Bass » à 97 € (réglée chez Stripe).
+// Le 57 € inclut, sur la page de paiement Stripe, l'option « séance de coaching perso avec Bass » (1 h) à 97 € (réglée chez Stripe).
 window.LIENS_PAIEMENT = {
   'market-profile': 'https://buy.stripe.com/aFa9AU7Ae1feg2SapM5Ne0c',                          // 57 € (+ option coaching 97 €)
   'sierra-chart': 'https://buy.stripe.com/cNidRa6wa3nm3g6btQ5Ne0d',                            // 197 €, offre unique après le 57 €
