@@ -32,6 +32,7 @@ input{width:100%;padding:13px;border-radius:8px;border:1px solid #374151;backgro
 <script>
 const API = "https://api.basstrading.fr";
 const slug = new URLSearchParams(location.search).get("offre") || "";
+const option = (s => /^[a-z0-9-]{1,80}$/.test(s || "") ? s : "")(new URLSearchParams(location.search).get("option")); // case à cocher sur la page Stripe
 // Venu d'un tunnel : après paiement, on enchaîne sur l'étape suivante du tunnel (remerciement, offre complémentaire).
 const suite = (s => s && /^https:\/\/basstrading\.fr\/(t|commande)\/[a-z0-9_-]+\/?$/i.test(s) ? s : "")(new URLSearchParams(location.search).get("suite"));
 const c = document.getElementById("c");
@@ -47,7 +48,8 @@ const prix = cents => (cents / 100).toLocaleString("fr-FR", {minimumFractionDigi
     <h1>${esc(o.titre)}</h1><div class="prix" id="total">${prix(o.prix_cents)}${o.echeances !== 1 ? `<span style="font-size:18px;color:#9ca3af"> / mois</span>` : ""}</div>
     <p class="sub">${o.echeances > 1 ? `${o.echeances} mensualités de ${prix(o.prix_cents)}, soit ${prix(o.prix_cents * o.echeances)} au total. Le prélèvement s'arrête tout seul après la dernière.`
       : o.echeances === 0 ? (o.stripe ? "Prélèvement mensuel, résiliable à tout moment sur simple e-mail à contact@basstrading.fr." : "Prélèvement mensuel, résiliable à tout moment depuis ton compte PayPal.")
-      : o.stripe ? "Paiement en une fois par carte bancaire." : "Paiement en une fois, ou en 4 fois sans frais avec PayPal."}</p>
+      : o.stripe ? "Paiement par carte bancaire, ou en plusieurs fois avec Klarna." : "Paiement en une fois, ou en 4 fois sans frais avec PayPal."}</p>
+    ${o.stripe && option.startsWith("coaching") ? `<p class="sub">Sur la page suivante, tu pourras ajouter la séance de coaching d'1 h avec Bass.</p>` : ""}
     ${o.bump ? `<label class="bump" style="display:flex;gap:10px;align-items:flex-start;border:2px dashed #f59e0b;border-radius:10px;padding:14px;margin:14px 0;cursor:pointer;background:rgba(245,158,11,.08);color:inherit">
       <input type="checkbox" id="bump" style="width:20px;height:20px;margin-top:2px;flex:0 0 auto" ${u0.get("ajout") === "1" ? "checked" : ""}>
       <span><b style="color:#f59e0b">Oui, je le veux !</b> Ajouter « ${esc(o.bump.titre)} » à ma commande pour <b>${prix(o.bump.prix_cents)}</b> de plus.</span></label>` : ""}
@@ -66,8 +68,10 @@ const prix = cents => (cents / 100).toLocaleString("fr-FR", {minimumFractionDigi
 // Paiement par carte sur la page sécurisée de Stripe (compte F&S PARTNERS) ; l'accès s'ouvre par le webhook.
 function afficherStripe(o) {
   const m = document.getElementById("m"), u = new URLSearchParams(location.search);
-  if (u.get("email")) document.getElementById("e").value = u.get("email");
-  if (u.get("prenom")) document.getElementById("p").value = u.get("prenom");
+  // Étapes suivantes du tunnel : adresse et prénom gardés sur cet appareil (jamais dans l'URL) pour ne pas les retaper.
+  let memo = {}; try { memo = JSON.parse(localStorage.getItem("bt_acheteur") || "{}"); } catch {}
+  document.getElementById("e").value = u.get("email") || memo.email || "";
+  document.getElementById("p").value = u.get("prenom") || memo.prenom || "";
   const bump = () => !!(o.bump && document.getElementById("bump").checked);
   if (o.bump) { const maj = () => document.getElementById("total").textContent = prix(o.prix_cents + (bump() ? o.bump.prix_cents : 0));
     document.getElementById("bump").onchange = maj; maj(); }
@@ -78,9 +82,10 @@ function afficherStripe(o) {
     const email = document.getElementById("e").value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { m.className = "msg err"; m.textContent = "Indique ton adresse email avant de payer."; return; }
     btn.disabled = true; m.className = "msg"; m.textContent = "Ouverture du paiement sécurisé…";
+    try { localStorage.setItem("bt_acheteur", JSON.stringify({email, prenom: document.getElementById("p").value.trim()})); } catch {}
     try {
       const r = await fetch(API + "/paiement/stripe", {method: "POST", headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({offre: o.slug, email, prenom: document.getElementById("p").value.trim(), bump: bump() ? o.bump.slug : "", suite})});
+        body: JSON.stringify({offre: o.slug, email, prenom: document.getElementById("p").value.trim(), bump: bump() ? o.bump.slug : "", suite, option})});
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.url) throw new Error(d.detail || "");
       location.href = d.url;
