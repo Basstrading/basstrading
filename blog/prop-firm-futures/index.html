@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prop firm futures : laquelle choisir selon ton profil de trader — BASS Trading</title>
+  <meta name="description" content="Prop firm futures : drawdown, consistance, coût réel, taille de compte, plateformes. Comment choisir les règles qui collent à ta façon de trader.">
+  <meta property="og:title" content="Prop firm futures : laquelle choisir selon ton profil de trader — BASS Trading">
+  <meta property="og:description" content="Prop firm futures : drawdown, consistance, coût réel, taille de compte, plateformes. Comment choisir les règles qui collent à ta façon de trader.">
+  <meta property="og:image" content="https://basstrading.fr/blog/prop-firm-futures/blog-prop-firm-futures-1.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basstrading.fr/blog/prop-firm-futures/blog-prop-firm-futures-1.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://basstrading.fr/blog/prop-firm-futures/">
+  <meta property="og:site_name" content="BASS Trading">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Footprint trading : lire un footprint chart (guide + outils)">
+  <meta name="twitter:description" content="Lire un footprint chart : bid × ask, delta, imbalances, absorption. Les outils footprint comparés (Sierra, ATAS, TradingView) et 3 lectures sur le Nasdaq.">
+  <link rel="canonical" href="https://basstrading.fr/blog/prop-firm-futures/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","@id":"https://basstrading.fr/blog/prop-firm-futures/#article","headline":"Prop firm futures : laquelle choisir selon ton profil de trader","description":"Prop firm futures : drawdown, consistance, coût réel, taille de compte, plateformes. Comment choisir les règles qui collent à ta façon de trader.","datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"fr-FR","image":"https://basstrading.fr/blog/prop-firm-futures/blog-prop-firm-futures-1.webp","mainEntityOfPage":"https://basstrading.fr/blog/prop-firm-futures/","isPartOf":{"@type":"WebSite","@id":"https://basstrading.fr/#website","name":"BASS Trading","url":"https://basstrading.fr/"},"author":{"@type":"Person","@id":"https://basstrading.fr/#sebastien-constant","name":"Sébastien Constant","url":"https://basstrading.fr/auteur/sebastien-constant/"},"publisher":{"@type":"Organization","@id":"https://basstrading.fr/#organisation","name":"BASS Trading","url":"https://basstrading.fr/","logo":{"@type":"ImageObject","url":"https://basstrading.fr/images/logo-basstrading.png","width":512,"height":512}}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://basstrading.fr"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://basstrading.fr/blog/"},{"@type":"ListItem","position":3,"name":"Prop firm futures","item":"https://basstrading.fr/blog/prop-firm-futures/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quelle est la meilleure prop firm futures ?","acceptedAnswer":{"@type":"Answer","text":"Il n'y en a pas une pour tout le monde. La meilleure est celle dont les règles pénalisent le moins ta façon de trader : un scalper supporte un drawdown suiveur, un trader qui laisse courir ses positions a besoin d'un drawdown statique ou de fin de journée, un débutant a besoin d'une évaluation peu chère et de règles simples. Les règles changent souvent : relis-les avant chaque achat."}},{"@type":"Question","name":"Quelle prop firm futures pour un débutant ?","acceptedAnswer":{"@type":"Answer","text":"Une société avec une évaluation peu chère, des règles simples à comprendre et un petit compte (25 000 ou 50 000 $). Trade en micros, limite-toi à deux ou trois comptes, et fixe ta propre perte journalière. Surtout, aie une méthode écrite avant de payer : l'évaluation mesure ta méthode, elle ne te l'apprend pas."}},{"@type":"Question","name":"Combien de contrats trader sur un compte de 50K ?","acceptedAnswer":{"@type":"Answer","text":"Pars de ton risque par trade, pas du plafond du compte. Avec 2 000 $ de perte maximale, vise 100 à 130 $ de risque par trade : avec un stop de 20 points, 3 MNQ (2 $ par point) donnent 3 × 20 × 2 $ = 120 $, soit environ 16 pertes d'affilée avant la fin du compte. Un seul NQ avec le même stop risque 400 $ : cinq pertes et c'est fini."}},{"@type":"Question","name":"Drawdown suiveur ou statique : lequel choisir ?","acceptedAnswer":{"@type":"Answer","text":"Si tu laisses courir tes positions, un drawdown statique ou de fin de journée : les allers-retours de la séance ne font pas monter ton plancher. Si tu scalpes et encaisses vite, un drawdown suiveur te pénalise peu. Dans tous les cas, cherche le seuil où le drawdown se fige."}},{"@type":"Question","name":"Les prop firms futures sont-elles accessibles depuis la France ?","acceptedAnswer":{"@type":"Answer","text":"Ça dépend de chaque société, et ses conditions changent : je ne peux pas te le garantir. Avant de payer, vérifie dans ses conditions officielles les pays de résidence acceptés, le mode de paiement et la façon dont tes gains sont versés. Pour la fiscalité de ces gains, renseigne-toi auprès d'un professionnel : je ne donne pas de conseil fiscal."}}]}
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bk:#1D1D1F;--bk2:#111;--bk3:#0A0A0A;--g1:#6E6E73;--g2:#86868B;--g3:#D2D2D7;--g4:#F5F5F7;--wh:#FBFBFD;--pure:#FFF;--green:#00B67A;--blue:#0066FF}
+    html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+    body{font-family:'DM Sans',sans-serif;color:var(--bk);background:var(--pure);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+    .preloader{position:fixed;inset:0;background:var(--bk3);z-index:10001;display:flex;align-items:center;justify-content:center}
+    .pre-word{font-family:'Outfit',sans-serif;font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:16px;text-transform:uppercase;color:var(--pure);overflow:hidden}
+    .pre-word span{display:inline-block;transform:translateY(110%);opacity:0}
+    .pre-line{width:0;height:1px;background:rgba(255,255,255,.3);margin-top:20px}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,245,247,.85);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid rgba(0,0,0,.04);transition:background .4s}
+    .nav-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase;color:var(--bk)}
+    .nav-links{display:flex;gap:28px;list-style:none}.nav-links a{font-size:.74rem;font-weight:500;letter-spacing:.3px;color:var(--g1);transition:color .3s}.nav-links a:hover{color:var(--bk)}
+    .nav-cta{padding:8px 20px;background:var(--bk);color:var(--pure);border:none;border-radius:980px;font-size:.72rem;font-weight:600;transition:all .3s;cursor:pointer;text-decoration:none;display:inline-block}.nav-cta:hover{background:var(--bk2)}
+    .blog-hero{padding:160px 48px 80px;background:var(--g4);position:relative;overflow:hidden}
+    .blog-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,var(--g4));pointer-events:none}
+    .blog-hero-inner{max-width:720px;margin:0 auto}
+    .breadcrumb{display:flex;gap:8px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+    .breadcrumb a,.breadcrumb span{font-size:.68rem;font-weight:500;letter-spacing:.3px;color:var(--g2);transition:color .3s}.breadcrumb a:hover{color:var(--bk)}.breadcrumb .sep{color:var(--g3)}
+    .blog-hero-cat{display:inline-block;padding:5px 14px;border:1px solid rgba(0,102,255,.15);border-radius:980px;font-size:.6rem;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+    .blog-hero-title{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--bk);margin-bottom:20px}
+    .blog-hero-desc{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-bottom:28px}
+    .blog-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .blog-meta-author{display:flex;align-items:center;gap:10px}
+    .blog-meta-avatar{width:36px;height:36px;border-radius:50%;background:var(--bk3);overflow:hidden;flex-shrink:0}.blog-meta-avatar img{width:100%;height:100%;object-fit:cover}
+    .blog-meta-name{font-size:.78rem;font-weight:600;color:var(--bk)}.blog-meta-role{font-size:.65rem;color:var(--g2)}
+    .blog-meta-sep{width:1px;height:24px;background:var(--g3)}
+    .blog-meta-info{font-size:.7rem;color:var(--g2)}.blog-meta-info span{margin-right:16px}
+    .toc{position:sticky;top:90px;background:var(--pure);border:1px solid rgba(0,0,0,.04);border-radius:14px;padding:24px;margin-bottom:32px}
+    .toc-title{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.5px;color:var(--bk);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .toc ol{list-style:none;counter-reset:toc}.toc li{counter-increment:toc}
+    .toc li a{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:.76rem;color:var(--g1);transition:color .3s;border-bottom:1px solid rgba(0,0,0,.03)}.toc li a:hover{color:var(--blue)}
+    .toc li a::before{content:counter(toc,decimal-leading-zero);font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:700;color:var(--g3);min-width:18px}
+    .toc li:last-child a{border-bottom:none}.toc li a.active{color:var(--blue);font-weight:600}.toc li a.active::before{color:var(--blue)}
+    .article-wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;max-width:1020px;margin:0 auto;padding:60px 48px 120px}
+    .article-sidebar{position:relative}.article-body{max-width:700px}
+    .article-body h2{font-family:'Outfit',sans-serif;font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:800;line-height:1.1;letter-spacing:-1px;color:var(--bk);margin:56px 0 16px;padding-top:20px}.article-body h2:first-of-type{margin-top:0}
+    .article-body h3{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.25;letter-spacing:-.3px;color:var(--bk);margin:36px 0 10px}
+    .article-body p{font-size:.9rem;color:var(--g1);line-height:1.85;margin-bottom:18px}
+    .article-body strong{color:var(--bk);font-weight:600}
+    .article-body ul,.article-body ol{margin:0 0 20px 0;padding-left:20px}
+    .article-body li{font-size:.88rem;color:var(--g1);line-height:1.8;margin-bottom:6px}.article-body li strong{color:var(--bk)}
+    .article-body blockquote{margin:28px 0;padding:20px 24px;background:var(--g4);border-left:3px solid var(--bk);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--g1);line-height:1.8;font-style:italic}
+    .article-body blockquote strong{color:var(--bk);font-style:normal}
+    .article-body hr{border:none;border-top:1px solid var(--g4);margin:48px 0}
+    .info-box{margin:28px 0;padding:24px;background:rgba(0,102,255,.03);border:1px solid rgba(0,102,255,.08);border-radius:14px}
+    .info-box-title{font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .info-box p{font-size:.82rem;color:var(--g1);line-height:1.7;margin-bottom:0}
+    .key-concept{margin:32px 0;padding:28px;background:var(--bk3);border-radius:16px;color:var(--pure)}
+    .key-concept-label{font-size:.55rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:10px}
+    .key-concept h4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}
+    .key-concept p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:0}
+    .compare-table{width:100%;margin:24px 0 28px;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+    .compare-table th{background:var(--bk3);color:var(--pure);font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:14px 16px;text-align:left}
+    .compare-table td{padding:12px 16px;font-size:.82rem;color:var(--g1);line-height:1.6;border-bottom:1px solid rgba(0,0,0,.04);background:var(--pure)}
+    .compare-table tr:last-child td{border-bottom:none}.compare-table td:first-child{font-weight:600;color:var(--bk)}
+    .cta-card{margin:48px 0;padding:40px;background:var(--bk3);border-radius:20px;text-align:center;position:relative;overflow:hidden}
+    .cta-card::before{content:'';position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,102,255,.08) 0%,transparent 70%);pointer-events:none}
+    .cta-card-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px}
+    .cta-card h3{font-family:'Outfit',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;color:var(--pure);letter-spacing:-.5px;margin-bottom:8px}
+    .cta-card p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:380px;margin:0 auto 24px}
+    .cta-card .btn-p{background:var(--pure);color:var(--bk)}.cta-card .btn-p:hover{box-shadow:0 8px 30px rgba(255,255,255,.15)}
+    .faq-sec{padding:80px 48px 100px;background:var(--g4)}
+    .faq-list{max-width:680px;margin:40px auto 0}.fi{border-bottom:1px solid rgba(0,0,0,.06)}
+    .fq{width:100%;text-align:left;padding:18px 0;background:none;border:none;font-size:.85rem;font-weight:600;font-family:'DM Sans',sans-serif;color:var(--bk);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px;transition:color .3s}.fq:hover{color:var(--g1)}
+    .fq-icon{width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.04);display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:all .4s;flex-shrink:0;color:var(--g2)}
+    .fa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}.fa.open{max-height:280px;padding-bottom:14px}
+    .fa p{font-size:.8rem;color:var(--g1);line-height:1.7;margin-bottom:0}.fi.active .fq-icon{background:var(--bk);color:var(--pure);transform:rotate(45deg)}
+    .related-sec{padding:80px 48px;background:var(--pure);border-top:1px solid var(--g4)}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1060px;margin:40px auto 0}
+    .related-card{display:block;padding:28px;background:var(--g4);border-radius:16px;transition:all .4s;text-decoration:none;color:var(--bk)}
+    .related-card:hover{background:var(--pure);box-shadow:0 8px 30px rgba(0,0,0,.06);transform:translateY(-2px)}
+    .related-cat{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+    .related-card h3{font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;line-height:1.3;letter-spacing:-.3px;margin-bottom:8px}
+    .related-card p{font-size:.78rem;color:var(--g1);line-height:1.6;margin-bottom:14px}
+    .related-link{font-size:.72rem;font-weight:600;color:var(--blue);letter-spacing:.3px}
+    .footer{background:var(--bk3);color:var(--pure);padding:56px 48px 28px}
+    .ft-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:48px;flex-wrap:wrap;gap:32px}
+    .ft-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase}
+    .ft-cols{display:flex;gap:80px}
+    .ft-col-title{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:12px}
+    .ft-col a{display:block;font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .3s}.ft-col a:hover{color:var(--pure)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:.6rem;color:rgba(255,255,255,.2)}
+    .ft-bottom a{color:rgba(255,255,255,.2);transition:color .3s;margin-left:20px}.ft-bottom a:hover{color:rgba(255,255,255,.5)}
+    .disclaimer{padding:12px 48px;background:var(--bk3);font-size:.58rem;color:rgba(255,255,255,.12);text-align:center;line-height:1.6;border-top:1px solid rgba(255,255,255,.03)}
+    .sec-center{text-align:center;max-width:680px;margin:0 auto}
+    .sec-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--g2);margin-bottom:10px}
+    .sec-title{font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px;color:var(--bk);margin-bottom:16px}
+    .btn-p{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--bk);color:var(--pure);border-radius:980px;font-size:.85rem;font-weight:600;transition:all .3s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;text-decoration:none}
+    .btn-p:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+    .btn-p svg{width:13px;height:13px;transition:transform .3s}.btn-p:hover svg{transform:translateX(3px)}
+    .reading-progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9999;width:0;transition:width .1s linear}
+    @media(max-width:900px){.nav{padding:14px 20px}.nav-links{display:none}.blog-hero{padding:120px 20px 60px}.article-wrap{grid-template-columns:1fr;padding:40px 20px 80px}.article-sidebar{display:none}.related-grid{grid-template-columns:1fr}.related-sec,.faq-sec{padding:60px 20px}.ft-cols{flex-direction:column;gap:28px}.footer{padding:40px 20px 20px}.disclaimer{padding:10px 16px}.cta-card{padding:28px 20px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .article-body a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500}.article-body a:hover{text-decoration-thickness:2px}
+</style>
+<style>/* 28/10/2026 : débordement mobile (colonne de grille sans min-width) */.article-wrap>*,.article-layout>*{min-width:0}.article-body table,.compare-table{display:block;overflow-x:auto;max-width:100%}.article-body pre{overflow-x:auto}.article-body img{max-width:100%;height:auto}</style>
+<style>/* 25/11/2026 : h4 passés en h3 (niveaux de titres sans saut), même rendu */.article-body h3.hh4{font-family:inherit;font-size:1em;font-weight:700;color:inherit;margin:0;line-height:inherit}.key-concept h3.hh4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader"><div style="text-align:center"><div class="pre-word"><span>B</span><span>A</span><span>S</span><span>S</span></div><div class="pre-line" id="preLine"></div></div></div>
+<div class="reading-progress" id="readingProgress"></div>
+
+<nav class="nav" id="nav">
+  <a href="https://basstrading.fr" class="nav-logo">BASS</a>
+  <ul class="nav-links">
+    <li><a href="https://basstrading.fr/#methode">Méthode</a></li>
+    <li><a href="https://basstrading.fr#resultats">Résultats</a></li>
+    <li><a href="https://basstrading.fr#avis">Avis</a></li>
+    <li><a href="https://basstrading.fr#faq">FAQ</a></li>
+    <li><a href="/formations/">Formations</a></li>
+    <li><a href="https://basstrading.fr/blog/">Blog</a></li>
+  </ul>
+  <a href="https://basstrading.fr/p/formation-offerte/?src=blog-prop-firm-futures-menu" class="nav-cta">Formation offerte</a>
+</nav>
+<main id="contenu">
+
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="https://basstrading.fr">Accueil</a><span class="sep">/</span>
+      <a href="https://basstrading.fr/blog/">Blog</a><span class="sep">/</span>
+      <span>Prop firm futures</span>
+    </nav>
+    <div class="blog-hero-cat">Prop firm</div>
+    <h1 class="blog-hero-title">Prop firm futures : laquelle choisir selon ton profil de trader</h1>
+    <p class="blog-hero-desc">Il n&#39;existe pas de meilleure prop firm futures : il existe des règles qui collent à ta façon de trader, et d&#39;autres qui feront sauter ton compte même si ton analyse est bonne. Je te montre les 5 règles à lire avant de payer, le profil qui va avec chacune, le vrai coût avant le premier paiement et combien de contrats trader sur un compte de 50 000 $.</p>
+    <div class="blog-meta">
+      <div class="blog-meta-author">
+        <div class="blog-meta-avatar"><img src="../../images/bass-presenting.jpg" alt="Sébastien Constant" loading="lazy"></div>
+        <div><div class="blog-meta-name"><a href="/auteur/sebastien-constant/" rel="author" style="color:inherit;text-decoration:none">Sébastien Constant</a></div><div class="blog-meta-role">Trader & Formateur Order Flow</div></div>
+      </div>
+      <div class="blog-meta-sep"></div>
+      <div class="blog-meta-info"><span>Novembre 2026</span><span>28 min de lecture</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="article-wrap">
+  <aside class="article-sidebar">
+    <div class="toc">
+      <div class="toc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg> Sommaire</div>
+      <ol>
+        <li><a href="#qu-est-ce-qu-une-prop-firm-futures">Qu&#39;est-ce qu&#39;une prop firm futures ?</a></li>
+        <li><a href="#prop-firm-futures-ou-prop-firm-cfd-quell">Prop firm futures ou prop firm CFD : quelle différence ?</a></li>
+        <li><a href="#quelles-regles-regarder-avant-de-choisir">Quelles règles regarder avant de choisir une prop firm futures ?</a></li>
+        <li><a href="#quelle-prop-firm-futures-choisir-selon-t">Quelle prop firm futures choisir selon ton profil ?</a></li>
+        <li><a href="#combien-coute-vraiment-une-prop-firm-fut">Combien coûte vraiment une prop firm futures avant le premier paiement ?</a></li>
+        <li><a href="#compte-50k-100k-ou-150k-combien-de-contr">Compte 50K, 100K ou 150K : combien de contrats trader ?</a></li>
+        <li><a href="#quelles-plateformes-et-quels-flux-de-don">Quelles plateformes et quels flux de données en prop firm futures ?</a></li>
+        <li><a href="#quel-est-le-taux-de-reussite-en-prop-fir">Quel est le taux de réussite en prop firm futures ?</a></li>
+        <li><a href="#prop-firm-futures-ou-ton-propre-compte-q">Prop firm futures ou ton propre compte : que choisir ?</a></li>
+        <li><a href="#quelles-erreurs-font-perdre-son-argent-e">Quelles erreurs font perdre son argent en prop firm futures ?</a></li>
+        <li><a href="#quand-ne-pas-prendre-de-prop-firm-future">Quand ne pas prendre de prop firm futures ?</a></li>
+        <li><a href="#la-checklist-avant-de-payer-ton-evaluati">La checklist avant de payer ton évaluation</a></li>
+        <li><a href="#que-retenir-et-que-faire-ce-soir">Que retenir, et que faire ce soir ?</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <article class="article-body">
+    <h2 id="qu-est-ce-qu-une-prop-firm-futures">Qu&#39;est-ce qu&#39;une prop firm futures ?</h2>
+    <p>Tu compares trois prop firms futures, tu ouvres trois onglets, et tu ne vois que des promotions, des tailles de compte et des pourcentages de partage. Tu as l&#39;impression qu&#39;elles se ressemblent toutes. Elles ne se ressemblent pas : leurs règles décident de ta façon de trader. À la fin de cet article, tu sauras lire ces règles en dix minutes et choisir celles qui collent à ton profil.</p>
+<p>Une prop firm futures est une société qui te fait passer une évaluation payante sur des contrats à terme (Nasdaq, S&amp;P 500, or, pétrole), puis te confie un compte financé avec des règles de perte strictes, en échange d&#39;un partage de tes gains.</p>
+<h3>Ce que tu achètes vraiment</h3>
+<p>Tu n&#39;achètes pas un capital de 50 000 $. Tu achètes le droit de trader une perte maximale, souvent de l&#39;ordre de 2 000 $ sur un compte de 50 000 $, sous des règles précises. Si tu respectes ces règles et que tu dégages des gains, la société t&#39;en reverse une partie. Si tu enfreins une règle, le compte s&#39;arrête et tu repasses l&#39;évaluation.</p>
+<p>C&#39;est pour ça que la question « quelle est la meilleure prop firm futures ? » est mal posée. La bonne question est : quelles règles conviennent à ma façon de trader ? Je le dis dans ma vidéo <a href="https://www.youtube.com/watch?v=JdMuB0ay37Y">« La vérité que personne ne te dit sur les prop firms »</a> :</p>
+<p>« Chaque prop firm a ses propres règles. Certaines ont des drawdown suiveurs, d&#39;autres ont des drawdown fixes. Certains ont des règles de consistance qui peuvent être de 30 %, 40 %, 50 %. »</p>
+<p>— Ma vidéo sur les prop firms (vers 18:30)</p>
+<p>Et j&#39;ajoute juste après : « vous n&#39;allez pas trader chaque prop firm de la même manière ». Tout cet article part de là.</p>
+<h3>Pour qui est cet article</h3>
+<p>Pour toi si tu trades (ou veux trader) les futures américains depuis la France ou la Belgique, et que tu hésites entre plusieurs sociétés. Si tu découvres complètement le principe du challenge, lis d&#39;abord mon guide pour <a href="https://basstrading.fr/blog/prop-firm-funded-trader/">devenir funded trader en prop firm</a> : il explique l&#39;évaluation, le passage en compte financé et la méthode pour s&#39;y préparer. Ici, on parle de choix.</p>
+<h3>Une voie parmi d&#39;autres</h3>
+<p>La prop firm n&#39;est ni un raccourci ni une arnaque par nature. C&#39;est un outil, avec des avantages réels pour certains profils et des pièges pour d&#39;autres. Mon travail, c&#39;est d&#39;abord d&#39;aider chacun à trouver son trading : son marché, ses horaires, sa façon de prendre une position. La prop firm vient après, si elle colle à ce trading-là.</p>
+<p><b>Avertissement :</b> le trading de contrats à terme comporte un risque élevé de perte, pouvant dépasser la mise initiale. Contenu éducatif, pas un conseil en investissement. Les règles citées sont des exemples ou des règles publiques datées : chaque société modifie les siennes, relis toujours ses conditions avant de payer.</p>
+<h3>À retenir</h3>
+<ul><li>Une prop firm futures vend une évaluation, puis un compte financé sous règles.</li><li>Ton vrai capital est la perte maximale autorisée, pas la taille affichée.</li><li>On choisit des règles, pas une marque.</li></ul>
+<p>Avant de comparer les règles, une confusion à lever : toutes les « prop firms » ne proposent pas des futures.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/prop-firm-futures/blog-prop-firm-futures-1.webp" alt="Le bâtiment du Chicago Board of Trade à Chicago, berceau des contrats à terme américains" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Les futures que tu trades en prop firm sont cotés au CME, à Chicago : mêmes prix et mêmes volumes pour tout le monde.<br><span style="font-size:.85em">Photo : <a href="https://commons.wikimedia.org/wiki/File:Chicago_Board_of_Trade_Building,_Chicago,_Illinois_(11004312754).jpg" rel="noopener" target="_blank">Ken Lund from Reno, Nevada, USA</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="noopener license" target="_blank">CC BY-SA 2.0</a></span></figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="prop-firm-futures-ou-prop-firm-cfd-quell">Prop firm futures ou prop firm CFD : quelle différence ?</h2>
+    <p>Une prop firm futures te fait trader des contrats à terme cotés sur une bourse réglementée (le CME à Chicago pour le Nasdaq et le S&amp;P 500), avec des prix réels de ce marché. Une prop firm CFD ou forex te fait trader des contrats pour différence, dont le prix est fixé par un intermédiaire. Certaines sociétés connues, comme FTMO, sont d&#39;abord orientées CFD : je les ai passées en revue dans mon <a href="https://basstrading.fr/blog/ftmo/">avis sur FTMO</a>.</p>
+<h3>Pourquoi je reste sur les futures</h3>
+<p>Sur un future, tout le monde voit le même carnet d&#39;ordres et les mêmes volumes échangés. C&#39;est ce qui rend possible la lecture du flux d&#39;ordres que j&#39;enseigne : le volume, le delta, les niveaux où les gros intervenants se positionnent. Sur un CFD, le volume affiché n&#39;est pas celui de la bourse.</p>
+<p>Les contrats sont standardisés et publics. Le Micro E-mini Nasdaq-100 (MNQ) vaut 2 $ par point et l&#39;E-mini Nasdaq-100 (NQ) 20 $ par point, selon les <a href="https://www.cmegroup.com/markets/equities/nasdaq/micro-e-mini-nasdaq-100.contractSpecs.html">spécifications officielles du MNQ publiées par le CME</a> et celles de l&#39;<a href="https://www.cmegroup.com/markets/equities/nasdaq/e-mini-nasdaq-100.contractSpecs.html">E-mini Nasdaq-100</a>. Ces deux chiffres vont nous servir tout au long de l&#39;article.</p>
+<h3>Ce que les régulateurs disent du levier</h3>
+<p>Le levier mal maîtrisé coûte cher aux particuliers. En 2018, l&#39;<a href="https://www.esma.europa.eu/node/84933">ESMA a restreint la vente de CFD aux particuliers</a> après avoir constaté que 74 à 89 % de leurs comptes perdaient de l&#39;argent. Les futures ne sont pas des CFD, mais le mécanisme est le même : un compte mince et une taille trop lourde ne laissent aucune place à l&#39;erreur. Si tu veux comprendre ce mécanisme, je l&#39;explique dans mon article sur <a href="https://basstrading.fr/blog/effet-de-levier-trading/">l&#39;effet de levier en trading</a>. Une prop firm ne supprime pas ce risque, elle le plafonne au prix de l&#39;évaluation.</p>
+<h3>Simulé ou réel ?</h3>
+<p>Un point que peu de traders savent : sur beaucoup de prop firms futures, l&#39;évaluation et souvent le premier compte « financé » se tradent en simulation, sur les prix réels du marché. Topstep le précise par exemple dans ses statistiques publiques, qui mélangent comptes simulés et comptes réels (live). Ça ne change rien à ta façon de trader, mais ça explique pourquoi les règles sont si strictes : la société gère un risque, pas un placement.</p>
+<p>Maintenant que le terrain est posé, voyons les règles qui décident à ta place.</p>
+
+    <hr>
+
+    <h2 id="quelles-regles-regarder-avant-de-choisir">Quelles règles regarder avant de choisir une prop firm futures ?</h2>
+    <p>Cinq règles décident de ta façon de trader : le type de drawdown, la limite de perte journalière, la règle de consistance, les annonces et positions de nuit, et la taille maximale de position. Le prix et la promotion du moment viennent après.</p>
+<h3>1. Le type de drawdown</h3>
+<p>C&#39;est la règle n° 1. Le drawdown est la perte maximale autorisée, mesurée depuis un plancher. Ce plancher peut être :</p>
+<ul><li><b>statique</b> : il ne bouge jamais, chaque gain agrandit ta marge ;</li><li><b>suiveur en temps réel</b> (trailing intraday) : il suit ton plus haut, gains latents compris ;</li><li><b>suiveur de fin de journée</b> (trailing EOD) : il ne monte que sur ton solde de clôture ;</li><li><b>verrouillé</b> : il suit ton plus haut, puis se fige à un seuil, souvent le solde de départ.</li></ul>
+<p>Exemple réel et public : chez Topstep, la <a href="https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit">Maximum Loss Limit est de 2 000 $ sur un compte de 50 000 $</a>, 3 000 $ sur 100 000 $ et 4 500 $ sur 150 000 $. Elle est recalculée sur le solde de fin de journée, se fige au solde de départ, mais elle est surveillée en temps réel pendant la séance, latents compris (page d&#39;aide consultée le 30/11/2026). Un seul passage sous la limite, même de quelques secondes, et le compte est liquidé.</p>
+<h3>Comment calculer le plancher d&#39;un trailing drawdown</h3>
+<p>La formule tient en une ligne : <b>plancher = plus haut retenu − montant du drawdown</b>. Le « plus haut retenu » est ton plus haut solde en temps réel (trailing intraday) ou ton plus haut solde de clôture (trailing EOD).</p>
+<p>Exemple sur un 50K avec 2 000 $ de trailing EOD :</p>
+<ul><li>jour 1, tu pars de 50 000 $ : plancher à 48 000 $ ;</li><li>tu clôtures à 51 200 $ : le plancher monte à 49 200 $ ;</li><li>le lendemain, tu clôtures à 50 600 $ : le plancher reste à 49 200 $, il ne redescend jamais ;</li><li>tu clôtures à 52 000 $ : le plancher atteint 50 000 $, le solde de départ.</li></ul>
+<h3>Quand le trailing s&#39;arrête-t-il de suivre ?</h3>
+<p>Quand le plancher atteint son seuil de verrou. Avec la règle de Topstep, ce seuil est le solde de départ : dans l&#39;exemple, le trail s&#39;arrête dès que ton solde de clôture touche 52 000 $. À partir de là, ton drawdown devient statique. Tant que tu n&#39;y es pas, chaque bonne journée remonte le plancher avec elle.</p>
+<h3>Le coussin n&#39;est pas le drawdown</h3>
+<p>On confond souvent les deux. Le drawdown est un montant fixé par la société (2 000 $). Le coussin est la distance, aujourd&#39;hui, entre ton solde et ton plancher. Avec un solde de 50 600 $ et un plancher à 49 200 $, ton coussin est de 1 400 $, pas de 2 000 $. C&#39;est le coussin, pas le drawdown affiché, qui décide de ta taille de position du jour.</p>
+<p>J&#39;ai chiffré pas à pas les quatre mécaniques, avec un scénario chiffré complet, dans mon article sur <a href="https://basstrading.fr/blog/drawdown-prop-firm-futures/">le drawdown en prop firm</a>. Si tu ne devais lire qu&#39;un article avant de payer une évaluation, ce serait celui-là.</p>
+<h3>2. La limite de perte journalière</h3>
+<p>Certaines sociétés plafonnent ta perte sur une seule journée ; d&#39;autres non. Quand elle existe, la toucher met fin à ta journée ou fait perdre le compte, selon la société. Ma position ne change pas :</p>
+<p>« […] vous êtes arrivé sur votre daily loss, je vous encourage à arrêter ce compte-là. »</p>
+<p>— <a href="https://www.youtube.com/watch?v=JdMuB0ay37Y&amp;t=1025s">Ma vidéo sur les prop firms</a> (vers 17:05)</p>
+<p>Qu&#39;une société l&#39;impose ou pas, fixe-toi ta propre limite, plus basse. J&#39;explique comment dans mon article sur <a href="https://basstrading.fr/blog/perte-maximale-journaliere-trading/">la perte maximale journalière</a>.</p>
+<h3>3. La règle de consistance</h3>
+<p>Elle limite la part de tes gains qui vient d&#39;une seule journée. Avec un seuil de 40 % et une meilleure journée à 1 500 $, il te faut au moins 1 500 ÷ 0,40 = 3 750 $ de profit total. Cette règle s&#39;applique parfois pendant l&#39;évaluation, parfois seulement au moment des payouts : c&#39;est une ligne à chercher précisément.</p>
+<h3>4. Les annonces et les positions de nuit</h3>
+<p>Certaines sociétés interdisent d&#39;être en position dans les minutes qui entourent les grandes annonces économiques. Je le précise dans la vidéo : certaines prop firms te demandent de rester à l&#39;écart cinq minutes avant et cinq minutes après. Presque toutes exigent aussi que tu sois sorti avant la fin de la séance américaine : pas de position gardée la nuit (overnight).</p>
+<h3>5. La taille maximale</h3>
+<p>Chaque compte a un nombre maximal de contrats. Parfois il augmente par paliers avec tes gains. Ce n&#39;est pas un objectif : c&#39;est un plafond. On verra plus bas pourquoi je reste très en dessous.</p>
+<h3>À retenir</h3>
+<ul><li>Le type de drawdown passe avant tout le reste.</li><li>Plancher = plus haut retenu − drawdown ; le coussin est ce qui reste vraiment.</li><li>Perte journalière, consistance, annonces, nuit, taille : cinq lignes à lire avant de payer.</li></ul>
+<p>Ces règles posées, la question devient simple : lesquelles collent à ta façon de trader ?</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/prop-firm-futures/blog-prop-firm-futures-2.webp" alt="Les 5 règles à lire avant de choisir une prop firm futures : drawdown, perte journalière, consistance, annonces et nuit, taille maximale" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Le prix vient après : ces cinq règles décident de ta façon de trader.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="quelle-prop-firm-futures-choisir-selon-t">Quelle prop firm futures choisir selon ton profil ?</h2>
+    <p>Choisis la société dont les règles pénalisent le moins ta façon habituelle de trader : un scalper supporte un drawdown suiveur, un trader qui laisse courir ses positions a besoin d&#39;un drawdown statique ou de fin de journée, un débutant a besoin d&#39;une évaluation peu chère et de règles simples.</p>
+<p>Dans la vidéo, je résume la logique en trois phrases : avec un drawdown suiveur, il faut couper vite et utiliser des stops suiveurs ; avec un drawdown fixe, on peut laisser respirer ses trades et, comme je le dis, aller chercher « 50 points, 100 points » ; avec une règle de consistance, on garde « une taille de position qui soit relativement similaire chaque jour de trading » (vers 19:00 à 19:50).</p>
+<h3>Le scalper</h3>
+<p>Tu prends des trades de quelques minutes, tu vises 5 à 15 points sur le Nasdaq, tu sors vite. Tes gains latents ne montent jamais très haut avant que tu encaisses. Un drawdown suiveur en temps réel te pénalise peu, parce que tu rends rarement un gros gain latent.</p>
+<p>Ce que tu regardes en priorité : les frais par contrat (tu en fais beaucoup), la qualité de la plateforme et des exécutions, l&#39;absence de règle qui limite le nombre de trades.</p>
+<h3>Le day trader qui laisse courir</h3>
+<p>Tu entres sur un niveau, tu poses ton stop sur la structure du marché, et tu gardes une partie de la position pour un objectif de 50 points ou plus. Ton trade peut monter de 30 points, revenir de 20, puis partir. Sous un drawdown suiveur en temps réel, chacun de ces allers-retours fait monter ton plancher pour rien.</p>
+<p>Ce que tu regardes en priorité : un drawdown statique, ou de fin de journée, ou un verrou rapide. C&#39;est lui qui permet, comme je le dis dans la vidéo, de laisser respirer ses trades. Pour savoir comment fixer ton objectif, lis mon article sur <a href="https://basstrading.fr/blog/take-profit-trading/">le take profit</a>. Si tu ne sais pas encore dans quelle famille tu te situes, lis mon article sur <a href="https://basstrading.fr/blog/types-trading-differences/">les types de trading et leurs différences</a>.</p>
+<h3>Le débutant</h3>
+<p>Tu n&#39;as pas encore de méthode stable. Mon conseil dans la vidéo est sans détour : « Partez sur quelque chose qui n&#39;est pas cher » (vers 7:30). L&#39;évaluation sert alors de cadre : une perte plafonnée, des règles qui t&#39;obligent à couper.</p>
+<p>Ce que tu regardes en priorité : le prix total (évaluation plus frais d&#39;activation), des règles simples à comprendre, un petit compte (25 000 ou 50 000 $). Et une limite : comme je le dis vers 16:30, « n&#39;utilisez pas des dizaines de comptes, ça ne sert à rien ». Deux ou trois comptes suffisent. Au-delà, tu ne trades plus, tu joues.</p>
+<h3>Le salarié qui trade le soir</h3>
+<p>Tu travailles en journée et tu trades après 18 h, heure de Paris. Les futures Nasdaq cotent presque 24 h sur 24, mais l&#39;ouverture américaine (15 h 30 à Paris en temps normal) t&#39;échappe. Les détails sont dans mon article sur <a href="https://basstrading.fr/blog/horaires-futures-nasdaq-heure-paris/">les horaires des futures Nasdaq à l&#39;heure de Paris</a>.</p>
+<p>Ce que tu regardes en priorité : l&#39;heure limite de clôture des positions imposée par la société (tu dois connaître la minute exacte en heure de Paris), l&#39;absence de nombre minimal de jours de trading trop élevé, et des annonces du soir (minutes de la Fed, par exemple) que la règle peut interdire.</p>
+<h3>Le trader déjà régulier</h3>
+<p>Tu as un historique propre sur ton propre compte. La prop firm t&#39;intéresse pour trader plus gros sans engager ton capital. Ce que tu regardes en priorité : le partage des gains, les conditions et délais des payouts, la règle de consistance, le plafond de taille, et la possibilité de passer en compte live. On reviendra sur ce choix dans la partie « prop firm ou propre compte ».</p>
+<h3>Le tableau des profils</h3>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Profil</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Drawdown qui convient</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Point clé à vérifier</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Scalper</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Suiveur possible</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Frais par contrat</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Day trader patient</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Statique ou EOD</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Seuil du verrou</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Débutant</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Le plus simple</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Prix total</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Salarié du soir</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">EOD</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Heure de clôture</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Trader régulier</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Statique ou verrouillé</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Délais de paiement</td></tr></tbody></table></div>
+<h3>Mes avis sur les sociétés</h3>
+<p>Je ne fais pas de classement, parce qu&#39;il serait faux dans trois mois : les règles changent souvent. J&#39;ai en revanche analysé plusieurs sociétés avec cette grille : mon <a href="https://basstrading.fr/blog/topstep/">avis sur Topstep</a>, mon <a href="https://basstrading.fr/blog/apex-trader-funding/">avis sur Apex Trader Funding</a>, mon <a href="https://basstrading.fr/blog/lucid-trading/">avis sur Lucid Trading</a> et mon <a href="https://basstrading.fr/blog/tradeify/">avis sur Tradeify</a>. Lis-les avec ton profil en tête, pas avec la promotion du jour.</p>
+<h3>À retenir</h3>
+<ul><li>On choisit les règles qui pénalisent le moins sa façon habituelle de trader.</li><li>Drawdown suiveur : supportable pour un scalper, pénible pour un trader patient.</li><li>Débutant : petit, pas cher, simple.</li></ul>
+<p>Une fois le profil trouvé, reste une question que les pages de vente évitent : combien ça coûte vraiment ?</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/prop-firm-futures/blog-prop-firm-futures-3.webp" alt="Tableau des profils de trader et du type de drawdown de prop firm futures qui leur convient" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">On choisit les règles qui pénalisent le moins sa façon habituelle de trader.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="combien-coute-vraiment-une-prop-firm-fut">Combien coûte vraiment une prop firm futures avant le premier paiement ?</h2>
+    <p>Le vrai coût, c&#39;est le prix de l&#39;évaluation multiplié par le nombre de tentatives, plus les frais d&#39;activation du compte financé, plus parfois les données de marché et les commissions. Le prix affiché sur la page d&#39;accueil n&#39;en est qu&#39;une partie.</p>
+<h3>Les quatre lignes du coût</h3>
+<ul><li><b>L&#39;évaluation</b> : paiement unique ou abonnement mensuel, selon la société. Un abonnement coûte peu si tu réussis vite, beaucoup si tu traînes.</li><li><b>Les frais d&#39;activation</b> : certaines sociétés facturent le passage en compte financé, d&#39;autres non. C&#39;est souvent là que se cache l&#39;écart entre deux offres qui semblent au même prix.</li><li><b>Les données de marché</b> : les prix en temps réel du CME sont payants. Selon la société, ils sont inclus ou facturés à part.</li><li><b>Les commissions par contrat</b> : prélevées sur chaque aller-retour, comme chez un courtier. Pour un scalper qui fait vingt allers-retours par jour, c&#39;est la ligne qui pèse le plus.</li></ul>
+<h3>Standard, pro, express : compare formule par formule</h3>
+<p>Beaucoup de sociétés déclinent la même taille de compte en plusieurs formules, avec des noms comme « standard », « pro » ou « express ». Le prix change, mais les règles aussi : type de drawdown, objectif de profit (profit target), frais d&#39;activation. Compare toujours les règles qui s&#39;appliquent à la formule exacte que tu achètes, pas celles de la page d&#39;accueil.</p>
+<h3>Le calcul à faire avant d&#39;acheter</h3>
+<p>Prends la statistique la plus prudente que tu as sur toi : combien d&#39;évaluations as-tu ratées avant d&#39;en réussir une ? Si tu n&#39;en as jamais passé, pars de l&#39;hypothèse de plusieurs tentatives. On verra plus bas qu&#39;en 2025, chez Topstep, moins d&#39;une évaluation sur cinq a été réussie.</p>
+<p>Le calcul devient : <b>coût total = (prix d&#39;une tentative × nombre de tentatives) + frais d&#39;activation + données et commissions pendant la période</b>. Avec trois tentatives, une offre « bon marché » peut coûter plus cher qu&#39;une offre plus chère mais sans frais d&#39;activation.</p>
+<h3>Les promotions</h3>
+<p>Les réductions de 50 à 90 % sont permanentes chez beaucoup de sociétés. Elles ne disent rien de la qualité des règles. Une évaluation en promotion avec un drawdown suiveur en temps réel reste un mauvais choix pour un trader patient.</p>
+<h3>Le délai avant le premier payout</h3>
+<p>Avant de toucher un premier paiement (payout), il faut en général un nombre minimal de jours de trading gagnants ou actifs, un gain minimal, et parfois respecter la consistance. J&#39;ai détaillé ce parcours dans mon article sur <a href="https://basstrading.fr/blog/premier-payout-prop-firm/">le premier payout en prop firm</a>. Additionne : évaluation, activation, jours de trading, demande de paiement. Compte plusieurs semaines au minimum, pas quelques jours.</p>
+<h3>À retenir</h3>
+<ul><li>Coût réel = tentatives × prix + activation + données et commissions.</li><li>Une promotion ne rend pas de bonnes règles.</li><li>Le premier payout arrive après plusieurs semaines, pas quelques jours.</li></ul>
+<p>Le coût posé, passons à la question que tout le monde se pose le jour de l&#39;achat : quelle taille de compte, et combien de contrats ?</p>
+
+    <hr>
+
+    <h2 id="compte-50k-100k-ou-150k-combien-de-contr">Compte 50K, 100K ou 150K : combien de contrats trader ?</h2>
+    <p>Choisis la taille de compte à partir de ton risque par trade, pas de l&#39;envie de « gros compte ». Sur un 50K avec 2 000 $ de drawdown, je te conseille de raisonner en micros (MNQ) et de risquer 100 à 130 $ par trade, soit environ 5 à 6,5 % de la marge.</p>
+<h3>Ton vrai capital</h3>
+<p>Sur un compte « 50 000 $ » avec 2 000 $ de perte maximale, tu trades 2 000 $. Le reste est de l&#39;affichage. Sur un 100K avec 3 000 $, tu trades 3 000 $. La question devient : combien de pertes d&#39;affilée ma marge peut-elle encaisser ?</p>
+<h3>Le calcul en micros</h3>
+<ul><li>Un stop de 20 points sur le MNQ coûte 20 × 2 $ = 40 $ par contrat.</li><li>Avec 2 MNQ, tu risques 80 $ : 2 000 $ ÷ 80 $ = 25 trades perdants d&#39;affilée avant la fin du compte.</li><li>Avec 3 MNQ, tu risques 120 $ : 2 000 $ ÷ 120 $ ≈ 16 trades perdants d&#39;affilée. C&#39;est le maximum compatible avec la règle des 15 à 20 fois.</li></ul>
+<h3>Le même calcul avec un NQ</h3>
+<ul><li>Un stop de 20 points sur le NQ coûte 20 × 20 $ = 400 $.</li><li>2 000 $ ÷ 400 $ = 5 trades perdants d&#39;affilée.</li><li>Un seul mouvement de 100 points contre toi sur un NQ emporte la totalité du drawdown.</li></ul>
+<p>Cinq pertes de suite, ça arrive à tout le monde, même avec une bonne méthode. C&#39;est pour ça que je déconseille le NQ sur un compte de 50K tant que la marge n&#39;a pas grossi. Je compare les deux contrats en détail dans mon article <a href="https://basstrading.fr/blog/nq-ou-mnq/">NQ ou MNQ</a>, et je détaille le calcul du risque dans <a href="https://basstrading.fr/blog/combien-risquer-par-trade/">combien risquer par trade</a>.</p>
+<h3>Le lièvre et la tortue</h3>
+<p>Dans la vidéo, je prends la fable du lièvre et de la tortue : mieux vaut trader des micros que trois lots de Nasdaq, et « c&#39;est là la clé dans les prop firms, c&#39;est d&#39;y aller doucement » (vers 20:40). La taille maximale du compte est un plafond, pas une cible.</p>
+<h3>50K, 100K ou 150K ?</h3>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Taille</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Perte maximale type</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Pour qui</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">50K</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">2 000 $</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Débutant, micros</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">100K</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">3 000 $</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Trader régulier</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">150K</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">4 500 $</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Historique solide</td></tr></tbody></table></div>
+<p>Montants publics de Topstep, consultés le 30/11/2026, donnés comme repères : chaque société a les siens. Un plus gros compte n&#39;est pas « plus facile » : la marge grandit, mais le prix de l&#39;évaluation et l&#39;objectif de profit aussi. Commence par le compte dont la perte maximale correspond à au moins 15 à 20 fois ton risque par trade.</p>
+<h3>À retenir</h3>
+<ul><li>Ton capital réel est la perte maximale du compte.</li><li>Sur un 50K : micros, 100 à 130 $ de risque par trade.</li><li>Un NQ avec 20 points de stop = 5 pertes avant la fin du compte.</li></ul>
+<p>Reste un choix technique qui compte plus qu&#39;on ne le croit : la plateforme.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/prop-firm-futures/blog-prop-firm-futures-4.webp" alt="Calcul du nombre de pertes d&#39;affilée sur un compte prop firm de 50K : 25 avec 2 MNQ, 5 avec 1 NQ pour un stop de 20 points" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Même stop de 20 points, même compte : en micros tu encaisses 25 pertes, avec un NQ seulement 5.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="quelles-plateformes-et-quels-flux-de-don">Quelles plateformes et quels flux de données en prop firm futures ?</h2>
+    <p>La plupart des prop firms futures te laissent choisir entre quelques plateformes du marché (Tradovate, NinjaTrader, Sierra Chart, Quantower…) reliées à un flux de données comme Rithmic ou celui de Tradovate, ou t&#39;imposent leur propre plateforme. Vérifie que tu peux trader avec l&#39;outil sur lequel tu t&#39;entraînes déjà.</p>
+<h3>Pourquoi c&#39;est un critère de choix</h3>
+<p>Changer de plateforme le jour de ton évaluation, c&#39;est ajouter une erreur de manipulation à chaque trade : mauvais nombre de contrats, stop mal placé, ordre envoyé sur le mauvais compte. Sous un drawdown de 2 000 $, une seule erreur de clic peut coûter le compte.</p>
+<h3>Le flux de données</h3>
+<p>Le flux (data feed) est le tuyau qui amène les prix et les volumes du CME jusqu&#39;à ta plateforme. Pour lire le carnet d&#39;ordres, le volume et le delta (CVD), sa qualité compte. J&#39;explique ce que fait ce flux dans mon article sur <a href="https://basstrading.fr/blog/rithmic-futures/">Rithmic pour les futures</a>.</p>
+<h3>Mes avis sur les plateformes</h3>
+<ul><li><a href="https://basstrading.fr/blog/tradovate-avis/">Mon avis sur Tradovate</a> : plateforme en ligne, simple, très répandue en prop firm.</li><li><a href="https://basstrading.fr/blog/ninjatrader-avis/">Mon avis sur NinjaTrader</a> : plus complète, plus de réglages, plus d&#39;indicateurs.</li></ul>
+<h3>Ce que je vérifie avant de payer</h3>
+<ul><li>La plateforme sur laquelle je m&#39;entraîne est-elle acceptée ?</li><li>Le flux fourni permet-il le carnet d&#39;ordres, le volume et le delta (CVD) ?</li><li>Puis-je placer un stop et une cible dès l&#39;entrée (ordre groupé) ?</li><li>Y a-t-il un bouton « tout fermer » rapide ?</li></ul>
+<p>Tu as maintenant tout pour comparer. Reste la question qui fâche : combien réussissent ?</p>
+
+    <hr>
+
+    <h2 id="quel-est-le-taux-de-reussite-en-prop-fir">Quel est le taux de réussite en prop firm futures ?</h2>
+    <p>Faible. Selon les statistiques 2025 publiées par Topstep, 16,8 % des évaluations lancées ont été réussies, et 33,3 % des traders arrivés en compte financé ont reçu au moins un paiement. C&#39;est l&#39;une des rares sociétés à publier ces chiffres.</p>
+<h3>Les chiffres publics de Topstep (année 2025)</h3>
+<p>Topstep publie sur sa <a href="https://www.topstep.com/disclosures-notices/">page de mentions légales ses statistiques de performance 2025</a> (consultée le 30/11/2026) :</p>
+<ul><li>16,8 % des évaluations (Trading Combine) lancées ont été réussies ;</li><li>51,8 % des participants ayant lancé au moins un Combine sont passés en compte financé au moins une fois ;</li><li>33,3 % des participants en compte financé ont reçu au moins un payout ;</li><li>0,71 % des participants en compte financé « Express » ont été appelés en compte live.</li></ul>
+<p>La société précise que ces chiffres mélangent simulation et réel et ne préjugent pas des résultats futurs. Elle ne donne pas la taille de l&#39;échantillon.</p>
+<h3>Comment je les lis</h3>
+<p>Premier enseignement : la plupart des gens réussissent une évaluation un jour, mais après plusieurs tentatives. 16,8 % par tentative et 51,8 % par personne, ça veut dire que ceux qui passent ont souvent racheté. D&#39;où l&#39;importance du calcul du coût réel vu plus haut.</p>
+<p>Deuxième enseignement : passer l&#39;évaluation n&#39;est que le début. Un tiers seulement des traders financés a touché au moins un paiement. Le compte financé a ses propres règles, et c&#39;est là que beaucoup sautent, souvent en voulant aller trop vite.</p>
+<p>Troisième enseignement : ces chiffres disent « au moins un paiement », pas « un revenu ». Personne ne devrait quitter son travail sur la base d&#39;un premier paiement.</p>
+<h3>Pourquoi ces chiffres ne doivent pas te décourager</h3>
+<p>Ils décrivent une moyenne, qui inclut ceux qui achètent une évaluation sans méthode, sans plan de risque, et qui chargent trois NQ le premier jour. Ce que tu contrôles, c&#39;est de ne pas être dans ce groupe-là : une méthode, une taille raisonnable, une limite journalière, et des règles choisies pour ton profil.</p>
+<p>Ces chiffres posent une vraie question : faut-il passer par une prop firm, ou trader son propre compte ?</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/prop-firm-futures/blog-prop-firm-futures-5.webp" alt="Statistiques 2025 de Topstep : 16,8 % d&#39;évaluations réussies, 51,8 % de participants financés, 33,3 % de financés payés" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Chiffres publiés par Topstep pour 2025 (simulé et réel mélangés) : réussir l&#39;évaluation n&#39;est que le début.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="prop-firm-futures-ou-ton-propre-compte-q">Prop firm futures ou ton propre compte : que choisir ?</h2>
+    <p>Une prop firm te permet de limiter ta perte au prix de l&#39;évaluation et de trader plus gros que ton capital ; ton propre compte te laisse 100 % des gains et toute ta liberté, mais ta taille est limitée par ton capital. Le bon choix dépend de ton stade, pas d&#39;une mode.</p>
+<h3>Ce que je dis dans la vidéo</h3>
+<p>Pour un trader qui débute, la prop firm limite le risque au prix de l&#39;évaluation et impose un cadre de règles (vers 6:00 à 9:00). Pour un trader déjà rentable, le propre compte, chez un courtier (« mettez votre argent chez un courtier », vers 9:20), garde 100 % des gains et sa liberté, mais la taille des positions dépend de son capital (vers 9:00 à 10:00).</p>
+<p>Les inconvénients de la prop firm, je les cite aussi (vers 10:00 à 11:30) : le partage des gains, la règle de consistance, les annonces interdites, et ce que j&#39;appelle une « épée de Damoclès » : le compte peut sauter dès qu&#39;une règle est enfreinte.</p>
+<h3>Le comparatif</h3>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Critère</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Prop firm</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Propre compte</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Perte maximale</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Prix de l&#39;évaluation</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Ton dépôt</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Gains gardés</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Une partie</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">100 %</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Règles</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Imposées</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Les tiennes</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Taille</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Plafond du compte</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Ton capital</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Clôture du compte</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Dès une règle enfreinte</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Jamais imposée</td></tr></tbody></table></div>
+<h3>Ce qui ne change pas</h3>
+<p>C&#39;est la phrase la plus importante de la vidéo, vers 22:50 : avoir en amont son money management, son système, ses horaires, son marché, « que vous soyez sur votre propre compte ou que vous soyez sur un compte de prop firm, ça ne change rien ». La prop firm n&#39;apporte pas de méthode. Elle met à l&#39;épreuve celle que tu as.</p>
+<p>Je le rappelle aussi vers 22:00 : la prop firm est un système à court terme, et il faut trouver le juste milieu entre « le gambler qui s&#39;amuse et qui crame des comptes toute la journée » et « celui qui est trop sérieux et qui veut absolument garder son compte pour les dix prochaines années ».</p>
+<h3>Si tu veux construire cette méthode d&#39;abord</h3>
+<p>C&#39;est le point de départ de ce que j&#39;enseigne : trouver le trading qui te correspond avant de payer quoi que ce soit. La méthode, le marché, les horaires, la façon d&#39;entrer : je montre comment je lis le marché, avec une démonstration de Market Profile, dans <a href="https://basstrading.fr/l/zE-kiA">ma formation offerte</a>. Sept leçons gratuites, sans engagement.</p>
+<h3>À retenir</h3>
+<ul><li>Prop firm : risque plafonné, gains partagés, règles imposées.</li><li>Propre compte : liberté totale, taille limitée par ton capital.</li><li>Dans les deux cas, la méthode vient avant le compte.</li></ul>
+
+    <hr>
+
+    <h2 id="quelles-erreurs-font-perdre-son-argent-e">Quelles erreurs font perdre son argent en prop firm futures ?</h2>
+    <p>Les erreurs qui coûtent le plus ne sont pas des erreurs d&#39;analyse : c&#39;est ignorer son type de drawdown, multiplier les comptes, vouloir aller vite après un rachat et placer son stop pile sur la limite. Voici celles que je vois le plus souvent.</p>
+<h3>Ne pas savoir quel drawdown on a</h3>
+<p>C&#39;est l&#39;erreur la plus évitable. Un trader qui croit avoir un plancher fixe alors qu&#39;il est suiveur (trailing) peut perdre son compte sans avoir perdu la somme qu&#39;il croyait disponible. Cinq minutes de lecture des règles suffisent.</p>
+<h3>Ouvrir dix comptes en même temps</h3>
+<p>Certaines sociétés permettent de cumuler beaucoup de comptes. Je te conseille de t&#39;en tenir à deux ou trois : « n&#39;utilisez pas des dizaines de comptes, ça ne sert à rien ». Au-delà, une seule mauvaise journée vide tous les comptes à la fois, et tu ne sais plus lequel tu trades.</p>
+<h3>Se refaire après un rachat</h3>
+<p>Racheter une évaluation donne envie d&#39;« aller vite ». C&#39;est le meilleur moyen de la racheter une troisième fois. Accepte <a href="https://basstrading.fr/blog/combien-temps-apprendre-trading/">le temps qu&#39;il faut vraiment pour devenir régulier</a>.</p>
+<h3>Placer son stop pile sur le plancher</h3>
+<p>Un ordre stop n&#39;est pas exécuté à un prix garanti : à l&#39;ouverture américaine ou sur une annonce, le glissement peut te faire passer sous la limite. Garde toujours de la marge sous ton stop, et place-le sur une raison de marché : j&#39;explique <a href="https://basstrading.fr/blog/stop-loss-trading/">où placer ton stop loss</a> dans mon article dédié.</p>
+
+    <hr>
+
+    <h2 id="quand-ne-pas-prendre-de-prop-firm-future">Quand ne pas prendre de prop firm futures ?</h2>
+    <p>Ne prends pas de prop firm si tu n&#39;as pas encore de méthode écrite, si tu comptes sur le premier paiement pour payer tes factures, ou si les règles de la société t&#39;obligent à trader contre ta façon naturelle de prendre position.</p>
+<h3>Les limites de la prop firm</h3>
+<ul><li>Elle ne t&#39;apprend rien : elle mesure. Sans méthode, tu paies pour constater que tu n&#39;en as pas.</li><li>Elle peut changer ses règles : les conditions évoluent, parfois en cours de route. Relis-les à chaque renouvellement.</li><li>Le compte financé est souvent simulé : ton premier paiement dépend des conditions de la société, pas d&#39;un marché.</li><li>Le partage des gains et les plafonds de retrait limitent ce que tu touches vraiment.</li></ul>
+<h3>Les signaux qui disent « pas maintenant »</h3>
+<ul><li>Tu as raté trois évaluations de suite pour la même raison.</li><li>Tu ne sais pas dire en une phrase où tu entres, où tu sors et pourquoi.</li><li>Tu trades pour te refaire du prix de l&#39;évaluation.</li><li>Tu ne tiens pas de journal de trading.</li></ul>
+<p>Dans ces cas-là, reviens en simulation gratuite sur ta plateforme, et travaille la méthode. Si tu débutes complètement, mon guide pour <a href="https://basstrading.fr/blog/debuter-trading-zero-guide/">débuter le trading en partant de zéro</a> te donne l&#39;ordre des étapes.</p>
+<h3>Ce que la prop firm fait bien</h3>
+<p>Pour être honnête : pour un trader qui a une méthode et qui manque de capital, c&#39;est un cadre utile. Elle impose une limite de perte que beaucoup ne s&#39;imposeraient pas seuls, et elle plafonne le coût de l&#39;apprentissage du trading en réel.</p>
+<p>Si tu as passé ces filtres, voici la liste que je relis avant de payer.</p>
+
+    <hr>
+
+    <h2 id="la-checklist-avant-de-payer-ton-evaluati">La checklist avant de payer ton évaluation</h2>
+    <p>Avant de payer, réponds par écrit à dix questions sur les règles, le coût et ta méthode, puis rejoue tes derniers trades avec les règles de la société. Si tu ne trouves pas une réponse dans ses conditions, c&#39;est déjà une information.</p>
+<h3>Les règles</h3>
+<ul><li>Quel est le type de drawdown (statique, trailing intraday, trailing EOD, verrouillé) et où se fige-t-il ?</li><li>Y a-t-il une perte journalière maximale ? Que se passe-t-il si je la touche ?</li><li>Y a-t-il une règle de consistance ? Pendant l&#39;évaluation, au payout, ou les deux ?</li><li>Quelles annonces sont interdites, et à quelle heure de Paris dois-je être sorti chaque soir ?</li><li>Quelle est la taille maximale, et augmente-t-elle par paliers ?</li></ul>
+<h3>Le coût</h3>
+<ul><li>Combien coûte une tentative, et est-ce un abonnement ?</li><li>Y a-t-il des frais d&#39;activation, de données, de commissions ?</li><li>Combien de jours de trading et quel gain minimal avant le premier payout ?</li></ul>
+<h3>Ma méthode</h3>
+<ul><li>Mon risque par trade tient-il 15 à 20 fois dans la perte maximale du compte ?</li><li>Puis-je trader ma méthode, sur ma plateforme, à mes horaires, sans enfreindre une seule règle ?</li></ul>
+<h3>Backtester avec les règles de la société</h3>
+<p>C&#39;est le test le plus utile avant de payer, sans logiciel : rejoue tes 20 à 30 derniers trades de simulation, dans l&#39;ordre, en recalculant chaque jour le plancher (plus haut retenu − drawdown), en trailing intraday puis en trailing EOD. Tu verras vite si un drawdown suiveur en temps réel t&#39;aurait éliminé alors que ta série était gagnante, et sous quelle règle. Vérifie aussi la consistance : ta meilleure journée divisée par le seuil de la société.</p>
+<h3>Mon conseil</h3>
+<p>Écris les réponses dans ton journal de trading, avec la date. Les règles changent : le jour où une société modifie ses conditions, tu sauras exactement ce qui a bougé.</p>
+<h3>À retenir</h3>
+<ul><li>Dix questions, réponses écrites, avant de payer.</li><li>Rejoue tes derniers trades avec les règles de la société.</li><li>La dernière question compte plus que les neuf autres.</li></ul>
+
+    <hr>
+
+    <h2 id="que-retenir-et-que-faire-ce-soir">Que retenir, et que faire ce soir ?</h2>
+    <h3>Récapitulons</h3>
+<ul><li>Il n&#39;existe pas de meilleure prop firm futures, il existe des règles qui collent à ton profil.</li><li>Le type de drawdown décide de ta gestion de trade : suiveur pour le scalper, statique ou de fin de journée pour le trader patient.</li><li>Le vrai coût, c&#39;est le prix multiplié par le nombre de tentatives, plus l&#39;activation, les données et les commissions.</li><li>Sur un 50K, raisonne en micros : 100 à 130 $ de risque par trade (environ 5 à 6,5 % de la marge), pas un NQ.</li><li>En 2025, chez Topstep, 16,8 % des évaluations ont été réussies et un tiers des financés ont touché au moins un paiement : la méthode vient avant le compte.</li></ul>
+<h3>Ta prochaine action</h3>
+<p>Ce soir, ouvre les conditions de la prop firm qui t&#39;intéresse et réponds aux cinq premières questions de la checklist. Puis note ton risque par trade et divise la perte maximale du compte par ce chiffre. Si le résultat est inférieur à 15, choisis un plus petit risque ou un autre compte avant de payer quoi que ce soit.</p>
+<p>La suite logique est mon article sur <a href="https://basstrading.fr/blog/drawdown-prop-firm-futures/">le drawdown en prop firm</a> : c&#39;est la règle qui fait sauter le plus de comptes, et je la chiffre pas à pas.</p>
+<h3>Comment cet article est fait</h3>
+<p>Je l&#39;ai écrit à partir de ma vidéo « La vérité que personne ne te dit sur les prop firms » et de mes articles sur le drawdown et le risque par trade. Il a été mis en forme avec l&#39;aide d&#39;une IA, les calculs ont été vérifiés un par un, et les sources externes (CME, ESMA, pages officielles de Topstep) ont été consultées le 30/11/2026.</p>
+
+    <p><a href="https://www.youtube.com/watch?v=JdMuB0ay37Y" target="_blank" rel="noopener">▶ Voir la vidéo de Sébastien sur ce sujet</a></p>
+
+    <div class="cta-card cta-aimant">
+      <div class="cta-card-label">Gratuit</div>
+      <h3>Tu viens de lire la théorie. Regarde-⁠la en vrai.</h3>
+      <p>Je trade une séance complète sur le Nasdaq et je dis à voix haute ce que je regarde. 35 minutes, gratuit.</p>
+      <a href="https://basstrading.fr/p/formation-offerte/?src=blog-prop-firm-futures" class="btn-p">Je regarde la séance →</a>
+    </div>
+    
+  </article>
+</div>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="sec-center"><div class="sec-label">FAQ</div><h2 class="sec-title">Questions fréquentes</h2></div>
+  <div class="faq-list">
+    <div class="fi"><button class="fq" onclick="tf(this)">Quelle est la meilleure prop firm futures ? <span class="fq-icon">+</span></button><div class="fa"><p>Il n&#39;y en a pas une pour tout le monde. La meilleure est celle dont les règles pénalisent le moins ta façon de trader : un scalper supporte un drawdown suiveur, un trader qui laisse courir ses positions a besoin d&#39;un drawdown statique ou de fin de journée, un débutant a besoin d&#39;une évaluation peu chère et de règles simples. Les règles changent souvent : relis-les avant chaque achat.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quelle prop firm futures pour un débutant ? <span class="fq-icon">+</span></button><div class="fa"><p>Une société avec une évaluation peu chère, des règles simples à comprendre et un petit compte (25 000 ou 50 000 $). Trade en micros, limite-toi à deux ou trois comptes, et fixe ta propre perte journalière. Surtout, aie une méthode écrite avant de payer : l&#39;évaluation mesure ta méthode, elle ne te l&#39;apprend pas.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Combien de contrats trader sur un compte de 50K ? <span class="fq-icon">+</span></button><div class="fa"><p>Pars de ton risque par trade, pas du plafond du compte. Avec 2 000 $ de perte maximale, vise 100 à 130 $ de risque par trade : avec un stop de 20 points, 3 MNQ (2 $ par point) donnent 3 × 20 × 2 $ = 120 $, soit environ 16 pertes d&#39;affilée avant la fin du compte. Un seul NQ avec le même stop risque 400 $ : cinq pertes et c&#39;est fini.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Drawdown suiveur ou statique : lequel choisir ? <span class="fq-icon">+</span></button><div class="fa"><p>Si tu laisses courir tes positions, un drawdown statique ou de fin de journée : les allers-retours de la séance ne font pas monter ton plancher. Si tu scalpes et encaisses vite, un drawdown suiveur te pénalise peu. Dans tous les cas, cherche le seuil où le drawdown se fige.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Les prop firms futures sont-elles accessibles depuis la France ? <span class="fq-icon">+</span></button><div class="fa"><p>Ça dépend de chaque société, et ses conditions changent : je ne peux pas te le garantir. Avant de payer, vérifie dans ses conditions officielles les pays de résidence acceptés, le mode de paiement et la façon dont tes gains sont versés. Pour la fiscalité de ces gains, renseigne-toi auprès d&#39;un professionnel : je ne donne pas de conseil fiscal.</p></div></div>
+  </div>
+</section>
+
+<!-- Related -->
+<section class="related-sec">
+  <div class="sec-center"><div class="sec-label">Continuer la lecture</div><h2 class="sec-title">Articles connexes</h2></div>
+  <div class="related-grid">
+    <a href="/blog/market-profile-guide-complet/" class="related-card"><div class="related-cat">Guide</div><h3>Market Profile : le guide complet pour débutants</h3><p>Value Area, POC, types de journées — tout pour commencer.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/order-flow-trading-france/" class="related-card"><div class="related-cat">Méthode</div><h3>Order Flow Trading : pourquoi personne ne l'enseigne en France</h3><p>Le carnet d'ordres et le flux institutionnel décryptés.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/sierra-chart-configuration/" class="related-card"><div class="related-cat">Tutoriel</div><h3>Sierra Chart : configuration complète</h3><p>Le setup pas à pas pour le Market Profile et le Footprint.</p><span class="related-link">Lire &rarr;</span></a>
+  </div>
+</section>
+
+</main>
+<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Futures du Nasdaq et plateformes</h2><ul><li class="pil"><a href="/blog/nasdaq-futures-nq-mnq/">NQ et MNQ : les futures Nasdaq expliqués (valeur du point)</a></li><li class=""><a href="/blog/nq-ou-mnq/">NQ ou MNQ : quel contrat Nasdaq choisir pour débuter ?</a></li><li class=""><a href="/blog/horaires-futures-nasdaq-heure-paris/">Horaires futures Nasdaq (NQ, MNQ) en heure de Paris</a></li><li class=""><a href="/blog/day-trading-futures/">Day trading : à quoi ressemble une journée sur les futures</a></li><li class=""><a href="/blog/vwap-trading/">VWAP trading : définition, calcul et lecture sur le Nasdaq</a></li><li class=""><a href="/blog/ninjatrader-avis/">NinjaTrader avis : prix, France, order flow et limites</a></li><li class=""><a href="/blog/tradovate-avis/">Tradovate avis : prix, démo, France et limites (2026)</a></li><li class=""><a href="/blog/sierra-chart-configuration/">Sierra Chart : configurer Market Profile, footprint, CVD</a></li><li class=""><a href="/blog/gold-futures-gc-mgc/">Gold futures : GC ou MGC, valeur du point et risque</a></li><li class=""><a href="/blog/rithmic-futures/">Rithmic : c'est quoi, R Trader Pro, prop firms et Mac</a></li><li class=""><a href="/blog/sp-500-futures-es-mes/">S&amp;P 500 futures : ES ou MES, valeur du point et horaires</a></li><li class=""><a href="/blog/vwap-tradingview/">VWAP TradingView : réglages, bandes et VWAP ancrée (guide)</a></li></ul><div class="serie-o"><a href="/formations/">Toutes les formations de Bass</a> : plus de 250 leçons vidéo, du débutant au Market Profile avancé. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-prop-firm-futures">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
+<footer class="footer">
+  <div class="ft-top"><div class="ft-logo">BASS</div><div class="ft-cols">
+    <div class="ft-col"><div class="ft-col-title">Programme</div><a href="/formations/">Toutes les formations</a><a href="https://basstrading.fr/#methode">Méthode</a><a href="https://basstrading.fr/#programme">Programme</a><a href="https://basstrading.fr/p/formation-offerte/?src=blog-prop-firm-futures-pied">Formation offerte</a></div>
+    <div class="ft-col"><div class="ft-col-title">Ressources</div><a href="/blog/market-profile-guide-complet/">Market Profile</a><a href="/blog/footprint-chart-trading/">Footprint Chart</a><a href="/blog/order-flow-trading-france/">Order Flow</a></div>
+  </div></div>
+  <div class="ft-bottom"><span>&copy; 2026 BASS — Sébastien Constant</span><div><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/cgv/">CGV</a><a href="mailto:contact@basstrading.fr">Contact</a></div></div>
+</footer>
+<div class="disclaimer">Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Ce site ne constitue pas un conseil en investissement.</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+const tl=gsap.timeline();
+tl.to('.pre-word span',{y:0,opacity:1,duration:.5,stagger:.1,ease:'power3.out',delay:.3}).to('#preLine',{width:'80px',duration:.7,ease:'power2.inOut'},'<+.2').to('.preloader',{yPercent:-100,duration:.8,ease:'power3.inOut',delay:.4}).set('.preloader',{display:'none'}).to('#nav',{opacity:1,y:0,duration:.5},'<+.1');
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('readingProgress').style.width=(window.scrollY/h*100)+'%'});
+const tocLinks=document.querySelectorAll('.toc a');const sections=Array.from(tocLinks).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});tocLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+function tf(b){const i=b.closest('.fi'),a=b.nextElementSibling,o=i.classList.contains('active');document.querySelectorAll('.fi').forEach(x=>{x.classList.remove('active');x.querySelector('.fa').classList.remove('open')});if(!o){i.classList.add('active');a.classList.add('open')}}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})});
+</script>
+<script src="/v.js" defer></script>
+</body>
+</html>
