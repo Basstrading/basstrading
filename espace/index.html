@@ -537,6 +537,22 @@ async function mesNotes() {
 /* ── Lecteur de leçon ─────────────────────────────────── */
 const VITESSES = [0.75, 1, 1.25, 1.5, 1.75, 2];
 let quitterLecon = null;
+// 30/11 (oui de Bass) : fin de la formation offerte (leçon 7, la démo de 35 min) → la suite, Market Profile à 57 €,
+// seulement pour qui n'a pas déjà cette formation. Même paiement que /marketprofile/ (Checkout F&S, accès automatique).
+const LIEN_57 = "/paiement/?offre=market-profile&option=coaching-1-to-1-avec-bass-97&suite=https://basstrading.fr/commande/sierra-chart/";
+async function encart57(l) {
+  if (l.formation.slug !== "formation-offerte" || l.suivante) return;
+  let moi; try { moi = await api("/moi"); } catch { return; }
+  if (moi.formations.some(f => f.slug === "market-profile")) return;
+  const a = document.querySelector(".scene .actions"); if (!a || document.getElementById("encart57")) return;
+  a.insertAdjacentHTML("afterend", `<div id="encart57" style="margin:22px 0 8px;padding:20px;border:1px solid var(--gold);border-radius:14px;background:var(--card)">
+    <h3 style="margin:0 0 8px;font:700 20px Outfit,sans-serif">Tu veux savoir le faire seul demain matin ?</h3>
+    <p style="margin:0 0 14px;color:var(--mute)">La suite : la formation Market Profile complète, à ton rythme. <b style="color:var(--txt)">57 €</b>, accès immédiat, garantie 30 jours.</p>
+    <a class="btn" id="go57" href="${LIEN_57}">Je prends la formation Market Profile (57 €)</a></div>`);
+  // adresse et prénom pré-remplis sur la page de paiement (même appareil, rien dans l'URL)
+  document.getElementById("go57").onclick = () => { try { localStorage.setItem("bt_acheteur", JSON.stringify({email: moi.eleve.email, prenom: moi.eleve.prenom || ""})); } catch {} };
+}
+
 async function lecon(id, param) {
   const l = await api("/espace/lecon/" + id);
   entete(l.moi);
@@ -560,6 +576,7 @@ async function lecon(id, param) {
         ${l.suivante ? `<a class="btn" href="#/l/${l.suivante}">Suivante →</a>` : `<a class="btn" href="#/f/${esc(l.formation.slug)}">Fin du programme 🏆</a>`}</div>
       <div class="onglets">${ONG.map(([k, t]) => `<a data-o="${k}">${t}</a>`).join("")}</div><div id="zo"></div></section></div>`;
   document.getElementById("som").onclick = () => document.getElementById("cote").classList.toggle("ouvert");
+  encart57(l);
   let terminee = l.terminee;
   const btn = document.getElementById("fin");
   const marquer = async (oui, auto) => {
