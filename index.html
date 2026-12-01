@@ -27,10 +27,15 @@
 
   <!-- FAQ Schema -->
 
+  <!-- Vitesse (T6/T23) : image principale demandée en premier (même mode CORS que #heroImg, sinon double téléchargement). -->
+  <link rel="preload" as="image" href="images/bass-presenting.avif" type="image/avif" fetchpriority="high" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <!-- Animations : bibliothèques en defer (ne bloquent plus l'affichage), lancées après le premier affichage (voir animer1 à animer3). -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <style>
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
     :root{
@@ -43,15 +48,14 @@
     .lenis.lenis-smooth{scroll-behavior:auto!important}
     body{font-family:'DM Sans',sans-serif;color:var(--bk);background:var(--pure);overflow-x:hidden;-webkit-font-smoothing:antialiased}
     img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+    /* <picture> (AVIF/WebP) transparent pour la mise en page : les règles « … img » s'appliquent comme avant. */
+    picture{display:contents}
 
-    /* ===================== PRELOADER ===================== */
-    .preloader{position:fixed;inset:0;background:var(--bk3);z-index:10001;display:flex;align-items:center;justify-content:center}
-    .pre-word{font-family:'Outfit',sans-serif;font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:16px;text-transform:uppercase;color:var(--pure);overflow:hidden}
-    .pre-word span{display:inline-block;transform:translateY(110%);opacity:0}
-    .pre-line{width:0;height:1px;background:rgba(255,255,255,.3);margin-top:20px}
+    /* Écran d'intro (preloader) retiré (vitesse T6/T23) : la nav et le hero sont visibles dès le premier affichage,
+       dans l'état où l'ancienne animation d'entrée les laissait. */
 
     /* ===================== NAV ===================== */
-    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;opacity:0;transform:translateY(-10px);transition:background .4s,border .4s}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;transition:background .4s,border .4s}
     .nav.scrolled{background:rgba(245,245,247,.85);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid rgba(0,0,0,.04)}
     .nav-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:1rem;letter-spacing:5px;text-transform:uppercase;color:var(--bk)}
     .nav-links{display:flex;gap:28px;list-style:none}
@@ -75,19 +79,18 @@
       -webkit-mask-image:linear-gradient(to right,transparent 0%,black 20%),linear-gradient(to top,transparent 0%,black 10%),linear-gradient(to bottom,transparent 0%,black 5%);
       -webkit-mask-composite:destination-in;mask-image:linear-gradient(to right,transparent 0%,black 20%),linear-gradient(to top,transparent 0%,black 10%),linear-gradient(to bottom,transparent 0%,black 5%);
       mask-composite:intersect;
-      mix-blend-mode:multiply;
-      transform:scale(1.03);opacity:0}
+      mix-blend-mode:multiply}
     /* Left content — vertically centered */
-    .hero-content{position:relative;z-index:2;max-width:500px;padding-left:48px;opacity:0;transform:translateY(30px)}
+    .hero-content{position:relative;z-index:2;max-width:500px;padding-left:48px}
     .hero-brand{font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--g2);margin-bottom:12px}
-    .hero-title{font-family:'Outfit',sans-serif;font-size:clamp(2.8rem,5vw,4.2rem);font-weight:900;line-height:.95;letter-spacing:-2.5px;color:var(--bk);margin-bottom:16px}
+    .hero-title{font-family:'Outfit',sans-serif;font-size:clamp(2.8rem,5vw,4.2rem);font-weight:900;line-height:.95;letter-spacing:-2.5px;color:var(--bk);margin-bottom:16px;font-kerning:none;font-variant-ligatures:none}
     .hero-sub{font-size:1.02rem;color:var(--g1);line-height:1.7;margin-bottom:24px;max-width:400px}
     .hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
     .hero-tag{padding:7px 16px;border:1px solid rgba(0,0,0,.1);border-radius:980px;font-size:.68rem;font-weight:600;color:var(--g1);letter-spacing:.3px;transition:all .3s}
     .hero-tag:hover{border-color:var(--bk);color:var(--bk)}
     .hero-cta-row{display:flex;gap:10px;flex-wrap:wrap}
     /* Scroll indicator */
-    .hero-scroll{position:absolute;left:48px;bottom:28px;z-index:3;display:flex;align-items:center;gap:8px;opacity:0}
+    .hero-scroll{position:absolute;left:48px;bottom:28px;z-index:3;display:flex;align-items:center;gap:8px}
     .hero-scroll-dot{width:6px;height:6px;border-radius:50%;border:1px solid var(--g2);animation:hsDot 2s infinite}
     @keyframes hsDot{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
     .hero-scroll span{font-size:.55rem;letter-spacing:3px;text-transform:uppercase;color:var(--g2)}
@@ -116,7 +119,7 @@
 
     /* Image showcase on dark */
     .dark-img{max-width:800px;margin:56px auto 0;border-radius:16px;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.5);opacity:0;transform:translateY(30px)}
-    .dark-img img{width:100%;display:block}
+    .dark-img img{width:100%;height:auto;display:block}
 
     /* Two-column features on dark */
     .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:900px;margin:64px auto 0}
@@ -129,7 +132,7 @@
     .overlap-giant{font-family:'Outfit',sans-serif;font-size:clamp(4rem,12vw,10rem);font-weight:900;line-height:.9;letter-spacing:-6px;color:var(--bk);position:relative;z-index:1;opacity:0;transform:translateY(40px)}
     .overlap-giant .line2{display:block}
     .overlap-img{position:relative;z-index:2;max-width:420px;margin:-60px auto 0;opacity:0;transform:translateY(30px) scale(.95)}
-    .overlap-img img{width:100%;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.1)}
+    .overlap-img img{width:100%;height:auto;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.1)}
     .overlap-sub{font-size:.85rem;color:var(--g2);line-height:1.7;max-width:380px;margin:40px auto 0;text-align:left;opacity:0;transform:translateY(16px)}
     .overlap-cta-row{display:flex;justify-content:flex-end;max-width:380px;margin:20px auto 0;opacity:0;transform:translateY(16px)}
     .mini-form-wrap{max-width:520px;margin:32px auto 0;opacity:0;transform:translateY(16px)}
@@ -511,14 +514,6 @@
 </head>
 <body>
 
-<!-- PRELOADER -->
-<div class="preloader" id="preloader">
-  <div style="text-align:center">
-    <div class="pre-word"><span>B</span><span>A</span><span>S</span><span>S</span></div>
-    <div class="pre-line" id="preLine"></div>
-  </div>
-</div>
-
 <!-- NAV (mix-blend-mode: difference → always readable) -->
 <nav class="nav" id="nav">
   <a href="#" class="nav-logo">BASS</a>
@@ -539,7 +534,7 @@
 <section class="hero scan" id="hero"><div class="scan-wrap" id="scanWrap"><div class="scan-pin" id="scanPin">
   <!-- Portrait — right side, masked into background -->
   <div class="hero-portrait" id="heroPortrait">
-    <img src="images/bass-presenting.jpg" alt="Sébastien Constant" id="heroImg" crossorigin="anonymous" width="960" height="1280" fetchpriority="high" decoding="async">
+    <picture><source srcset="images/bass-presenting.avif" type="image/avif"><source srcset="images/bass-presenting.webp" type="image/webp"><img src="images/bass-presenting.jpg" alt="Sébastien Constant" id="heroImg" crossorigin="anonymous" width="960" height="1280" fetchpriority="high" decoding="async"></picture>
     <canvas class="scan-cv" id="scanCv" aria-hidden="true"></canvas>
     <div class="scan-ann" id="scanAnn" aria-hidden="true">
       <div class="scan-hud" id="scanHud"><div>Agent IA profileur</div><div>Scan <b id="scanPct">0 %</b></div><div class="bar"><i id="scanBar"></i></div><div id="scanStatus">en attente</div></div>
@@ -669,7 +664,7 @@
   </div>
   <!-- Image showcase -->
   <div class="dark-img" id="darkImg1">
-    <img src="images/bass-tv-closeup.jpg" alt="Analyse Market Profile en direct" loading="lazy">
+    <picture><source srcset="images/bass-tv-closeup-1600.avif" type="image/avif"><source srcset="images/bass-tv-closeup-1600.webp" type="image/webp"><img src="images/bass-tv-closeup.jpg" alt="Analyse Market Profile en direct" width="1600" height="1200" loading="lazy" decoding="async"></picture>
   </div>
   <!-- Two column features -->
   <div class="feat-grid">
@@ -690,7 +685,7 @@
     Ton costume.<br><span class="line2">Pas le sien.</span>
   </div>
   <div class="overlap-img" id="overlapImg">
-    <img src="images/bass-tv-teaching.jpg" alt="Formation Market Profile" loading="lazy">
+    <picture><source srcset="images/bass-tv-teaching-864.avif" type="image/avif"><source srcset="images/bass-tv-teaching-864.webp" type="image/webp"><img src="images/bass-tv-teaching.jpg" alt="Formation Market Profile" width="864" height="1536" loading="lazy" decoding="async"></picture>
   </div>
   <div class="overlap-sub" id="overlapSub">
     Pas de signal Telegram. Pas d'indicateur magique. Quatre méthodes, une par typologie, et tu les testes toutes les quatre, une semaine, en réel.
@@ -719,7 +714,7 @@
     </div>
   </div>
   <div class="ed-video">
-    <video controls playsinline preload="metadata" poster="images/bass-tv-closeup.jpg" style="width:100%;display:block">
+    <video controls playsinline preload="metadata" poster="images/bass-tv-closeup-1600.webp" style="width:100%;display:block">
       <source src="images/bass-malaga-video.mp4" type="video/mp4">
     </video>
   </div>
@@ -728,24 +723,24 @@
 <!-- ======================== GALLERY ======================== -->
 <div class="gallery">
   <div class="gallery-track">
-    <div class="gi"><img src="images/malaga-2026/cours-01.jpg" alt="Bass en formation à Malaga, devant l'écran de trading" height="300" loading="lazy"></div>
-    <div class="gi"><img src="images/malaga-2026/cours-02.jpg" alt="Bass montre un niveau clé sur le graphique, salle de Malaga" height="300" loading="lazy"></div>
-    <div class="gi"><img src="images/malaga-2026/cours-03.jpg" alt="Bass explique le Market Profile, formation présentielle Malaga 2026" height="300" loading="lazy"></div>
-    <div class="gi"><img src="images/malaga-2026/cours-04.jpg" alt="Bass pointe une zone sur le graphique en direct" height="300" loading="lazy"></div>
-    <div class="gi"><img src="images/malaga-2026/cours-05.jpg" alt="Bass en cours, formation présentielle BASS Trading" height="300" loading="lazy"></div>
-    <div class="gi"><img src="images/malaga-2026/cours-06.jpg" alt="Bass désigne un niveau sur le carnet d'ordres, Malaga" height="300" loading="lazy"></div>
-    <div class="gi"><img src="images/malaga-2026/cours-07.jpg" alt="Lecture du footprint en salle, Malaga 2026" height="300" loading="lazy"></div>
-    <div class="gi"><img src="images/malaga-2026/cours-08.jpg" alt="Bass anime le cours du lundi matin, Malaga" height="300" loading="lazy"></div>
-    <div class="gi"><img src="images/bass-malaga-group.jpg" alt="Le groupe de la formation présentielle à Malaga" height="300" loading="lazy"></div>
-    <div class="gi"><img src="images/malaga-2026/cours-01.jpg" alt="" height="300" loading="lazy" aria-hidden="true"></div>
-    <div class="gi"><img src="images/malaga-2026/cours-02.jpg" alt="" height="300" loading="lazy" aria-hidden="true"></div>
-    <div class="gi"><img src="images/malaga-2026/cours-03.jpg" alt="" height="300" loading="lazy" aria-hidden="true"></div>
-    <div class="gi"><img src="images/malaga-2026/cours-04.jpg" alt="" height="300" loading="lazy" aria-hidden="true"></div>
-    <div class="gi"><img src="images/malaga-2026/cours-05.jpg" alt="" height="300" loading="lazy" aria-hidden="true"></div>
-    <div class="gi"><img src="images/malaga-2026/cours-06.jpg" alt="" height="300" loading="lazy" aria-hidden="true"></div>
-    <div class="gi"><img src="images/malaga-2026/cours-07.jpg" alt="" height="300" loading="lazy" aria-hidden="true"></div>
-    <div class="gi"><img src="images/malaga-2026/cours-08.jpg" alt="" height="300" loading="lazy" aria-hidden="true"></div>
-    <div class="gi"><img src="images/bass-malaga-group.jpg" alt="" height="300" loading="lazy" aria-hidden="true"></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-01-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-01-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-01.jpg" alt="Bass en formation à Malaga, devant l'écran de trading" width="1066" height="600" loading="lazy"></picture></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-02-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-02-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-02.jpg" alt="Bass montre un niveau clé sur le graphique, salle de Malaga" width="1066" height="600" loading="lazy"></picture></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-03-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-03-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-03.jpg" alt="Bass explique le Market Profile, formation présentielle Malaga 2026" width="1066" height="600" loading="lazy"></picture></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-04-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-04-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-04.jpg" alt="Bass pointe une zone sur le graphique en direct" width="1066" height="600" loading="lazy"></picture></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-05-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-05-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-05.jpg" alt="Bass en cours, formation présentielle BASS Trading" width="1066" height="600" loading="lazy"></picture></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-06-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-06-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-06.jpg" alt="Bass désigne un niveau sur le carnet d'ordres, Malaga" width="1066" height="600" loading="lazy"></picture></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-07-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-07-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-07.jpg" alt="Lecture du footprint en salle, Malaga 2026" width="1066" height="600" loading="lazy"></picture></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-08-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-08-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-08.jpg" alt="Bass anime le cours du lundi matin, Malaga" width="1066" height="600" loading="lazy"></picture></div>
+    <div class="gi"><picture><source srcset="images/bass-malaga-group.avif" type="image/avif"><source srcset="images/bass-malaga-group.webp" type="image/webp"><img src="images/bass-malaga-group.jpg" alt="Le groupe de la formation présentielle à Malaga" width="960" height="1280" loading="lazy"></picture></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-01-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-01-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-01.jpg" alt="" width="1066" height="600" loading="lazy" aria-hidden="true"></picture></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-02-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-02-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-02.jpg" alt="" width="1066" height="600" loading="lazy" aria-hidden="true"></picture></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-03-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-03-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-03.jpg" alt="" width="1066" height="600" loading="lazy" aria-hidden="true"></picture></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-04-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-04-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-04.jpg" alt="" width="1066" height="600" loading="lazy" aria-hidden="true"></picture></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-05-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-05-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-05.jpg" alt="" width="1066" height="600" loading="lazy" aria-hidden="true"></picture></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-06-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-06-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-06.jpg" alt="" width="1066" height="600" loading="lazy" aria-hidden="true"></picture></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-07-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-07-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-07.jpg" alt="" width="1066" height="600" loading="lazy" aria-hidden="true"></picture></div>
+    <div class="gi"><picture><source srcset="images/malaga-2026/cours-08-1066.avif" type="image/avif"><source srcset="images/malaga-2026/cours-08-1066.webp" type="image/webp"><img src="images/malaga-2026/cours-08.jpg" alt="" width="1066" height="600" loading="lazy" aria-hidden="true"></picture></div>
+    <div class="gi"><picture><source srcset="images/bass-malaga-group.avif" type="image/avif"><source srcset="images/bass-malaga-group.webp" type="image/webp"><img src="images/bass-malaga-group.jpg" alt="" width="960" height="1280" loading="lazy" aria-hidden="true"></picture></div>
   </div>
 </div>
 
@@ -822,7 +817,7 @@
     <a href="/avignon/" class="btn-p" style="background:var(--pure);color:var(--bk)">Découvrir le séminaire <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   </div>
   <div class="dark-img" style="margin-top:48px">
-    <img src="images/bass-malaga-group.jpg" alt="Le groupe de la dernière session en salle, à Malaga en septembre 2026" loading="lazy">
+    <picture><source srcset="images/bass-malaga-group.avif" type="image/avif"><source srcset="images/bass-malaga-group.webp" type="image/webp"><img src="images/bass-malaga-group.jpg" alt="Le groupe de la dernière session en salle, à Malaga en septembre 2026" width="960" height="1280" loading="lazy" decoding="async"></picture>
   </div>
 </section>
 
@@ -837,7 +832,7 @@
     </div>
     <div class="ed-right" style="display:flex;align-items:center;justify-content:center">
       <div style="border-radius:16px;overflow:hidden;max-width:320px;box-shadow:0 20px 60px rgba(0,0,0,.06)">
-        <img src="images/bass-portrait.jpg" alt="Sébastien Constant — fondateur BASS Trading" loading="lazy" style="width:100%;display:block">
+        <picture><source srcset="images/bass-portrait-640.avif" type="image/avif"><source srcset="images/bass-portrait-640.webp" type="image/webp"><img src="images/bass-portrait.jpg" alt="Sébastien Constant — fondateur BASS Trading" width="640" height="854" loading="lazy" decoding="async" style="width:100%;height:auto;display:block"></picture>
       </div>
     </div>
   </div>
@@ -1175,25 +1170,18 @@
 <div class="disclaimer">Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Ce site ne constitue pas un conseil en investissement.</div>
 
 <script>
+// ==================== VITESSE (T6/T23) ====================
+// GSAP, ScrollTrigger et Lenis sont chargés en defer ; toutes les animations (animer1 à animer3 ci-dessous) partent
+// après le premier affichage, quand la page est chargée et le processeur libre. Le reste (menu, FAQ, formulaire, chat)
+// marche tout de suite, sans attendre les bibliothèques. L'écran d'intro (preloader) est retiré : la nav et le hero
+// sont affichés directement dans leur état final.
+let lenis=null;
+function animer1(){
 gsap.registerPlugin(ScrollTrigger);
-const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
 function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
 lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
-
-// ==================== PRELOADER + HERO ====================
-const tl=gsap.timeline();
-tl.to('.pre-word span',{y:0,opacity:1,duration:.5,stagger:.1,ease:'power3.out',delay:.3})
-  .to('#preLine',{width:'80px',duration:.7,ease:'power2.inOut'},'<+.2')
-  .to('.preloader',{yPercent:-100,duration:.8,ease:'power3.inOut',delay:.4})
-  .set('.preloader',{display:'none'})
-  // Nav
-  .to('#nav',{opacity:1,y:0,duration:.5},'<+.1')
-  // Portrait image — blend in
-  .to('#heroImg',{opacity:1,scale:1,duration:1.6,ease:'power2.out'},'<+.1')
-  // Content — slide up
-  .to('#heroContent',{opacity:1,y:0,duration:.8,ease:'power2.out'},'<+.3')
-  // Scroll indicator
-  .to('#heroScroll',{opacity:1,duration:.4},'<+.2');
+}
 
 // Nav scroll
 window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60)});
@@ -1204,6 +1192,7 @@ const navLinks=document.querySelector('.nav-links');
 burger.addEventListener('click',()=>{burger.classList.toggle('active');navLinks.classList.toggle('open')});
 navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('active');navLinks.classList.remove('open')}));
 
+function animer2(){
 // Hero parallax
 gsap.to('#heroImg',{yPercent:8,scale:1.1,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 gsap.to('#heroContent',{yPercent:-20,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'60% top',scrub:true}});
@@ -1253,12 +1242,14 @@ gsap.utils.toArray('.prog-item').forEach((c,i)=>{gsap.to(c,{y:0,opacity:1,durati
 
 // ==================== BLOG CARDS ====================
 gsap.utils.toArray('.blog-card').forEach((c,i)=>{gsap.to(c,{y:0,opacity:1,duration:.4,delay:i*.05,ease:'power2.out',scrollTrigger:{trigger:c,start:'top 92%'}})});
+}
 
 // ==================== FAQ ====================
 function tf(b){const i=b.closest('.fi'),a=b.nextElementSibling,o=i.classList.contains('active');document.querySelectorAll('.fi').forEach(x=>{x.classList.remove('active');x.querySelector('.fa').classList.remove('open')});if(!o){i.classList.add('active');a.classList.add('open')}}
 
 // ==================== SMOOTH ANCHORS ====================
-document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})});
+// Avant le chargement de Lenis, l'ancre native fait le travail.
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t&&lenis){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})});
 
 // ==================== FORM SUBMISSION ====================
 document.getElementById('applyForm').addEventListener('submit',async function(e){
@@ -1306,6 +1297,7 @@ document.getElementById('applyForm').addEventListener('submit',async function(e)
 })();
 
 
+function animer3(){
 // ==================== VUE ÉCLATÉE (scroll épinglé, GSAP ScrollTrigger) ====================
 (function(){
   if(!window.gsap||!window.ScrollTrigger)return;
@@ -1362,12 +1354,10 @@ document.getElementById('applyForm').addEventListener('submit',async function(e)
     nodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){el.appendChild(document.createTextNode(' '));return;}const w=document.createElement('span');w.className='w';[...t].forEach(ch=>{const c=document.createElement('span');c.className='ch';c.textContent=ch;w.appendChild(c);out.push(c);});el.appendChild(w);});}
       else if(n.nodeName==='BR'){el.appendChild(document.createElement('br'));}else{el.appendChild(n);}});return out;}
 
-  /* ---- 1. HERO : lettres masquées, tags en cascade, parallaxe souris ---- */
-  const chars=splitChars(document.querySelector('.hero-title'));
-  if(chars.length){gsap.set(chars,{yPercent:115});
-    if(window.tl&&tl.add){tl.add(()=>{gsap.to(chars,{yPercent:0,duration:1,stagger:.035,ease:'power4.out'});gsap.from('.hero-tag',{y:16,opacity:0,duration:.6,stagger:.09,ease:'power3.out',delay:.5,clearProps:'all'});},'-=1.1');}
-    else{gsap.to(chars,{yPercent:0,duration:1,stagger:.035,ease:'power4.out',delay:2.6});}}
-  if(chars.length){gsap.to(chars,{yPercent:(i)=>-30-(i%5)*14,opacity:0,ease:'none',stagger:{each:.02,from:'random'},scrollTrigger:{trigger:'#hero',start:'20% top',end:'75% top',scrub:.4}});}
+  /* ---- 1. HERO : parallaxe souris ---- */
+  // Vitesse (T6/T23) : le titre du hero n'est plus masqué puis révélé lettre à lettre (il attendait la fin de l'écran
+  // d'intro, 2,6 s) ; il s'affiche tout de suite dans son état final. Sa dispersion au défilement était déjà coupée
+  // par LE SCAN (déclencheurs #hero neutralisés), elle est retirée avec.
   if(fine){const hp=document.getElementById('heroPortrait'),hc=document.getElementById('heroContent');
     window.addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);gsap.to(hp,{x:x*-22,y:y*-14,duration:1.2,ease:'power2.out'});gsap.to(hc,{x:x*10,duration:1.2,ease:'power2.out'});},{passive:true});}
 
@@ -1571,6 +1561,21 @@ document.getElementById('applyForm').addEventListener('submit',async function(e)
   if(img.complete&&img.naturalWidth){boot();}else{img.addEventListener('load',boot,{once:true});}
   let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,150);});
   window.__scanRender=p=>{state.p=p;lastP=-1;render(p);};window.__scanTl=tl;
+})();
+}
+
+// ==================== LANCEMENT DES ANIMATIONS, APRÈS LE PREMIER AFFICHAGE ====================
+(function(){
+  let lance=false;
+  function lancer(){
+    if(lance)return;
+    if(!window.gsap||!window.ScrollTrigger||!window.Lenis)return; // bibliothèque absente : la page reste lisible, sans animation
+    lance=true;
+    animer1();animer2();animer3();
+  }
+  // Après l'événement load (image principale déjà affichée), quand le processeur est libre.
+  function apresChargement(){(window.requestIdleCallback||function(f){return setTimeout(f,1);})(lancer,{timeout:1500});}
+  if(document.readyState==='complete')apresChargement();else window.addEventListener('load',apresChargement,{once:true});
 })();
 
 // ==================== AI CHAT WIDGET ====================
