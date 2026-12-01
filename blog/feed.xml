@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-01T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Interactive Brokers : mon avis pour trader les futures</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/interactive-brokers/"/>
+    <id>https://basstrading.fr/blog/interactive-brokers/</id>
+    <published>2026-12-01T00:00:00Z</published>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <summary>Interactive Brokers pour les futures depuis la France : fiabilité, frais MNQ et NQ, données CME, marges, fiscalité, et quand choisir un courtier dédié.</summary>
+  </entry>
   <entry>
     <title>Prop firm futures : laquelle choisir selon ton profil de trader</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/prop-firm-futures/"/>
