@@ -16,11 +16,13 @@
   <meta property="og:url" content="https://basstrading.fr/blog/nq-ou-mnq/">
   <meta property="og:site_name" content="BASS Trading">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Footprint trading : lire un footprint chart (guide + outils)">
+  <meta name="twitter:description" content="Lire un footprint chart : bid × ask, delta, imbalances, absorption. Les outils footprint comparés (Sierra, ATAS, TradingView) et 3 lectures sur le Nasdaq.">
   <link rel="canonical" href="https://basstrading.fr/blog/nq-ou-mnq/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","@id":"https://basstrading.fr/blog/nq-ou-mnq/#article","headline":"NQ ou MNQ : quel contrat Nasdaq choisir pour débuter ?","description":"NQ ou MNQ pour débuter sur le Nasdaq : capital par contrat, exposition, marges, liquidité, order flow et le bon moment pour passer au NQ.","datePublished":"2026-10-22","dateModified":"2026-10-22","inLanguage":"fr-FR","image":"https://basstrading.fr/blog/nq-ou-mnq/blog-nq-ou-mnq-1.webp","mainEntityOfPage":"https://basstrading.fr/blog/nq-ou-mnq/","isPartOf":{"@type":"WebSite","@id":"https://basstrading.fr/#website","name":"BASS Trading","url":"https://basstrading.fr/"},"author":{"@type":"Person","@id":"https://basstrading.fr/#sebastien-constant","name":"Sébastien Constant","url":"https://basstrading.fr/auteur/sebastien-constant/"},"publisher":{"@type":"Organization","@id":"https://basstrading.fr/#organisation","name":"BASS Trading","url":"https://basstrading.fr/","logo":{"@type":"ImageObject","url":"https://basstrading.fr/images/logo-basstrading.png","width":512,"height":512}}}
+  {"@context":"https://schema.org","@type":"Article","@id":"https://basstrading.fr/blog/nq-ou-mnq/#article","headline":"NQ ou MNQ : quel contrat Nasdaq choisir pour débuter ?","description":"NQ ou MNQ pour débuter sur le Nasdaq : capital par contrat, exposition, marges, liquidité, order flow et le bon moment pour passer au NQ.","datePublished":"2026-10-22","dateModified":"2026-12-01","inLanguage":"fr-FR","image":"https://basstrading.fr/blog/nq-ou-mnq/blog-nq-ou-mnq-1.webp","mainEntityOfPage":"https://basstrading.fr/blog/nq-ou-mnq/","isPartOf":{"@type":"WebSite","@id":"https://basstrading.fr/#website","name":"BASS Trading","url":"https://basstrading.fr/"},"author":{"@type":"Person","@id":"https://basstrading.fr/#sebastien-constant","name":"Sébastien Constant","url":"https://basstrading.fr/auteur/sebastien-constant/"},"publisher":{"@type":"Organization","@id":"https://basstrading.fr/#organisation","name":"BASS Trading","url":"https://basstrading.fr/","logo":{"@type":"ImageObject","url":"https://basstrading.fr/images/logo-basstrading.png","width":512,"height":512}}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://basstrading.fr"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://basstrading.fr/blog/"},{"@type":"ListItem","position":3,"name":"NQ ou MNQ","item":"https://basstrading.fr/blog/nq-ou-mnq/"}]}
@@ -131,6 +133,7 @@
   .article-body a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500}.article-body a:hover{text-decoration-thickness:2px}
 </style>
 <style>/* 28/10/2026 : débordement mobile (colonne de grille sans min-width) */.article-wrap>*,.article-layout>*{min-width:0}.article-body table,.compare-table{display:block;overflow-x:auto;max-width:100%}.article-body pre{overflow-x:auto}.article-body img{max-width:100%;height:auto}</style>
+<style>/* 25/11/2026 : h4 passés en h3 (niveaux de titres sans saut), même rendu */.article-body h3.hh4{font-family:inherit;font-size:1em;font-weight:700;color:inherit;margin:0;line-height:inherit}.key-concept h3.hh4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}</style>
 </head>
 <body>
 
@@ -167,7 +170,7 @@
         <div><div class="blog-meta-name"><a href="/auteur/sebastien-constant/" rel="author" style="color:inherit;text-decoration:none">Sébastien Constant</a></div><div class="blog-meta-role">Trader & Formateur Order Flow</div></div>
       </div>
       <div class="blog-meta-sep"></div>
-      <div class="blog-meta-info"><span>Octobre 2026</span><span>11 min de lecture</span></div>
+      <div class="blog-meta-info"><span>Mis à jour en décembre 2026</span><span>15 min de lecture</span></div>
     </div>
   </div>
 </section>
@@ -193,7 +196,7 @@
 
   <article class="article-body">
     <h2 id="quelle-est-la-difference-entre-le-nq-et-">Quelle est la différence entre le NQ et le MNQ ?</h2>
-    <p><em>Par l&#39;auteur, trader sur les futures du Nasdaq, plus de dix ans d&#39;expérience des marchés · mis à jour le 20/10/2026</em></p>
+    <p><em>Mis à jour le 01/12/2026 · chiffres relus sur cmegroup.com</em></p>
 <p>Tu veux trader le Nasdaq en futures, tu as vu passer NQ et MNQ, et tu ne sais pas lequel ouvrir sans te mettre en danger dès le premier jour. Ma réponse : commence par le MNQ. Je t&#39;explique pourquoi, combien de capital chacun demande vraiment, et à quel moment passer au NQ.</p>
 <p><b>Le MNQ (Micro E-mini Nasdaq-100) est le contrat à terme du CME qui suit le même indice que le NQ (E-mini Nasdaq-100), à un dixième de sa taille : 2 $ par point au lieu de 20 $.</b></p>
 <p>Le graphique est le même, les horaires sont les mêmes, la méthode est la même. Ce qui change, c&#39;est le montant que tu gagnes ou perds à chaque point, donc la finesse avec laquelle tu règles ta taille.</p>
@@ -201,12 +204,14 @@
 <h3>Les chiffres officiels</h3>
 <p>D&#39;après les fiches du CME pour <a href="https://www.cmegroup.com/markets/equities/nasdaq/e-mini-nasdaq-100.contractSpecs.html">l&#39;E-mini Nasdaq-100</a> et <a href="https://www.cmegroup.com/markets/equities/nasdaq/micro-e-mini-nasdaq-100.contractSpecs.html">le Micro E-mini Nasdaq-100</a> :</p>
 <div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Critère</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">NQ</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">MNQ</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Valeur du point</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">20 $</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">2 $</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Tick (0,25 point)</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">5 $</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">0,50 $</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Indice suivi</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Nasdaq-100</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Nasdaq-100</td></tr></tbody></table></div>
-<p>Le tick est le plus petit mouvement possible : 0,25 point sur les deux contrats, donc 4 ticks pour un point. Je le rappelle dans ma formation footprint (<a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=3240">vers 54:00</a>) : « un tick, c&#39;est 5 balles si tu rentres en lot plein ».</p>
+<p>Le tick est le plus petit mouvement possible : 0,25 point sur les deux contrats, donc 4 ticks pour un point. Je le rappelle dans ma formation footprint (<a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=3268">vers 54:28</a>) : « un tick, c&#39;est 5 balles si tu rentres en lot plein ».</p>
 <h3>Pourquoi le prix affiché est le même</h3>
-<p>Les deux contrats cotent en points de l&#39;indice Nasdaq-100 : si le NQ est à 21 000, le MNQ est à 21 000 aussi, à quelques ticks près. Seul le multiplicateur diffère. Ton résultat se calcule toujours pareil : <b>points gagnés ou perdus × valeur du point × nombre de contrats</b>, frais en moins. 15 points sur 2 MNQ, c&#39;est 15 × 2 $ × 2 = 60 $.</p>
+<p>Les deux contrats cotent en points de l&#39;indice Nasdaq-100 : si le NQ est à 21 000, le MNQ est à 21 000 aussi, à quelques ticks près. Seul le multiplicateur diffère.</p>
+<p>Ton résultat se calcule toujours pareil : <b>points gagnés ou perdus × valeur du point × nombre de contrats</b>, frais en moins. 15 points sur 2 MNQ, c&#39;est 15 × 2 $ × 2 = 60 $.</p>
 <h3>Ce qui est identique</h3>
-<ul><li><b>Le graphique</b> : même indice, ton analyse ne change pas.</li><li><b>Les horaires</b> : presque 24 heures sur 24 sur la plateforme électronique du CME, du dimanche soir au vendredi soir. Je détaille chaque créneau dans mon article sur <a href="https://basstrading.fr/blog/horaires-futures-nasdaq-heure-paris/">les horaires des futures Nasdaq en heure de Paris</a>.</li><li><b>Les échéances</b> : trimestrielles (mars, juin, septembre, décembre), avec un passage d&#39;échéance à gérer sur les deux.</li></ul>
+<ul><li>Le graphique : même indice, ton analyse ne change pas.</li><li>Les horaires : presque 24 heures sur 24 sur la plateforme électronique du CME, du dimanche soir au vendredi soir. Je détaille chaque créneau dans mon article sur <a href="https://basstrading.fr/blog/horaires-futures-nasdaq-heure-paris/">les horaires des futures Nasdaq en heure de Paris</a>.</li><li>Les échéances : trimestrielles (mars, juin, septembre, décembre), avec un passage d&#39;échéance à gérer sur les deux.</li></ul>
 <p>Le CME a lancé les Micro E-mini sur indices en mai 2019 ; la <a href="https://www.cmegroup.com/markets/equities/nasdaq/micro-e-mini-nasdaq-100.html">page officielle du MNQ</a> le présente comme une version réduite du contrat E-mini de référence.</p>
+<p>Le même découpage existe sur l&#39;autre grand indice américain, avec l&#39;ES et le MES : je compare leurs valeurs de point dans mon article <a href="https://basstrading.fr/blog/sp-500-futures-es-mes/">ES ou MES sur le S&amp;P 500</a>.</p>
 <h3>À retenir</h3>
 <ul><li>Le MNQ vaut exactement un dixième du NQ : 2 $ contre 20 $ par point.</li><li>Tick de 0,25 point sur les deux : 0,50 $ en MNQ, 5 $ en NQ.</li><li>Même indice, même prix affiché, même analyse.</li></ul>
 <p>Un dixième, ça semble peu. Mais pour savoir ce que tu tiens vraiment en main, il faut regarder un autre chiffre que la marge.</p>
@@ -223,9 +228,10 @@
 <p>L&#39;exposition d&#39;un contrat, c&#39;est le niveau de l&#39;indice multiplié par la valeur du point. Avec l&#39;indice à 21 000 points (niveau d&#39;exemple) :</p>
 <ul><li>un NQ représente 21 000 × 20 $ = 420 000 $ ;</li><li>un MNQ représente 21 000 × 2 $ = 42 000 $.</li></ul>
 <p>Ton courtier ne te demande pas 420 000 $ pour un NQ. Il te demande une marge, une fraction de cette somme, fixée à partir des niveaux publiés par le CME.</p>
+<p>C&#39;est toute la différence avec un ETF à levier comme le TQQQ, que tu paies au prix de la part sans dépôt de marge ni échéance : j&#39;explique sa mécanique dans mon article sur <a href="https://basstrading.fr/blog/tqqq-etf-levier/">le TQQQ, l&#39;ETF x3 du Nasdaq-100</a>.</p>
 <h3>Les marges, pour un petit compte</h3>
 <p>Les niveaux de référence sont sur les pages officielles des marges du <a href="https://www.cmegroup.com/markets/equities/nasdaq/e-mini-nasdaq-100.margins.html">NQ</a> et du <a href="https://www.cmegroup.com/markets/equities/nasdaq/micro-e-mini-nasdaq-100.margins.html">MNQ</a>. Ils changent avec la volatilité : regarde le chiffre du jour, pas celui d&#39;un article.</p>
-<p>Deux points comptent pour un petit compte. La marge pour garder une position la nuit est bien plus élevée que la marge intraday que certains courtiers accordent pendant la séance ; et celle du NQ est dix fois celle du MNQ. <b>Avec quelques milliers de dollars, garder un NQ la nuit est souvent impossible, alors qu&#39;un MNQ reste à ta portée.</b></p>
+<p>Deux points comptent pour un petit compte. La marge pour garder une position la nuit est bien plus élevée que la marge intraday que certains courtiers accordent pendant la séance ; et celle du NQ est dix fois celle du MNQ. <b>Avec quelques milliers de dollars, garder un NQ la nuit est souvent impossible</b>, alors qu&#39;un MNQ reste à ta portée.</p>
 <h3>Le piège de la marge</h3>
 <p>La marge donne l&#39;impression que tu peux « te permettre » un NQ dès que tu as de quoi la déposer. C&#39;est faux. Ce que tu peux te permettre, c&#39;est ce que tu acceptes de perdre si le prix va à ton stop. Sur le NQ, 20 points contre toi, c&#39;est 400 $ par contrat, quelle que soit la marge.</p>
 <h3>À retenir</h3>
@@ -245,8 +251,8 @@
 <div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Stop</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">1 MNQ</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">1 NQ</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">10 points</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">20 $</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">200 $</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">20 points</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">40 $</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">400 $</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">40 points</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">80 $</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">800 $</td></tr></tbody></table></div>
 <p>Pour risquer 1 % du compte, il faut un capital égal à 100 fois la perte d&#39;un contrat : 4 000 $ pour un MNQ avec 20 points de stop, 40 000 $ pour un NQ. Ce 1 % est un exemple, pas une règle que je t&#39;impose : il dépend de ta situation.</p>
 <h3>Le seuil du contrat entier</h3>
-<p>C&#39;est là que le choix se fait. Exemple fictif : un compte de 10 000 $ et un stop de 15 points. Un MNQ coûte 30 $ à ton stop, un NQ 300 $. À 1 % (100 $), le calcul donne 3 MNQ et 0,33 NQ, donc <b>zéro NQ</b>.</p>
-<p>Pour prendre le NQ quand même, il faudrait serrer ton stop ou risquer trois fois plus que prévu. Les deux sont des erreurs. Le NQ n&#39;existe pas en tiers : tant que ton calcul ne sort pas un contrat entier, il n&#39;est pas pour toi.</p>
+<p>C&#39;est là que le choix se fait. Exemple fictif : un compte de 10 000 $ et un stop de 15 points. Un MNQ coûte 30 $ à ton stop, un NQ 300 $. À 1 % (100 $), le calcul donne 3 MNQ et 0,33 NQ, donc zéro NQ.</p>
+<p>Pour prendre le NQ quand même, il faudrait serrer ton stop ou risquer trois fois plus que prévu. Les deux sont des erreurs. <b>Le NQ n&#39;existe pas en tiers : tant que ton calcul ne sort pas un contrat entier, il n&#39;est pas pour toi.</b></p>
 <p>Je détaille le calcul complet de la taille de position dans <a href="https://basstrading.fr/blog/combien-risquer-par-trade/">combien risquer par trade</a>.</p>
 <h3>Le stop ne se choisit pas selon le contrat</h3>
 <p>Dans ma vidéo (<a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=2160">vers 36:00</a>), je le dis : le stop de 20 ou 30 points, on ne le choisit pas selon son humeur, on le met en fonction du capital qu&#39;on est prêt à perdre. Si ton stop logique est à 25 points, c&#39;est ta taille qui s&#39;adapte, donc souvent le contrat.</p>
@@ -267,8 +273,8 @@
 <p>Le glissement arrive sur les deux contrats aux mêmes moments : annonce économique, ouverture de Wall Street, carnet qui se vide. C&#39;est une question d&#39;heure plus que de contrat. Tu peux suivre l&#39;activité du jour sur la <a href="https://www.cmegroup.com/markets/equities/nasdaq/micro-e-mini-nasdaq-100.volume.html">page des volumes du MNQ au CME</a>.</p>
 <h3>Même lecture, quantités différentes</h3>
 <p>Dans ma formation footprint, je précise qu&#39;un delta de +40, +60 ou +100 est parlant sur le Nasdaq, et que sur un marché plus lourd les chiffres sont plus gros :</p>
-<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p>« Il faut toujours que ce soit proportionnel, ce que vous regardez, au marché que vous traitez. »</p></aside>
-<p><em>Ma formation Footprint (vidéo, <a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=2880">vers 48:00</a>)</em></p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p>« Faut toujours que ce soit proportionnel, ce que vous regardez, au marché que vous traitez. »</p>
+<p>Ma formation footprint (vidéo, <a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=2935">vers 48:55</a>)</p></aside>
 <p>Le MNQ et le NQ n&#39;ont pas les mêmes quantités dans leur carnet ni dans leur footprint. Si tu passes de l&#39;un à l&#39;autre, recale tes repères : taille d&#39;une « grosse main », ratio, filtre de gros lots. J&#39;explique comment lire ces quantités dans mon guide du <a href="https://basstrading.fr/blog/carnet-ordres-dom-futures/">carnet d&#39;ordres (DOM) des futures</a> et dans celui du <a href="https://basstrading.fr/blog/footprint-chart-trading/">footprint chart</a>.</p>
 <h3>Lire le NQ, exécuter en MNQ</h3>
 <p>Tu peux lire le flux sur le NQ, le contrat de référence, et exécuter en MNQ pour garder une petite taille : les deux suivent le même indice et leurs prix restent très proches. Garde en tête que ton ordre, lui, passe dans le carnet du MNQ.</p>
@@ -280,10 +286,10 @@
 
     <h2 id="pourquoi-le-mnq-permet-de-regler-sa-tail">Pourquoi le MNQ permet de régler sa taille plus finement ?</h2>
     <p>Parce qu&#39;il découpe le risque en marches de 2 $ par point au lieu de 20 $. <b>Avec le NQ, chaque contrat ajouté multiplie ton risque d&#39;un bloc ; avec le MNQ, tu ajustes par petites touches.</b></p>
-<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p>« En fonction de mes setups, je vais rentrer avec deux micros ou un micro, quel que soit mon compte, mais par contre je vais pyramider ma position très rapidement. »</p></aside>
-<p><em>Ma vidéo « Combien risquer par trade » (<a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=2040">vers 34:00</a>)</em></p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p>« En fonction de mes setups, je vais rentrer avec deux micros ou un micro […] quel que soit en fait mon compte […] mais par contre je vais pyramider ma position très rapidement. »</p>
+<p>Ma vidéo « Combien risquer par trade » (<a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=2059">vers 34:19</a>)</p></aside>
 <p>Un NQ, c&#39;est dix micros. Entrer à un NQ, c&#39;est déjà dix fois ma taille d&#39;entrée. Et passer de un à deux NQ double ton exposition d&#39;un seul clic.</p>
-<p>Le pyramidage (ajouter seulement sur une position gagnante, jamais sur une perte), je le détaille avec ses règles et ses chiffres dans <a href="https://basstrading.fr/blog/combien-risquer-par-trade/">combien risquer par trade</a>. Ici, retiens seulement que <b>sur un petit compte, construire une position n&#39;est faisable proprement qu&#39;en micros</b>.</p>
+<p>Le pyramidage (ajouter seulement sur une position gagnante, jamais sur une perte), je le détaille avec ses règles et ses chiffres dans <a href="https://basstrading.fr/blog/combien-risquer-par-trade/">combien risquer par trade</a>. Ici, retiens seulement que sur un petit compte, construire une position n&#39;est faisable proprement qu&#39;en micros.</p>
 <h3>À retenir</h3>
 <ul><li>Le MNQ te donne des marches de 2 $ par point, le NQ des marches de 20 $.</li><li>J&#39;entre petit, et je n&#39;ajoute que sur un trade qui me donne raison.</li><li>Sur un petit compte, la construction d&#39;une position passe par les micros.</li></ul>
 <p>Une question vient alors naturellement : si dix MNQ valent un NQ, pourquoi ne pas trader dix micros au lieu d&#39;un NQ ?</p>
@@ -304,12 +310,12 @@
 
     <h2 id="nq-ou-mnq-sur-un-compte-de-prop-firm">NQ ou MNQ sur un compte de prop firm ?</h2>
     <p>En MNQ, au début, sans hésiter. <b>Sur un compte de prop firm, ta vraie taille est ta marge de manœuvre avant la limite de perte (le drawdown), pas la taille affichée du compte.</b></p>
-<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p>« J&#39;ai un compte à 50 000 et un drawdown à 2 000, donc la vraie réalité, c&#39;est que tu as un compte à 2 000. Les 50 000, c&#39;est du vent, c&#39;est du marketing. »</p></aside>
-<p><em>Ma vidéo « Combien risquer par trade » (<a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=1260">vers 21:00</a>)</em></p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p>« J&#39;ai un drawdown à 2 000, j&#39;ai un compte à 50 000, donc la vraie réalité, c&#39;est que tu as un compte à 2 000. Les 50 000, c&#39;est du vent, c&#39;est du marketing. »</p>
+<p>Ma vidéo « Combien risquer par trade » (<a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=1273">vers 21:13</a>)</p></aside>
 <h3>Le seul chiffre à regarder</h3>
-<p>Sur ces 2 000 $, un NQ avec un stop de 20 points coûte 400 $ : <b>20 % de ta marge de manœuvre sur un seul trade</b>, donc cinq pertes d&#39;affilée et le compte est fini. Le même stop en MNQ coûte 40 $, soit 2 %.</p>
+<p>Sur ces 2 000 $, un NQ avec un stop de 20 points coûte 400 $ : 20 % de ta marge de manœuvre sur un seul trade, donc cinq pertes d&#39;affilée et le compte est fini. Le même stop en MNQ coûte 40 $, soit 2 %.</p>
 <h3>Le piège du « foutu pour foutu »</h3>
-<p>Après une mauvaise journée, la tentation est de passer du MNQ au NQ pour se refaire. Je le dis dans la vidéo (<a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=1680">vers 28:00</a>) : c&#39;est souvent là qu&#39;on meurt. Le choix du contrat se fait à froid, avant la séance, jamais après une perte.</p>
+<p>Après une mauvaise journée, la tentation est de passer du MNQ au NQ pour se refaire. Je le dis dans la vidéo (<a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=1680">vers 28:00</a>) : c&#39;est souvent là qu&#39;on meurt. <b>Le choix du contrat se fait à froid, avant la séance, jamais après une perte.</b></p>
 <h3>Vérifie les règles de taille</h3>
 <p>Chaque prop firm a ses règles : nombre maximal de contrats, façon de compter les micros par rapport aux minis, limite journalière. Lis les conditions officielles de la tienne. Je détaille le fonctionnement général dans mon article sur <a href="https://basstrading.fr/blog/prop-firm-funded-trader/">les prop firms et les comptes financés</a>.</p>
 <h3>À retenir</h3>
@@ -325,15 +331,15 @@
     <h2 id="quand-passer-du-mnq-au-nq">Quand passer du MNQ au NQ ?</h2>
     <p>Quand ton calcul de risque te donne au moins un NQ entier avec ton stop habituel, que tu trades déjà couramment une dizaine de micros, et que tes résultats sont mesurés sur un nombre suffisant de trades. <b>Pas avant, et jamais sur un coup de confiance.</b></p>
 <h3>Les quatre questions à te poser</h3>
-<ol><li><b>Mon calcul donne-t-il au moins 1 NQ ?</b> Avec ton capital, ton pourcentage de risque et ton stop habituel, sans tricher sur le stop.</li><li><b>Est-ce que je trade déjà dix micros régulièrement ?</b> À deux ou quatre MNQ, le NQ multiplierait ton risque d&#39;un coup.</li><li><b>Mes chiffres sont-ils mesurés ?</b> Dans ma vidéo (<a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=720">vers 12:00</a>), je rappelle qu&#39;on ne calcule pas son taux de réussite sur quelques trades, mais sur bien plus de cent.</li><li><b>Puis-je prendre cette perte cinq fois de suite ?</b> Regarde la perte d&#39;un NQ à ton stop, en dollars, sans changer ta façon de trader.</li></ol>
+<ul><li><b>Mon calcul donne-t-il au moins 1 NQ ?</b> Avec ton capital, ton pourcentage de risque et ton stop habituel, sans tricher sur le stop.</li><li><b>Est-ce que je trade déjà dix micros régulièrement ?</b> À deux ou quatre MNQ, le NQ multiplierait ton risque d&#39;un coup.</li><li><b>Mes chiffres sont-ils mesurés ?</b> Dans ma vidéo (<a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=720">vers 12:00</a>), je rappelle qu&#39;on ne calcule pas son taux de réussite sur quelques trades, mais sur bien plus de cent.</li><li><b>Puis-je prendre cette perte cinq fois de suite ?</b> Regarde la perte d&#39;un NQ à ton stop, en dollars, sans changer ta façon de trader.</li></ul>
 <p>Quatre oui : le NQ est une option. Un seul non : reste en MNQ, ce n&#39;est pas un recul.</p>
 <h3>Penser aux pertes d&#39;abord</h3>
-<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p>« Pense aux pertes avant de penser aux gains. »</p></aside>
-<p><em>Ma vidéo « Combien risquer par trade » (<a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=2400">vers 40:00</a>)</em></p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p>« Pense aux pertes avant de penser aux gains. »</p>
+<p>Ma vidéo « Combien risquer par trade » (<a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=2457">vers 40:57</a>)</p></aside>
 <p>Retiens cette phrase avant de « passer au lot plein ». Le NQ ne rend pas un trade meilleur ; il rend chaque erreur dix fois plus chère.</p>
 <h3>Le passage en douceur</h3>
 <p>Passer au NQ ne veut pas dire passer de 2 MNQ à 1 NQ. Monte d&#39;abord en micros, puis remplace dix micros par un NQ quand c&#39;est déjà ta taille normale. Ton risque ne change pas ; seuls tes frais baissent. Combien de temps ça prend ? Ça dépend de ta régularité, j&#39;en parle dans <a href="https://basstrading.fr/blog/combien-temps-apprendre-trading/">combien de temps pour apprendre le trading</a>.</p>
-<p>Pour suivre ma lecture du Nasdaq, rejoins <a href="https://t.me/bassofficiel">mon canal Telegram</a>. Il est gratuit.</p>
+<p>Si tu veux la méthode complète pour lire le Nasdaq avant de te poser la question du lot plein, elle commence dans <a href="https://basstrading.fr/l/eP_-mQ">ma formation offerte</a> : des leçons vidéo gratuites, à suivre à ton rythme.</p>
 <h3>À retenir</h3>
 <ul><li>Le NQ quand le calcul donne au moins un contrat entier avec ton stop habituel.</li><li>D&#39;abord dix micros en routine, ensuite un NQ à la place.</li><li>Tes chiffres doivent porter sur bien plus de cent trades.</li></ul>
 <p>Avant de conclure, voici les erreurs les plus fréquentes chez ceux qui choisissent mal leur contrat.</p>
@@ -363,18 +369,16 @@
 <ul><li>Le MNQ vaut un dixième du NQ : 2 $ par point contre 20 $, tick de 0,50 $ contre 5 $ (fiches du CME).</li><li>L&#39;exposition compte plus que la marge : un NQ représente environ 420 000 $ avec l&#39;indice à 21 000 points.</li><li>Le capital se calcule à partir du stop : avec 20 points et 1 % de risque, environ 4 000 $ pour un MNQ, 40 000 $ pour un NQ.</li><li>La liquidité du NQ compte pour les gros lots, pas pour un ou deux micros.</li><li>Le NQ devient logique quand tu trades déjà couramment une dizaine de micros.</li></ul>
 <h3>Ce soir, sur ton graphique</h3>
 <p>Reprends tes trois derniers trades. Pour chacun, note la distance de ton stop en points, puis calcule ce qu&#39;il t&#39;aurait coûté en 1 MNQ et en 1 NQ. Compare avec 1 % de ton compte. Tu sauras en deux minutes quel contrat est fait pour toi aujourd&#39;hui.</p>
-<p>Si tu débutes complètement, mon guide pour <a href="https://basstrading.fr/blog/debuter-trading-zero-guide/">débuter le trading en partant de zéro</a> te donne l&#39;ordre des étapes, et mon article <a href="https://basstrading.fr/blog/order-flow-trading-france/">par où commencer l&#39;order flow</a> la suite logique une fois ton contrat choisi. Et si tu pars sans bagage financier, lis aussi <a href="https://basstrading.fr/blog/devenir-trader-sans-diplome/">devenir trader sans diplôme</a>.</p>
+<p>Si tu débutes complètement, mon <a href="https://basstrading.fr/blog/debuter-trading-zero-guide/">guide pour débuter le trading en partant de zéro</a> te donne l&#39;ordre des étapes, et mon article <a href="https://basstrading.fr/blog/order-flow-trading-france/">par où commencer l&#39;order flow</a> la suite logique une fois ton contrat choisi. Et si tu pars sans bagage financier, lis aussi <a href="https://basstrading.fr/blog/devenir-trader-sans-diplome/">devenir trader sans diplôme</a>.</p>
 <h3>Comment cet article est fait</h3>
 <p>Je l&#39;ai écrit à partir de ma vidéo « Combien risquer par trade » et de ma formation footprint, dont chaque citation porte la minute. Les chiffres des contrats viennent des fiches officielles du CME ; les exemples chiffrés sont fictifs et annoncés comme tels. La mise en forme a été faite avec l&#39;aide d&#39;une IA, puis relue. Aucun lien d&#39;affiliation.</p>
 
     <p><a href="https://www.youtube.com/watch?v=3YvoeD-_BEc" target="_blank" rel="noopener">▶ Voir la vidéo de Sébastien sur ce sujet</a></p>
 
-    <p><strong>Ce guide fait partie de la série Futures Nasdaq.</strong> Pour la vue d'ensemble, commence par <a href="/blog/nasdaq-futures-nq-mnq/">le guide des futures Nasdaq NQ et MNQ</a>.</p>
-
     <div class="cta-card cta-aimant">
       <div class="cta-card-label">Gratuit</div>
       <h3>Tu viens de lire la théorie. Regarde-⁠la en vrai.</h3>
-      <p>Je trade une séance complète sur le Nasdaq et je dis à voix haute ce que je regarde. 35 minutes, gratuit.</p>
+      <p>Je trade une séance complète sur le Nasdaq et je dis à voix haute ce que je regarde, la taille de position compris. 35 minutes, gratuit.</p>
       <a href="https://basstrading.fr/p/formation-offerte/?src=blog-nq-ou-mnq" class="btn-p">Je regarde la séance →</a>
     </div>
     
