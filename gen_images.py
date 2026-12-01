@@ -3,7 +3,7 @@ import base64
 import os
 import time
 
-API_KEY = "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"
+API_KEY = os.environ["OPENROUTER_API_KEY"]
 OUTPUT_DIR = "C:/Users/PC/site-web/basstrading/images"
 MODEL = "google/gemini-2.5-flash-image"
 
