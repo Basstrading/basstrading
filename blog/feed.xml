@@ -17,6 +17,14 @@
     <summary>Interactive Brokers pour les futures depuis la France : fiabilité, frais MNQ et NQ, données CME, marges, fiscalité, et quand choisir un courtier dédié.</summary>
   </entry>
   <entry>
+    <title>Market Profile vs Volume Profile : les vraies différences</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/market-profile-vs-volume-profile/"/>
+    <id>https://basstrading.fr/blog/market-profile-vs-volume-profile/</id>
+    <published>2026-10-31T00:00:00Z</published>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <summary>Market Profile ou Volume Profile ? Temps contre volume, deux POC, les divergences et quand utiliser lequel, avec un exemple réel sur le Nasdaq futures.</summary>
+  </entry>
+  <entry>
     <title>NQ ou MNQ : quel contrat Nasdaq choisir pour débuter ?</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/nq-ou-mnq/"/>
     <id>https://basstrading.fr/blog/nq-ou-mnq/</id>
@@ -391,14 +399,6 @@
     <published>2026-10-31T00:00:00Z</published>
     <updated>2026-10-31T00:00:00Z</updated>
     <summary>Value Area en trading : VAH, VAL et POC, calcul à 70 % pas à pas, ouverture dans ou hors de la valeur et règle des 80 % expliquée sur le Nasdaq.</summary>
-  </entry>
-  <entry>
-    <title>Market Profile vs Volume Profile : les vraies différences</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/market-profile-vs-volume-profile/"/>
-    <id>https://basstrading.fr/blog/market-profile-vs-volume-profile/</id>
-    <published>2026-10-31T00:00:00Z</published>
-    <updated>2026-10-31T00:00:00Z</updated>
-    <summary>Market Profile ou Volume Profile ? Temps contre volume, deux POC, les divergences et quand utiliser lequel, avec un exemple réel sur le Nasdaq futures.</summary>
   </entry>
   <entry>
     <title>Bookmap : lire la heatmap, prix réels et avis de trader</title>
