@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Brokers : mon avis pour trader les futures — BASS Trading</title>
+  <meta name="description" content="Interactive Brokers pour les futures depuis la France : fiabilité, frais MNQ et NQ, données CME, marges, fiscalité, et quand choisir un courtier dédié.">
+  <meta property="og:title" content="Interactive Brokers : mon avis pour trader les futures — BASS Trading">
+  <meta property="og:description" content="Interactive Brokers pour les futures depuis la France : fiabilité, frais MNQ et NQ, données CME, marges, fiscalité, et quand choisir un courtier dédié.">
+  <meta property="og:image" content="https://basstrading.fr/blog/interactive-brokers/blog-interactive-brokers-1.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basstrading.fr/blog/interactive-brokers/blog-interactive-brokers-1.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://basstrading.fr/blog/interactive-brokers/">
+  <meta property="og:site_name" content="BASS Trading">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Footprint trading : lire un footprint chart (guide + outils)">
+  <meta name="twitter:description" content="Lire un footprint chart : bid × ask, delta, imbalances, absorption. Les outils footprint comparés (Sierra, ATAS, TradingView) et 3 lectures sur le Nasdaq.">
+  <link rel="canonical" href="https://basstrading.fr/blog/interactive-brokers/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","@id":"https://basstrading.fr/blog/interactive-brokers/#article","headline":"Interactive Brokers : mon avis pour trader les futures","description":"Interactive Brokers pour les futures depuis la France : fiabilité, frais MNQ et NQ, données CME, marges, fiscalité, et quand choisir un courtier dédié.","datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"fr-FR","image":"https://basstrading.fr/blog/interactive-brokers/blog-interactive-brokers-1.webp","mainEntityOfPage":"https://basstrading.fr/blog/interactive-brokers/","isPartOf":{"@type":"WebSite","@id":"https://basstrading.fr/#website","name":"BASS Trading","url":"https://basstrading.fr/"},"author":{"@type":"Person","@id":"https://basstrading.fr/#sebastien-constant","name":"Sébastien Constant","url":"https://basstrading.fr/auteur/sebastien-constant/"},"publisher":{"@type":"Organization","@id":"https://basstrading.fr/#organisation","name":"BASS Trading","url":"https://basstrading.fr/","logo":{"@type":"ImageObject","url":"https://basstrading.fr/images/logo-basstrading.png","width":512,"height":512}}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://basstrading.fr"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://basstrading.fr/blog/"},{"@type":"ListItem","position":3,"name":"Interactive Brokers avis","item":"https://basstrading.fr/blog/interactive-brokers/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Interactive Brokers est-il légal et régulé en France ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Un client résidant en France ouvre son compte chez Interactive Brokers Ireland Limited, à Dublin, régulée par la Banque centrale d'Irlande dans le cadre européen MiFID II. Le courtier peut donc servir des clients français. En cas de faillite, le fonds irlandais ICCL indemnise 90 % de la perte, dans la limite de 20 000 € par investisseur."}},{"@type":"Question","name":"Quels sont les frais d'Interactive Brokers sur les futures Nasdaq ?","acceptedAnswer":{"@type":"Answer","text":"Quatre lignes s'additionnent : la commission du courtier (relevée le 27/11/2026 à 0,85 $ par côté au premier palier pour un contrat standard, et entre 0,10 $ et 0,25 $ pour un micro), les frais de bourse du CME et des frais réglementaires (en plus de la commission dans les deux formules), et l'abonnement mensuel aux données. Calcule ton coût total par aller-retour sur ton relevé et exprime-le en ticks."}},{"@type":"Question","name":"Peut-on faire de l'order flow avec Interactive Brokers ?","acceptedAnswer":{"@type":"Answer","text":"C'est possible mais limité. Selon la documentation de Sierra Chart, Interactive Brokers ne fournit pas l'historique des volumes au bid et à l'ask et seulement un historique intraday très court. Un footprint ou un CVD reconstruit sur ces données sera incomplet. Pour une méthode d'order flow, je conseille un flux futures dédié comme Rithmic ou CQG."}},{"@type":"Question","name":"Faut-il déclarer un compte Interactive Brokers aux impôts ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Tout compte ouvert, détenu, utilisé ou clos à l'étranger dans l'année se déclare avec ta déclaration de revenus : case 8UU et formulaire 3916-3916 bis, un par compte. L'oubli coûte 1 500 € d'amende par compte non déclaré. Comme le courtier n'envoie pas d'IFU français, tu reportes aussi toi-même tes gains et pertes."}},{"@type":"Question","name":"Quel capital pour trader le MNQ chez Interactive Brokers ?","acceptedAnswer":{"@type":"Answer","text":"Raisonne en risque, pas en marge. Avec un stop de 20 points sur le MNQ (40 $) et un risque de 1 % par trade, il faut au moins 4 000 $ pour un contrat. La marge exacte se lit dans l'aperçu de l'ordre avant de trader. Le même calcul sur le NQ demande dix fois plus de capital."}},{"@type":"Question","name":"Interactive Brokers propose-t-il un compte démo ?","acceptedAnswer":{"@type":"Answer","text":"Oui, IBKR propose un compte de simulation (paper trading) avec des fonds virtuels. Utilise-le une à deux semaines pour apprendre à passer un ordre, poser un stop et fermer une position en urgence. Garde en tête que la simulation ne montre ni le glissement réel ni la pression psychologique d'un vrai compte."}},{"@type":"Question","name":"Peut-on trader des futures dans un PEA chez Interactive Brokers ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le PEA est réservé aux actions de sociétés européennes et à certains fonds : les contrats à terme n'y sont pas éligibles, chez aucun courtier. Et à ma connaissance, IBKR ne propose pas de PEA à ses clients français au 27/11/2026. Pour les futures, il faut un compte de trading classique, idéalement séparé de ton épargne."}},{"@type":"Question","name":"Interactive Brokers ou courtier futures dédié pour le day trading ?","acceptedAnswer":{"@type":"Answer","text":"Si tu veux un seul compte pour investir en actions et trader des futures de temps en temps, IBKR est un excellent choix. Si le day trading du Nasdaq est ton activité principale, surtout avec l'order flow, un courtier futures dédié avec un flux Rithmic ou CQG et une plateforme spécialisée sera plus adapté."}}]}
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bk:#1D1D1F;--bk2:#111;--bk3:#0A0A0A;--g1:#6E6E73;--g2:#86868B;--g3:#D2D2D7;--g4:#F5F5F7;--wh:#FBFBFD;--pure:#FFF;--green:#00B67A;--blue:#0066FF}
+    html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+    body{font-family:'DM Sans',sans-serif;color:var(--bk);background:var(--pure);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+    .preloader{position:fixed;inset:0;background:var(--bk3);z-index:10001;display:flex;align-items:center;justify-content:center}
+    .pre-word{font-family:'Outfit',sans-serif;font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:16px;text-transform:uppercase;color:var(--pure);overflow:hidden}
+    .pre-word span{display:inline-block;transform:translateY(110%);opacity:0}
+    .pre-line{width:0;height:1px;background:rgba(255,255,255,.3);margin-top:20px}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,245,247,.85);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid rgba(0,0,0,.04);transition:background .4s}
+    .nav-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase;color:var(--bk)}
+    .nav-links{display:flex;gap:28px;list-style:none}.nav-links a{font-size:.74rem;font-weight:500;letter-spacing:.3px;color:var(--g1);transition:color .3s}.nav-links a:hover{color:var(--bk)}
+    .nav-cta{padding:8px 20px;background:var(--bk);color:var(--pure);border:none;border-radius:980px;font-size:.72rem;font-weight:600;transition:all .3s;cursor:pointer;text-decoration:none;display:inline-block}.nav-cta:hover{background:var(--bk2)}
+    .blog-hero{padding:160px 48px 80px;background:var(--g4);position:relative;overflow:hidden}
+    .blog-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,var(--g4));pointer-events:none}
+    .blog-hero-inner{max-width:720px;margin:0 auto}
+    .breadcrumb{display:flex;gap:8px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+    .breadcrumb a,.breadcrumb span{font-size:.68rem;font-weight:500;letter-spacing:.3px;color:var(--g2);transition:color .3s}.breadcrumb a:hover{color:var(--bk)}.breadcrumb .sep{color:var(--g3)}
+    .blog-hero-cat{display:inline-block;padding:5px 14px;border:1px solid rgba(0,102,255,.15);border-radius:980px;font-size:.6rem;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+    .blog-hero-title{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--bk);margin-bottom:20px}
+    .blog-hero-desc{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-bottom:28px}
+    .blog-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .blog-meta-author{display:flex;align-items:center;gap:10px}
+    .blog-meta-avatar{width:36px;height:36px;border-radius:50%;background:var(--bk3);overflow:hidden;flex-shrink:0}.blog-meta-avatar img{width:100%;height:100%;object-fit:cover}
+    .blog-meta-name{font-size:.78rem;font-weight:600;color:var(--bk)}.blog-meta-role{font-size:.65rem;color:var(--g2)}
+    .blog-meta-sep{width:1px;height:24px;background:var(--g3)}
+    .blog-meta-info{font-size:.7rem;color:var(--g2)}.blog-meta-info span{margin-right:16px}
+    .toc{position:sticky;top:90px;background:var(--pure);border:1px solid rgba(0,0,0,.04);border-radius:14px;padding:24px;margin-bottom:32px}
+    .toc-title{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.5px;color:var(--bk);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .toc ol{list-style:none;counter-reset:toc}.toc li{counter-increment:toc}
+    .toc li a{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:.76rem;color:var(--g1);transition:color .3s;border-bottom:1px solid rgba(0,0,0,.03)}.toc li a:hover{color:var(--blue)}
+    .toc li a::before{content:counter(toc,decimal-leading-zero);font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:700;color:var(--g3);min-width:18px}
+    .toc li:last-child a{border-bottom:none}.toc li a.active{color:var(--blue);font-weight:600}.toc li a.active::before{color:var(--blue)}
+    .article-wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;max-width:1020px;margin:0 auto;padding:60px 48px 120px}
+    .article-sidebar{position:relative}.article-body{max-width:700px}
+    .article-body h2{font-family:'Outfit',sans-serif;font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:800;line-height:1.1;letter-spacing:-1px;color:var(--bk);margin:56px 0 16px;padding-top:20px}.article-body h2:first-of-type{margin-top:0}
+    .article-body h3{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.25;letter-spacing:-.3px;color:var(--bk);margin:36px 0 10px}
+    .article-body p{font-size:.9rem;color:var(--g1);line-height:1.85;margin-bottom:18px}
+    .article-body strong{color:var(--bk);font-weight:600}
+    .article-body ul,.article-body ol{margin:0 0 20px 0;padding-left:20px}
+    .article-body li{font-size:.88rem;color:var(--g1);line-height:1.8;margin-bottom:6px}.article-body li strong{color:var(--bk)}
+    .article-body blockquote{margin:28px 0;padding:20px 24px;background:var(--g4);border-left:3px solid var(--bk);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--g1);line-height:1.8;font-style:italic}
+    .article-body blockquote strong{color:var(--bk);font-style:normal}
+    .article-body hr{border:none;border-top:1px solid var(--g4);margin:48px 0}
+    .info-box{margin:28px 0;padding:24px;background:rgba(0,102,255,.03);border:1px solid rgba(0,102,255,.08);border-radius:14px}
+    .info-box-title{font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .info-box p{font-size:.82rem;color:var(--g1);line-height:1.7;margin-bottom:0}
+    .key-concept{margin:32px 0;padding:28px;background:var(--bk3);border-radius:16px;color:var(--pure)}
+    .key-concept-label{font-size:.55rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:10px}
+    .key-concept h4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}
+    .key-concept p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:0}
+    .compare-table{width:100%;margin:24px 0 28px;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+    .compare-table th{background:var(--bk3);color:var(--pure);font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:14px 16px;text-align:left}
+    .compare-table td{padding:12px 16px;font-size:.82rem;color:var(--g1);line-height:1.6;border-bottom:1px solid rgba(0,0,0,.04);background:var(--pure)}
+    .compare-table tr:last-child td{border-bottom:none}.compare-table td:first-child{font-weight:600;color:var(--bk)}
+    .cta-card{margin:48px 0;padding:40px;background:var(--bk3);border-radius:20px;text-align:center;position:relative;overflow:hidden}
+    .cta-card::before{content:'';position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,102,255,.08) 0%,transparent 70%);pointer-events:none}
+    .cta-card-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px}
+    .cta-card h3{font-family:'Outfit',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;color:var(--pure);letter-spacing:-.5px;margin-bottom:8px}
+    .cta-card p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:380px;margin:0 auto 24px}
+    .cta-card .btn-p{background:var(--pure);color:var(--bk)}.cta-card .btn-p:hover{box-shadow:0 8px 30px rgba(255,255,255,.15)}
+    .faq-sec{padding:80px 48px 100px;background:var(--g4)}
+    .faq-list{max-width:680px;margin:40px auto 0}.fi{border-bottom:1px solid rgba(0,0,0,.06)}
+    .fq{width:100%;text-align:left;padding:18px 0;background:none;border:none;font-size:.85rem;font-weight:600;font-family:'DM Sans',sans-serif;color:var(--bk);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px;transition:color .3s}.fq:hover{color:var(--g1)}
+    .fq-icon{width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.04);display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:all .4s;flex-shrink:0;color:var(--g2)}
+    .fa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}.fa.open{max-height:280px;padding-bottom:14px}
+    .fa p{font-size:.8rem;color:var(--g1);line-height:1.7;margin-bottom:0}.fi.active .fq-icon{background:var(--bk);color:var(--pure);transform:rotate(45deg)}
+    .related-sec{padding:80px 48px;background:var(--pure);border-top:1px solid var(--g4)}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1060px;margin:40px auto 0}
+    .related-card{display:block;padding:28px;background:var(--g4);border-radius:16px;transition:all .4s;text-decoration:none;color:var(--bk)}
+    .related-card:hover{background:var(--pure);box-shadow:0 8px 30px rgba(0,0,0,.06);transform:translateY(-2px)}
+    .related-cat{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+    .related-card h3{font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;line-height:1.3;letter-spacing:-.3px;margin-bottom:8px}
+    .related-card p{font-size:.78rem;color:var(--g1);line-height:1.6;margin-bottom:14px}
+    .related-link{font-size:.72rem;font-weight:600;color:var(--blue);letter-spacing:.3px}
+    .footer{background:var(--bk3);color:var(--pure);padding:56px 48px 28px}
+    .ft-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:48px;flex-wrap:wrap;gap:32px}
+    .ft-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase}
+    .ft-cols{display:flex;gap:80px}
+    .ft-col-title{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:12px}
+    .ft-col a{display:block;font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .3s}.ft-col a:hover{color:var(--pure)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:.6rem;color:rgba(255,255,255,.2)}
+    .ft-bottom a{color:rgba(255,255,255,.2);transition:color .3s;margin-left:20px}.ft-bottom a:hover{color:rgba(255,255,255,.5)}
+    .disclaimer{padding:12px 48px;background:var(--bk3);font-size:.58rem;color:rgba(255,255,255,.12);text-align:center;line-height:1.6;border-top:1px solid rgba(255,255,255,.03)}
+    .sec-center{text-align:center;max-width:680px;margin:0 auto}
+    .sec-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--g2);margin-bottom:10px}
+    .sec-title{font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px;color:var(--bk);margin-bottom:16px}
+    .btn-p{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--bk);color:var(--pure);border-radius:980px;font-size:.85rem;font-weight:600;transition:all .3s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;text-decoration:none}
+    .btn-p:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+    .btn-p svg{width:13px;height:13px;transition:transform .3s}.btn-p:hover svg{transform:translateX(3px)}
+    .reading-progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9999;width:0;transition:width .1s linear}
+    @media(max-width:900px){.nav{padding:14px 20px}.nav-links{display:none}.blog-hero{padding:120px 20px 60px}.article-wrap{grid-template-columns:1fr;padding:40px 20px 80px}.article-sidebar{display:none}.related-grid{grid-template-columns:1fr}.related-sec,.faq-sec{padding:60px 20px}.ft-cols{flex-direction:column;gap:28px}.footer{padding:40px 20px 20px}.disclaimer{padding:10px 16px}.cta-card{padding:28px 20px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .article-body a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500}.article-body a:hover{text-decoration-thickness:2px}
+</style>
+<style>/* 28/10/2026 : débordement mobile (colonne de grille sans min-width) */.article-wrap>*,.article-layout>*{min-width:0}.article-body table,.compare-table{display:block;overflow-x:auto;max-width:100%}.article-body pre{overflow-x:auto}.article-body img{max-width:100%;height:auto}</style>
+<style>/* 25/11/2026 : h4 passés en h3 (niveaux de titres sans saut), même rendu */.article-body h3.hh4{font-family:inherit;font-size:1em;font-weight:700;color:inherit;margin:0;line-height:inherit}.key-concept h3.hh4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader"><div style="text-align:center"><div class="pre-word"><span>B</span><span>A</span><span>S</span><span>S</span></div><div class="pre-line" id="preLine"></div></div></div>
+<div class="reading-progress" id="readingProgress"></div>
+
+<nav class="nav" id="nav">
+  <a href="https://basstrading.fr" class="nav-logo">BASS</a>
+  <ul class="nav-links">
+    <li><a href="https://basstrading.fr/#methode">Méthode</a></li>
+    <li><a href="https://basstrading.fr#resultats">Résultats</a></li>
+    <li><a href="https://basstrading.fr#avis">Avis</a></li>
+    <li><a href="https://basstrading.fr#faq">FAQ</a></li>
+    <li><a href="/formations/">Formations</a></li>
+    <li><a href="https://basstrading.fr/blog/">Blog</a></li>
+  </ul>
+  <a href="https://basstrading.fr/p/formation-offerte/?src=blog-interactive-brokers-menu" class="nav-cta">Formation offerte</a>
+</nav>
+<main id="contenu">
+
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="https://basstrading.fr">Accueil</a><span class="sep">/</span>
+      <a href="https://basstrading.fr/blog/">Blog</a><span class="sep">/</span>
+      <span>Interactive Brokers avis</span>
+    </nav>
+    <div class="blog-hero-cat">Plateformes</div>
+    <h1 class="blog-hero-title">Interactive Brokers : mon avis pour trader les futures</h1>
+    <p class="blog-hero-desc">Interactive Brokers est un courtier sérieux et régulé, très bon pour un investisseur qui veut tout au même endroit. Pour le day trading des futures Nasdaq, c&#39;est plus nuancé : les frais sont bas, mais les données et la plateforme sont moins adaptées à l&#39;order flow qu&#39;un courtier futures dédié. Voici comment trancher selon ton trading.</p>
+    <div class="blog-meta">
+      <div class="blog-meta-author">
+        <div class="blog-meta-avatar"><img src="../../images/bass-presenting.jpg" alt="Sébastien Constant" loading="lazy"></div>
+        <div><div class="blog-meta-name"><a href="/auteur/sebastien-constant/" rel="author" style="color:inherit;text-decoration:none">Sébastien Constant</a></div><div class="blog-meta-role">Trader & Formateur Order Flow</div></div>
+      </div>
+      <div class="blog-meta-sep"></div>
+      <div class="blog-meta-info"><span>Décembre 2026</span><span>25 min de lecture</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="article-wrap">
+  <aside class="article-sidebar">
+    <div class="toc">
+      <div class="toc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg> Sommaire</div>
+      <ol>
+        <li><a href="#interactive-brokers-c-est-quoi-et-a-qui-">Interactive Brokers, c&#39;est quoi et à qui ça s&#39;adresse ?</a></li>
+        <li><a href="#interactive-brokers-est-il-fiable-pour-u">Interactive Brokers est-il fiable pour un trader français ?</a></li>
+        <li><a href="#combien-coute-un-trade-sur-les-futures-n">Combien coûte un trade sur les futures Nasdaq chez IBKR ?</a></li>
+        <li><a href="#faut-il-payer-les-donnees-de-marche-du-c">Faut-il payer les données de marché du CME chez IBKR ?</a></li>
+        <li><a href="#quel-capital-et-quelle-marge-pour-trader">Quel capital et quelle marge pour trader le MNQ ou le NQ chez IBKR ?</a></li>
+        <li><a href="#tws-ibkr-desktop-ou-une-plateforme-exter">TWS, IBKR Desktop ou une plateforme externe : laquelle utiliser ?</a></li>
+        <li><a href="#ouvrir-un-compte-ibkr-depuis-la-france-d">Ouvrir un compte IBKR depuis la France : démarches et fiscalité</a></li>
+        <li><a href="#peut-on-ouvrir-un-pea-chez-interactive-b">Peut-on ouvrir un PEA chez Interactive Brokers et y trader des futures ?</a></li>
+        <li><a href="#interactive-brokers-est-il-adapte-a-un-d">Interactive Brokers est-il adapté à un débutant ?</a></li>
+        <li><a href="#ibkr-ou-courtier-futures-dedie-lequel-ch">IBKR ou courtier futures dédié : lequel choisir pour l&#39;intraday Nasdaq ?</a></li>
+        <li><a href="#comment-tester-ibkr-sans-te-faire-pieger">Comment tester IBKR sans te faire piéger, en 5 étapes ?</a></li>
+        <li><a href="#depot-minimum-devises-levier-service-cli">Dépôt minimum, devises, levier, service client : les questions pratiques</a></li>
+        <li><a href="#les-erreurs-que-je-vois-chez-ceux-qui-ch">Les erreurs que je vois chez ceux qui choisissent IBKR pour les futures</a></li>
+        <li><a href="#les-limites-de-cet-avis-sur-interactive-">Les limites de cet avis sur Interactive Brokers</a></li>
+        <li><a href="#interactive-brokers-pour-les-futures-ce-">Interactive Brokers pour les futures : ce qu&#39;il faut retenir</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <article class="article-body">
+    <h2 id="interactive-brokers-c-est-quoi-et-a-qui-">Interactive Brokers, c&#39;est quoi et à qui ça s&#39;adresse ?</h2>
+    <p>Interactive Brokers (IBKR) est un courtier en ligne américain fondé en 1978, qui donne accès depuis un seul compte aux actions, ETF, options et contrats à terme de plus de cent places de marché, avec des commissions parmi les plus basses du secteur.</p>
+<p>Tu tapes « Interactive Brokers avis » parce que tu veux savoir une chose simple : est-ce que je peux y ouvrir mon compte pour trader les futures sans me tromper ? Je vais te répondre franchement, avec ce que j&#39;ai vérifié le 27/11/2026.</p>
+<p>Premier point d&#39;honnêteté : je ne trade pas chez Interactive Brokers. Mon installation, c&#39;est Sierra Chart. Je trade le Nasdaq futures en 1 minute avec le Market Profile, le VWAP et le CVD (et le carnet d&#39;ordres). Cet avis n&#39;est donc pas celui d&#39;un client qui vend son courtier, et je n&#39;ai aucun lien commercial avec IBKR ni avec ses concurrents. Il n&#39;y a aucun lien affilié dans cette page.</p>
+<h3>Pour qui IBKR est un bon choix</h3>
+<p>IBKR brille quand tu veux tout au même endroit : un portefeuille d&#39;actions et d&#39;ETF sur le long terme, un peu d&#39;options, et quelques contrats à terme de temps en temps. Un seul compte, une seule interface, des frais bas, un groupe coté en bourse. Pour un investisseur, c&#39;est difficile de faire mieux.</p>
+<h3>Pour qui c&#39;est plus discutable</h3>
+<p>Si ton projet, c&#39;est le day trading des futures Nasdaq avec une lecture fine du flux d&#39;ordres, la question change. Ce qui compte alors, c&#39;est la qualité des données tick par tick, la plateforme d&#39;exécution et la marge de jour. Sur ces trois points, IBKR n&#39;est pas le spécialiste. On va voir pourquoi, chiffres et sources à l&#39;appui.</p>
+<p>Avant les frais, la question que tout le monde se pose d&#39;abord : est-ce que ton argent y est en sécurité ?</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/interactive-brokers/blog-interactive-brokers-1.webp" alt="Le quartier financier de Dublin (IFSC) sous un ciel bleu, place financière irlandaise" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Dublin, place financière : c&#39;est de l&#39;entité irlandaise d&#39;Interactive Brokers que dépend le compte d&#39;un client français.<br><span style="font-size:.85em">Photo : <a href="https://commons.wikimedia.org/wiki/File:International_Financial_Services_Centre.jpg" rel="noopener" target="_blank">Sebb</a>, <a href="https://commons.wikimedia.org/wiki/File:International_Financial_Services_Centre.jpg" rel="noopener license" target="_blank">Public domain</a></span></figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="interactive-brokers-est-il-fiable-pour-u">Interactive Brokers est-il fiable pour un trader français ?</h2>
+    <p>Oui : c&#39;est un des courtiers les plus solides que tu trouveras. Un client qui réside en France ouvre son compte chez Interactive Brokers Ireland Limited, à Dublin, régulée par la Banque centrale d&#39;Irlande, dans le cadre européen MiFID II. Ce n&#39;est donc pas une plateforme exotique installée dans un paradis réglementaire.</p>
+<h3>Ce que disent les chiffres du groupe</h3>
+<p>Le groupe publie ses chiffres chaque mois. Dans son rapport du 2 novembre 2026, il annonce 5,678 millions de comptes clients et 928,6 milliards de dollars d&#39;avoirs clients à fin octobre 2026 (<a href="https://finviz.com/news/413393/interactive-brokers-group-reports-brokerage-metrics-and-other-financial-information-for-october-2026-includes-reg-nms-execution-statistics">rapport mensuel d&#39;octobre 2026 repris par Finviz</a>). Une maison de cette taille, cotée au Nasdaq sous le symbole IBKR, a beaucoup à perdre à jouer avec l&#39;argent de ses clients.</p>
+<h3>Le filet de sécurité en cas de faillite</h3>
+<p>Si le courtier faisait défaut, c&#39;est le fonds irlandais d&#39;indemnisation des investisseurs (ICCL) qui intervient. Il le dit noir sur blanc sur sa page des plafonds : il paie 90 % de la somme perdue, dans la limite de 20 000 € par investisseur (<a href="https://www.investorcompensation.ie/claimant/compensation-limits.225.html">Investor Compensation Company, plafonds d&#39;indemnisation</a>).</p>
+<p>Attention à ce que ce filet couvre vraiment. Il joue quand le courtier fait faillite et ne peut pas te rendre tes avoirs. Il ne couvre jamais une perte de trading. Et les règles d&#39;éligibilité dépendent du produit et de ton statut : lis les conditions de protection de ton compte avant d&#39;y déposer une somme importante.</p>
+<h3>Ce que je dis de mon côté</h3>
+<p>Dans ma vidéo sur la vérité des CFD, vers la 23e minute, j&#39;explique la différence entre un teneur de marché qui se place en face de toi et un vrai courtier. Je l&#39;ai dit comme ça, en vouvoyant : « votre courtier, il n&#39;est ni pour vous ni contre vous. Il agit tout simplement en apportant votre ordre dans le marché. » (<a href="https://www.youtube.com/watch?v=maUJP-BZ4fY&amp;t=1369">la vidéo à 22 min 49 s</a>).</p>
+<p>C&#39;est exactement le modèle d&#39;IBKR sur les futures : ton ordre part en accès direct au CME, la bourse de Chicago où se négocient le NQ et le MNQ. Le courtier ne gagne pas quand tu perds.</p>
+<p>Une minute plus tard dans la même vidéo, je cite Interactive Brokers comme « le plus gros courtier du monde » avec « des bureaux au Luxembourg si je ne dis pas de bêtises ». Je me corrige ici, par écrit : pour un client français, l&#39;entité qui compte est l&#39;irlandaise. Quant au « plus gros », c&#39;est un des plus gros courtiers en ligne au monde par le nombre de comptes et les avoirs : les chiffres ci-dessus parlent d&#39;eux-mêmes, sans besoin d&#39;en rajouter.</p>
+<p>Comme tout courtier sérieux, IBKR n&#39;a rien à voir avec les plateformes qui te promettent des gains : si tu as un doute sur une offre que tu as reçue, lis mon guide pour <a href="https://basstrading.fr/blog/arnaque-trading/">repérer une arnaque au trading</a>.</p>
+<h3>À retenir</h3>
+<ul><li>Compte d&#39;un client français : Interactive Brokers Ireland, régulée par la Banque centrale d&#39;Irlande.</li><li>5,678 millions de comptes et 928,6 milliards de dollars d&#39;avoirs clients à fin octobre 2026.</li><li>Indemnisation ICCL : 90 % de la perte, au plus 20 000 € par investisseur, en cas de défaillance du courtier.</li><li>Sur les futures, ton ordre va au CME : le courtier n&#39;est pas ta contrepartie.</li></ul>
+<p>La fiabilité est réglée. Maintenant, ce qui t&#39;intéresse vraiment : combien te coûte un aller-retour sur le Nasdaq ?</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/interactive-brokers/blog-interactive-brokers-2.webp" alt="Chiffres clés d&#39;Interactive Brokers : comptes clients, indemnisation ICCL et amende pour compte non déclaré" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Sources : rapport mensuel du groupe (octobre 2026), ICCL, service-public.gouv.fr (18/05/2026).</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="combien-coute-un-trade-sur-les-futures-n">Combien coûte un trade sur les futures Nasdaq chez IBKR ?</h2>
+    <p>Réponse courte : la commission du courtier est faible, mais elle n&#39;est qu&#39;une des quatre lignes de ta facture. Sur un contrat micro comme le MNQ, les frais de bourse et réglementaires pèsent autant, voire plus, que la commission elle-même.</p>
+<h3>Les quatre lignes d&#39;un aller-retour</h3>
+<p>Chaque fois que tu achètes puis revends un contrat, tu paies deux « côtés ». Et sur chaque côté s&#39;additionnent :</p>
+<ul><li>la commission du courtier ;</li><li>les frais de bourse facturés par le CME ;</li><li>des frais réglementaires (petits montants par contrat) ;</li><li>et, à part, l&#39;abonnement mensuel aux données de marché, qu&#39;on verra juste après.</li></ul>
+<h3>Ce que dit la grille d&#39;IBKR</h3>
+<p>Sur la grille des commissions futures publiée par Interactive Brokers, que j&#39;ai consultée le 27/11/2026, la commission de base sur un contrat américain standard démarre à 0,85 $ par contrat et par côté au palier le plus bas. Pour les contrats micro comme le MNQ, IBKR annonce entre 0,10 $ et 0,25 $ par contrat en dégressive, et 0,25 $ en fixe, plus les frais de bourse et réglementaires. Le site du courtier bloque la lecture automatique : vérifie ces montants toi-même sur sa page tarifaire le jour où tu ouvres ton compte, ils bougent.</p>
+<h3>Quel mode de tarification choisir pour le passage d&#39;ordre : fixe ou dégressive ?</h3>
+<p>IBKR propose deux formules pour facturer chaque passage d&#39;ordre :</p>
+<ul><li>la fixe : un prix par contrat qui ne bouge pas, simple à prévoir ;</li><li>la dégressive (« tiered ») : la commission baisse avec ton volume mensuel.</li></ul>
+<p>Dans les deux cas, les frais de bourse et réglementaires s&#39;ajoutent à la commission.</p>
+<p>Mon choix à ta place : la dégressive dès que tu trades les futures régulièrement. La fixe se défend si tu passes très peu d&#39;ordres et que tu veux un chiffre simple. Pour un particulier qui trade quelques contrats par jour, la différence reste faible. Ce qui compte, c&#39;est ton coût total par aller-retour, frais de bourse compris. Tu le trouves dans le relevé de commissions de ton compte après tes premiers trades : c&#39;est ce chiffre-là que tu notes, pas celui de la publicité.</p>
+<h3>Le bon réflexe : compter en ticks</h3>
+<p>Un tick sur le MNQ vaut 0,50 $ (0,25 point × 2 $). Si ton aller-retour tout compris coûte l&#39;équivalent de deux ou trois ticks, chaque trade part avec ce handicap. Sur un scalping à 4 ticks d&#39;objectif, c&#39;est énorme. Sur un trade de 40 ticks, c&#39;est négligeable.</p>
+<p>C&#39;est pour ça que je conseille à mes élèves de commencer en micro, mais de ne pas multiplier les entrées : à dix allers-retours par jour, les frais deviennent ta première ligne de perte. Si tu hésites entre les deux contrats, mon comparatif <a href="https://basstrading.fr/blog/nq-ou-mnq/">NQ ou MNQ</a> te donne le calcul complet.</p>
+<h3>À retenir</h3>
+<ul><li>Une facture en quatre lignes : commission, bourse, régulation, données.</li><li>Commission de base relevée le 27/11/2026 : 0,85 $ par côté sur un standard ; sur un micro, de 0,10 à 0,25 $ en dégressive et 0,25 $ en fixe, plus les frais de bourse et réglementaires (à revérifier).</li><li>Le seul chiffre qui compte : ton coût total par aller-retour, lu sur ton relevé.</li><li>Compte en ticks : un tick MNQ vaut 0,50 $.</li></ul>
+<p>Reste la quatrième ligne, celle que les débutants oublient presque toujours : les données de marché.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/interactive-brokers/blog-interactive-brokers-3.webp" alt="Les quatre lignes de coût d&#39;un trade sur futures chez Interactive Brokers : commission, bourse, régulation, données" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">La commission n&#39;est qu&#39;une ligne sur quatre : calcule ton coût total par aller-retour, puis exprime-le en ticks.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="faut-il-payer-les-donnees-de-marche-du-c">Faut-il payer les données de marché du CME chez IBKR ?</h2>
+    <p>Oui. Pour voir les prix du Nasdaq futures en temps réel, il te faut un abonnement aux données du CME, facturé chaque mois par le courtier pour le compte de la bourse. Sans lui, tu trades sur des prix retardés, ce qui n&#39;a aucun sens en intraday.</p>
+<h3>Le statut « non professionnel »</h3>
+<p>Le tarif dépend de ton statut. Un particulier qui trade son propre argent, sans être inscrit comme professionnel des marchés, est non professionnel et paie bien moins cher. Au moment de souscrire, tu remplis un questionnaire : réponds-y sérieusement, une erreur peut te faire basculer dans la grille professionnelle, beaucoup plus chère.</p>
+<p>IBKR indique aussi qu&#39;une partie des frais de données peut être compensée quand tu atteins un certain montant de commissions dans le mois. Ne compte pas dessus au début : quand tu trades peu, tu paies les deux.</p>
+<h3>Le vrai sujet : la qualité des données pour l&#39;order flow</h3>
+<p>C&#39;est là que mon avis devient tranché. Je lis le marché avec le CVD (le delta cumulé) et le carnet d&#39;ordres : j&#39;ai besoin de savoir, trade par trade, qui a frappé l&#39;acheteur ou le vendeur. Or IBKR est d&#39;abord un courtier, pas un fournisseur de données.</p>
+<p>Sierra Chart l&#39;écrit dans sa documentation sur la connexion Interactive Brokers : « Interactive Brokers is a broker and not a data provider » (<a href="https://www.sierrachart.com/index.php?page=doc/InteractiveBrokers.html">documentation Sierra Chart sur Interactive Brokers</a>). La même page précise qu&#39;IB ne fournit pas l&#39;historique des volumes au bid et à l&#39;ask, et qu&#39;un historique intraday très limité.</p>
+<p>Concrètement : un footprint ou un CVD reconstruit sur l&#39;historique sera pauvre ou incomplet. Pour un trader qui regarde surtout des bougies et des niveaux, ce n&#39;est pas grave. Pour un trader d&#39;order flow, c&#39;est éliminatoire. Je t&#39;explique ce que montre réellement un footprint dans mon guide du <a href="https://basstrading.fr/blog/footprint-chart-trading/">footprint chart</a>.</p>
+<p>Avec ces deux lignes de coût en tête, passons à la question du capital : de combien as-tu besoin pour trader le MNQ ou le NQ chez IBKR ?</p>
+
+    <hr>
+
+    <h2 id="quel-capital-et-quelle-marge-pour-trader">Quel capital et quelle marge pour trader le MNQ ou le NQ chez IBKR ?</h2>
+    <p>Le capital nécessaire dépend de deux choses : la marge exigée par le courtier pour chaque contrat, et le risque que tu acceptes par trade. La marge est le dépôt de garantie bloqué tant que ta position est ouverte. Ce n&#39;est pas ce que tu risques : ce que tu risques, c&#39;est la distance de ton stop.</p>
+<h3>Pourquoi les futures demandent une vraie marge</h3>
+<p>Dans la même vidéo, vers la 18e minute, je donne l&#39;ordre de grandeur : « un contrat Nasdaq vaut à peu près 500 000 dollars. » (<a href="https://www.youtube.com/watch?v=maUJP-BZ4fY&amp;t=1083">la vidéo à 18 min 03 s</a>). Et je rappelle juste après que sur les futures, tu as « la liquidité directement du marché réel qui est régulé ». Personne ne pose 500 000 dollars : tu déposes une marge, comme l&#39;apport de 10 à 20 % qu&#39;une banque te demande pour un prêt immobilier.</p>
+<p>La valeur nominale d&#39;un NQ, c&#39;est l&#39;indice multiplié par 20 $. Celle d&#39;un MNQ, l&#39;indice multiplié par 2 $ : dix fois moins. Je détaille ces spécifications dans mon guide du <a href="https://basstrading.fr/blog/nasdaq-futures-nq-mnq/">Nasdaq futures NQ et MNQ</a>, et le même raisonnement vaut pour le <a href="https://basstrading.fr/blog/sp-500-futures-es-mes/">S&amp;P 500 futures ES et MES</a>.</p>
+<h3>Marge de jour : ce qui change chez IBKR</h3>
+<p>Beaucoup de courtiers futures spécialisés mettent en avant des marges de jour réduites pour les positions ouvertes et fermées dans la séance. Chez IBKR, ne pars pas de ce que tu as lu ailleurs : avant ton premier ordre, utilise l&#39;aperçu de marge dans la fenêtre d&#39;ordre (l&#39;aperçu « what-if ») pour voir la marge exacte demandée sur ton contrat, à l&#39;heure où tu trades. Elle varie avec la volatilité et avec les règles du courtier.</p>
+<p>Autre point : IBKR liquide automatiquement les positions quand ton compte passe sous la marge requise. C&#39;est une protection, mais c&#39;est brutal : tu ne reçois pas d&#39;appel pour remettre de l&#39;argent, ta position est fermée.</p>
+<h3>Le capital que je conseille de raisonner</h3>
+<p>Je ne raisonne jamais en marge, mais en risque par trade. Si tu risques 1 % de ton compte, avec un stop à 20 points sur le MNQ (40 $), il te faut un compte d&#39;au moins 4 000 $ pour un contrat. Avec le NQ, le même stop vaut 400 $ : il faudrait 40 000 $. Le calcul complet est dans mon article <a href="https://basstrading.fr/blog/combien-risquer-par-trade/">combien risquer par trade</a>.</p>
+<p>Le trading de contrats à terme comporte un risque élevé de perte, pouvant dépasser la mise initiale. Contenu éducatif, pas un conseil en investissement.</p>
+<h3>À retenir</h3>
+<ul><li>La marge est un dépôt de garantie, pas ton risque.</li><li>NQ = indice × 20 $, MNQ = indice × 2 $.</li><li>Vérifie la marge exacte avec l&#39;aperçu de l&#39;ordre, jamais sur un forum.</li><li>Dimensionne ton compte à partir de ton stop et de ton risque par trade.</li></ul>
+<p>Tu as le capital et le budget de frais. Reste l&#39;outil sur lequel tu vas passer tes séances : la plateforme.</p>
+
+    <hr>
+
+    <h2 id="tws-ibkr-desktop-ou-une-plateforme-exter">TWS, IBKR Desktop ou une plateforme externe : laquelle utiliser ?</h2>
+    <p>IBKR te donne ses propres logiciels : Trader Workstation (TWS), très complet mais austère, et IBKR Desktop, plus récent et plus simple, plus l&#39;application mobile. Pour passer des ordres et suivre un portefeuille, ils font le travail. Pour du day trading au tick près, la plupart des traders futures branchent une plateforme externe.</p>
+<h3>TWS : puissant, mais pas pensé pour le scalping</h3>
+<p>TWS sait tout faire : ordres avancés, échelle de prix, alertes, options, scanners et outils d&#39;analyse de portefeuille. Mais il faut des heures pour l&#39;apprivoiser, et il n&#39;a pas été conçu pour lire un footprint ou un profil de volume comme le font les plateformes spécialisées. Pour un investisseur, c&#39;est un bon outil. Pour moi, ce n&#39;est pas un poste de day trading.</p>
+<h3>Brancher Sierra Chart sur IBKR : possible, mais sans filet</h3>
+<p>Comme j&#39;utilise Sierra Chart, j&#39;ai lu ce que l&#39;éditeur dit d&#39;IBKR. Sa documentation est claire : la connexion est techniquement possible (TWS ou IB Gateway doit tourner en même temps), mais l&#39;éditeur prévient qu&#39;il ne fournit aucune aide technique sur ce montage et qu&#39;il ne recommande Interactive Brokers qu&#39;aux traders expérimentés. Pour les futures du CME, il conseille plutôt ses propres flux de données et son propre service de routage d&#39;ordres (Teton). Source : la <a href="https://www.sierrachart.com/index.php?page=doc/InteractiveBrokers.html">page Interactive Brokers de Sierra Chart</a>.</p>
+<p>En clair : si tu veux trader comme moi, avec Sierra Chart, IBKR n&#39;est pas le chemin le plus simple. Je te montre mon installation pas à pas dans ma <a href="https://basstrading.fr/blog/sierra-chart-configuration/">configuration de Sierra Chart</a>.</p>
+<h3>Les autres plateformes</h3>
+<p>Certaines plateformes du marché acceptent aussi IBKR comme courtier, avec plus ou moins de bonheur selon le flux de données. Si tu veux comparer des plateformes pensées pour les futures, lis mes avis sur <a href="https://basstrading.fr/blog/ninjatrader-avis/">NinjaTrader</a>, <a href="https://basstrading.fr/blog/quantower-avis/">Quantower</a> et <a href="https://basstrading.fr/blog/motivewave-avis/">MotiveWave</a> : tu y verras quelles connexions elles proposent. Et si tu cherches seulement un outil de graphiques dans le navigateur, mon <a href="https://basstrading.fr/blog/gocharting-avis/">avis sur GoCharting</a> te montre ce qu&#39;on peut en attendre.</p>
+<h3>À retenir</h3>
+<ul><li>TWS et IBKR Desktop suffisent pour investir et passer des ordres simples.</li><li>Sierra Chart se connecte à IBKR, mais sans aide de l&#39;éditeur et avec des données limitées.</li><li>Pour l&#39;order flow, une plateforme spécialisée avec un vrai flux futures fait la différence.</li></ul>
+<p>Techniquement, tu sais à quoi t&#39;attendre. Côté administratif, ouvrir un compte à l&#39;étranger a une conséquence que beaucoup découvrent trop tard.</p>
+
+    <hr>
+
+    <h2 id="ouvrir-un-compte-ibkr-depuis-la-france-d">Ouvrir un compte IBKR depuis la France : démarches et fiscalité</h2>
+    <p>L&#39;ouverture se fait en ligne : identité, justificatif de domicile, questionnaire sur ton expérience et ta situation financière. Pour les futures, il faut en plus demander les autorisations de trading sur contrats à terme dans les réglages du compte, ce que le courtier accorde selon tes réponses au questionnaire.</p>
+<h3>Un compte à l&#39;étranger se déclare chaque année</h3>
+<p>C&#39;est le point que je vois le plus souvent oublié. Un compte ouvert, détenu, utilisé ou fermé à l&#39;étranger dans l&#39;année doit être déclaré à l&#39;administration fiscale, avec ta déclaration de revenus. Service-public l&#39;a rappelé le 18 mai 2026 : tu coches la case 8UU et tu remplis le formulaire n° 3916-3916 bis, une déclaration par compte (<a href="https://www.service-public.gouv.fr/particuliers/actualites/A18891">service-public.gouv.fr, comptes détenus à l&#39;étranger</a>).</p>
+<p>La sanction n&#39;est pas symbolique : 1 500 € d&#39;amende par compte non déclaré, 10 000 € si le pays n&#39;a pas de convention d&#39;assistance avec la France (source ci-dessus). Pour l&#39;Irlande, c&#39;est le premier montant qui s&#39;applique, mais l&#39;oubli coûte quand même bien plus cher que les frais d&#39;une année de trading.</p>
+<h3>Tes gains, c&#39;est toi qui les déclares</h3>
+<p>Un courtier étranger ne t&#39;envoie pas l&#39;imprimé fiscal unique prérempli qu&#39;envoient les banques françaises. C&#39;est à toi de calculer et de reporter tes gains et pertes sur futures, à partir des relevés annuels du courtier. Les gains d&#39;un particulier sur contrats à terme relèvent en principe du régime des plus-values, au prélèvement forfaitaire unique sauf option pour le barème ; les taux ont bougé ces dernières années, vérifie celui de l&#39;année sur impots.gouv.</p>
+<p>Je ne suis pas conseiller fiscal : la première année, fais relire ta déclaration par un professionnel. Une heure de conseil vaut mieux qu&#39;un redressement.</p>
+<h3>À retenir</h3>
+<ul><li>Activation des futures : une autorisation à demander dans le compte.</li><li>Formulaire 3916 et case 8UU chaque année, sinon 1 500 € d&#39;amende par compte.</li><li>Pas d&#39;IFU prérempli : tu reportes toi-même tes gains, aide d&#39;un pro conseillée.</li></ul>
+<p>Autre question qui revient sans arrêt dans mes commentaires : et le PEA ?</p>
+
+    <hr>
+
+    <h2 id="peut-on-ouvrir-un-pea-chez-interactive-b">Peut-on ouvrir un PEA chez Interactive Brokers et y trader des futures ?</h2>
+    <p>Non aux deux, en pratique. Le PEA est une enveloppe fiscale française réservée aux actions de sociétés européennes et à certains fonds : les contrats à terme n&#39;y sont pas éligibles, quel que soit le courtier. Un future sur le Nasdaq n&#39;entrera jamais dans un PEA.</p>
+<p>Quant à IBKR, à ma connaissance il ne propose pas de PEA à ses clients français au 27/11/2026 : vérifie sur son site au moment où tu lis, les offres évoluent. Si le PEA est ta priorité, c&#39;est vers une banque ou un courtier français qu&#39;il faut regarder, et ce n&#39;est pas le sujet de cet article.</p>
+<h3>Comment je vois l&#39;organisation</h3>
+<p>Je te conseille d&#39;avoir deux comptes :</p>
+<ul><li>un PEA ou un compte-titres pour l&#39;investissement de long terme, qu&#39;on ne touche pas ;</li><li>un compte de trading futures séparé, avec une somme que tu acceptes de risquer, et rien d&#39;autre.</li></ul>
+<p>Séparer les deux t&#39;évite le pire réflexe du trader débutant : piocher dans l&#39;épargne de long terme pour « se refaire » après une mauvaise semaine.</p>
+<p>Et justement : IBKR est-il fait pour quelqu&#39;un qui débute ?</p>
+
+    <hr>
+
+    <h2 id="interactive-brokers-est-il-adapte-a-un-d">Interactive Brokers est-il adapté à un débutant ?</h2>
+    <p>Pour un débutant qui veut investir en actions et en ETF, oui, avec un temps d&#39;adaptation. Pour un débutant qui veut faire du day trading de futures, je ne le mets pas en premier choix, et ce n&#39;est pas une question de sérieux du courtier.</p>
+<h3>Trois raisons</h3>
+<ul><li>La courbe d&#39;apprentissage : TWS est l&#39;un des logiciels les plus denses du marché. Quand tu débutes, ton attention doit aller au marché, pas aux menus.</li><li>Les données : tu vas apprendre à lire le flux d&#39;ordres avec des données incomplètes, et donc prendre de mauvaises habitudes.</li><li>La liquidation automatique : un compte trop juste se fait fermer ses positions sans prévenir. Un débutant sous-capitalisé le découvre à ses dépens.</li></ul>
+<h3>Ce que je conseille vraiment à un débutant</h3>
+<p>Le courtier, c&#39;est la dernière décision, pas la première. Avant, il te faut une méthode, un plan, un stop défini et des heures d&#39;écran en simulation. Si tu pars de zéro, commence par mon <a href="https://basstrading.fr/blog/debuter-trading-zero-guide/">guide pour débuter le trading</a>, et regarde les <a href="https://basstrading.fr/blog/horaires-futures-nasdaq-heure-paris/">horaires du Nasdaq futures en heure de Paris</a> : ta disponibilité décide aussi de ton trading.</p>
+<p>Certains débutent même sans ouvrir de compte de courtier, via une prop firm qui leur fournit la plateforme et les données. C&#39;est une voie parmi d&#39;autres, avec ses propres pièges : je les détaille dans mon article sur les <a href="https://basstrading.fr/blog/prop-firm-funded-trader/">prop firms et le funded trader</a>.</p>
+<p>Si tu n&#39;es plus tout à fait débutant et que tu hésites entre IBKR et un courtier futures spécialisé, voici la comparaison que je ferais à ta place.</p>
+
+    <hr>
+
+    <h2 id="ibkr-ou-courtier-futures-dedie-lequel-ch">IBKR ou courtier futures dédié : lequel choisir pour l&#39;intraday Nasdaq ?</h2>
+    <p>Choisis IBKR si tu veux un seul compte pour investir et trader de temps en temps ; choisis un courtier futures dédié si le day trading du Nasdaq est ton activité principale. C&#39;est la règle simple que je te donne.</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Critère</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Interactive Brokers</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Courtier futures dédié</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Marchés</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Actions, ETF, options, futures</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Surtout des futures</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Plateformes</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">TWS, IBKR Desktop, mobile</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">NinjaTrader, Sierra, Quantower…</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Données order flow</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Limitées via le courtier</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Flux Rithmic ou CQG</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Marge de jour</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">À vérifier ordre par ordre</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Souvent réduite, selon le courtier</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Régulation</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Banque centrale d&#39;Irlande</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Souvent CFTC et NFA aux États-Unis</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Profil idéal</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Investisseur multi-actifs</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Day trader futures</td></tr></tbody></table></div>
+<h3>Ce que veut dire « flux dédié »</h3>
+<p>Les courtiers futures spécialisés passent souvent par des fournisseurs de données et d&#39;exécution comme Rithmic ou CQG, qui transmettent chaque transaction. C&#39;est ce qui rend un footprint ou un CVD fiables. Je t&#39;explique ce que change ce flux dans mon article sur <a href="https://basstrading.fr/blog/rithmic-futures/">Rithmic pour les futures</a>.</p>
+<h3>Le revers d&#39;un courtier dédié</h3>
+<p>Un courtier futures américain n&#39;a pas le filet européen dont on a parlé plus haut, et tu paies souvent la plateforme à part. Compare honnêtement : par exemple, lis mon <a href="https://basstrading.fr/blog/tradovate-avis/">avis sur Tradovate</a>, qui intègre courtier et plateforme, pour voir l&#39;autre modèle.</p>
+<h3>Mon conseil</h3>
+<p>Ne choisis pas sur une publicité de frais. Choisis sur trois critères, dans cet ordre : la qualité des données pour ta méthode, la plateforme sur laquelle tu vas passer des centaines d&#39;heures, puis le coût total par aller-retour. La régulation et la solidité du courtier sont un prérequis, pas un critère de départage.</p>
+<p>Tu penches pour IBKR ? Alors teste-le avant d&#39;y mettre un vrai budget. Voici comment.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/interactive-brokers/blog-interactive-brokers-4.webp" alt="Tableau comparatif Interactive Brokers contre courtier futures dédié pour le day trading du Nasdaq" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">IBKR pour un compte multi-actifs, un courtier dédié quand le day trading des futures devient ton activité principale.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="comment-tester-ibkr-sans-te-faire-pieger">Comment tester IBKR sans te faire piéger, en 5 étapes ?</h2>
+    <p>Ne juge pas un courtier sur sa page d&#39;accueil. Juge-le sur vingt séances réelles avec un contrat micro. Voici le protocole que je donne à mes élèves pour n&#39;importe quel courtier.</p>
+<h3>1. La simulation d&#39;abord</h3>
+<p>IBKR propose un compte de simulation (paper trading). Utilise-le une à deux semaines pour apprendre la fenêtre d&#39;ordre, le placement du stop et la fermeture d&#39;urgence. Le jour où le marché accélère, tes gestes doivent être automatiques.</p>
+<h3>2. Les données en temps réel</h3>
+<p>Souscris l&#39;abonnement CME non professionnel et vérifie que tes prix bougent en même temps que ceux d&#39;une autre source. Regarde l&#39;heure d&#39;ouverture du Nasdaq : si ton graphique hésite à 15 h 30, tu le sauras tout de suite.</p>
+<h3>3. L&#39;aperçu de marge</h3>
+<p>Avant ton premier ordre réel, ouvre l&#39;aperçu de l&#39;ordre et note la marge exigée pour un MNQ. Compare-la à ton capital : si une seule position mobilise une grosse part du compte, tu es sous-capitalisé.</p>
+<h3>4. Un seul micro, stop posé à l&#39;entrée</h3>
+<p>Ton premier mois réel se fait à un contrat MNQ, stop posé au moment de l&#39;entrée, jamais après. L&#39;objectif n&#39;est pas de gagner : c&#39;est de vérifier l&#39;exécution, le glissement et les frais réels. Mon article sur le <a href="https://basstrading.fr/blog/stop-loss-trading/">stop-loss</a> t&#39;aide à le placer au bon endroit.</p>
+<h3>5. Le bilan après vingt séances</h3>
+<p>Ouvre le relevé de commissions et calcule ton coût moyen par aller-retour, frais de bourse et données compris. Divise-le par 0,50 $ : tu as ton coût en ticks. Puis pose-toi la question : est-ce que la plateforme m&#39;a aidé ou gêné ? Si elle t&#39;a gêné, change maintenant, pas dans un an.</p>
+<h3>À retenir</h3>
+<ul><li>Simulation, données, aperçu de marge, un micro, bilan.</li><li>Un mois réel à un seul contrat.</li><li>Le verdict se lit dans le relevé, en ticks.</li></ul>
+<p>Avant de passer aux erreurs, il reste les questions pratiques qu&#39;on me pose à chaque fois qu&#39;on parle d&#39;IBKR.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/interactive-brokers/blog-interactive-brokers-5.webp" alt="Protocole en cinq étapes pour tester Interactive Brokers avant de trader les futures en réel" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Vingt séances à un seul micro suffisent pour juger un courtier sur ses vrais frais et sa vraie exécution.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="depot-minimum-devises-levier-service-cli">Dépôt minimum, devises, levier, service client : les questions pratiques</h2>
+    <p>Ce sont les petites questions qui font hésiter au moment d&#39;ouvrir le compte. Voici mes réponses, avec ce qui est sûr et ce que tu dois revérifier.</p>
+<h3>Y a-t-il un dépôt minimum ?</h3>
+<p>IBKR a supprimé il y a plusieurs années le dépôt minimum pour ouvrir un compte standard. Mais pour les futures, il te faut un compte sur marge, et celui-ci demande un solde minimum pour pouvoir utiliser la marge (de l&#39;ordre de 2 000 dollars ou l&#39;équivalent quand j&#39;écris ces lignes). Vérifie le montant exact sur la page des minimums du courtier avant ton virement : de toute façon, ton plan de risque t&#39;imposera un capital bien supérieur à ce minimum.</p>
+<h3>Et les devises ?</h3>
+<p>Le compte est multidevise : tu peux garder des euros et des dollars sur le même compte. Le NQ et le MNQ sont cotés en dollars : tes marges, tes gains et tes pertes sont en dollars. Tu convertis donc une partie de tes euros, et tu portes un risque de change sur ce solde : si le dollar baisse face à l&#39;euro, ton solde converti baisse aussi, même sans trader. Les frais de change d&#39;IBKR sont réputés bas ; regarde la ligne exacte sur ton relevé après ta première conversion.</p>
+<h3>Comment fonctionne l&#39;effet de levier ?</h3>
+<p>Sur les futures, le levier est dans le contrat lui-même : tu ne choisis pas un « levier 1:30 » comme sur un CFD. Prenons un exemple de calcul : avec le Nasdaq à 20 000 points, un MNQ représente 40 000 $ d&#39;exposition (20 000 × 2 $), pour une marge de quelques milliers de dollars au plus. C&#39;est pour ça que la taille de ton stop compte plus que la marge : chaque point vaut 2 $ sur un MNQ, quelle que soit la marge bloquée. Je détaille ce mécanisme et ses pièges dans mon article sur l&#39;<a href="https://basstrading.fr/blog/effet-de-levier-trading/">effet de levier en trading</a>.</p>
+<h3>Les autres produits : forex et CFD</h3>
+<p>IBKR propose aussi du forex et, en Europe, des CFD. Je n&#39;en parle pas ici et je ne les conseille pas : dans ma vidéo citée plus haut, j&#39;explique pourquoi je préfère un marché réel et régulé à un contrat synthétique.</p>
+<h3>Peut-on acheter des cryptomonnaies chez Interactive Brokers ?</h3>
+<p>La réponse dépend de ton pays de résidence et de l&#39;entité qui tient ton compte : l&#39;offre crypto d&#39;IBKR n&#39;est pas la même partout et elle évolue. Regarde la liste des produits ouverts à ton compte dans tes réglages. Pour moi, ce n&#39;est pas un critère de choix : ce n&#39;est ni mon marché ni le sujet de cet article, et je ne choisirais jamais un courtier futures pour son offre crypto.</p>
+<h3>Le service client et la langue</h3>
+<p>Prévois que l&#39;essentiel de la documentation, des outils et des échanges techniques soit en anglais. Le support répond par messagerie depuis ton espace client et par téléphone. Profite de ta phase de simulation pour poser une question au support : tu jugeras sa réactivité avant d&#39;en avoir besoin un jour de marché agité.</p>
+<h3>Liquidités rémunérées, parrainage</h3>
+<p>IBKR rémunère sous conditions les liquidités non investies ; les seuils et les taux changent souvent. Pour un compte de trading futures, ce n&#39;est pas un critère de choix. Des offres de parrainage existent aussi : il n&#39;y en a aucune dans cette page, et je ne choisirais jamais un courtier pour une prime d&#39;ouverture.</p>
+<h3>À retenir</h3>
+<ul><li>Pas de dépôt minimum à l&#39;ouverture, mais un solde minimum pour la marge : vérifie-le.</li><li>NQ et MNQ en dollars : tu portes un risque de change sur ton solde.</li><li>Le levier est dans le contrat : un point MNQ vaut 2 $, c&#39;est ton stop qui décide.</li><li>Documentation et support surtout en anglais : teste-les en simulation.</li></ul>
+<p>Ces réponses en tête, voici les erreurs que je vois revenir le plus souvent.</p>
+
+    <hr>
+
+    <h2 id="les-erreurs-que-je-vois-chez-ceux-qui-ch">Les erreurs que je vois chez ceux qui choisissent IBKR pour les futures</h2>
+    <h3>Choisir le courtier avant la méthode</h3>
+<p>C&#39;est l&#39;erreur numéro un. On passe trois semaines à comparer des commissions de 0,10 $ et zéro heure à définir où l&#39;on entre et où l&#39;on sort. Un courtier ne rend pas rentable ; une méthode appliquée avec discipline, si. Et même avec une méthode, rien n&#39;est garanti.</p>
+<h3>Oublier les données dans le budget</h3>
+<p>Le débutant compte la commission et oublie l&#39;abonnement CME. Sur un petit compte qui trade peu, l&#39;abonnement mensuel peut peser plus que toutes les commissions du mois. Mets-le dans ton budget dès le premier jour.</p>
+<h3>Trader le NQ avec un compte de MNQ</h3>
+<p>Le NQ vaut dix fois le MNQ. Une perte de 30 points, c&#39;est 60 $ sur un micro et 600 $ sur un standard. Imagine un compte de 5 000 $ qui passe au NQ « parce que la marge le permet ». La marge le permet, ton plan de risque non.</p>
+<h3>Ne pas déclarer le compte</h3>
+<p>On l&#39;a vu : 1 500 € d&#39;amende par compte non déclaré. C&#39;est l&#39;erreur la plus bête, et la plus facile à éviter : une case et un formulaire par an.</p>
+<h3>Croire qu&#39;un footprint sur données IB vaut un footprint sur flux dédié</h3>
+<p>Si ta méthode repose sur le delta et les volumes au bid et à l&#39;ask, des données incomplètes te donnent une lecture fausse. Tu prends alors des décisions sur un signal qui n&#39;existe pas. Pour une méthode basée sur les bougies et les niveaux, c&#39;est moins grave.</p>
+<p>Après les erreurs, je te dois aussi les limites de cet avis.</p>
+
+    <hr>
+
+    <h2 id="les-limites-de-cet-avis-sur-interactive-">Les limites de cet avis sur Interactive Brokers</h2>
+    <p>Je préfère te les écrire noir sur blanc.</p>
+<ul><li>Je ne suis pas client d&#39;IBKR pour mon trading. Mon avis vient de leur documentation, de celle de Sierra Chart et des sources officielles citées ici. Ce n&#39;est pas un test de plusieurs années sur mon propre compte.</li><li>Les frais bougent. La grille relevée le 27/11/2026 peut avoir changé quand tu lis. Le site d&#39;IBKR bloque la lecture automatique : je n&#39;ai pas pu mettre de lien vérifiable vers leur page tarifaire, d&#39;où mon insistance pour que tu regardes toi-même.</li><li>La fiscalité n&#39;est pas mon métier. Je te donne les obligations que tout le monde doit connaître ; pour ta situation précise, un professionnel.</li><li>Chaque trader est différent. Un swing trader qui garde ses positions plusieurs jours n&#39;a pas les mêmes besoins que moi en 1 minute. C&#39;est toute l&#39;idée de trouver ton trading : le bon courtier est celui qui sert ta méthode.</li></ul>
+<p>Avec tout ça, tu as de quoi décider. Résumons.</p>
+
+    <hr>
+
+    <h2 id="interactive-brokers-pour-les-futures-ce-">Interactive Brokers pour les futures : ce qu&#39;il faut retenir</h2>
+    <h3>En cinq points</h3>
+<ul><li>IBKR est fiable : compte chez Interactive Brokers Ireland, régulée par la Banque centrale d&#39;Irlande, filet ICCL de 90 % jusqu&#39;à 20 000 €.</li><li>Les commissions sont basses, mais ta vraie facture compte aussi les frais de bourse, la régulation et les données CME.</li><li>Les données ne sont pas faites pour l&#39;order flow : pas d&#39;historique des volumes au bid et à l&#39;ask, selon Sierra Chart.</li><li>C&#39;est un excellent compte d&#39;investisseur multi-actifs, et un choix discutable si le day trading du Nasdaq est ton activité principale.</li><li>Un compte à l&#39;étranger se déclare chaque année (formulaire 3916), et tes gains, c&#39;est toi qui les reportes.</li></ul>
+<h3>Ton action de ce soir</h3>
+<p>Ce soir, prends ta méthode et réponds à une seule question par écrit : est-ce que je lis le flux d&#39;ordres (delta, footprint, carnet) ou seulement des bougies et des niveaux ? Si c&#39;est le flux d&#39;ordres, cherche un flux futures dédié. Sinon, IBKR peut très bien faire l&#39;affaire. Ensuite, calcule ton risque par trade sur un MNQ avant même d&#39;ouvrir un compte.</p>
+<h3>La suite</h3>
+<p>Le courtier n&#39;est qu&#39;un outil. Ce qui fait la différence, c&#39;est la méthode adaptée à ta personnalité, à ton emploi du temps et à ton capital. Je te montre la mienne, avec mes séances commentées sur le Nasdaq, dans <a href="https://basstrading.fr/l/fRK1tw">ma formation offerte</a>. Mes élèves la notent 4,8/5 sur Trustpilot (131 avis au 27/11/2026).</p>
+<p>Le trading de contrats à terme comporte un risque élevé de perte, pouvant dépasser la mise initiale. Contenu éducatif, pas un conseil en investissement.</p>
+<p>Pour aller plus loin sur l&#39;exécution, la suite logique est mon article sur le <a href="https://basstrading.fr/blog/day-trading-futures/">day trading des futures</a>.</p>
+
+    <p><a href="https://www.youtube.com/watch?v=maUJP-BZ4fY" target="_blank" rel="noopener">▶ Voir la vidéo de Sébastien sur ce sujet</a></p>
+
+    <div class="cta-card cta-aimant">
+      <div class="cta-card-label">Gratuit</div>
+      <h3>Tu viens de lire la théorie. Regarde-⁠la en vrai.</h3>
+      <p>Je trade une séance complète sur le Nasdaq et je dis à voix haute ce que je regarde. 35 minutes, gratuit.</p>
+      <a href="https://basstrading.fr/p/formation-offerte/?src=blog-interactive-brokers" class="btn-p">Je regarde la séance →</a>
+    </div>
+    
+  </article>
+</div>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="sec-center"><div class="sec-label">FAQ</div><h2 class="sec-title">Questions fréquentes</h2></div>
+  <div class="faq-list">
+    <div class="fi"><button class="fq" onclick="tf(this)">Interactive Brokers est-il légal et régulé en France ? <span class="fq-icon">+</span></button><div class="fa"><p>Oui. Un client résidant en France ouvre son compte chez Interactive Brokers Ireland Limited, à Dublin, régulée par la Banque centrale d&#39;Irlande dans le cadre européen MiFID II. Le courtier peut donc servir des clients français. En cas de faillite, le fonds irlandais ICCL indemnise 90 % de la perte, dans la limite de 20 000 € par investisseur.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quels sont les frais d&#39;Interactive Brokers sur les futures Nasdaq ? <span class="fq-icon">+</span></button><div class="fa"><p>Quatre lignes s&#39;additionnent : la commission du courtier (relevée le 27/11/2026 à 0,85 $ par côté au premier palier pour un contrat standard, et entre 0,10 $ et 0,25 $ pour un micro), les frais de bourse du CME et des frais réglementaires (en plus de la commission dans les deux formules), et l&#39;abonnement mensuel aux données. Calcule ton coût total par aller-retour sur ton relevé et exprime-le en ticks.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Peut-on faire de l&#39;order flow avec Interactive Brokers ? <span class="fq-icon">+</span></button><div class="fa"><p>C&#39;est possible mais limité. Selon la documentation de Sierra Chart, Interactive Brokers ne fournit pas l&#39;historique des volumes au bid et à l&#39;ask et seulement un historique intraday très court. Un footprint ou un CVD reconstruit sur ces données sera incomplet. Pour une méthode d&#39;order flow, je conseille un flux futures dédié comme Rithmic ou CQG.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Faut-il déclarer un compte Interactive Brokers aux impôts ? <span class="fq-icon">+</span></button><div class="fa"><p>Oui. Tout compte ouvert, détenu, utilisé ou clos à l&#39;étranger dans l&#39;année se déclare avec ta déclaration de revenus : case 8UU et formulaire 3916-3916 bis, un par compte. L&#39;oubli coûte 1 500 € d&#39;amende par compte non déclaré. Comme le courtier n&#39;envoie pas d&#39;IFU français, tu reportes aussi toi-même tes gains et pertes.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quel capital pour trader le MNQ chez Interactive Brokers ? <span class="fq-icon">+</span></button><div class="fa"><p>Raisonne en risque, pas en marge. Avec un stop de 20 points sur le MNQ (40 $) et un risque de 1 % par trade, il faut au moins 4 000 $ pour un contrat. La marge exacte se lit dans l&#39;aperçu de l&#39;ordre avant de trader. Le même calcul sur le NQ demande dix fois plus de capital.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Interactive Brokers propose-t-il un compte démo ? <span class="fq-icon">+</span></button><div class="fa"><p>Oui, IBKR propose un compte de simulation (paper trading) avec des fonds virtuels. Utilise-le une à deux semaines pour apprendre à passer un ordre, poser un stop et fermer une position en urgence. Garde en tête que la simulation ne montre ni le glissement réel ni la pression psychologique d&#39;un vrai compte.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Peut-on trader des futures dans un PEA chez Interactive Brokers ? <span class="fq-icon">+</span></button><div class="fa"><p>Non. Le PEA est réservé aux actions de sociétés européennes et à certains fonds : les contrats à terme n&#39;y sont pas éligibles, chez aucun courtier. Et à ma connaissance, IBKR ne propose pas de PEA à ses clients français au 27/11/2026. Pour les futures, il faut un compte de trading classique, idéalement séparé de ton épargne.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Interactive Brokers ou courtier futures dédié pour le day trading ? <span class="fq-icon">+</span></button><div class="fa"><p>Si tu veux un seul compte pour investir en actions et trader des futures de temps en temps, IBKR est un excellent choix. Si le day trading du Nasdaq est ton activité principale, surtout avec l&#39;order flow, un courtier futures dédié avec un flux Rithmic ou CQG et une plateforme spécialisée sera plus adapté.</p></div></div>
+  </div>
+</section>
+
+<!-- Related -->
+<section class="related-sec">
+  <div class="sec-center"><div class="sec-label">Continuer la lecture</div><h2 class="sec-title">Articles connexes</h2></div>
+  <div class="related-grid">
+    <a href="/blog/market-profile-guide-complet/" class="related-card"><div class="related-cat">Guide</div><h3>Market Profile : le guide complet pour débutants</h3><p>Value Area, POC, types de journées — tout pour commencer.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/order-flow-trading-france/" class="related-card"><div class="related-cat">Méthode</div><h3>Order Flow Trading : pourquoi personne ne l'enseigne en France</h3><p>Le carnet d'ordres et le flux institutionnel décryptés.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/sierra-chart-configuration/" class="related-card"><div class="related-cat">Tutoriel</div><h3>Sierra Chart : configuration complète</h3><p>Le setup pas à pas pour le Market Profile et le Footprint.</p><span class="related-link">Lire &rarr;</span></a>
+  </div>
+</section>
+
+</main>
+<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Trouver sa méthode de trading</h2><ul><li class="pil"><a href="/blog/methode-de-trading/">Méthode de trading : 4 profils pour trouver celle qui te va</a></li><li class=""><a href="/blog/types-trading-differences/">Les Types de Trading : Lequel Choisir Selon Ton Profil ? (2026)</a></li><li class=""><a href="/blog/debuter-trading-zero-guide/">Débuter le trading de zéro : par où commencer (guide 2026)</a></li><li class=""><a href="/blog/devenir-trader-sans-diplome/">Devenir trader sans diplôme ni formation : 5 étapes réalistes</a></li><li class=""><a href="/blog/livre-trading/">Livre trading : les meilleurs pour apprendre (et l'ordre)</a></li><li class=""><a href="/blog/formation-trading/">Formation trading : contenu, prix, CPF et pièges à éviter</a></li><li class=""><a href="/blog/formation-trading-gratuite/">Formation trading gratuite : ce qu'on apprend sans payer</a></li><li class=""><a href="/blog/quelle-formation-trading-choisir/">Meilleure formation trading en ligne : 7 critères pour choisir</a></li><li class=""><a href="/blog/arnaque-trading/">Arnaque au trading : les 7 pièges et que faire si tu es victime</a></li><li class=""><a href="/blog/apex-trader-funding/">Apex Trader Funding avis : règles 4.0, drawdown et payouts (2026)</a></li><li class=""><a href="/blog/bookmap-heatmap/">Bookmap : lire la heatmap, prix réels et avis de trader</a></li><li class=""><a href="/blog/cfd-trading/">CFD : c'est quoi, comment ça marche, et CFD ou futures ?</a></li><li class=""><a href="/blog/deepcharts-avis/">DeepCharts avis : prix, Mac, MBO et limites (2026)</a></li><li class=""><a href="/blog/effet-de-levier-trading/">Effet de levier en trading : calcul, risques et quel levier choisir</a></li><li class=""><a href="/blog/fibonacci-trading/">Fibonacci trading : niveaux, tracé et ce qui tient vraiment</a></li><li class=""><a href="/blog/flux-ordres-tradingview/">Order flow sur TradingView : ce qu'on voit vraiment (et ses limites)</a></li><li class=""><a href="/blog/ftmo/">FTMO avis : règles futures, drawdown et payouts (2026)</a></li><li class=""><a href="/blog/gocharting-avis/">GoCharting : mon avis sur l'order flow dans le navigateur</a></li><li class=""><a href="/blog/ichimoku-trading/">Ichimoku : comment lire le nuage, ses signaux et ses limites</a></li><li class=""><a href="/blog/krach-boursier/">Krach boursier : comment ça se passe et que faire en trading</a></li><li class=""><a href="/blog/lucid-trading/">Lucid Trading avis : règles, drawdown et payout (2026)</a></li><li class=""><a href="/blog/methode-wyckoff/">Méthode Wyckoff : accumulation, distribution et spring</a></li><li class=""><a href="/blog/motivewave-avis/">MotiveWave avis : prix, version gratuite, Mac et order flow</a></li><li class=""><a href="/blog/price-action-trading/">Price action : ce que c'est, et ce que la bougie ne montre pas</a></li><li class=""><a href="/blog/quantower-avis/">Quantower avis : version gratuite, footprint, Mac et prix (2026)</a></li><li class=""><a href="/blog/rsi-trading/">RSI trading : réglages, divergences et limites (guide)</a></li><li class=""><a href="/blog/stochastique-trading/">Stochastique : calcul, réglages, divergences et limites (guide)</a></li><li class=""><a href="/blog/take-profit-trading/">Take profit : où placer ton objectif sur les futures (exemples MNQ)</a></li><li class=""><a href="/blog/topstep/">Topstep avis : règles, drawdown et payout expliqués (2026)</a></li><li class=""><a href="/blog/tqqq-etf-levier/">TQQQ : l'ETF x3 sur le Nasdaq-100 expliqué simplement</a></li><li class=""><a href="/blog/tradeify/">Tradeify avis 2026 : règles, drawdown, payouts et pièges</a></li><li class=""><a href="/blog/tradingview/">TradingView : gratuit ou payant, quel abonnement pour les futures ?</a></li></ul><div class="serie-o"><a href="/formations/">Toutes les formations de Bass</a> : plus de 250 leçons vidéo, du débutant au Market Profile avancé. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-interactive-brokers">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
+<footer class="footer">
+  <div class="ft-top"><div class="ft-logo">BASS</div><div class="ft-cols">
+    <div class="ft-col"><div class="ft-col-title">Programme</div><a href="/formations/">Toutes les formations</a><a href="https://basstrading.fr/#methode">Méthode</a><a href="https://basstrading.fr/#programme">Programme</a><a href="https://basstrading.fr/p/formation-offerte/?src=blog-interactive-brokers-pied">Formation offerte</a></div>
+    <div class="ft-col"><div class="ft-col-title">Ressources</div><a href="/blog/market-profile-guide-complet/">Market Profile</a><a href="/blog/footprint-chart-trading/">Footprint Chart</a><a href="/blog/order-flow-trading-france/">Order Flow</a></div>
+  </div></div>
+  <div class="ft-bottom"><span>&copy; 2026 BASS — Sébastien Constant</span><div><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/cgv/">CGV</a><a href="mailto:contact@basstrading.fr">Contact</a></div></div>
+</footer>
+<div class="disclaimer">Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Ce site ne constitue pas un conseil en investissement.</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+const tl=gsap.timeline();
+tl.to('.pre-word span',{y:0,opacity:1,duration:.5,stagger:.1,ease:'power3.out',delay:.3}).to('#preLine',{width:'80px',duration:.7,ease:'power2.inOut'},'<+.2').to('.preloader',{yPercent:-100,duration:.8,ease:'power3.inOut',delay:.4}).set('.preloader',{display:'none'}).to('#nav',{opacity:1,y:0,duration:.5},'<+.1');
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('readingProgress').style.width=(window.scrollY/h*100)+'%'});
+const tocLinks=document.querySelectorAll('.toc a');const sections=Array.from(tocLinks).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});tocLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+function tf(b){const i=b.closest('.fi'),a=b.nextElementSibling,o=i.classList.contains('active');document.querySelectorAll('.fi').forEach(x=>{x.classList.remove('active');x.querySelector('.fa').classList.remove('open')});if(!o){i.classList.add('active');a.classList.add('open')}}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})});
+</script>
+<script src="/v.js" defer></script>
+</body>
+</html>
