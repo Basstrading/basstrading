@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-01T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Couper ses gains trop tôt : ce n&#x27;est pas ta discipline</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/couper-ses-gains-trop-tot/"/>
+    <id>https://basstrading.fr/blog/couper-ses-gains-trop-tot/</id>
+    <published>2026-12-02T00:00:00Z</published>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>Tu coupes tes gains trop tôt ? Pourquoi ton cerveau sécurise trop vite, ce que ça coûte vraiment, et comment sortir au bon endroit selon ton profil.</summary>
+  </entry>
   <entry>
     <title>Interactive Brokers : mon avis pour trader les futures</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/interactive-brokers/"/>
