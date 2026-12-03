@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetaTrader 5 : mon avis de trader futures, ses limites et pour qui il est fait — BASS Trading</title>
+  <meta name="description" content="MetaTrader 5 : est-il gratuit, fiable, adapté aux futures ? Mon avis de trader futures, les vraies limites de MT5 et comment le tester sans te tromper.">
+  <meta property="og:title" content="MetaTrader 5 : mon avis de trader futures, ses limites et pour qui il est fait — BASS Trading">
+  <meta property="og:description" content="MetaTrader 5 : est-il gratuit, fiable, adapté aux futures ? Mon avis de trader futures, les vraies limites de MT5 et comment le tester sans te tromper.">
+  <meta property="og:image" content="https://basstrading.fr/blog/metatrader-5/blog-metatrader-5-1.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basstrading.fr/blog/metatrader-5/blog-metatrader-5-1.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://basstrading.fr/blog/metatrader-5/">
+  <meta property="og:site_name" content="BASS Trading">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Footprint trading : apprendre à analyser un footprint chart">
+  <meta name="twitter:description" content="Apprendre à lire un footprint chart : bid × ask, delta, imbalances, absorption. Outils footprint comparés (Sierra, ATAS, TradingView) et 3 lectures Nasdaq.">
+  <link rel="canonical" href="https://basstrading.fr/blog/metatrader-5/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","@id":"https://basstrading.fr/blog/metatrader-5/#article","headline":"MetaTrader 5 : mon avis de trader futures, ses limites et pour qui il est fait","description":"MetaTrader 5 : est-il gratuit, fiable, adapté aux futures ? Mon avis de trader futures, les vraies limites de MT5 et comment le tester sans te tromper.","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"fr-FR","image":"https://basstrading.fr/blog/metatrader-5/blog-metatrader-5-1.webp","mainEntityOfPage":"https://basstrading.fr/blog/metatrader-5/","isPartOf":{"@type":"WebSite","@id":"https://basstrading.fr/#website","name":"BASS Trading","url":"https://basstrading.fr/"},"author":{"@type":"Person","@id":"https://basstrading.fr/#sebastien-constant","name":"Sébastien Constant","url":"https://basstrading.fr/auteur/sebastien-constant/"},"publisher":{"@type":"Organization","@id":"https://basstrading.fr/#organisation","name":"BASS Trading","url":"https://basstrading.fr/","logo":{"@type":"ImageObject","url":"https://basstrading.fr/images/logo-basstrading.png","width":512,"height":512}}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://basstrading.fr"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://basstrading.fr/blog/"},{"@type":"ListItem","position":3,"name":"MetaTrader 5 : mon avis","item":"https://basstrading.fr/blog/metatrader-5/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"MetaTrader 5 est-il une arnaque ?","acceptedAnswer":{"@type":"Answer","text":"Non, le logiciel édité par MetaQuotes est légitime et largement utilisé. En revanche, des sites frauduleux proposent un vrai MT5 branché sur un faux broker. Vérifie toujours le broker sur les listes de l'AMF avant de déposer, et méfie-toi des robots promettant des rendements mensuels."}},{"@type":"Question","name":"Faut-il un VPS pour utiliser MetaTrader 5 ?","acceptedAnswer":{"@type":"Answer","text":"Non, sauf si tu fais tourner un robot qui doit rester allumé en permanence. Si tu trades à la main, ton ordinateur suffit. Ne paie pas de VPS tant que ton robot n'a pas fait ses preuves pendant plusieurs semaines en démo."}},{"@type":"Question","name":"MetaTrader 5 est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, le logiciel est gratuit ; tu paies spread, commissions et swap à ton broker, comme détaillé dans la section sur les vrais frais."}},{"@type":"Question","name":"MetaTrader 5 fonctionne-t-il sur Mac ?","acceptedAnswer":{"@type":"Answer","text":"Oui, via un installateur macOS basé sur Wine (Catalina 10.15.7 minimum), ou via la version web, plus limitée."}}]}
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bk:#1D1D1F;--bk2:#111;--bk3:#0A0A0A;--g1:#6E6E73;--g2:#86868B;--g3:#D2D2D7;--g4:#F5F5F7;--wh:#FBFBFD;--pure:#FFF;--green:#00B67A;--blue:#0066FF}
+    html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+    body{font-family:'DM Sans',sans-serif;color:var(--bk);background:var(--pure);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+    .preloader{position:fixed;inset:0;background:var(--bk3);z-index:10001;display:flex;align-items:center;justify-content:center}
+    .pre-word{font-family:'Outfit',sans-serif;font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:16px;text-transform:uppercase;color:var(--pure);overflow:hidden}
+    .pre-word span{display:inline-block;transform:translateY(110%);opacity:0}
+    .pre-line{width:0;height:1px;background:rgba(255,255,255,.3);margin-top:20px}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,245,247,.85);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid rgba(0,0,0,.04);transition:background .4s}
+    .nav-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase;color:var(--bk)}
+    .nav-links{display:flex;gap:28px;list-style:none}.nav-links a{font-size:.74rem;font-weight:500;letter-spacing:.3px;color:var(--g1);transition:color .3s}.nav-links a:hover{color:var(--bk)}
+    .nav-cta{padding:8px 20px;background:var(--bk);color:var(--pure);border:none;border-radius:980px;font-size:.72rem;font-weight:600;transition:all .3s;cursor:pointer;text-decoration:none;display:inline-block}.nav-cta:hover{background:var(--bk2)}
+    .blog-hero{padding:160px 48px 80px;background:var(--g4);position:relative;overflow:hidden}
+    .blog-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,var(--g4));pointer-events:none}
+    .blog-hero-inner{max-width:720px;margin:0 auto}
+    .breadcrumb{display:flex;gap:8px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+    .breadcrumb a,.breadcrumb span{font-size:.68rem;font-weight:500;letter-spacing:.3px;color:var(--g2);transition:color .3s}.breadcrumb a:hover{color:var(--bk)}.breadcrumb .sep{color:var(--g3)}
+    .blog-hero-cat{display:inline-block;padding:5px 14px;border:1px solid rgba(0,102,255,.15);border-radius:980px;font-size:.6rem;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+    .blog-hero-title{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--bk);margin-bottom:20px}
+    .blog-hero-desc{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-bottom:28px}
+    .blog-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .blog-meta-author{display:flex;align-items:center;gap:10px}
+    .blog-meta-avatar{width:36px;height:36px;border-radius:50%;background:var(--bk3);overflow:hidden;flex-shrink:0}.blog-meta-avatar img{width:100%;height:100%;object-fit:cover}
+    .blog-meta-name{font-size:.78rem;font-weight:600;color:var(--bk)}.blog-meta-role{font-size:.65rem;color:var(--g2)}
+    .blog-meta-sep{width:1px;height:24px;background:var(--g3)}
+    .blog-meta-info{font-size:.7rem;color:var(--g2)}.blog-meta-info span{margin-right:16px}
+    .toc{position:sticky;top:90px;background:var(--pure);border:1px solid rgba(0,0,0,.04);border-radius:14px;padding:24px;margin-bottom:32px}
+    .toc-title{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.5px;color:var(--bk);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .toc ol{list-style:none;counter-reset:toc}.toc li{counter-increment:toc}
+    .toc li a{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:.76rem;color:var(--g1);transition:color .3s;border-bottom:1px solid rgba(0,0,0,.03)}.toc li a:hover{color:var(--blue)}
+    .toc li a::before{content:counter(toc,decimal-leading-zero);font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:700;color:var(--g3);min-width:18px}
+    .toc li:last-child a{border-bottom:none}.toc li a.active{color:var(--blue);font-weight:600}.toc li a.active::before{color:var(--blue)}
+    .article-wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;max-width:1020px;margin:0 auto;padding:60px 48px 120px}
+    .article-sidebar{position:relative}.article-body{max-width:700px}
+    .article-body h2{font-family:'Outfit',sans-serif;font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:800;line-height:1.1;letter-spacing:-1px;color:var(--bk);margin:56px 0 16px;padding-top:20px}.article-body h2:first-of-type{margin-top:0}
+    .article-body h3{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.25;letter-spacing:-.3px;color:var(--bk);margin:36px 0 10px}
+    .article-body p{font-size:.9rem;color:var(--g1);line-height:1.85;margin-bottom:18px}
+    .article-body strong{color:var(--bk);font-weight:600}
+    .article-body ul,.article-body ol{margin:0 0 20px 0;padding-left:20px}
+    .article-body li{font-size:.88rem;color:var(--g1);line-height:1.8;margin-bottom:6px}.article-body li strong{color:var(--bk)}
+    .article-body blockquote{margin:28px 0;padding:20px 24px;background:var(--g4);border-left:3px solid var(--bk);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--g1);line-height:1.8;font-style:italic}
+    .article-body blockquote strong{color:var(--bk);font-style:normal}
+    .article-body hr{border:none;border-top:1px solid var(--g4);margin:48px 0}
+    .info-box{margin:28px 0;padding:24px;background:rgba(0,102,255,.03);border:1px solid rgba(0,102,255,.08);border-radius:14px}
+    .info-box-title{font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .info-box p{font-size:.82rem;color:var(--g1);line-height:1.7;margin-bottom:0}
+    .key-concept{margin:32px 0;padding:28px;background:var(--bk3);border-radius:16px;color:var(--pure)}
+    .key-concept-label{font-size:.55rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:10px}
+    .key-concept h4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}
+    .key-concept p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:0}
+    .compare-table{width:100%;margin:24px 0 28px;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+    .compare-table th{background:var(--bk3);color:var(--pure);font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:14px 16px;text-align:left}
+    .compare-table td{padding:12px 16px;font-size:.82rem;color:var(--g1);line-height:1.6;border-bottom:1px solid rgba(0,0,0,.04);background:var(--pure)}
+    .compare-table tr:last-child td{border-bottom:none}.compare-table td:first-child{font-weight:600;color:var(--bk)}
+    .cta-card{margin:48px 0;padding:40px;background:var(--bk3);border-radius:20px;text-align:center;position:relative;overflow:hidden}
+    .cta-card::before{content:'';position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,102,255,.08) 0%,transparent 70%);pointer-events:none}
+    .cta-card-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px}
+    .cta-card h3{font-family:'Outfit',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;color:var(--pure);letter-spacing:-.5px;margin-bottom:8px}
+    .cta-card p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:380px;margin:0 auto 24px}
+    .cta-card .btn-p{background:var(--pure);color:var(--bk)}.cta-card .btn-p:hover{box-shadow:0 8px 30px rgba(255,255,255,.15)}
+    .faq-sec{padding:80px 48px 100px;background:var(--g4)}
+    .faq-list{max-width:680px;margin:40px auto 0}.fi{border-bottom:1px solid rgba(0,0,0,.06)}
+    .fq{width:100%;text-align:left;padding:18px 0;background:none;border:none;font-size:.85rem;font-weight:600;font-family:'DM Sans',sans-serif;color:var(--bk);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px;transition:color .3s}.fq:hover{color:var(--g1)}
+    .fq-icon{width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.04);display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:all .4s;flex-shrink:0;color:var(--g2)}
+    .fa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}.fa.open{max-height:280px;padding-bottom:14px}
+    .fa p{font-size:.8rem;color:var(--g1);line-height:1.7;margin-bottom:0}.fi.active .fq-icon{background:var(--bk);color:var(--pure);transform:rotate(45deg)}
+    .related-sec{padding:80px 48px;background:var(--pure);border-top:1px solid var(--g4)}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1060px;margin:40px auto 0}
+    .related-card{display:block;padding:28px;background:var(--g4);border-radius:16px;transition:all .4s;text-decoration:none;color:var(--bk)}
+    .related-card:hover{background:var(--pure);box-shadow:0 8px 30px rgba(0,0,0,.06);transform:translateY(-2px)}
+    .related-cat{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+    .related-card h3{font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;line-height:1.3;letter-spacing:-.3px;margin-bottom:8px}
+    .related-card p{font-size:.78rem;color:var(--g1);line-height:1.6;margin-bottom:14px}
+    .related-link{font-size:.72rem;font-weight:600;color:var(--blue);letter-spacing:.3px}
+    .footer{background:var(--bk3);color:var(--pure);padding:56px 48px 28px}
+    .ft-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:48px;flex-wrap:wrap;gap:32px}
+    .ft-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase}
+    .ft-cols{display:flex;gap:80px}
+    .ft-col-title{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:12px}
+    .ft-col a{display:block;font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .3s}.ft-col a:hover{color:var(--pure)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:.6rem;color:rgba(255,255,255,.2)}
+    .ft-bottom a{color:rgba(255,255,255,.2);transition:color .3s;margin-left:20px}.ft-bottom a:hover{color:rgba(255,255,255,.5)}
+    .disclaimer{padding:12px 48px;background:var(--bk3);font-size:.58rem;color:rgba(255,255,255,.12);text-align:center;line-height:1.6;border-top:1px solid rgba(255,255,255,.03)}
+    .sec-center{text-align:center;max-width:680px;margin:0 auto}
+    .sec-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--g2);margin-bottom:10px}
+    .sec-title{font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px;color:var(--bk);margin-bottom:16px}
+    .btn-p{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--bk);color:var(--pure);border-radius:980px;font-size:.85rem;font-weight:600;transition:all .3s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;text-decoration:none}
+    .btn-p:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+    .btn-p svg{width:13px;height:13px;transition:transform .3s}.btn-p:hover svg{transform:translateX(3px)}
+    .reading-progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9999;width:0;transition:width .1s linear}
+    @media(max-width:900px){.nav{padding:14px 20px}.nav-links{display:none}.blog-hero{padding:120px 20px 60px}.article-wrap{grid-template-columns:1fr;padding:40px 20px 80px}.article-sidebar{display:none}.related-grid{grid-template-columns:1fr}.related-sec,.faq-sec{padding:60px 20px}.ft-cols{flex-direction:column;gap:28px}.footer{padding:40px 20px 20px}.disclaimer{padding:10px 16px}.cta-card{padding:28px 20px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .article-body a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500}.article-body a:hover{text-decoration-thickness:2px}
+</style>
+<style>/* 28/10/2026 : débordement mobile (colonne de grille sans min-width) */.article-wrap>*,.article-layout>*{min-width:0}.article-body table,.compare-table{display:block;overflow-x:auto;max-width:100%}.article-body pre{overflow-x:auto}.article-body img{max-width:100%;height:auto}</style>
+<style>/* 25/11/2026 : h4 passés en h3 (niveaux de titres sans saut), même rendu */.article-body h3.hh4{font-family:inherit;font-size:1em;font-weight:700;color:inherit;margin:0;line-height:inherit}.key-concept h3.hh4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader"><div style="text-align:center"><div class="pre-word"><span>B</span><span>A</span><span>S</span><span>S</span></div><div class="pre-line" id="preLine"></div></div></div>
+<div class="reading-progress" id="readingProgress"></div>
+
+<nav class="nav" id="nav">
+  <a href="https://basstrading.fr" class="nav-logo">BASS</a>
+  <ul class="nav-links">
+    <li><a href="https://basstrading.fr/#methode">Méthode</a></li>
+    <li><a href="https://basstrading.fr#resultats">Résultats</a></li>
+    <li><a href="https://basstrading.fr#avis">Avis</a></li>
+    <li><a href="https://basstrading.fr#faq">FAQ</a></li>
+    <li><a href="/formations/">Formations</a></li>
+    <li><a href="https://basstrading.fr/blog/">Blog</a></li>
+  </ul>
+  <a href="https://basstrading.fr/p/formation-offerte/?src=blog-metatrader-5-menu" class="nav-cta">Formation offerte</a>
+</nav>
+<main id="contenu">
+
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="https://basstrading.fr">Accueil</a><span class="sep">/</span>
+      <a href="https://basstrading.fr/blog/">Blog</a><span class="sep">/</span>
+      <span>MetaTrader 5 : mon avis</span>
+    </nav>
+    <div class="blog-hero-cat">Plateformes</div>
+    <h1 class="blog-hero-title">MetaTrader 5 : mon avis de trader futures, ses limites et pour qui il est fait</h1>
+    <p class="blog-hero-desc">MetaTrader 5 est un bon logiciel gratuit, mais ce n&#39;est pas lui qui garde ton argent : c&#39;est le broker. Pour le forex et les CFD, il fait le travail. Pour lire le vrai flux d&#39;un marché à terme comme le Nasdaq, il te manque l&#39;essentiel. Voici mon avis franc, ses limites, et comment le tester en une soirée.</p>
+    <div class="blog-meta">
+      <div class="blog-meta-author">
+        <div class="blog-meta-avatar"><img src="../../images/bass-presenting.jpg" alt="Sébastien Constant" loading="lazy"></div>
+        <div><div class="blog-meta-name"><a href="/auteur/sebastien-constant/" rel="author" style="color:inherit;text-decoration:none">Sébastien Constant</a></div><div class="blog-meta-role">Trader & Formateur Order Flow</div></div>
+      </div>
+      <div class="blog-meta-sep"></div>
+      <div class="blog-meta-info"><span>Décembre 2026</span><span>17 min de lecture</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="article-wrap">
+  <aside class="article-sidebar">
+    <div class="toc">
+      <div class="toc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg> Sommaire</div>
+      <ol>
+        <li><a href="#metatrader-5-c-est-quoi-exactement">MetaTrader 5, c&#39;est quoi exactement ?</a></li>
+        <li><a href="#mon-avis-sur-metatrader-5-en-une-phrase">Mon avis sur MetaTrader 5 en une phrase</a></li>
+        <li><a href="#metatrader-5-est-il-fiable">MetaTrader 5 est-il fiable ?</a></li>
+        <li><a href="#metatrader-5-est-il-gratuit-les-vrais-fr">MetaTrader 5 est-il gratuit ? Les vrais frais</a></li>
+        <li><a href="#quelles-donnees-vois-tu-vraiment-dans-me">Quelles données vois-tu vraiment dans MetaTrader 5 ?</a></li>
+        <li><a href="#peut-on-trader-les-futures-nasdaq-avec-m">Peut-on trader les futures Nasdaq avec MetaTrader 5 ?</a></li>
+        <li><a href="#quel-broker-choisir-pour-metatrader-5">Quel broker choisir pour MetaTrader 5 ?</a></li>
+        <li><a href="#metatrader-5-pour-debuter-bonne-ou-mauva">MetaTrader 5 pour débuter : bonne ou mauvaise idée ?</a></li>
+        <li><a href="#mt4-ou-mt5-lequel-choisir-en-2026">MT4 ou MT5 : lequel choisir en 2026 ?</a></li>
+        <li><a href="#metatrader-5-ou-une-plateforme-futures-d">MetaTrader 5 ou une plateforme futures dédiée : le comparatif</a></li>
+        <li><a href="#robots-ea-et-vps-sur-metatrader-5-ce-qu-">Robots (EA) et VPS sur MetaTrader 5 : ce qu&#39;il faut savoir</a></li>
+        <li><a href="#comment-tester-metatrader-5-en-5-etapes-">Comment tester MetaTrader 5 en 5 étapes, sans risque</a></li>
+        <li><a href="#questions-pratiques-mac-navigateur-mobil">Questions pratiques : Mac, navigateur, mobile, démo</a></li>
+        <li><a href="#les-erreurs-que-je-vois-le-plus-souvent">Les erreurs que je vois le plus souvent</a></li>
+        <li><a href="#les-limites-de-metatrader-5-et-ce-qu-il-">Les limites de MetaTrader 5 et ce qu&#39;il faut retenir</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <article class="article-body">
+    <h2 id="metatrader-5-c-est-quoi-exactement">MetaTrader 5, c&#39;est quoi exactement ?</h2>
+    <p><b>MetaTrader 5 (MT5) est un logiciel de trading gratuit édité par la société MetaQuotes, fourni par des brokers à leurs clients pour afficher des graphiques, passer des ordres et faire tourner des robots programmés en langage MQL5.</b></p>
+<p>Retiens bien ce dernier point : MT5 n&#39;est pas un courtier. C&#39;est une interface. Quand tu l&#39;installes, tu te connectes au serveur d&#39;un broker, et c&#39;est lui qui fixe les prix que tu vois, les frais que tu paies et les marchés auxquels tu as accès.</p>
+<h3>Les fonctionnalités annoncées par MetaQuotes</h3>
+<p>Sur sa <a href="https://www.metatrader5.com/fr/trading-platform">page officielle de présentation</a>, MetaQuotes décrit MT5 comme « une plateforme multi-marchés qui permet de trader le Forex, les actions et les futures ». L&#39;éditeur met en avant :</p>
+<ul><li>21 unités de temps (de la minute au mois) ;</li><li>plus de 80 indicateurs techniques et outils d&#39;analyse ;</li><li>jusqu&#39;à 100 graphiques ouverts en même temps ;</li><li>les ordres classiques (au marché, en attente, stop, stop suiveur) ;</li><li>un testeur de stratégie pour essayer des robots sur l&#39;historique ;</li><li>une interface en français parmi 31 langues, sur ordinateur, navigateur et mobile.</li></ul>
+<p>MT5 intègre aussi un environnement de programmation complet (MetaEditor et MQL5). <b>Le trading automatisé est sa vraie spécialité, bien plus que la lecture fine du volume.</b></p>
+<h3>Pourquoi tout le monde en parle</h3>
+<p>MT5 est le successeur de MetaTrader 4, qui a dominé le trading de devises pendant des années. Beaucoup de brokers forex et CFD le proposent par défaut : c&#39;est souvent la première plateforme qu&#39;on met entre les mains d&#39;un débutant, qui pense alors que « trader », c&#39;est « trader sur MetaTrader ».</p>
+<p>La vraie question n&#39;est donc pas « MT5 est-il bien ? » mais : est-il le bon outil pour ce que toi tu veux trader ?</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/metatrader-5/blog-metatrader-5-1.webp" alt="Schéma comparant MetaTrader 5 pour le forex et les CFD et une plateforme futures pour lire le volume réel d&#39;une Bourse" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">MT5 et une plateforme futures sont deux métiers différents : le produit, le volume et le carnet d&#39;ordres ne sont pas les mêmes.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="mon-avis-sur-metatrader-5-en-une-phrase">Mon avis sur MetaTrader 5 en une phrase</h2>
+    <p>Je ne trade pas avec MetaTrader 5. Je trade le Nasdaq futures en 1 minute sur Sierra Chart, avec le Market Profile, le VWAP, le CVD et le carnet d&#39;ordres. Aucun lien de cet article n&#39;est un lien d&#39;affiliation : je ne touche rien si tu ouvres un compte quelque part.</p>
+<p><b>Mon avis tient en une phrase : MT5 est un bon logiciel pour le forex et les CFD, mais un mauvais choix si ton but est de lire le vrai flux d&#39;ordres d&#39;un marché à terme réglementé.</b></p>
+<h3>Pourquoi je ne l&#39;utilise pas</h3>
+<p>Ma méthode repose sur une chose : voir qui achète et qui vend, à quel prix et en quelle quantité, sur un marché centralisé (le CME de Chicago pour le Nasdaq). Je le répète souvent dans <a href="https://www.youtube.com/watch?v=zUSZ9dfr3x0">mes vidéos</a> : le but du marché n&#39;est pas de te piéger, c&#39;est de trouver des zones où il y a de la liquidité. Pour trouver ces zones, il me faut le volume réel échangé à chaque prix, le delta, le profil de volume de la séance.</p>
+<p>MT5, tel qu&#39;il est livré chez la plupart des brokers CFD, ne montre pas ça : un prix fabriqué par ton broker et un « volume » qui compte des variations de prix, pas des contrats échangés. J&#39;y reviens plus bas.</p>
+<h3>Pour qui MT5 reste un bon choix</h3>
+<ul><li>celui qui trade des paires de devises avec de l&#39;analyse technique classique (supports, résistances, moyennes mobiles) ;</li><li>celui qui veut programmer et tester un robot simple en MQL5 ;</li><li>celui qui découvre l&#39;interface d&#39;une plateforme sur un compte démo, sans enjeu.</li></ul>
+<p><em>Le trading de contrats à terme, de CFD et de devises comporte un risque élevé de perte, pouvant dépasser la mise initiale selon le produit. Cet article est éducatif : ce n&#39;est pas un conseil en investissement.</em></p>
+<p>Alors d&#39;où viennent les avis si mauvais qu&#39;on lit partout ? De la confusion entre le logiciel et celui qui le fournit.</p>
+
+    <hr>
+
+    <h2 id="metatrader-5-est-il-fiable">MetaTrader 5 est-il fiable ?</h2>
+    <p><b>Le logiciel est fiable ; c&#39;est le broker qui peut ne pas l&#39;être.</b> La plupart des avis en ligne oublient cette nuance, et elle explique les notes catastrophiques qu&#39;on trouve parfois sur des sites d&#39;avis clients.</p>
+<p>MetaQuotes développe MetaTrader depuis longtemps. MT5 tourne chez de nombreux brokers, reçoit des mises à jour régulières et plante rarement. Quand quelqu&#39;un écrit « MetaTrader m&#39;a volé mon argent », il parle presque toujours de son broker : MT5 ne détient pas tes fonds, ne fixe pas tes spreads, ne décide pas de ton retrait.</p>
+<p>MetaQuotes vend sa licence à de nombreuses sociétés, y compris dans des pays peu régulés. Un site frauduleux peut donc te proposer un « vrai » MT5, à l&#39;interface normale, branché sur un serveur qui affiche ce qu&#39;il veut. Le logiciel est authentique ; le broker n&#39;existe que pour encaisser tes dépôts.</p>
+<h3>Comment vérifier un broker avant de te connecter</h3>
+<ul><li>Cherche son nom sur les listes de l&#39;AMF : liste blanche des prestataires autorisés et listes noires des sites non autorisés. C&#39;est gratuit et ça prend deux minutes.</li><li>Vérifie l&#39;entité exacte : beaucoup de groupes ont une filiale régulée en Europe et une autre aux Bahamas ou aux Seychelles.</li><li>Méfie-toi des dépôts uniquement en crypto, des « gestionnaires de compte » qui t&#39;appellent et des bonus de dépôt.</li></ul>
+<p>J&#39;ai détaillé les signaux d&#39;alerte dans mon guide pour <a href="https://basstrading.fr/blog/arnaque-trading/">repérer une arnaque au trading</a>. Lis-le avant d&#39;envoyer le moindre euro à un broker inconnu.</p>
+<p>Une fois le broker vérifié, reste la question des frais.</p>
+
+    <hr>
+
+    <h2 id="metatrader-5-est-il-gratuit-les-vrais-fr">MetaTrader 5 est-il gratuit ? Les vrais frais</h2>
+    <p><b>Oui, MT5 est gratuit à télécharger et à utiliser, mais tu paies ton trading ailleurs : dans le spread, les commissions et le financement de nuit fixés par ton broker.</b> MetaQuotes facture les brokers, et les brokers se rémunèrent sur tes ordres.</p>
+<h3>Ce qui est vraiment gratuit</h3>
+<ul><li>le téléchargement sur ordinateur, mobile ou navigateur ;</li><li>le compte démo, avec de l&#39;argent fictif ;</li><li>les indicateurs intégrés et de nombreux indicateurs communautaires gratuits ;</li><li>le testeur de stratégie.</li></ul>
+<h3>Ce qui coûte sans que ce soit écrit en gros</h3>
+<ul><li>le spread : l&#39;écart entre le prix d&#39;achat et le prix de vente, souvent la principale rémunération du broker sur un CFD ;</li><li>les commissions sur les comptes dits « bruts » ou « ECN » ;</li><li>le swap, si tu gardes une position après la clôture ;</li><li>les robots, signaux et indicateurs payants de la boutique intégrée ;</li><li>le serveur privé (VPS) pour un robot 24 h sur 24.</li></ul>
+<p>Sur une plateforme futures comme Sierra Chart, c&#39;est l&#39;inverse : le logiciel et les données du CME sont payants, mais la commission par contrat est fixe et le prix affiché est celui de la Bourse, pas celui d&#39;un intermédiaire.</p>
+<p><b>Gratuit ne veut donc pas dire moins cher : le coût est intégré dans le prix.</b> Mesure le spread moyen à l&#39;heure où tu trades, pas le « à partir de » des publicités.</p>
+<p>Et ce prix, d&#39;où vient-il ? C&#39;est là que MT5 montre sa vraie limite.</p>
+
+    <hr>
+
+    <h2 id="quelles-donnees-vois-tu-vraiment-dans-me">Quelles données vois-tu vraiment dans MetaTrader 5 ?</h2>
+    <p><b>Chez la plupart des brokers CFD et forex, MT5 t&#39;affiche le prix du broker et un volume « tick », c&#39;est-à-dire le nombre de variations de prix, et non le nombre de contrats réellement échangés.</b> C&#39;est la différence la plus importante de tout cet article.</p>
+<h3>Volume tick contre volume réel</h3>
+<p>Le volume tick compte combien de fois le prix a bougé pendant une bougie. Si le prix bouge 300 fois en une minute, tu vois « 300 », que ces mouvements aient porté sur 2 contrats ou sur 20 000.</p>
+<p>Le volume réel compte les contrats échangés sur une Bourse. Sur le Nasdaq futures, je vois combien de contrats se sont échangés à chaque prix, si les vendeurs agressifs ont dominé pendant dix minutes, autour de quel niveau le profil de volume s&#39;est construit. Ces informations me disent où se trouve la liquidité.</p>
+<h3>Pourquoi le CFD ne peut pas te donner ça</h3>
+<p>Un CFD n&#39;est pas échangé sur une Bourse : c&#39;est un contrat entre toi et ton broker, un contrat synthétique qui réplique le vrai marché. Il n&#39;existe donc pas de carnet d&#39;ordres central pour ton CFD Nasdaq, seulement le prix que ton broker te propose.</p>
+<p>MT5 dispose bien d&#39;une fenêtre de profondeur de marché, mais elle ne montre que ce que le broker y envoie. Branchée sur un flux CFD, elle n&#39;a rien à voir avec le carnet du CME.</p>
+<h3>Ce que ça change pour ta méthode</h3>
+<ul><li>Analyse technique classique (figures, moyennes, oscillateurs comme le <a href="https://basstrading.fr/blog/rsi-trading/">RSI</a>) : le volume tick suffit à peu près.</li><li>Order flow (delta, profil de volume, absorption) : il te faut le volume réel d&#39;une Bourse, donc un marché à terme et une plateforme qui reçoit ses données.</li></ul>
+<p>Pour creuser la mécanique, j&#39;ai écrit un article sur ce qu&#39;est un <a href="https://basstrading.fr/blog/cfd-trading/">CFD et ce qu&#39;il cache</a>.</p>
+<p>Peut-on alors brancher MT5 sur le vrai Nasdaq futures ? Oui, en théorie.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/metatrader-5/blog-metatrader-5-2.webp" alt="Schéma comparant le volume tick de MetaTrader 5 et le volume réel d&#39;une Bourse de futures" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Le volume tick compte les variations de prix ; le volume réel compte les contrats échangés. Seul le second permet de lire l&#39;order flow.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="peut-on-trader-les-futures-nasdaq-avec-m">Peut-on trader les futures Nasdaq avec MetaTrader 5 ?</h2>
+    <p><b>C&#39;est possible, mais rare : seuls quelques courtiers futures réglementés proposent MT5 avec les données du CME, et l&#39;outil reste pauvre pour lire l&#39;order flow.</b> L&#39;immense majorité des « Nasdaq » sur MT5 sont des CFD.</p>
+<p>MetaQuotes a annoncé le <a href="https://www.metatrader5.com/fr/news/1431">3 mai 2017</a> que le courtier américain AMP Futures proposait MT5 pour plus de 100 contrats à terme régulés, sur le CME, le CBOT, le NYMEX, le COMEX, l&#39;Eurex et d&#39;autres Bourses. Dans ce cas, tu trades bien le vrai contrat NQ ou MNQ, avec le volume de la Bourse. Je cite ce communiqué pour l&#39;exemple, pas comme une recommandation : leurs conditions évoluent, vérifie toujours l&#39;offre actuelle et la régulation de l&#39;entité qui t&#39;ouvre le compte.</p>
+<h3>Ce qui manque quand même</h3>
+<ul><li>pas de profil de volume ni de Market Profile intégrés dignes de ce nom (il faut des indicateurs tiers) ;</li><li>pas de delta cumulé natif fiable ;</li><li>un historique de ticks limité selon le courtier ;</li><li>une ergonomie pensée pour le forex, pas pour scalper un contrat qui se lit tick par tick.</li></ul>
+<h3>Si tu veux trader le vrai Nasdaq</h3>
+<p>Le contrat à terme existe en deux tailles : le E-mini Nasdaq-100 (NQ) et sa version réduite, le Micro (MNQ). Je compare leur valeur au point et leur risque dans <a href="https://basstrading.fr/blog/nq-ou-mnq/">NQ ou MNQ : lequel trader</a>. Le micro est le point d&#39;entrée logique pour un petit compte.</p>
+<p>Pour la connexion aux données, regarde mon article sur <a href="https://basstrading.fr/blog/rithmic-futures/">Rithmic</a>.</p>
+<p>Mais avant la plateforme, il faut choisir un broker.</p>
+
+    <hr>
+
+    <h2 id="quel-broker-choisir-pour-metatrader-5">Quel broker choisir pour MetaTrader 5 ?</h2>
+    <p><b>Je ne te donnerai pas de nom de broker CFD ou forex : je ne les recommande pas, et un classement « meilleur broker MT5 » est presque toujours rémunéré par les brokers classés.</b> Voici plutôt les critères que j&#39;utiliserais à ta place.</p>
+<h3>Les 6 critères, dans l&#39;ordre</h3>
+<ul><li>La régulation de l&#39;entité : un agrément européen (AMF, ou une autorité de l&#39;Union européenne déclarée en France) plutôt qu&#39;une filiale offshore. C&#39;est le seul critère éliminatoire.</li><li>Le produit réel : CFD, ou vrai contrat à terme coté ? Ça change tout pour les données et le risque.</li><li>Les coûts à ton heure de trading : spread moyen pendant l&#39;ouverture américaine, commissions, swap.</li><li>Les retraits : délais, frais, moyens acceptés. Dépôt par carte mais retrait uniquement en crypto : signal rouge.</li><li>Le service client : teste-le avant de déposer, avec une question précise.</li><li>La protection contre le solde négatif, obligatoire pour les particuliers sur les CFD dans l&#39;Union européenne.</li></ul>
+<h3>Et les prop firms ?</h3>
+<p>Certaines prop firms forex fonctionnent sous MT5. Sur les futures, la plupart utilisent d&#39;autres plateformes : l&#39;offre futures de <a href="https://basstrading.fr/blog/ftmo/">FTMO</a> passe par NinjaTrader, Tradovate ou TradingView, pas par MT5. Une prop firm est une voie parmi d&#39;autres, pas une obligation.</p>
+<p>Reste une question fréquente : MT5 est-il une bonne porte d&#39;entrée pour un débutant ?</p>
+
+    <hr>
+
+    <h2 id="metatrader-5-pour-debuter-bonne-ou-mauva">MetaTrader 5 pour débuter : bonne ou mauvaise idée ?</h2>
+    <p><b>Pour découvrir une interface en démo, oui ; pour apprendre à trader, MT5 n&#39;est ni le problème ni la solution : c&#39;est le produit qu&#39;on te vend avec qui pose question.</b> Un débutant sur MT5 commence presque toujours sur des CFD à effet de levier.</p>
+<p>L&#39;Autorité européenne des marchés financiers a relevé, lors de ses <a href="https://www.esma.europa.eu/node/84933">mesures de 2018 sur les CFD</a>, que 74 à 89 % des comptes de particuliers perdaient de l&#39;argent sur ces produits, avec des pertes moyennes de 1 600 à 29 000 euros par client selon les pays. L&#39;Europe a donc plafonné l&#39;effet de levier et imposé la protection contre le solde négatif.</p>
+<p>Ce chiffre ne dit pas que MT5 fait perdre : il dit que le produit le plus souvent vendu avec MT5 est très dur pour un débutant. Je reviens sur la mécanique dans <a href="https://basstrading.fr/blog/effet-de-levier-trading/">mon article sur l&#39;effet de levier</a>.</p>
+<h3>Ce que je conseille à un débutant</h3>
+<ul><li>Commence par la méthode, pas par la plateforme : savoir pourquoi tu entres et où tu sors compte plus que le logiciel.</li><li>Utilise la démo pour apprendre les gestes : passer un ordre, placer un <a href="https://basstrading.fr/blog/stop-loss-trading/">stop-loss</a>, le déplacer, fermer. MT5 le fait très bien.</li><li>Ne passe pas en réel tant que tu n&#39;as pas de règles écrites.</li></ul>
+<p>Si tu pars de zéro, mon <a href="https://basstrading.fr/blog/debuter-trading-zero-guide/">guide pour débuter le trading</a> te donne l&#39;ordre des étapes.</p>
+<p>Si ton broker te propose MT4 et MT5, voici comment trancher.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/metatrader-5/blog-metatrader-5-3.webp" alt="Chiffres clés sur MetaTrader 5 et les CFD : unités de temps, part de comptes perdants, promesses des robots frauduleux" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Sources : MetaQuotes (page officielle), ESMA (mesures de 2018 sur les CFD), AMF (mise en garde du 2 mars 2023 sur les robots).</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="mt4-ou-mt5-lequel-choisir-en-2026">MT4 ou MT5 : lequel choisir en 2026 ?</h2>
+    <p><b>Si tu pars de zéro, prends MT5 : il est plus récent, couvre plus de marchés et offre plus d&#39;unités de temps ; MT4 ne garde un intérêt que si tu dois faire tourner un ancien robot écrit pour lui.</b> Les deux logiciels ne sont pas compatibles entre eux.</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Critère</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">MT4</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">MT5</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Marchés</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Surtout forex et CFD</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Forex, CFD, actions, futures</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Unités de temps</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Moins nombreuses</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">21</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Langage des robots</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">MQL4</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">MQL5 (non compatible)</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Profondeur de marché</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Non</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Oui (selon le broker)</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Comptabilisation</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Couverture</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Compensation et couverture</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Testeur de stratégie</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Simple</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Multi-actifs, plus rapide</td></tr></tbody></table></div>
+<p>Un robot MQL4 ne tourne pas sur MT5, et inversement : c&#39;est la seule vraie raison de rester sur MT4. Pour moi, la question qui compte est ailleurs : ai-je besoin d&#39;une plateforme forex ou d&#39;une plateforme futures ?</p>
+
+    <hr>
+
+    <h2 id="metatrader-5-ou-une-plateforme-futures-d">MetaTrader 5 ou une plateforme futures dédiée : le comparatif</h2>
+    <p><b>MT5 est fait pour le forex et les CFD ; une plateforme futures dédiée (Sierra Chart, NinjaTrader, Quantower…) est faite pour lire le volume réel d&#39;une Bourse.</b> Ce sont deux métiers différents, pas des concurrents directs.</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Critère</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">MetaTrader 5</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Plateforme futures</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Prix du logiciel</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Gratuit</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Souvent payant</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Produit courant</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">CFD, forex</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Futures cotés (CME)</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Volume</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Tick, en général</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Réel, contrat par contrat</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Carnet d&#39;ordres</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Celui du broker</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Celui de la Bourse</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Profil de volume</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Via ajouts</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Intégré</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Robots</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">MQL5, très riche</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Selon la plateforme</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Public</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Forex, analyse technique</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Order flow, day trading</td></tr></tbody></table></div>
+<h3>Mon installation, concrètement</h3>
+<p>Je trade sur Sierra Chart parce qu&#39;il est rapide, stable et qu&#39;il me donne exactement ce que je regarde : le Market Profile de la séance, le VWAP, le CVD et le carnet d&#39;ordres. Ce n&#39;est pas le seul choix. J&#39;ai écrit des avis détaillés sur <a href="https://basstrading.fr/blog/ninjatrader-avis/">NinjaTrader</a>, <a href="https://basstrading.fr/blog/tradovate-avis/">Tradovate</a> et <a href="https://basstrading.fr/blog/quantower-avis/">Quantower</a>, un guide pour <a href="https://basstrading.fr/blog/sierra-chart-configuration/">configurer Sierra Chart</a>, et des tests de <a href="https://basstrading.fr/blog/gocharting-avis/">GoCharting</a> et <a href="https://basstrading.fr/blog/motivewave-avis/">MotiveWave</a>. Si tu es sur TradingView, voici ce que l&#39;on peut faire avec l&#39;<a href="https://basstrading.fr/blog/flux-ordres-tradingview/">order flow sur TradingView</a>.</p>
+<h3>Les limites d&#39;une plateforme futures</h3>
+<ul><li>un abonnement et des frais de données mensuels ;</li><li>un temps d&#39;apprentissage plus long que MT5 ;</li><li>une taille de contrat fixe : même le Micro Nasdaq représente une exposition importante pour un petit compte, ce qui impose une vraie gestion du risque.</li></ul>
+<p>Si tu veux apprendre à lire le marché pas à pas, j&#39;ai mis en ligne une <a href="https://basstrading.fr/l/NJKrVA">formation offerte</a> : sept leçons et une démo Market Profile de 35 minutes, où tu vois ce que je regarde sur mes écrans.</p>
+<p>Reste un sujet qui attire beaucoup de monde vers MT5 : les robots.</p>
+
+    <hr>
+
+    <h2 id="robots-ea-et-vps-sur-metatrader-5-ce-qu-">Robots (EA) et VPS sur MetaTrader 5 : ce qu&#39;il faut savoir</h2>
+    <p><b>Les robots de trading (Expert Advisors) sont la vraie force de MT5, mais aussi le terrain préféré des arnaques : un robot n&#39;est qu&#39;un programme qui applique des règles, il ne garantit rien.</b></p>
+<p>Il peut appliquer une règle sans émotion, tester une idée sur des années d&#39;historique en quelques minutes, surveiller un marché quand tu n&#39;es pas devant l&#39;écran. Il ne devinera pas un marché qui change de comportement, ne garantira aucun rendement et ne remplacera pas la compréhension de ce que tu trades.</p>
+<h3>Le signal d&#39;alarme de l&#39;AMF</h3>
+<p>Le <a href="https://www.amf-france.org/fr/actualites-publications/communiques/communiques-de-lamf/lamf-met-en-garde-le-public-sur-des-offres-frauduleuses-dinvestissement-par-le-biais-de-robots-de">2 mars 2023</a>, l&#39;AMF a mis en garde contre des offres de robots promettant de 5 à 15 % par mois, voire jusqu&#39;à 400 % par an. Signaux relevés : une licence payante de plusieurs centaines ou milliers d&#39;euros, un broker « partenaire exclusif » non autorisé en France, des dépôts et retraits en crypto, un vocabulaire de « liberté financière » et de « revenus passifs ». Si on te vend un robot avec ces mots-là, tu as ta réponse.</p>
+<h3>Le backtest qui ment</h3>
+<p>Un robot optimisé sur le passé colle à l&#39;historique et s&#39;effondre en réel : c&#39;est la suroptimisation. Un backtest sans frais, sans glissement et sans période de test séparée ne prouve rien.</p>
+<h3>Le VPS</h3>
+<p>Un VPS est un serveur loué qui garde MT5 allumé en permanence. Utile pour un robot, inutile si tu trades à la main. Ne le paie pas tant que ton robot n&#39;a pas passé des semaines en démo.</p>
+<p>Tu veux quand même tester MT5 ? Voici comment, sans te faire piéger.</p>
+
+    <hr>
+
+    <h2 id="comment-tester-metatrader-5-en-5-etapes-">Comment tester MetaTrader 5 en 5 étapes, sans risque</h2>
+    <p><b>Teste MT5 en démo pendant deux semaines, avec un protocole écrit, avant d&#39;y mettre un euro.</b> Voici celui que je donnerais à un élève.</p>
+<h3>Étape 1 : télécharger au bon endroit</h3>
+<p>Passe par le site officiel de MetaQuotes ou par l&#39;espace client d&#39;un broker vérifié sur les listes de l&#39;AMF. Jamais par un lien reçu en message privé ou dans un groupe.</p>
+<h3>Étape 2 : ouvrir un compte démo</h3>
+<p>Avec un capital réaliste : celui que tu mettrais vraiment, pas 100 000 euros fictifs. Sinon tu prends des habitudes de taille que tu ne pourras pas tenir.</p>
+<h3>Étape 3 : écrire tes règles avant de cliquer</h3>
+<p>Quel marché, quelle heure, quel signal d&#39;entrée, où est ton stop, combien tu risques par trade. Une page suffit. Sans ça, tu ne testes pas la plateforme, tu joues.</p>
+<h3>Étape 4 : noter chaque trade</h3>
+<p>L&#39;heure, le spread à l&#39;entrée, le glissement entre le prix voulu et le prix obtenu, le résultat. Au bout de deux semaines, tu connais le vrai coût de ce broker à ton heure de trading.</p>
+<h3>Étape 5 : comparer avec le vrai marché</h3>
+<p>Ouvre en parallèle un graphique du contrat à terme (un graphique gratuit en différé suffit) et compare les mouvements, les mèches, les volumes. Tu verras ce que le flux CFD te montre et ce qu&#39;il ne te montre pas.</p>
+
+    <hr>
+
+    <h2 id="questions-pratiques-mac-navigateur-mobil">Questions pratiques : Mac, navigateur, mobile, démo</h2>
+    <p>Voici les réponses courtes aux questions d&#39;installation et d&#39;usage que l&#39;on me pose le plus.</p>
+<h3>MetaTrader 5 fonctionne-t-il sur Mac ?</h3>
+<p>Oui. MetaQuotes fournit un installateur pour macOS qui s&#39;appuie sur Wine. D&#39;après <a href="https://www.metatrader5.com/fr/terminal/help/start_advanced/install_mac">l&#39;aide officielle</a>, il faut au minimum macOS Catalina (10.15.7), et les puces Apple (M1 et suivantes) sont prises en charge.</p>
+<h3>Dans un navigateur, et sur mobile ?</h3>
+<p>La version web fonctionne sous Windows, Mac et Linux, avec moins de fonctions (robots, indicateurs personnalisés). L&#39;application mobile Android et iOS suffit pour surveiller ou fermer une position. Pour passer des ordres, je déconseille la tablette et le téléphone portable : l&#39;écran est trop petit pour analyser sereinement.</p>
+<h3>Compte démo ou compte réel ?</h3>
+<p>La démo utilise de l&#39;argent fictif et parfois des conditions d&#39;exécution plus favorables que le réel (peu de glissement). Elle sert à apprendre les gestes, pas à valider une rentabilité.</p>
+<h3>Comment retirer son argent ?</h3>
+<p>Tu ne retires rien de MT5 : tu retires depuis l&#39;espace client de ton broker. Un retrait bloqué est un problème de broker, et souvent un signal d&#39;alarme.</p>
+<h3>MetaTrader 5 ne fonctionne plus : que faire ?</h3>
+<p>Vérifie ta connexion au serveur (en bas à droite de la fenêtre), puis le nom du serveur de ton broker. Sur Mac, une installation trop ancienne cause souvent des problèmes : réinstalle avec l&#39;installateur officiel après avoir sauvegardé tes modèles et indicateurs.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/metatrader-5/blog-metatrader-5-4.webp" alt="Les cinq étapes pour tester MetaTrader 5 en compte démo sans risque" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Deux semaines de démo avec des règles écrites t&#39;en apprennent plus sur un broker que n&#39;importe quel classement en ligne.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="les-erreurs-que-je-vois-le-plus-souvent">Les erreurs que je vois le plus souvent</h2>
+    <p>Ces erreurs reviennent chez ceux qui me contactent après une première expérience sur MT5. Aucune n&#39;est due au logiciel.</p>
+<ul><li><b>Croire que l&#39;interface prouve le sérieux du broker.</b> Une interface propre ne dit rien sur la société derrière : vérifie le broker, jamais le logiciel.</li><li><b>Confondre le CFD Nasdaq et le contrat à terme.</b> Le « US100 » ou « NAS100 » de ton broker n&#39;est pas le NQ du CME : horaires, prix, volume et risque de contrepartie diffèrent.</li><li><b>Lire le volume tick comme un volume réel.</b> Conclure « gros acheteurs ici » à partir d&#39;un volume tick, c&#39;est lire un thermomètre pour connaître la pression.</li><li><b>Acheter un robot avant d&#39;avoir une méthode.</b> Sans méthode, il automatise le hasard, et surtout le chiffre d&#39;affaires de celui qui le vend.</li><li><b>Trader avec le levier maximum.</b> Le levier permis est une limite, pas une recommandation : la taille de ta position se calcule à partir de ton stop et du montant que tu acceptes de perdre.</li><li><b>Changer de plateforme tous les mois.</b> Ça donne l&#39;impression d&#39;avancer et repousse le seul travail utile : répéter la même méthode sur le même marché.</li></ul>
+
+    <hr>
+
+    <h2 id="les-limites-de-metatrader-5-et-ce-qu-il-">Les limites de MetaTrader 5 et ce qu&#39;il faut retenir</h2>
+    <p><b>MT5 s&#39;arrête là où commence la lecture du marché réel : volume de Bourse, carnet centralisé, profil de la séance.</b> En dehors de ça, il fait très bien son travail.</p>
+<h3>Quand MT5 est le bon outil</h3>
+<ul><li>tu trades des devises avec de l&#39;analyse technique ;</li><li>tu veux programmer et tester une stratégie automatique simple ;</li><li>tu découvres le trading en démo ;</li><li>ton broker futures réglementé le propose et tu n&#39;as pas besoin d&#39;order flow.</li></ul>
+<h3>Quand il faut autre chose</h3>
+<ul><li>tu veux trader le Nasdaq, le S&amp;P 500 ou l&#39;or sur leur vrai contrat à terme ;</li><li>ta méthode repose sur le volume, le delta, le Market Profile ou le VWAP ;</li><li>tu scalpes et chaque tick compte ;</li><li>tu veux voir le carnet d&#39;ordres de la Bourse, pas celui d&#39;un broker.</li></ul>
+<p>Je ne peux pas te dire quel broker MT5 est « le meilleur » : leurs conditions changent souvent et je ne les utilise pas. Je préfère t&#39;avoir donné une grille de vérification qui restera vraie dans deux ans.</p>
+<h3>L&#39;essentiel en cinq points</h3>
+<ul><li>MT5 est un logiciel gratuit et fiable ; ce qui peut ne pas l&#39;être, c&#39;est le broker qui te le fournit.</li><li>Gratuit ne veut pas dire sans frais : spread, commissions et swap.</li><li>Son volume est le plus souvent un volume tick, et son Nasdaq le plus souvent un CFD.</li><li>Lire l&#39;order flow demande une plateforme futures et les données de la Bourse.</li><li>Les robots qui promettent des rendements mensuels sont le terrain de chasse des arnaques, comme l&#39;a rappelé l&#39;AMF.</li></ul>
+<h3>Ce que tu peux faire ce soir</h3>
+<p>Ouvre ton graphique habituel et pose-toi une question : est-ce que je trade un CFD ou un vrai contrat coté ? Puis regarde le volume affiché : compte-t-il des contrats ou des variations de prix ? Si tu ne sais pas répondre, tu as trouvé ton premier sujet d&#39;étude.</p>
+<p>Ensuite, découvre comment je lis le Nasdaq futures avec mon guide du <a href="https://basstrading.fr/blog/day-trading-futures/">day trading sur les futures</a>.</p>
+
+    <p><a href="https://www.youtube.com/watch?v=maUJP-BZ4fY" target="_blank" rel="noopener">▶ Voir la vidéo de Sébastien sur ce sujet</a></p>
+
+    <div class="cta-card cta-aimant">
+      <div class="cta-card-label">Gratuit</div>
+      <h3>Tu viens de lire la théorie. Regarde-⁠la en vrai.</h3>
+      <p>Je trade une séance complète sur le Nasdaq et je dis à voix haute ce que je regarde. 35 minutes, gratuit.</p>
+      <a href="https://basstrading.fr/p/formation-offerte/?src=blog-metatrader-5" class="btn-p">Je regarde la séance →</a>
+    </div>
+    
+  </article>
+</div>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="sec-center"><div class="sec-label">FAQ</div><h2 class="sec-title">Questions fréquentes</h2></div>
+  <div class="faq-list">
+    <div class="fi"><button class="fq" onclick="tf(this)">MetaTrader 5 est-il une arnaque ? <span class="fq-icon">+</span></button><div class="fa"><p>Non, le logiciel édité par MetaQuotes est légitime et largement utilisé. En revanche, des sites frauduleux proposent un vrai MT5 branché sur un faux broker. Vérifie toujours le broker sur les listes de l&#39;AMF avant de déposer, et méfie-toi des robots promettant des rendements mensuels.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Faut-il un VPS pour utiliser MetaTrader 5 ? <span class="fq-icon">+</span></button><div class="fa"><p>Non, sauf si tu fais tourner un robot qui doit rester allumé en permanence. Si tu trades à la main, ton ordinateur suffit. Ne paie pas de VPS tant que ton robot n&#39;a pas fait ses preuves pendant plusieurs semaines en démo.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">MetaTrader 5 est-il gratuit ? <span class="fq-icon">+</span></button><div class="fa"><p>Oui, le logiciel est gratuit ; tu paies spread, commissions et swap à ton broker, comme détaillé dans la section sur les vrais frais.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">MetaTrader 5 fonctionne-t-il sur Mac ? <span class="fq-icon">+</span></button><div class="fa"><p>Oui, via un installateur macOS basé sur Wine (Catalina 10.15.7 minimum), ou via la version web, plus limitée.</p></div></div>
+  </div>
+</section>
+
+<!-- Related -->
+<section class="related-sec">
+  <div class="sec-center"><div class="sec-label">Continuer la lecture</div><h2 class="sec-title">Articles connexes</h2></div>
+  <div class="related-grid">
+    <a href="/blog/market-profile-guide-complet/" class="related-card"><div class="related-cat">Guide</div><h3>Market Profile : le guide complet pour débutants</h3><p>Value Area, POC, types de journées — tout pour commencer.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/order-flow-trading-france/" class="related-card"><div class="related-cat">Méthode</div><h3>Order Flow Trading : pourquoi personne ne l'enseigne en France</h3><p>Le carnet d'ordres et le flux institutionnel décryptés.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/sierra-chart-configuration/" class="related-card"><div class="related-cat">Tutoriel</div><h3>Sierra Chart : configuration complète</h3><p>Le setup pas à pas pour le Market Profile et le Footprint.</p><span class="related-link">Lire &rarr;</span></a>
+  </div>
+</section>
+
+</main>
+<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Trouver sa méthode de trading</h2><ul><li class="pil"><a href="/blog/methode-de-trading/">Méthode de trading : 4 profils pour trouver celle qui te va</a></li><li class=""><a href="/blog/types-trading-differences/">Les Types de Trading : Lequel Choisir Selon Ton Profil ? (2026)</a></li><li class=""><a href="/blog/debuter-trading-zero-guide/">Débuter le trading de zéro : par où commencer (guide 2026)</a></li><li class=""><a href="/blog/devenir-trader-sans-diplome/">Devenir trader sans diplôme ni formation : 5 étapes réalistes</a></li><li class=""><a href="/blog/livre-trading/">Livre trading : les meilleurs pour apprendre (et l'ordre)</a></li><li class=""><a href="/blog/formation-trading/">Formation trading : contenu, prix, CPF et pièges à éviter</a></li><li class=""><a href="/blog/formation-trading-gratuite/">Formation trading gratuite : ce qu'on apprend sans payer</a></li><li class=""><a href="/blog/quelle-formation-trading-choisir/">Meilleure formation trading en ligne : 7 critères pour choisir</a></li><li class=""><a href="/blog/arnaque-trading/">Arnaque au trading : les 7 pièges et que faire si tu es victime</a></li><li class=""><a href="/blog/apex-trader-funding/">Apex Trader Funding avis : règles 4.0, drawdown et payouts (2026)</a></li><li class=""><a href="/blog/bookmap-heatmap/">Bookmap : lire la heatmap, prix réels et avis de trader</a></li><li class=""><a href="/blog/cfd-trading/">CFD : c'est quoi, comment ça marche, et CFD ou futures ?</a></li><li class=""><a href="/blog/couper-ses-gains-trop-tot/">Couper ses gains trop tôt : ce n'est pas ta discipline</a></li><li class=""><a href="/blog/deepcharts-avis/">DeepCharts avis : prix, Mac, MBO et limites (2026)</a></li><li class=""><a href="/blog/effet-de-levier-trading/">Effet de levier en trading : calcul, risques et quel levier choisir</a></li><li class=""><a href="/blog/fibonacci-trading/">Fibonacci trading : niveaux, tracé et ce qui tient vraiment</a></li><li class=""><a href="/blog/flux-ordres-tradingview/">Order flow sur TradingView : ce qu'on voit vraiment (et ses limites)</a></li><li class=""><a href="/blog/ftmo/">FTMO avis : règles futures, drawdown et payouts (2026)</a></li><li class=""><a href="/blog/gocharting-avis/">GoCharting : mon avis sur l'order flow dans le navigateur</a></li><li class=""><a href="/blog/ichimoku-trading/">Ichimoku : comment lire le nuage, ses signaux et ses limites</a></li><li class=""><a href="/blog/interactive-brokers/">Interactive Brokers : mon avis pour trader les futures</a></li><li class=""><a href="/blog/krach-boursier/">Krach boursier : comment ça se passe et que faire en trading</a></li><li class=""><a href="/blog/lucid-trading/">Lucid Trading avis : règles, drawdown et payout (2026)</a></li><li class=""><a href="/blog/methode-wyckoff/">Méthode Wyckoff : accumulation, distribution et spring</a></li><li class=""><a href="/blog/motivewave-avis/">MotiveWave avis : prix, version gratuite, Mac et order flow</a></li><li class=""><a href="/blog/price-action-trading/">Price action : ce que c'est, et ce que la bougie ne montre pas</a></li><li class=""><a href="/blog/quantower-avis/">Quantower avis : version gratuite, footprint, Mac et prix (2026)</a></li><li class=""><a href="/blog/rsi-trading/">RSI trading : réglages, divergences et limites (guide)</a></li><li class=""><a href="/blog/stochastique-trading/">Stochastique : calcul, réglages, divergences et limites (guide)</a></li><li class=""><a href="/blog/take-profit-trading/">Take profit : où placer ton objectif sur les futures (exemples MNQ)</a></li><li class=""><a href="/blog/topstep/">Topstep avis : règles, drawdown et payout expliqués (2026)</a></li><li class=""><a href="/blog/tqqq-etf-levier/">TQQQ : l'ETF x3 sur le Nasdaq-100 expliqué simplement</a></li><li class=""><a href="/blog/tradeify/">Tradeify avis 2026 : règles, drawdown, payouts et pièges</a></li><li class=""><a href="/blog/tradingview/">TradingView : gratuit ou payant, quel abonnement pour les futures ?</a></li></ul><div class="serie-o"><a href="/formations/">Toutes les formations de Bass</a> : plus de 250 leçons vidéo, du débutant au Market Profile avancé. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-metatrader-5">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
+<footer class="footer">
+  <div class="ft-top"><div class="ft-logo">BASS</div><div class="ft-cols">
+    <div class="ft-col"><div class="ft-col-title">Programme</div><a href="/formations/">Toutes les formations</a><a href="https://basstrading.fr/#methode">Méthode</a><a href="https://basstrading.fr/#programme">Programme</a><a href="https://basstrading.fr/p/formation-offerte/?src=blog-metatrader-5-pied">Formation offerte</a></div>
+    <div class="ft-col"><div class="ft-col-title">Ressources</div><a href="/blog/market-profile-guide-complet/">Market Profile</a><a href="/blog/footprint-chart-trading/">Footprint Chart</a><a href="/blog/order-flow-trading-france/">Order Flow</a></div>
+  </div></div>
+  <div class="ft-bottom"><span>&copy; 2026 BASS — Sébastien Constant</span><div><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/cgv/">CGV</a><a href="mailto:contact@basstrading.fr">Contact</a></div></div>
+</footer>
+<div class="disclaimer">Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Ce site ne constitue pas un conseil en investissement.</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+const tl=gsap.timeline();
+tl.to('.pre-word span',{y:0,opacity:1,duration:.5,stagger:.1,ease:'power3.out',delay:.3}).to('#preLine',{width:'80px',duration:.7,ease:'power2.inOut'},'<+.2').to('.preloader',{yPercent:-100,duration:.8,ease:'power3.inOut',delay:.4}).set('.preloader',{display:'none'}).to('#nav',{opacity:1,y:0,duration:.5},'<+.1');
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('readingProgress').style.width=(window.scrollY/h*100)+'%'});
+const tocLinks=document.querySelectorAll('.toc a');const sections=Array.from(tocLinks).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});tocLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+function tf(b){const i=b.closest('.fi'),a=b.nextElementSibling,o=i.classList.contains('active');document.querySelectorAll('.fi').forEach(x=>{x.classList.remove('active');x.querySelector('.fa').classList.remove('open')});if(!o){i.classList.add('active');a.classList.add('open')}}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})});
+</script>
+<script src="/v.js" defer></script>
+</body>
+</html>
