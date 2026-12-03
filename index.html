@@ -470,6 +470,25 @@
     .scan .hero-tag:hover{border-color:#fff;color:#fff}
     .scan .btn-p{background:#fff;color:var(--bk)}
     .scan .btn-s{color:#8ab8ff}
+    /* Formulaire de la formation offerte dans le haut de page (02/12) : même envoi que /p/formation-offerte */
+    .hf{max-width:460px;margin:0 0 22px;padding:16px;background:rgba(5,5,6,.55);border:1px solid rgba(255,255,255,.16);border-radius:18px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+    .hf-t{font-size:.62rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#8ab8ff;margin-bottom:10px}
+    .hf-l{display:flex;gap:8px}
+    .hf-l input{flex:1 1 0;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;padding:12px 14px;border-radius:12px;font:16px 'DM Sans',sans-serif}
+    .hf-l input[type=email]{flex-grow:1.5}
+    .hf-l input::placeholder{color:rgba(255,255,255,.55)}
+    .hf-l input:focus{outline:2px solid #0066FF;border-color:transparent}
+    .hf .hp{position:absolute;left:-5000px}
+    .hf-c{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:.66rem;line-height:1.4;color:rgba(255,255,255,.62)}
+    .hf-c input{margin:2px 0 0;flex:none;accent-color:#0066FF}
+    .hf-c a{color:inherit;text-decoration:underline}
+    .hf button{width:100%;margin-top:10px;padding:13px;background:#fff;color:var(--bk);border:0;border-radius:980px;font:700 .95rem 'Outfit',sans-serif;cursor:pointer;transition:transform .15s}
+    .hf button:hover{transform:translateY(-1px)}
+    .hf-m{margin-top:8px;font-size:.6rem;color:rgba(255,255,255,.45)}
+    /* Le formulaire reste lisible pendant la saisie, même si le clavier du téléphone fait défiler la page */
+    .scan .hero-content:focus-within{opacity:1!important;transform:none!important}
+    .scan .hero-tags{display:none} /* place prise par le formulaire */
+    @media (max-width:900px){.hf{margin-bottom:16px;padding:14px}.scan .hero-content{padding-top:60px}.scan .hero-brand,.scan .hero-content .btn-s{display:none}}
     .scan .hero-scroll{z-index:5}.scan .hero-scroll span{color:rgba(255,255,255,.5)}.scan .hero-scroll-dot{border-color:rgba(255,255,255,.5)}
     .scan-final{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center;opacity:0;pointer-events:none;padding:0 24px}
     .scan-final.live{pointer-events:auto}
@@ -535,6 +554,18 @@
     <div class="hero-brand">bass trading</div>
     <h1 class="hero-title">Trouve<br>ton trading.</h1>
     <p class="hero-sub">Tu n'as pas un problème de discipline. Tu portes le costume d'un autre. Le trading, c'est ne faire qu'un avec ton marché, et nous ne sommes pas tous taillés pareil.</p>
+    <form class="hf" method="post" action="/p/formation-offerte?src=accueil-form">
+      <div class="hf-t">Formation offerte · 7 leçons</div>
+      <input type="hidden" name="src" value="accueil-form"><input type="hidden" name="ref"><script>document.currentScript.previousElementSibling.value = document.referrer || ''</script>
+      <div class="hf-l">
+        <input name="prenom" placeholder="Ton prénom" autocomplete="given-name" maxlength="60" aria-label="Ton prénom">
+        <input name="email" type="email" placeholder="Ton e-mail" autocomplete="email" required maxlength="200" aria-label="Ton e-mail">
+      </div>
+      <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="hf-c"><input type="checkbox" name="consentement" required> <span>J'accepte de recevoir les e-mails de Bass Trading (formation offerte et conseils). Données gardées 24 mois sans activité. Désinscription en un clic. <a href="https://basstrading.fr/confidentialite/" target="_blank" rel="noopener">Confidentialité</a></span></label>
+      <button>Je reçois mes 7 leçons gratuites →</button>
+      <div class="hf-m">Accès immédiat, sans carte bancaire. Contenu éducatif. Le trading comporte un risque de perte en capital.</div>
+    </form>
     <div class="hero-tags">
       <span class="hero-tag">Agent IA profileur</span>
       <span class="hero-tag">4 typologies de traders</span>
