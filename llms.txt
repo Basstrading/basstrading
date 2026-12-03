@@ -118,7 +118,7 @@
 - Formation liée : [Toutes les formations de Bass](https://basstrading.fr/formations/), plus de 250 leçons vidéo, du débutant au Market Profile avancé.
 
 ### Gestion du risque et prop firms
-- [Combien risquer par trade : le calcul sur Nasdaq (NQ, MNQ)](https://basstrading.fr/blog/combien-risquer-par-trade/) (guide pilier): Combien risquer par trade ? Point mort win rate/RR, taille de position sur NQ et MNQ, cas des prop firms : ma méthode, chiffrée pas à pas.
+- [Combien risquer par trade : le calcul sur Nasdaq (NQ, MNQ)](https://basstrading.fr/blog/combien-risquer-par-trade/) (guide pilier): Combien risquer par trade ? 1 % du capital en règle générale, puis la taille de position depuis ton stop : tableaux, NQ, MNQ et prop firms.
 - [Perte maximale journalière : la règle des salles de marché](https://basstrading.fr/blog/perte-maximale-journaliere-trading/): Perte maximale journalière en trading : comment les salles de marché la fixent, ce qui se passe quand elle est touchée, et comment t'en inspirer seul.
 - [Chasse aux stops : pourquoi ton stop saute (et comment la lire)](https://basstrading.fr/blog/chasse-aux-stops-trading/): Chasse aux stops : pourquoi ton stop saute juste avant le bon mouvement, et comment lire la mèche sur le Footprint (delta, CVD, réintégration).
 - [Pyramider une position en trading : ajouter au gagnant, jamais au perdant](https://basstrading.fr/blog/pyramider-position-trading/): Pyramider une position en trading : ajouter des contrats seulement quand le trade gagne, stop remonté, risque plafonné. Méthode et exemple sur le MNQ.

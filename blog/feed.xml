@@ -25,6 +25,14 @@
     <summary>La VWAP expliquée par un trader futures : formule avec exemple chiffré, bandes d&#x27;écart-type, VWAP ancrée et lecture sur le Nasdaq, pas à pas.</summary>
   </entry>
   <entry>
+    <title>Combien risquer par trade : le calcul sur Nasdaq (NQ, MNQ)</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/combien-risquer-par-trade/"/>
+    <id>https://basstrading.fr/blog/combien-risquer-par-trade/</id>
+    <published>2026-10-20T00:00:00Z</published>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>Combien risquer par trade ? 1 % du capital en règle générale, puis la taille de position depuis ton stop : tableaux, NQ, MNQ et prop firms.</summary>
+  </entry>
+  <entry>
     <title>Couper ses gains trop tôt : ce n&#x27;est pas ta discipline</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/couper-ses-gains-trop-tot/"/>
     <id>https://basstrading.fr/blog/couper-ses-gains-trop-tot/</id>
@@ -519,14 +527,6 @@
     <published>2026-10-21T00:00:00Z</published>
     <updated>2026-10-21T00:00:00Z</updated>
     <summary>Le footprint de TradingView estime le côté acheteur ou vendeur selon la direction du prix. Ce que ça change face à un vrai bid × ask, et comment tester.</summary>
-  </entry>
-  <entry>
-    <title>Combien risquer par trade : le calcul sur Nasdaq (NQ, MNQ)</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/combien-risquer-par-trade/"/>
-    <id>https://basstrading.fr/blog/combien-risquer-par-trade/</id>
-    <published>2026-10-20T00:00:00Z</published>
-    <updated>2026-10-20T00:00:00Z</updated>
-    <summary>Combien risquer par trade ? Point mort win rate/RR, taille de position sur NQ et MNQ, cas des prop firms : ma méthode, chiffrée pas à pas.</summary>
   </entry>
   <entry>
     <title>Chasse aux stops : pourquoi ton stop saute (et comment la lire)</title>
