@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-02T00:00:00Z</updated>
+  <updated>2026-12-03T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>MetaTrader 5 : mon avis de trader futures, ses limites et pour qui il est fait</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/metatrader-5/"/>
+    <id>https://basstrading.fr/blog/metatrader-5/</id>
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>MetaTrader 5 : est-il gratuit, fiable, adapté aux futures ? Mon avis de trader futures, les vraies limites de MT5 et comment le tester sans te tromper.</summary>
+  </entry>
   <entry>
     <title>Couper ses gains trop tôt : ce n&#x27;est pas ta discipline</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/couper-ses-gains-trop-tot/"/>
@@ -281,12 +289,12 @@
     <summary>Lis un Market Profile : TPO, POC, Value Area, Initial Balance, formes de profil et types de journée. Des exemples sur le Nasdaq, en français.</summary>
   </entry>
   <entry>
-    <title>Footprint trading : lire un footprint chart (guide + outils)</title>
+    <title>Footprint trading : apprendre à analyser un footprint chart</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/footprint-chart-trading/"/>
     <id>https://basstrading.fr/blog/footprint-chart-trading/</id>
     <published>2026-03-27T00:00:00Z</published>
     <updated>2026-11-19T00:00:00Z</updated>
-    <summary>Lire un footprint chart : bid × ask, delta, imbalances, absorption. Les outils footprint comparés (Sierra, ATAS, TradingView) et 3 lectures sur le Nasdaq.</summary>
+    <summary>Apprendre à lire un footprint chart : bid × ask, delta, imbalances, absorption. Outils footprint comparés (Sierra, ATAS, TradingView) et 3 lectures Nasdaq.</summary>
   </entry>
   <entry>
     <title>Fibonacci trading : niveaux, tracé et ce qui tient vraiment</title>
