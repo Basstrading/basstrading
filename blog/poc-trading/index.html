@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POC en trading : comment je lis le point of control — BASS Trading</title>
+  <meta name="description" content="Le POC (point of control) est le prix le plus échangé d&#39;une séance. Définition, POC volume ou TPO, migration, POC vierge et ma lecture sur le Nasdaq.">
+  <meta property="og:title" content="POC en trading : comment je lis le point of control — BASS Trading">
+  <meta property="og:description" content="Le POC (point of control) est le prix le plus échangé d&#39;une séance. Définition, POC volume ou TPO, migration, POC vierge et ma lecture sur le Nasdaq.">
+  <meta property="og:image" content="https://basstrading.fr/blog/poc-trading/blog-poc-trading-1.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basstrading.fr/blog/poc-trading/blog-poc-trading-1.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://basstrading.fr/blog/poc-trading/">
+  <meta property="og:site_name" content="BASS Trading">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Footprint trading : apprendre à analyser un footprint chart">
+  <meta name="twitter:description" content="Apprendre à lire un footprint chart : bid × ask, delta, imbalances, absorption. Outils footprint comparés (Sierra, ATAS, TradingView) et 3 lectures Nasdaq.">
+  <link rel="canonical" href="https://basstrading.fr/blog/poc-trading/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","@id":"https://basstrading.fr/blog/poc-trading/#article","headline":"POC en trading : comment je lis le point of control","description":"Le POC (point of control) est le prix le plus échangé d'une séance. Définition, POC volume ou TPO, migration, POC vierge et ma lecture sur le Nasdaq.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"fr-FR","image":"https://basstrading.fr/blog/poc-trading/blog-poc-trading-1.webp","mainEntityOfPage":"https://basstrading.fr/blog/poc-trading/","isPartOf":{"@type":"WebSite","@id":"https://basstrading.fr/#website","name":"BASS Trading","url":"https://basstrading.fr/"},"author":{"@type":"Person","@id":"https://basstrading.fr/#sebastien-constant","name":"Sébastien Constant","url":"https://basstrading.fr/auteur/sebastien-constant/"},"publisher":{"@type":"Organization","@id":"https://basstrading.fr/#organisation","name":"BASS Trading","url":"https://basstrading.fr/","logo":{"@type":"ImageObject","url":"https://basstrading.fr/images/logo-basstrading.png","width":512,"height":512}}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://basstrading.fr"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://basstrading.fr/blog/"},{"@type":"ListItem","position":3,"name":"POC en trading","item":"https://basstrading.fr/blog/poc-trading/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Le prix revient-il toujours au POC ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le prix revient souvent vers le POC parce que c'est une zone d'acceptation, mais une nouvelle information peut faire naître une nouvelle valeur ailleurs. Dans une journée de tendance, le POC du matin peut rester loin derrière jusqu'à la clôture. C'est pour ça que je suis aussi la migration du POC, pas seulement le niveau."}},{"@type":"Question","name":"Sur quelle unité de temps regarder le POC ?","acceptedAnswer":{"@type":"Answer","text":"Plus la période est longue, plus le POC pèse. Je me sers du POC de la séance précédente pour le contexte et le biais du jour, et de la réaction du prix autour de ce niveau pour le timing de mes entrées. Je ne prends jamais une décision sur un POC de bougie qui contredit le POC de séance."}},{"@type":"Question","name":"Qu'est-ce que la théorie des enchères et quel lien avec le POC ?","acceptedAnswer":{"@type":"Answer","text":"La théorie des enchères (auction market theory) décrit le marché comme une enchère qui teste des prix : il reste là où les échanges ont lieu (acceptation) et repart vite là où ils manquent (rejet). Le POC est le point où cette enchère a trouvé le plus d'accords sur la période : le centre de la valeur."}},{"@type":"Question","name":"Comment afficher le POC sur TradingView ?","acceptedAnswer":{"@type":"Answer","text":"Le POC apparaît avec l'indicateur Volume Profile (session, plage visible, plage fixe ou périodique), qui affiche aussi la value area. TradingView propose un réglage Developing POC pour suivre son évolution pendant la séance. Pour le POC en temps passé, utilise le graphique TPO, qui dispose d'une option dédiée au point of control."}}]}
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bk:#1D1D1F;--bk2:#111;--bk3:#0A0A0A;--g1:#6E6E73;--g2:#86868B;--g3:#D2D2D7;--g4:#F5F5F7;--wh:#FBFBFD;--pure:#FFF;--green:#00B67A;--blue:#0066FF}
+    html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+    body{font-family:'DM Sans',sans-serif;color:var(--bk);background:var(--pure);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+    .preloader{position:fixed;inset:0;background:var(--bk3);z-index:10001;display:flex;align-items:center;justify-content:center}
+    .pre-word{font-family:'Outfit',sans-serif;font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:16px;text-transform:uppercase;color:var(--pure);overflow:hidden}
+    .pre-word span{display:inline-block;transform:translateY(110%);opacity:0}
+    .pre-line{width:0;height:1px;background:rgba(255,255,255,.3);margin-top:20px}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,245,247,.85);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid rgba(0,0,0,.04);transition:background .4s}
+    .nav-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase;color:var(--bk)}
+    .nav-links{display:flex;gap:28px;list-style:none}.nav-links a{font-size:.74rem;font-weight:500;letter-spacing:.3px;color:var(--g1);transition:color .3s}.nav-links a:hover{color:var(--bk)}
+    .nav-cta{padding:8px 20px;background:var(--bk);color:var(--pure);border:none;border-radius:980px;font-size:.72rem;font-weight:600;transition:all .3s;cursor:pointer;text-decoration:none;display:inline-block}.nav-cta:hover{background:var(--bk2)}
+    .blog-hero{padding:160px 48px 80px;background:var(--g4);position:relative;overflow:hidden}
+    .blog-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,var(--g4));pointer-events:none}
+    .blog-hero-inner{max-width:720px;margin:0 auto}
+    .breadcrumb{display:flex;gap:8px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+    .breadcrumb a,.breadcrumb span{font-size:.68rem;font-weight:500;letter-spacing:.3px;color:var(--g2);transition:color .3s}.breadcrumb a:hover{color:var(--bk)}.breadcrumb .sep{color:var(--g3)}
+    .blog-hero-cat{display:inline-block;padding:5px 14px;border:1px solid rgba(0,102,255,.15);border-radius:980px;font-size:.6rem;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+    .blog-hero-title{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--bk);margin-bottom:20px}
+    .blog-hero-desc{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-bottom:28px}
+    .blog-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .blog-meta-author{display:flex;align-items:center;gap:10px}
+    .blog-meta-avatar{width:36px;height:36px;border-radius:50%;background:var(--bk3);overflow:hidden;flex-shrink:0}.blog-meta-avatar img{width:100%;height:100%;object-fit:cover}
+    .blog-meta-name{font-size:.78rem;font-weight:600;color:var(--bk)}.blog-meta-role{font-size:.65rem;color:var(--g2)}
+    .blog-meta-sep{width:1px;height:24px;background:var(--g3)}
+    .blog-meta-info{font-size:.7rem;color:var(--g2)}.blog-meta-info span{margin-right:16px}
+    .toc{position:sticky;top:90px;background:var(--pure);border:1px solid rgba(0,0,0,.04);border-radius:14px;padding:24px;margin-bottom:32px}
+    .toc-title{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.5px;color:var(--bk);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .toc ol{list-style:none;counter-reset:toc}.toc li{counter-increment:toc}
+    .toc li a{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:.76rem;color:var(--g1);transition:color .3s;border-bottom:1px solid rgba(0,0,0,.03)}.toc li a:hover{color:var(--blue)}
+    .toc li a::before{content:counter(toc,decimal-leading-zero);font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:700;color:var(--g3);min-width:18px}
+    .toc li:last-child a{border-bottom:none}.toc li a.active{color:var(--blue);font-weight:600}.toc li a.active::before{color:var(--blue)}
+    .article-wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;max-width:1020px;margin:0 auto;padding:60px 48px 120px}
+    .article-sidebar{position:relative}.article-body{max-width:700px}
+    .article-body h2{font-family:'Outfit',sans-serif;font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:800;line-height:1.1;letter-spacing:-1px;color:var(--bk);margin:56px 0 16px;padding-top:20px}.article-body h2:first-of-type{margin-top:0}
+    .article-body h3{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.25;letter-spacing:-.3px;color:var(--bk);margin:36px 0 10px}
+    .article-body p{font-size:.9rem;color:var(--g1);line-height:1.85;margin-bottom:18px}
+    .article-body strong{color:var(--bk);font-weight:600}
+    .article-body ul,.article-body ol{margin:0 0 20px 0;padding-left:20px}
+    .article-body li{font-size:.88rem;color:var(--g1);line-height:1.8;margin-bottom:6px}.article-body li strong{color:var(--bk)}
+    .article-body blockquote{margin:28px 0;padding:20px 24px;background:var(--g4);border-left:3px solid var(--bk);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--g1);line-height:1.8;font-style:italic}
+    .article-body blockquote strong{color:var(--bk);font-style:normal}
+    .article-body hr{border:none;border-top:1px solid var(--g4);margin:48px 0}
+    .info-box{margin:28px 0;padding:24px;background:rgba(0,102,255,.03);border:1px solid rgba(0,102,255,.08);border-radius:14px}
+    .info-box-title{font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .info-box p{font-size:.82rem;color:var(--g1);line-height:1.7;margin-bottom:0}
+    .key-concept{margin:32px 0;padding:28px;background:var(--bk3);border-radius:16px;color:var(--pure)}
+    .key-concept-label{font-size:.55rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:10px}
+    .key-concept h4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}
+    .key-concept p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:0}
+    .compare-table{width:100%;margin:24px 0 28px;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+    .compare-table th{background:var(--bk3);color:var(--pure);font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:14px 16px;text-align:left}
+    .compare-table td{padding:12px 16px;font-size:.82rem;color:var(--g1);line-height:1.6;border-bottom:1px solid rgba(0,0,0,.04);background:var(--pure)}
+    .compare-table tr:last-child td{border-bottom:none}.compare-table td:first-child{font-weight:600;color:var(--bk)}
+    .cta-card{margin:48px 0;padding:40px;background:var(--bk3);border-radius:20px;text-align:center;position:relative;overflow:hidden}
+    .cta-card::before{content:'';position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,102,255,.08) 0%,transparent 70%);pointer-events:none}
+    .cta-card-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px}
+    .cta-card h3{font-family:'Outfit',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;color:var(--pure);letter-spacing:-.5px;margin-bottom:8px}
+    .cta-card p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:380px;margin:0 auto 24px}
+    .cta-card .btn-p{background:var(--pure);color:var(--bk)}.cta-card .btn-p:hover{box-shadow:0 8px 30px rgba(255,255,255,.15)}
+    .faq-sec{padding:80px 48px 100px;background:var(--g4)}
+    .faq-list{max-width:680px;margin:40px auto 0}.fi{border-bottom:1px solid rgba(0,0,0,.06)}
+    .fq{width:100%;text-align:left;padding:18px 0;background:none;border:none;font-size:.85rem;font-weight:600;font-family:'DM Sans',sans-serif;color:var(--bk);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px;transition:color .3s}.fq:hover{color:var(--g1)}
+    .fq-icon{width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.04);display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:all .4s;flex-shrink:0;color:var(--g2)}
+    .fa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}.fa.open{max-height:280px;padding-bottom:14px}
+    .fa p{font-size:.8rem;color:var(--g1);line-height:1.7;margin-bottom:0}.fi.active .fq-icon{background:var(--bk);color:var(--pure);transform:rotate(45deg)}
+    .related-sec{padding:80px 48px;background:var(--pure);border-top:1px solid var(--g4)}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1060px;margin:40px auto 0}
+    .related-card{display:block;padding:28px;background:var(--g4);border-radius:16px;transition:all .4s;text-decoration:none;color:var(--bk)}
+    .related-card:hover{background:var(--pure);box-shadow:0 8px 30px rgba(0,0,0,.06);transform:translateY(-2px)}
+    .related-cat{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+    .related-card h3{font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;line-height:1.3;letter-spacing:-.3px;margin-bottom:8px}
+    .related-card p{font-size:.78rem;color:var(--g1);line-height:1.6;margin-bottom:14px}
+    .related-link{font-size:.72rem;font-weight:600;color:var(--blue);letter-spacing:.3px}
+    .footer{background:var(--bk3);color:var(--pure);padding:56px 48px 28px}
+    .ft-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:48px;flex-wrap:wrap;gap:32px}
+    .ft-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase}
+    .ft-cols{display:flex;gap:80px}
+    .ft-col-title{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:12px}
+    .ft-col a{display:block;font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .3s}.ft-col a:hover{color:var(--pure)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:.6rem;color:rgba(255,255,255,.2)}
+    .ft-bottom a{color:rgba(255,255,255,.2);transition:color .3s;margin-left:20px}.ft-bottom a:hover{color:rgba(255,255,255,.5)}
+    .disclaimer{padding:12px 48px;background:var(--bk3);font-size:.58rem;color:rgba(255,255,255,.12);text-align:center;line-height:1.6;border-top:1px solid rgba(255,255,255,.03)}
+    .sec-center{text-align:center;max-width:680px;margin:0 auto}
+    .sec-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--g2);margin-bottom:10px}
+    .sec-title{font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px;color:var(--bk);margin-bottom:16px}
+    .btn-p{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--bk);color:var(--pure);border-radius:980px;font-size:.85rem;font-weight:600;transition:all .3s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;text-decoration:none}
+    .btn-p:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+    .btn-p svg{width:13px;height:13px;transition:transform .3s}.btn-p:hover svg{transform:translateX(3px)}
+    .reading-progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9999;width:0;transition:width .1s linear}
+    @media(max-width:900px){.nav{padding:14px 20px}.nav-links{display:none}.blog-hero{padding:120px 20px 60px}.article-wrap{grid-template-columns:1fr;padding:40px 20px 80px}.article-sidebar{display:none}.related-grid{grid-template-columns:1fr}.related-sec,.faq-sec{padding:60px 20px}.ft-cols{flex-direction:column;gap:28px}.footer{padding:40px 20px 20px}.disclaimer{padding:10px 16px}.cta-card{padding:28px 20px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .article-body a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500}.article-body a:hover{text-decoration-thickness:2px}
+</style>
+<style>/* 28/10/2026 : débordement mobile (colonne de grille sans min-width) */.article-wrap>*,.article-layout>*{min-width:0}.article-body table,.compare-table{display:block;overflow-x:auto;max-width:100%}.article-body pre{overflow-x:auto}.article-body img{max-width:100%;height:auto}</style>
+<style>/* 25/11/2026 : h4 passés en h3 (niveaux de titres sans saut), même rendu */.article-body h3.hh4{font-family:inherit;font-size:1em;font-weight:700;color:inherit;margin:0;line-height:inherit}.key-concept h3.hh4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader"><div style="text-align:center"><div class="pre-word"><span>B</span><span>A</span><span>S</span><span>S</span></div><div class="pre-line" id="preLine"></div></div></div>
+<div class="reading-progress" id="readingProgress"></div>
+
+<nav class="nav" id="nav">
+  <a href="https://basstrading.fr" class="nav-logo">BASS</a>
+  <ul class="nav-links">
+    <li><a href="https://basstrading.fr/#methode">Méthode</a></li>
+    <li><a href="https://basstrading.fr#resultats">Résultats</a></li>
+    <li><a href="https://basstrading.fr#avis">Avis</a></li>
+    <li><a href="https://basstrading.fr#faq">FAQ</a></li>
+    <li><a href="/formations/">Formations</a></li>
+    <li><a href="https://basstrading.fr/blog/">Blog</a></li>
+  </ul>
+  <a href="https://basstrading.fr/p/formation-offerte/?src=blog-poc-trading-menu" class="nav-cta">Formation offerte</a>
+</nav>
+<main id="contenu">
+
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="https://basstrading.fr">Accueil</a><span class="sep">/</span>
+      <a href="https://basstrading.fr/blog/">Blog</a><span class="sep">/</span>
+      <span>POC en trading</span>
+    </nav>
+    <div class="blog-hero-cat">Market Profile</div>
+    <h1 class="blog-hero-title">POC en trading : comment je lis le point of control</h1>
+    <p class="blog-hero-desc">Le POC, c&#39;est le prix où il s&#39;est échangé le plus de contrats : le « juste prix » du moment. Je te montre comment il se calcule, où le lire, pourquoi le prix y revient, et la règle simple que j&#39;applique sur le Nasdaq : j&#39;achète au-dessus, je vends en dessous.</p>
+    <div class="blog-meta">
+      <div class="blog-meta-author">
+        <div class="blog-meta-avatar"><img src="../../images/bass-presenting.jpg" alt="Sébastien Constant" loading="lazy"></div>
+        <div><div class="blog-meta-name"><a href="/auteur/sebastien-constant/" rel="author" style="color:inherit;text-decoration:none">Sébastien Constant</a></div><div class="blog-meta-role">Trader & Formateur Order Flow</div></div>
+      </div>
+      <div class="blog-meta-sep"></div>
+      <div class="blog-meta-info"><span>Décembre 2026</span><span>18 min de lecture</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="article-wrap">
+  <aside class="article-sidebar">
+    <div class="toc">
+      <div class="toc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg> Sommaire</div>
+      <ol>
+        <li><a href="#le-poc-en-trading-c-est-quoi">Le POC en trading, c&#39;est quoi ?</a></li>
+        <li><a href="#comment-le-poc-se-calcule-t-il-en-volume">Comment le POC se calcule-t-il : en volume ou en TPO ?</a></li>
+        <li><a href="#ou-lire-le-poc-dans-la-bougie-la-seance-">Où lire le POC : dans la bougie, la séance ou une plage choisie ?</a></li>
+        <li><a href="#pourquoi-le-prix-revient-il-souvent-vers">Pourquoi le prix revient-il souvent vers le POC ?</a></li>
+        <li><a href="#acheter-au-dessus-du-poc-vendre-en-desso">Acheter au-dessus du POC, vendre en dessous : pourquoi c&#39;est ma règle n° 1</a></li>
+        <li><a href="#ou-se-place-le-poc-dans-la-bougie-et-qu-">Où se place le POC dans la bougie, et qu&#39;est-ce que ça raconte ?</a></li>
+        <li><a href="#la-migration-du-poc-comment-savoir-si-un">La migration du POC : comment savoir si un mouvement est soutenu ?</a></li>
+        <li><a href="#le-developing-poc-suivre-le-poc-pendant-">Le developing POC : suivre le POC pendant la séance</a></li>
+        <li><a href="#le-poc-vierge-naked-poc-pourquoi-je-le-g">Le POC vierge (naked POC) : pourquoi je le garde sur mon graphique</a></li>
+        <li><a href="#poc-et-vwap-quelle-difference">POC et VWAP : quelle différence ?</a></li>
+        <li><a href="#comment-je-me-sers-du-poc-sur-le-nasdaq-">Comment je me sers du POC sur le Nasdaq, pas à pas</a></li>
+        <li><a href="#les-erreurs-et-les-limites-du-poc">Les erreurs et les limites du POC</a></li>
+        <li><a href="#ce-qu-il-faut-retenir-sur-le-poc">Ce qu&#39;il faut retenir sur le POC</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <article class="article-body">
+    <h2 id="le-poc-en-trading-c-est-quoi">Le POC en trading, c&#39;est quoi ?</h2>
+    <p>Le POC (point of control) est le niveau de prix où il s&#39;est échangé le plus de contrats sur une période donnée : une bougie, une séance ou une plage choisie. C&#39;est le prix que le marché a jugé le plus juste.</p>
+<p>Tu as sûrement déjà vu cette ligne sur un volume profile ou un market profile, sans trop savoir quoi en faire. À la fin de cet article, tu sauras la lire, la suivre pendant la séance et t&#39;en servir pour savoir de quel côté tu as le droit de trader.</p>
+<h3>La définition que je donne en formation</h3>
+<p>Dans ma <a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=1972">formation footprint gratuite sur YouTube, à la 32e minute</a>, je le dis avec mes mots : « le POC, c&#39;est le point of control, c&#39;est-à-dire l&#39;endroit précis où il y a eu le plus de transactions ».</p>
+<p>Sur l&#39;exemple que je montre ce jour-là, sur une bougie du Nasdaq, le niveau 23 455 affiche 148 contrats d&#39;un côté et 152 de l&#39;autre. Ça fait <b>300 contrats sur un seul prix</b>, plus que sur n&#39;importe quel autre niveau de la bougie. C&#39;est donc le POC de cette bougie.</p>
+<h3>Pourquoi je parle de « juste prix »</h3>
+<p>Un marché, c&#39;est une enchère permanente. Les acheteurs veulent payer le moins cher possible, les vendeurs veulent vendre le plus cher possible. Le prix monte et descend pour chercher l&#39;endroit où les deux camps acceptent de faire affaire.</p>
+<p>Le niveau où ils ont fait le plus d&#39;affaires est celui qu&#39;ils ont trouvé acceptable le plus massivement. Comme je le dis <a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=2014">un peu plus loin dans la vidéo</a> : « il y a fort à parier que c&#39;est le juste prix de la bougie ». <b>C&#39;est pour ça que le POC agit très souvent comme un support ou une résistance.</b></p>
+<h3>Ce que le POC n&#39;est pas</h3>
+<p>Le POC n&#39;est pas un signal d&#39;achat ou de vente, ni une ligne que le prix respecte à tous les coups. Dans la même formation, <a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=2261">vers la 38e minute</a>, je préviens : « le footprint, c&#39;est pas un outil magique », et le POC non plus. C&#39;est une information de contexte : elle te dit où se trouve la valeur.</p>
+<p>Reste une question pratique : est-ce que tous les POC se calculent de la même façon ? Pas tout à fait.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/poc-trading/blog-poc-trading-1.webp" alt="Hall de la bourse de Tokyo avec son anneau lumineux de cotations au-dessus de la salle vitrée" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Chaque cotation est une enchère : le POC est le prix où cette enchère a trouvé le plus d&#39;accords.<br><span style="font-size:.85em">Photo : <a href="https://commons.wikimedia.org/wiki/File:Market_centre_in_Tokyo_stock_exchange.jpg" rel="noopener" target="_blank">ehnmark</a>, <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener license" target="_blank">CC BY 2.0</a></span></figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="comment-le-poc-se-calcule-t-il-en-volume">Comment le POC se calcule-t-il : en volume ou en TPO ?</h2>
+    <p>Il existe deux POC : celui du volume profile, qui compte les contrats échangés, et celui du market profile, qui compte le temps passé à chaque prix. Les deux répondent à la même question (« où est la valeur ? ») avec une mesure différente.</p>
+<h3>Le POC en volume</h3>
+<p>La plateforme additionne, pour chaque niveau de prix, tous les contrats échangés sur la période, à l&#39;achat comme à la vente. Le niveau qui obtient le plus gros total est le POC.</p>
+<p>La documentation officielle du <a href="https://www.tradingview.com/support/solutions/43000502040-volume-profile/">volume profile de TradingView</a> le définit ainsi : « The price level for the time period with the highest traded volume », le niveau de prix qui a le plus gros volume échangé sur la période.</p>
+<h3>Le POC en TPO (market profile)</h3>
+<p>Le market profile ne compte pas des contrats. Il découpe la séance en blocs de temps égaux, et chaque bloc reçoit une lettre. Chaque fois que le prix touche un niveau pendant un bloc, la lettre s&#39;inscrit à ce niveau.</p>
+<p>La <a href="https://www.tradingview.com/support/solutions/43000725590-time-price-opportunity-tpo-chart/">documentation TPO de TradingView</a> l&#39;explique : chaque lettre représente une période de même durée, et la plateforme propose une option pour afficher le « point of control » du TPO.</p>
+<p>Thom Hartle le résume dans un article de <a href="https://news.cqg.com/node/467">CQG publié en janvier 2014</a> : « Point of control is the price that has the maximum number of TPOs ». Autrement dit, <b>le POC en TPO est le prix où le marché a passé le plus de temps.</b></p>
+<h3>Le tableau qui résume les deux</h3>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600"></th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">POC en volume</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">POC en TPO</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Ce qu&#39;il compte</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Les contrats échangés</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Les lettres (temps passé)</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Outil</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Volume profile, footprint</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Market profile</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Ce qu&#39;il te dit</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Où l&#39;argent a circulé</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Où le marché s&#39;est attardé</td></tr></tbody></table></div>
+<p>Très souvent, les deux tombent au même endroit ou à quelques ticks l&#39;un de l&#39;autre. Quand ils s&#39;écartent nettement, c&#39;est une information : le prix a traîné longtemps à un endroit, mais les gros volumes se sont échangés ailleurs, souvent lors d&#39;un mouvement rapide.</p>
+<h3>Lequel j&#39;utilise</h3>
+<p>Pour trader le Nasdaq, je lis le POC de la séance sur mon Market Profile, avec la VWAP. Le POC en volume d&#39;une bougie, tu le vois sur un footprint : c&#39;est l&#39;outil que j&#39;utilise pour l&#39;enseigner, parce qu&#39;il montre l&#39;engagement prix par prix. Toute la lecture de la structure de la journée est dans mon <a href="https://basstrading.fr/blog/market-profile-guide-complet/">guide complet du Market Profile</a>.</p>
+<p>Si tu hésites encore entre les deux outils, j&#39;ai fait une comparaison complète dans <a href="https://basstrading.fr/blog/market-profile-vs-volume-profile/">Market Profile ou Volume Profile</a>.</p>
+<p>Un détail de réglage : si ton profil regroupe plusieurs ticks par rangée, ton POC devient une petite zone au lieu d&#39;un prix unique. Compare toujours tes POC avec le même réglage.</p>
+<p>Maintenant que tu sais comment il se calcule, la question devient : sur quelle période le regarder ?</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/poc-trading/blog-poc-trading-2.webp" alt="Tableau comparant le POC en volume et le POC en TPO : ce qu&#39;il compte, l&#39;outil, ce qu&#39;il indique" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Deux mesures pour une même question : où se trouve la valeur ?</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="ou-lire-le-poc-dans-la-bougie-la-seance-">Où lire le POC : dans la bougie, la séance ou une plage choisie ?</h2>
+    <p>Le POC existe à toutes les échelles : il y a celui de chaque bougie, celui de la séance, et celui d&#39;une plage que tu choisis toi-même. Chacun répond à une question différente.</p>
+<h3>Le POC de la bougie (footprint)</h3>
+<p>Sur un footprint, chaque bougie montre les volumes échangés prix par prix. Le niveau le plus chargé est le POC de la bougie : il te dit où s&#39;est jouée la bataille pendant ces quelques minutes. Je l&#39;explique en détail dans mon guide du <a href="https://basstrading.fr/blog/footprint-chart-trading/">footprint chart</a>.</p>
+<h3>Le POC de la séance</h3>
+<p>Le volume profile de session additionne tout ce qui s&#39;est échangé pendant la séance. Son POC, c&#39;est le juste prix de la journée. <b>Celui de la veille est un des premiers niveaux que je trace le matin.</b> Le réglage et la lecture de cet outil sont dans mon <a href="https://basstrading.fr/blog/volume-profile-guide/">guide du volume profile</a>.</p>
+<h3>Le POC d&#39;une plage fixe ou d&#39;un profil fusionné</h3>
+<p>Tu peux aussi demander à la plateforme le profil d&#39;une période précise : un mouvement, une matinée, trois jours de range. TradingView propose plusieurs types de volume profile (session, plage visible, plage fixe, périodique).</p>
+<p>À la <a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=2545">42e minute de ma vidéo</a>, je fusionne le profil de plusieurs bougies pour voir où se situe le POC de tout le mouvement. C&#39;est une façon simple de répondre à la question : « sur toute cette hausse, où est-ce que les gens ont vraiment accepté de traiter ? »</p>
+<h3>Et la value area dans tout ça ?</h3>
+<p>La value area est la zone qui contient environ 70 % des échanges de la période, construite autour du POC : c&#39;est le pourcentage par défaut indiqué dans la <a href="https://www.tradingview.com/support/solutions/43000502040-volume-profile/">documentation du volume profile de TradingView</a>. La plateforme la calcule en partant du POC puis en ajoutant, rangée après rangée, le côté voisin le plus chargé, jusqu&#39;à atteindre ce pourcentage. Ses bords (VAH en haut, VAL en bas) sont des niveaux aussi importants, que je détaille dans mon article sur la <a href="https://basstrading.fr/blog/value-area-trading/">value area en trading</a>.</p>
+<p>Plus la période est longue, plus le POC pèse lourd : le POC de séance me donne le décor, la réaction du prix me donne le timing.</p>
+<p>Reste à comprendre le phénomène le plus utile : pourquoi le prix a cette manie de revenir vers le POC.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/poc-trading/blog-poc-trading-3.webp" alt="Exemple chiffré de POC sur une bougie du Nasdaq futures : 148 et 152 contrats au niveau 23 455, soit 300 contrats" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Sur une bougie du footprint, le POC est le niveau où le total des contrats échangés est le plus élevé.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="pourquoi-le-prix-revient-il-souvent-vers">Pourquoi le prix revient-il souvent vers le POC ?</h2>
+    <p>Parce que le POC est une zone d&#39;acceptation : le prix y a été jugé juste par le plus grand nombre, donc il l&#39;attire tant qu&#39;aucune nouvelle information ne fait changer d&#39;avis le marché.</p>
+<p>À la <a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=2359">39e minute de ma formation footprint</a>, je le formule ainsi : « c&#39;est une zone en fait d&#39;acceptation et ça [a] un effet aimant, support, résistance ».</p>
+<h3>La théorie des enchères en deux minutes</h3>
+<p>Le POC vient d&#39;une idée simple, la théorie des enchères (auction market theory), qui est à la base du market profile.</p>
+<ul><li>Le marché sert à faciliter les échanges. Il fait monter le prix pour trouver des vendeurs, le fait baisser pour trouver des acheteurs.</li><li>Il teste des prix. Quand un prix attire des échanges, le marché y reste : c&#39;est l&#39;acceptation. Quand il n&#39;en attire pas, il en repart vite : c&#39;est le rejet.</li><li>Il alterne équilibre et déséquilibre. En équilibre, il tourne autour d&#39;une valeur ; en déséquilibre, il part chercher une nouvelle valeur ailleurs.</li></ul>
+<p>Dans ce cadre, <b>le POC est le point d&#39;équilibre le plus fort de la période.</b> Quand une nouvelle information arrive, le marché peut construire une valeur ailleurs et laisser l&#39;ancien POC derrière lui : c&#39;est ce qu&#39;on appelle une tendance. Mon <a href="https://basstrading.fr/blog/market-profile-guide-complet/">guide complet du Market Profile</a> développe toute cette logique.</p>
+<h3>Support ou résistance ?</h3>
+<p>Tout dépend d&#39;où vient le prix :</p>
+<ul><li>si le prix est au-dessus du POC et redescend vers lui, le POC est un support potentiel ;</li><li>si le prix est en dessous et remonte vers lui, c&#39;est une résistance potentielle ;</li><li>si le prix le traverse plusieurs fois sans réagir, le POC a perdu sa force, et le marché est en équilibre autour de lui.</li></ul>
+<p>Le mot important est « potentiel ». Je ne trade jamais un POC à l&#39;aveugle : j&#39;attends de voir ce que font les acheteurs et les vendeurs au moment où le prix le touche. C&#39;est la même discipline qu&#39;en <a href="https://basstrading.fr/blog/price-action-trading/">price action</a> : un niveau propose, la réaction du prix dispose.</p>
+<p>De cette idée d&#39;acceptation découle la règle que j&#39;applique avant tout le reste.</p>
+
+    <hr>
+
+    <h2 id="acheter-au-dessus-du-poc-vendre-en-desso">Acheter au-dessus du POC, vendre en dessous : pourquoi c&#39;est ma règle n° 1</h2>
+    <p>Je n&#39;achète que quand le prix est au-dessus du POC, et je ne vends que quand il est en dessous. C&#39;est la règle la plus simple que je connaisse pour éviter de trader contre la valeur.</p>
+<p>À la <a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=2080">35e minute de la vidéo</a>, je le dis ainsi : « c&#39;est d&#39;acheter au-dessus de ce POC et pas en dessous ». La vente suit la même logique, à l&#39;envers : je vends en dessous.</p>
+<h3>Pourquoi cette règle tient la route</h3>
+<p>Quand le prix est au-dessus du POC, les acheteurs ont réussi à faire accepter des prix plus hauts que le juste prix. <b>Le POC devient le plancher</b> : c&#39;est là que des acheteurs ont déjà pris position et qu&#39;ils ont intérêt à défendre.</p>
+<p>Si tu achètes en dessous du POC, tu achètes dans une zone où le marché vient de refuser la valeur, avec un niveau lourd juste au-dessus de ta tête.</p>
+<h3>L&#39;exemple des 28 ordres</h3>
+<p>Un peu plus loin, <a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=2197">à la 37e minute</a>, je montre une ligne de prix avec un gros volume : 28 ordres exécutés sur ce seul niveau. Quand le prix revient dessus, il ne passe pas.</p>
+<p>C&#39;est justement parce que beaucoup d&#39;ordres se sont échangés là que la zone agit comme une résistance. Le volume concentré sur ce prix bloque le mouvement. Le reste de la lecture se fait autour, avec l&#39;<a href="https://basstrading.fr/blog/order-flow-trading-france/">order flow</a>.</p>
+<h3>Où je mets mon stop avec cette règle</h3>
+<p>Si j&#39;achète au-dessus du POC parce que je compte sur lui comme plancher, mon stop logique se trouve de l&#39;autre côté : sous le POC, avec une petite marge. Si le prix repasse franchement sous le POC, l&#39;idée qui justifiait mon trade n&#39;existe plus.</p>
+<p>Je détaille ma façon de placer un stop dans mon article sur le <a href="https://basstrading.fr/blog/stop-loss-trading/">stop loss en trading</a> : un stop se place là où ton scénario est invalidé, pas à un nombre de points choisi au hasard.</p>
+<h3>Ce que la règle ne dit pas</h3>
+<p>Elle ne dit pas « achète dès que le prix est au-dessus du POC ». Elle dit « si tu achètes, fais-le au-dessus ». <b>C&#39;est un filtre, pas un déclencheur.</b> Il te faut encore un contexte et un signal.</p>
+<p><em>Le trading de contrats à terme comporte un risque élevé de perte, pouvant dépasser la mise initiale. Contenu éducatif, pas un conseil en investissement.</em></p>
+<h3>À retenir</h3>
+<ul><li>Achat au-dessus du POC, vente en dessous : c&#39;est un filtre.</li><li>Le POC devient le plancher (ou le plafond) qui justifie le trade.</li><li>Le stop se place de l&#39;autre côté du POC, là où l&#39;idée est invalidée.</li></ul>
+<p>Mais le POC ne dit pas seulement de quel côté trader : sa position à l&#39;intérieur de la bougie raconte aussi qui a gagné.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/poc-trading/blog-poc-trading-4.webp" alt="Règle de trading : acheter au-dessus du POC, vendre en dessous, stop de l&#39;autre côté du POC" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Un filtre, pas un déclencheur : il te dit de quel côté tu as le droit de trader.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="ou-se-place-le-poc-dans-la-bougie-et-qu-">Où se place le POC dans la bougie, et qu&#39;est-ce que ça raconte ?</h2>
+    <p>Dans une bougie haussière, un POC situé en bas est un bon signe : les échanges se sont faits bas, et le prix a ensuite été accepté plus haut. Un POC en haut de bougie est un signe de fragilité.</p>
+<h3>Le POC en bas d&#39;une bougie haussière</h3>
+<p>À la <a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=2442">41e minute de la vidéo</a>, je décris ce cas comme positif : le gros volume s&#39;est échangé en bas, et la bougie a ensuite monté. C&#39;est, avec mes mots, « un socle vraiment solide ». Beaucoup d&#39;acheteurs sont entrés bas et ont un niveau clair à défendre sous eux.</p>
+<h3>Le POC en haut d&#39;une bougie haussière</h3>
+<p>Si le plus gros volume s&#39;est échangé tout en haut, beaucoup de gens ont acheté au plus haut. Comme je le dis <a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=2481">quelques secondes plus tard</a> : « qui veut acheter tout en haut d&#39;une bougie ? ». <b>Ces acheteurs sont les premiers à perdre si le prix redescend un peu</b>, et leurs sorties peuvent accélérer la baisse. Pour une bougie baissière, la lecture est symétrique.</p>
+<h3>Les formes de profil : P, b et D</h3>
+<p>Quand tu regardes le profil d&#39;une séance ou d&#39;un mouvement, la position du POC dessine des formes reconnaissables. Je les présente <a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=2645">à partir de la 44e minute</a>.</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Forme</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Où est le POC</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Ce que j&#39;y lis</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">P</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">En haut du profil</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Rachat de positions des vendeurs</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">b</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">En bas du profil</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Liquidation des acheteurs</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">D</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Au milieu</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Équilibre entre les deux camps</td></tr></tbody></table></div>
+<p>Dans un profil en D (une cloche), je m&#39;attends à des allers-retours autour du POC. Dans un P ou un b, je surveille surtout ce que fait le prix quand il revient vers le POC.</p>
+<p>Une bougie ne suffit pas, cela dit. Ce qui compte vraiment, c&#39;est de voir le POC bouger d&#39;une bougie à l&#39;autre.</p>
+
+    <hr>
+
+    <h2 id="la-migration-du-poc-comment-savoir-si-un">La migration du POC : comment savoir si un mouvement est soutenu ?</h2>
+    <p>La migration du POC, c&#39;est le déplacement du juste prix d&#39;une bougie ou d&#39;une séance à l&#39;autre. Si le POC suit le prix, le mouvement est accepté ; s&#39;il reste en arrière, le mouvement est fragile.</p>
+<p>À la <a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=2521">42e minute</a>, je le dis ainsi : « le POC, c&#39;est le juste prix de la bougie, donc si on a un prix qui monte, nous, on aimerait voir notre POC qui continue ».</p>
+<h3>Cas n° 1 : le POC suit le prix</h3>
+<p>Le prix monte, et le POC de chaque nouvelle bougie se place plus haut que le précédent. Le marché accepte les nouveaux niveaux. Quand je fusionne le profil de tout le mouvement, je le commente <a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=2551">dans la foulée</a> : « c&#39;est rassurant parce que c&#39;est pas simplement le prix, mais c&#39;est les volumes de transactions qui continuent d&#39;évoluer ».</p>
+<h3>Cas n° 2 : le POC reste sur place</h3>
+<p>Le prix monte, mais le POC des bougies suivantes reste au même niveau, ou monte beaucoup moins vite. <b>Le mouvement n&#39;est pas encore accepté</b> : je ne cours pas après le prix, j&#39;attends de voir si le POC finit par le rejoindre.</p>
+<h3>Cas n° 3 : le POC part dans l&#39;autre sens</h3>
+<p>Le prix fait un nouveau plus haut, mais le POC de la bougie se forme plus bas que le précédent : désaccord entre le prix et le volume. Ce n&#39;est pas un signal de retournement à lui seul. C&#39;est un avertissement : je réduis mes attentes, je remonte mon stop, ou je ne prends pas de nouvel achat.</p>
+<h3>La migration à l&#39;échelle de plusieurs séances</h3>
+<p>Des POC de séance qui montent jour après jour décrivent une tendance haussière construite sur de la valeur. Des POC qui restent au même endroit pendant plusieurs jours décrivent un range. Vers la fin de la <a href="https://www.youtube.com/watch?v=FLBONXJWCoM&amp;t=2968">vidéo, à la 49e minute</a>, je résume ce que je surveille : mon POC qui se déplace.</p>
+<h3>À retenir</h3>
+<ul><li>POC qui suit le prix : mouvement accepté.</li><li>POC qui reste en arrière : mouvement pas encore validé.</li><li>POC qui part en sens inverse : avertissement, pas signal.</li></ul>
+<p>Pour suivre la migration en direct sans recalculer à la main, il existe un réglage tout prêt : le developing POC.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/poc-trading/blog-poc-trading-5.webp" alt="Les trois cas de migration du POC : le POC suit le prix, reste en arrière, ou part en sens inverse" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">La migration du POC dit si le marché accepte le mouvement.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="le-developing-poc-suivre-le-poc-pendant-">Le developing POC : suivre le POC pendant la séance</h2>
+    <p>Le developing POC est la trace du POC au fil de la séance : une ligne qui montre, minute après minute, où se trouvait le prix le plus échangé depuis l&#39;ouverture. Le volume profile de TradingView propose ce réglage, et d&#39;autres plateformes d&#39;order flow ont une option équivalente.</p>
+<h3>Comment je le lis</h3>
+<ul><li>Ligne plate, prix qui oscille autour : journée d&#39;équilibre. Je m&#39;attends à des retours vers le POC.</li><li>Ligne qui monte par paliers : la valeur se déplace vers le haut. Je cherche plutôt des achats au-dessus du POC en cours.</li><li>Ligne qui descend par paliers : même logique à la baisse.</li><li>Saut brutal : un gros volume vient de s&#39;échanger ailleurs. Je regarde où, et si le prix y reste.</li></ul>
+<h3>Le piège du début de séance</h3>
+<p>Au début, il y a encore peu de volume : un seul gros échange suffit à déplacer le POC. <b>Ne tire donc aucune conclusion dans les premières minutes</b> ; je m&#39;appuie sur le POC de la veille tant que celui du jour ne s&#39;est pas installé.</p>
+<p>Si tu travailles sur TradingView, j&#39;explique comment afficher la VWAP dans mon article sur la <a href="https://basstrading.fr/blog/vwap-tradingview/">VWAP sur TradingView</a> : les deux lignes se lisent très bien ensemble. Et pour aller plus loin sur cette plateforme, je montre ce qu&#39;elle permet de voir des acheteurs et des vendeurs dans mon guide du <a href="https://basstrading.fr/blog/flux-ordres-tradingview/">flux d&#39;ordres sur TradingView</a>.</p>
+<p>Quand la séance est finie, son POC ne disparaît pas. Et s&#39;il n&#39;a pas été revisité, il devient un niveau à part.</p>
+
+    <hr>
+
+    <h2 id="le-poc-vierge-naked-poc-pourquoi-je-le-g">Le POC vierge (naked POC) : pourquoi je le garde sur mon graphique</h2>
+    <p>Un POC vierge, ou naked POC, est le POC d&#39;une séance passée que le prix n&#39;est jamais revenu toucher depuis. Il reste « vierge » tant qu&#39;aucune bougie ne l&#39;a retouché.</p>
+<h3>Pourquoi un POC vierge attire l&#39;attention</h3>
+<p>Un POC de séance, c&#39;est le juste prix d&#39;une journée entière. Si le marché est parti sans jamais revenir le tester, il reste là, derrière, comme une affaire non réglée. Beaucoup de traders qui suivent les profils le gardent sur leur graphique, ce qui renforce son rôle de niveau de référence.</p>
+<h3>Comment je m&#39;en sers</h3>
+<p><b>J&#39;utilise surtout les POC vierges comme objectifs.</b> Si je suis acheteur et qu&#39;un POC vierge se trouve au-dessus, c&#39;est une cible logique pour prendre tout ou partie de mes gains. Je détaille cette logique de sortie dans mon article sur le <a href="https://basstrading.fr/blog/take-profit-trading/">take profit en trading</a>.</p>
+<p>Je m&#39;en sers aussi comme zone de vigilance : je n&#39;ouvre pas une position juste avant un POC vierge dans le sens du trade, parce que le prix risque de réagir dessus. Et je ne garde à l&#39;écran que les POC vierges proches, ceux que le prix peut raisonnablement atteindre dans la séance.</p>
+<h3>Avec les single prints</h3>
+<p>Je combine souvent les POC vierges avec les single prints, ces zones où le prix n&#39;a laissé qu&#39;une lettre sur le market profile parce qu&#39;il est passé très vite. Les deux sont des traces d&#39;une enchère inachevée, et les avoir sous les yeux m&#39;aide à construire mon plan de séance.</p>
+<p>Une confusion revient sans cesse chez ceux qui découvrent le POC : est-ce que c&#39;est la même chose que la VWAP ?</p>
+
+    <hr>
+
+    <h2 id="poc-et-vwap-quelle-difference">POC et VWAP : quelle différence ?</h2>
+    <p>Le POC est le prix le plus échangé ; la VWAP est le prix moyen pondéré par les volumes. Le premier est un niveau précis, la seconde une moyenne qui avance avec la séance. En statistique, le POC est le « mode » de la distribution des volumes, la VWAP sa « moyenne ».</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600"></th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">POC</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">VWAP</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Ce que c&#39;est</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Le prix le plus échangé</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Le prix moyen pondéré par le volume</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Forme</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Un niveau horizontal</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Une ligne qui suit la séance</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Sensible à</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">La concentration des échanges</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Tous les échanges, même éloignés</td></tr></tbody></table></div>
+<h3>Un exemple pour sentir la différence</h3>
+<p>Imagine une séance où le prix passe la matinée autour d&#39;un niveau, avec énormément de volume, puis monte fortement l&#39;après-midi avec un volume plus modeste. Le POC reste sur le niveau du matin. La VWAP, elle, monte progressivement, parce que les échanges de l&#39;après-midi tirent la moyenne vers le haut.</p>
+<h3>Comment je les combine</h3>
+<p><b>Quand le prix est au-dessus du POC ET au-dessus de la VWAP, les acheteurs contrôlent à la fois la valeur et le prix moyen</b> : c&#39;est le contexte le plus clair pour chercher des achats. Quand les deux références se contredisent, je réduis la taille ou je patiente.</p>
+<p>J&#39;explique la VWAP en profondeur, avec la façon dont je la trade sur le Nasdaq, dans mon guide de la <a href="https://basstrading.fr/blog/vwap-trading/">VWAP en trading</a>.</p>
+<p>Tu as maintenant toutes les pièces. Voyons comment je les assemble pendant une vraie séance.</p>
+
+    <hr>
+
+    <h2 id="comment-je-me-sers-du-poc-sur-le-nasdaq-">Comment je me sers du POC sur le Nasdaq, pas à pas</h2>
+    <p>Je trace les POC avant l&#39;ouverture, je regarde de quel côté se place le prix, puis je n&#39;agis que dans le sens de la valeur, en suivant la migration du POC. Voici ma routine, dans l&#39;ordre.</p>
+<p>Je trade principalement les futures sur le Nasdaq (NQ et sa version micro, MNQ). Si tu ne connais pas encore ces contrats, commence par mon article sur les <a href="https://basstrading.fr/blog/nasdaq-futures-nq-mnq/">futures Nasdaq NQ et MNQ</a>.</p>
+<h3>Étape 1 : avant l&#39;ouverture, je trace les niveaux</h3>
+<p>Je trace le POC de la séance précédente, les bords de sa value area, et les POC vierges proches du prix. Trois à cinq lignes suffisent ; un graphique couvert de traits ne t&#39;aide pas à décider.</p>
+<h3>Étape 2 : à l&#39;ouverture, je situe le prix</h3>
+<p>Le prix ouvre-t-il au-dessus du POC de la veille, en dessous, ou dessus ? <b>Cette seule réponse me donne mon biais de départ.</b></p>
+<ul><li>Ouverture au-dessus du POC de la veille : je privilégie les achats, tant que le prix reste au-dessus.</li><li>Ouverture en dessous : je privilégie les ventes.</li><li>Ouverture sur le POC : le marché hésite, je laisse la séance se dessiner avant d&#39;agir.</li></ul>
+<h3>Étape 3 : je surveille la réaction au niveau</h3>
+<p>Quand le prix revient vers un de mes niveaux, je regarde si la valeur suit (developing POC, VWAP) et si les acheteurs ou les vendeurs se montrent (CVD, carnet d&#39;ordres). C&#39;est là que se joue la différence entre un niveau qui tient et un niveau qui cède.</p>
+<h3>Étape 4 : j&#39;entre du bon côté, avec un stop de l&#39;autre côté</h3>
+<p>Si la lecture confirme, j&#39;entre dans le sens de la valeur : achat au-dessus du POC, vente en dessous. Mon stop se place de l&#39;autre côté du POC qui justifie le trade. Si le prix le retraverse franchement, je sors.</p>
+<h3>Étape 5 : je vise la prochaine référence</h3>
+<p>Mes objectifs sont les prochains niveaux tracés à l&#39;étape 1 : un bord de value area, un POC vierge. Je cherche le prochain endroit où le marché a une raison de réagir, pas un chiffre rond.</p>
+<p>Cette routine s&#39;insère dans une journée de travail plus large, que je décris dans mon article sur le <a href="https://basstrading.fr/blog/day-trading-futures/">day trading des futures</a>.</p>
+<p><em>Le trading de contrats à terme comporte un risque élevé de perte, pouvant dépasser la mise initiale. Contenu éducatif, pas un conseil en investissement.</em></p>
+<h3>Le voir en vrai</h3>
+<p>Tu viens de lire la théorie du POC. Regarde-le en vrai dans la démo Market Profile, c&#39;est offert : <a href="https://basstrading.fr/l/m23E-Q">accéder à la formation offerte</a>.</p>
+<p>Cette routine paraît simple. Elle l&#39;est, à condition d&#39;éviter quelques pièges.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/poc-trading/blog-poc-trading-6.webp" alt="Routine de trading avec le POC sur le Nasdaq futures en cinq étapes, de la préparation à l&#39;objectif" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Ma routine POC, de la préparation à la sortie.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="les-erreurs-et-les-limites-du-poc">Les erreurs et les limites du POC</h2>
+    <p>L&#39;erreur la plus courante est de traiter le POC comme un signal d&#39;entrée automatique, alors que c&#39;est un niveau de contexte qui demande une confirmation. Et sa limite principale : il décrit le passé, pas l&#39;avenir.</p>
+<h3>Les erreurs à éviter</h3>
+<ul><li>Cliquer au contact du POC. Tu ne sais pas encore si le niveau va tenir : attends la réaction du prix.</li><li>Mélanger les échelles. Un POC de bougie de 1 minute n&#39;a pas le poids d&#39;un POC de séance.</li><li>Collectionner les niveaux. Vingt POC vierges sur ton graphique, c&#39;est vingt raisons de ne plus rien voir.</li><li>Changer de réglage en cours de route. Une autre taille de rangée, et ton POC change aussi.</li></ul>
+<h3>Quand le POC ne sert à rien</h3>
+<p>Dans une journée de forte tendance, la valeur se construit en marchant, et attendre un retour sur le POC du matin peut te faire rater tout le mouvement : <b>je suis alors la migration plutôt que le niveau.</b></p>
+<p>Pendant une annonce économique, le volume explose en quelques secondes sur des prix éloignés : le POC peut sauter, et je ne m&#39;appuie pas dessus dans ces minutes-là. Si le profil est plat, sans niveau qui domine, je raisonne sur toute la value area.</p>
+<p>Sur les futures, le volume est centralisé sur la bourse, ce qui rend le POC fiable. Sur des produits où le volume est éclaté entre plusieurs places ou fourni par un seul intermédiaire, il est moins représentatif.</p>
+
+    <hr>
+
+    <h2 id="ce-qu-il-faut-retenir-sur-le-poc">Ce qu&#39;il faut retenir sur le POC</h2>
+    <ul><li>Le POC est le prix le plus échangé de la période, en volume (contrats) ou en TPO (temps passé).</li><li>Il attire le prix parce qu&#39;il représente la valeur acceptée, et sert souvent de support ou de résistance, toujours à confirmer.</li><li>J&#39;achète au-dessus du POC et je vends en dessous, avec un stop de l&#39;autre côté.</li><li>La migration du POC dit si un mouvement est accepté.</li><li>Les POC vierges proches sont mes objectifs favoris.</li></ul>
+<h3>Ton action pour ce soir</h3>
+<p>Ouvre ton graphique du Nasdaq (ou de ton marché habituel) et affiche un volume profile de session. Note le POC des cinq dernières séances, puis regarde si le prix est revenu le toucher le lendemain, et comment il a réagi. En dix minutes, tu verras de tes propres yeux l&#39;effet aimant.</p>
+<p>Ensuite, l&#39;étape logique est d&#39;apprendre à lire la zone qui entoure le POC : je t&#39;explique tout dans mon article sur la <a href="https://basstrading.fr/blog/value-area-trading/">value area en trading</a>.</p>
+
+    <p><a href="https://www.youtube.com/watch?v=FLBONXJWCoM" target="_blank" rel="noopener">▶ Voir la vidéo de Sébastien sur ce sujet</a></p>
+
+    <div class="cta-card cta-aimant">
+      <div class="cta-card-label">Gratuit</div>
+      <h3>Tu viens de lire la théorie. Regarde-⁠la en vrai.</h3>
+      <p>Je trade une séance complète sur le Nasdaq et je dis à voix haute ce que je regarde, le Market Profile compris. 35 minutes, gratuit.</p>
+      <a href="https://basstrading.fr/p/formation-offerte/?src=blog-poc-trading" class="btn-p">Je regarde la séance →</a>
+    </div>
+    
+  </article>
+</div>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="sec-center"><div class="sec-label">FAQ</div><h2 class="sec-title">Questions fréquentes</h2></div>
+  <div class="faq-list">
+    <div class="fi"><button class="fq" onclick="tf(this)">Le prix revient-il toujours au POC ? <span class="fq-icon">+</span></button><div class="fa"><p>Non. Le prix revient souvent vers le POC parce que c&#39;est une zone d&#39;acceptation, mais une nouvelle information peut faire naître une nouvelle valeur ailleurs. Dans une journée de tendance, le POC du matin peut rester loin derrière jusqu&#39;à la clôture. C&#39;est pour ça que je suis aussi la migration du POC, pas seulement le niveau.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Sur quelle unité de temps regarder le POC ? <span class="fq-icon">+</span></button><div class="fa"><p>Plus la période est longue, plus le POC pèse. Je me sers du POC de la séance précédente pour le contexte et le biais du jour, et de la réaction du prix autour de ce niveau pour le timing de mes entrées. Je ne prends jamais une décision sur un POC de bougie qui contredit le POC de séance.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Qu&#39;est-ce que la théorie des enchères et quel lien avec le POC ? <span class="fq-icon">+</span></button><div class="fa"><p>La théorie des enchères (auction market theory) décrit le marché comme une enchère qui teste des prix : il reste là où les échanges ont lieu (acceptation) et repart vite là où ils manquent (rejet). Le POC est le point où cette enchère a trouvé le plus d&#39;accords sur la période : le centre de la valeur.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Comment afficher le POC sur TradingView ? <span class="fq-icon">+</span></button><div class="fa"><p>Le POC apparaît avec l&#39;indicateur Volume Profile (session, plage visible, plage fixe ou périodique), qui affiche aussi la value area. TradingView propose un réglage Developing POC pour suivre son évolution pendant la séance. Pour le POC en temps passé, utilise le graphique TPO, qui dispose d&#39;une option dédiée au point of control.</p></div></div>
+  </div>
+</section>
+
+<!-- Related -->
+<section class="related-sec">
+  <div class="sec-center"><div class="sec-label">Continuer la lecture</div><h2 class="sec-title">Articles connexes</h2></div>
+  <div class="related-grid">
+    <a href="/blog/market-profile-guide-complet/" class="related-card"><div class="related-cat">Guide</div><h3>Market Profile : le guide complet pour débutants</h3><p>Value Area, POC, types de journées — tout pour commencer.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/order-flow-trading-france/" class="related-card"><div class="related-cat">Méthode</div><h3>Order Flow Trading : pourquoi personne ne l'enseigne en France</h3><p>Le carnet d'ordres et le flux institutionnel décryptés.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/sierra-chart-configuration/" class="related-card"><div class="related-cat">Tutoriel</div><h3>Sierra Chart : configuration complète</h3><p>Le setup pas à pas pour le Market Profile et le Footprint.</p><span class="related-link">Lire &rarr;</span></a>
+  </div>
+</section>
+
+</main>
+<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Market Profile</h2><ul><li class="pil"><a href="/blog/market-profile-guide-complet/">Market Profile : le guide complet en français (TPO, POC)</a></li><li class=""><a href="/blog/volume-profile-guide/">Volume Profile : lire le POC, la VAH, la VAL et les HVN/LVN</a></li><li class=""><a href="/blog/value-area-trading/">Value Area : définition, calcul à 70 % et règle des 80 %</a></li><li class=""><a href="/blog/market-profile-vs-volume-profile/">Market Profile vs Volume Profile : les vraies différences</a></li><li class=""><a href="/blog/auction-market-theory/">Auction Market Theory : Comprendre la Logique du Marché</a></li><li class=""><a href="/blog/sierra-chart-configuration/">Sierra Chart : configurer Market Profile, footprint, CVD</a></li></ul><div class="serie-o"><a href="/marketprofile/">La formation Market Profile</a> : 16 leçons vidéo pour lire un profil TPO, 57 €. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-poc-trading">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
+<footer class="footer">
+  <div class="ft-top"><div class="ft-logo">BASS</div><div class="ft-cols">
+    <div class="ft-col"><div class="ft-col-title">Programme</div><a href="/formations/">Toutes les formations</a><a href="https://basstrading.fr/#methode">Méthode</a><a href="https://basstrading.fr/#programme">Programme</a><a href="https://basstrading.fr/p/formation-offerte/?src=blog-poc-trading-pied">Formation offerte</a></div>
+    <div class="ft-col"><div class="ft-col-title">Ressources</div><a href="/blog/market-profile-guide-complet/">Market Profile</a><a href="/blog/footprint-chart-trading/">Footprint Chart</a><a href="/blog/order-flow-trading-france/">Order Flow</a></div>
+  </div></div>
+  <div class="ft-bottom"><span>&copy; 2026 BASS — Sébastien Constant</span><div><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/cgv/">CGV</a><a href="mailto:contact@basstrading.fr">Contact</a></div></div>
+</footer>
+<div class="disclaimer">Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Ce site ne constitue pas un conseil en investissement.</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+const tl=gsap.timeline();
+tl.to('.pre-word span',{y:0,opacity:1,duration:.5,stagger:.1,ease:'power3.out',delay:.3}).to('#preLine',{width:'80px',duration:.7,ease:'power2.inOut'},'<+.2').to('.preloader',{yPercent:-100,duration:.8,ease:'power3.inOut',delay:.4}).set('.preloader',{display:'none'}).to('#nav',{opacity:1,y:0,duration:.5},'<+.1');
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('readingProgress').style.width=(window.scrollY/h*100)+'%'});
+const tocLinks=document.querySelectorAll('.toc a');const sections=Array.from(tocLinks).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});tocLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+function tf(b){const i=b.closest('.fi'),a=b.nextElementSibling,o=i.classList.contains('active');document.querySelectorAll('.fi').forEach(x=>{x.classList.remove('active');x.querySelector('.fa').classList.remove('open')});if(!o){i.classList.add('active');a.classList.add('open')}}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})});
+</script>
+<script src="/v.js" defer></script>
+</body>
+</html>
