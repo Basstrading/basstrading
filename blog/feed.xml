@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-03T00:00:00Z</updated>
+  <updated>2026-12-04T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>POC en trading : comment je lis le point of control</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/poc-trading/"/>
+    <id>https://basstrading.fr/blog/poc-trading/</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Le POC (point of control) est le prix le plus échangé d&#x27;une séance. Définition, POC volume ou TPO, migration, POC vierge et ma lecture sur le Nasdaq.</summary>
+  </entry>
   <entry>
     <title>MetaTrader 5 : mon avis de trader futures, ses limites et pour qui il est fait</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/metatrader-5/"/>
@@ -97,7 +105,7 @@
     <summary>Ouverture, pause, cash US à 15 h 30, annonces, jours fériés CME (Thanksgiving fin novembre) et semaine décalée de mars 2027, en heure de Paris.</summary>
   </entry>
   <entry>
-    <title>Prop firm futures : laquelle choisir selon ton profil de trader</title>
+    <title>Prop firm futures : laquelle choisir selon ton profil</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/prop-firm-futures/"/>
     <id>https://basstrading.fr/blog/prop-firm-futures/</id>
     <published>2026-11-30T00:00:00Z</published>
@@ -105,7 +113,7 @@
     <summary>Prop firm futures : drawdown, consistance, coût réel, taille de compte, plateformes. Comment choisir les règles qui collent à ta façon de trader.</summary>
   </entry>
   <entry>
-    <title>TradingView : gratuit ou payant, quel abonnement pour les futures ?</title>
+    <title>TradingView : gratuit ou payant pour trader les futures ?</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/tradingview/"/>
     <id>https://basstrading.fr/blog/tradingview/</id>
     <published>2026-11-29T00:00:00Z</published>
@@ -113,7 +121,7 @@
     <summary>TradingView gratuit ou payant ? Plans, prix 2026, données CME à 7 €, courtiers futures et limites pour lire le volume : mon avis de trader Nasdaq.</summary>
   </entry>
   <entry>
-    <title>Stochastique : calcul, réglages, divergences et limites (guide)</title>
+    <title>Stochastique : calcul, réglages, divergences et limites</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/stochastique-trading/"/>
     <id>https://basstrading.fr/blog/stochastique-trading/</id>
     <published>2026-11-28T00:00:00Z</published>
@@ -153,7 +161,7 @@
     <summary>Krach boursier : définition, les grands krachs (1929, 1987, 2008, 2024), pourquoi les marchés chutent si vite et comment j&#x27;adapte mon trading de futures.</summary>
   </entry>
   <entry>
-    <title>Apex Trader Funding avis : règles 4.0, drawdown et payouts (2026)</title>
+    <title>Apex Trader Funding avis 2026 : règles 4.0, drawdown, payout</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/apex-trader-funding/"/>
     <id>https://basstrading.fr/blog/apex-trader-funding/</id>
     <published>2026-11-23T00:00:00Z</published>
@@ -185,7 +193,7 @@
     <summary>Lucid Trading : mon avis sur cette prop firm futures. Plans Flex, Pro, Direct et Daily, drawdown de fin de journée, cohérence, payouts, pays exclus.</summary>
   </entry>
   <entry>
-    <title>Order flow sur TradingView : ce qu&#x27;on voit vraiment (et ses limites)</title>
+    <title>Order flow sur TradingView : ce qu&#x27;on voit et ses limites</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/flux-ordres-tradingview/"/>
     <id>https://basstrading.fr/blog/flux-ordres-tradingview/</id>
     <published>2026-11-13T00:00:00Z</published>
@@ -233,7 +241,7 @@
     <summary>Drawdown prop firm : statique, trailing intraday, fin de journée ou verrouillé ? La mécanique chiffrée de chaque type et comment adapter ton trading.</summary>
   </entry>
   <entry>
-    <title>Effet de levier en trading : calcul, risques et quel levier choisir</title>
+    <title>Effet de levier en trading : calcul, risques, quel levier ?</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/effet-de-levier-trading/"/>
     <id>https://basstrading.fr/blog/effet-de-levier-trading/</id>
     <published>2026-11-22T00:00:00Z</published>
@@ -345,7 +353,7 @@
     <summary>VWAP sur TradingView : l&#x27;ajouter, chaque réglage, les bandes d&#x27;écart-type, la VWAP ancrée, le bug « no volume data » et mon réglage pour le Nasdaq.</summary>
   </entry>
   <entry>
-    <title>Price action : ce que c&#x27;est, et ce que la bougie ne montre pas</title>
+    <title>Price action : ce que c&#x27;est, ce que la bougie ne montre pas</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/price-action-trading/"/>
     <id>https://basstrading.fr/blog/price-action-trading/</id>
     <published>2026-11-09T00:00:00Z</published>
@@ -353,7 +361,7 @@
     <summary>Price action en trading : définition claire, ma méthode sans indicateur du weekly au 15 minutes, ses vraies limites et ce que le footprint ajoute.</summary>
   </entry>
   <entry>
-    <title>Quantower avis : version gratuite, footprint, Mac et prix (2026)</title>
+    <title>Quantower avis 2026 : version gratuite, footprint, Mac, prix</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/quantower-avis/"/>
     <id>https://basstrading.fr/blog/quantower-avis/</id>
     <published>2026-11-08T00:00:00Z</published>
@@ -393,7 +401,7 @@
     <summary>DeepCharts avis 2026 : prix réels (licence, DeepDom, flux), Mac ou Windows, MBO vs MBP, prop firms et limites, par un trader order flow futures.</summary>
   </entry>
   <entry>
-    <title>Take profit : où placer ton objectif sur les futures (exemples MNQ)</title>
+    <title>Take profit : où placer ton objectif (exemples sur MNQ)</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/take-profit-trading/"/>
     <id>https://basstrading.fr/blog/take-profit-trading/</id>
     <published>2026-11-04T00:00:00Z</published>
@@ -489,7 +497,7 @@
     <summary>Tradovate avis : prix des formules, frais cachés, démo de 14 jours, accès depuis la France, lien avec NinjaTrader et TradingView, et vraies limites.</summary>
   </entry>
   <entry>
-    <title>Pyramider une position en trading : ajouter au gagnant, jamais au perdant</title>
+    <title>Pyramider une position : ajouter au gagnant, pas au perdant</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/pyramider-position-trading/"/>
     <id>https://basstrading.fr/blog/pyramider-position-trading/</id>
     <published>2026-10-26T00:00:00Z</published>
@@ -513,7 +521,7 @@
     <summary>NinjaTrader avis : ce que vaut la plateforme pour les futures, son arrivée en Europe, ses prix, son order flow, Mac et débutant, et ses vraies limites.</summary>
   </entry>
   <entry>
-    <title>Arnaque au trading : les 7 pièges et que faire si tu es victime</title>
+    <title>Arnaque au trading : 7 pièges et que faire si tu es victime</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/arnaque-trading/"/>
     <id>https://basstrading.fr/blog/arnaque-trading/</id>
     <published>2026-10-26T00:00:00Z</published>
@@ -529,7 +537,7 @@
     <summary>Le footprint de TradingView estime le côté acheteur ou vendeur selon la direction du prix. Ce que ça change face à un vrai bid × ask, et comment tester.</summary>
   </entry>
   <entry>
-    <title>Chasse aux stops : pourquoi ton stop saute (et comment la lire)</title>
+    <title>Chasse aux stops : pourquoi ton stop saute, comment la lire</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/chasse-aux-stops-trading/"/>
     <id>https://basstrading.fr/blog/chasse-aux-stops-trading/</id>
     <published>2026-10-20T00:00:00Z</published>
@@ -577,7 +585,7 @@
     <summary>Configurer Sierra Chart pas à pas : profil TPO, Volume Profile, footprint (Numbers Bars) et CVD, pour lire les futures du Nasdaq.</summary>
   </entry>
   <entry>
-    <title>Funded trader en prop firm : passer le challenge et garder le compte</title>
+    <title>Prop firm : passer le challenge et garder le compte funded</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/prop-firm-funded-trader/"/>
     <id>https://basstrading.fr/blog/prop-firm-funded-trader/</id>
     <published>2026-03-27T00:00:00Z</published>
