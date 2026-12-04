@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Order flow trading : c&#39;est quoi, comment le lire (Nasdaq)</title>
+  <title>Order flow (orderflow) : c&#39;est quoi, comment le lire</title>
   <meta name="description" content="Qui achète, qui vend, à quel prix ? Lis l&#39;order flow : carnet d&#39;ordres, Time &amp; Sales, footprint et delta. Définition, outils et exemple sur le Nasdaq.">
   <meta property="og:title" content="Order flow trading : c&#39;est quoi et comment le lire (guide)">
   <meta property="og:description" content="Qui achète, qui vend, à quel prix ? Lis l&#39;order flow : carnet d&#39;ordres, Time &amp; Sales, footprint et delta. Définition, outils et exemple sur le Nasdaq.">
@@ -315,7 +315,7 @@
     <hr>
 
     <h2 id="time-and-sales">À quoi sert le Time &amp; Sales (le « tape ») ?</h2>
-    <p>Le Time &amp; Sales est la liste de toutes les transactions, dans l'ordre où elles se produisent : l'heure, le prix, la quantité, et le côté (exécutée à l'ask, donc achat agressif, ou au bid, donc vente agressive). C'est la matière brute de l'order flow. Le footprint et le delta ne sont que des façons de la ranger.</p>
+    <p>Le Time &amp; Sales est la liste de toutes les transactions, dans l'ordre où elles se produisent : l'heure, le prix, la quantité, et le côté (exécutée à l'ask, donc achat agressif, ou au bid, donc vente agressive). C'est la matière brute de l'order flow. Le <a href="https://basstrading.fr/blog/footprint-chart-trading/">footprint</a> et le delta ne sont que des façons de la ranger.</p>
     <p>Lire le Time &amp; Sales, c'est le tape reading. Trois choses comptent :</p>
     <ol>
       <li><strong>Le rythme.</strong> Quand les transactions défilent soudain beaucoup plus vite, l'urgence monte. Un mouvement sans accélération du tape est souvent un mouvement sans conviction.</li>
@@ -378,7 +378,7 @@
     <hr>
 
     <h2 id="imbalances">Qu'est-ce qu'une imbalance (et une stacked imbalance) ?</h2>
-    <p>Une imbalance, c'est un déséquilibre fort entre acheteurs et vendeurs agressifs, mesuré en diagonale sur le footprint. On compare les achats à l'ask à un prix avec les ventes au bid un tick plus bas. Si les achats sont beaucoup plus gros, par exemple trois fois plus (un seuil de 300 %), la plateforme colore la case : imbalance acheteuse. Même logique dans l'autre sens pour une imbalance vendeuse. Le seuil est un réglage de ta plateforme, pas une loi du marché.</p>
+    <p>Une <a href="https://basstrading.fr/blog/imbalance-footprint/">imbalance</a>, c'est un déséquilibre fort entre acheteurs et vendeurs agressifs, mesuré en diagonale sur le footprint. On compare les achats à l'ask à un prix avec les ventes au bid un tick plus bas. Si les achats sont beaucoup plus gros, par exemple trois fois plus (un seuil de 300 %), la plateforme colore la case : imbalance acheteuse. Même logique dans l'autre sens pour une imbalance vendeuse. Le seuil est un réglage de ta plateforme, pas une loi du marché.</p>
     <p>Une <strong>stacked imbalance</strong>, c'est plusieurs imbalances du même côté sur des prix qui se suivent (le réglage courant est au moins trois). Elle montre des agressifs prêts à payer de plus en plus cher, ou à vendre de moins en moins cher, sans attendre. Quand le prix revient plus tard sur cette zone, je regarde si elle tient.</p>
     <p>Deux précautions : filtre les imbalances sur un volume minimum, sinon une case à 3 contrats contre 1 s'allume pour rien ; et méfie-toi des moments où le marché est mince (la nuit, juste avant une annonce), où quelques lots suffisent à créer des déséquilibres qui ne veulent rien dire. Tout est expliqué dans le guide <a href="/blog/imbalance-footprint/">imbalance footprint et stacked imbalance</a>.</p>
 
