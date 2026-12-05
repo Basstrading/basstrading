@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-04T00:00:00Z</updated>
+  <updated>2026-12-05T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>NFP trading : trader le Non Farm Payroll sur le Nasdaq futures</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/nfp-trading/"/>
+    <id>https://basstrading.fr/blog/nfp-trading/</id>
+    <published>2026-12-05T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>NFP : l&#x27;heure du Non Farm Payroll à Paris, le contenu du rapport et comment gérer ton risque sur le Nasdaq futures (NQ, MNQ) à 14 h 30.</summary>
+  </entry>
   <entry>
     <title>POC en trading : comment je lis le point of control</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/poc-trading/"/>
@@ -15,6 +23,22 @@
     <published>2026-12-04T00:00:00Z</published>
     <updated>2026-12-04T00:00:00Z</updated>
     <summary>Le POC (point of control) est le prix le plus échangé d&#x27;une séance. Définition, POC volume ou TPO, migration, POC vierge et ma lecture sur le Nasdaq.</summary>
+  </entry>
+  <entry>
+    <title>Imbalance trading : lire les imbalances du footprint</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/imbalance-footprint/"/>
+    <id>https://basstrading.fr/blog/imbalance-footprint/</id>
+    <published>2026-03-28T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Une imbalance, c&#x27;est un côté qui écrase l&#x27;autre en diagonale sur le footprint (bid × ask). Seuil, stacked imbalances, zones non remplies, pièges.</summary>
+  </entry>
+  <entry>
+    <title>Funded trader : passer le challenge et garder ton compte</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/prop-firm-funded-trader/"/>
+    <id>https://basstrading.fr/blog/prop-firm-funded-trader/</id>
+    <published>2026-03-27T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Funded trader : comment marche le challenge d&#x27;une prop firm, pourquoi la plupart échouent, quel capital prévoir et comment garder ton compte financé.</summary>
   </entry>
   <entry>
     <title>MetaTrader 5 : mon avis de trader futures, ses limites et pour qui il est fait</title>
@@ -305,7 +329,7 @@
     <summary>Qui achète, qui vend, à quel prix ? Lis l&#x27;order flow : carnet d&#x27;ordres, Time &amp; Sales, footprint et delta. Définition, outils et exemple sur le Nasdaq.</summary>
   </entry>
   <entry>
-    <title>Market Profile : le guide complet en français (TPO, POC)</title>
+    <title>Market Profile et TPO : le guide complet en français</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/market-profile-guide-complet/"/>
     <id>https://basstrading.fr/blog/market-profile-guide-complet/</id>
     <published>2026-03-27T00:00:00Z</published>
@@ -561,14 +585,6 @@
     <summary>Le tape reading, c&#x27;est lire le Time &amp; Sales : chaque transaction, sa taille, son côté. Repérer les gros ordres, l&#x27;accélération du flux et les pièges.</summary>
   </entry>
   <entry>
-    <title>Imbalance footprint : lire les stacked imbalances (guide)</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/imbalance-footprint/"/>
-    <id>https://basstrading.fr/blog/imbalance-footprint/</id>
-    <published>2026-03-28T00:00:00Z</published>
-    <updated>2026-03-28T00:00:00Z</updated>
-    <summary>Une imbalance, c&#x27;est un côté qui écrase l&#x27;autre en diagonale sur le footprint (bid × ask). Seuil, stacked imbalances, zones non remplies, pièges.</summary>
-  </entry>
-  <entry>
     <title>Absorption en Order Flow : Quand les Institutionnels Mangent les Ordres</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/absorption-order-flow/"/>
     <id>https://basstrading.fr/blog/absorption-order-flow/</id>
@@ -583,13 +599,5 @@
     <published>2026-03-27T00:00:00Z</published>
     <updated>2026-03-27T00:00:00Z</updated>
     <summary>Configurer Sierra Chart pas à pas : profil TPO, Volume Profile, footprint (Numbers Bars) et CVD, pour lire les futures du Nasdaq.</summary>
-  </entry>
-  <entry>
-    <title>Prop firm : passer le challenge et garder le compte funded</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/prop-firm-funded-trader/"/>
-    <id>https://basstrading.fr/blog/prop-firm-funded-trader/</id>
-    <published>2026-03-27T00:00:00Z</published>
-    <updated>2026-03-27T00:00:00Z</updated>
-    <summary>Devenir funded trader : comment marche le challenge d&#x27;une prop firm, pourquoi la plupart échouent, quel capital prévoir et comment garder son compte.</summary>
   </entry>
 </feed>
