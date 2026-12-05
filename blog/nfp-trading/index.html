@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFP trading : trader le Non Farm Payroll sur le Nasdaq futures — BASS Trading</title>
+  <meta name="description" content="NFP : l&#39;heure du Non Farm Payroll à Paris, le contenu du rapport et comment gérer ton risque sur le Nasdaq futures (NQ, MNQ) à 14 h 30.">
+  <meta property="og:title" content="NFP trading : trader le Non Farm Payroll sur le Nasdaq futures — BASS Trading">
+  <meta property="og:description" content="NFP : l&#39;heure du Non Farm Payroll à Paris, le contenu du rapport et comment gérer ton risque sur le Nasdaq futures (NQ, MNQ) à 14 h 30.">
+  <meta property="og:image" content="https://basstrading.fr/blog/nfp-trading/blog-nfp-trading-1.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basstrading.fr/blog/nfp-trading/blog-nfp-trading-1.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://basstrading.fr/blog/nfp-trading/">
+  <meta property="og:site_name" content="BASS Trading">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Footprint trading : apprendre à analyser un footprint chart">
+  <meta name="twitter:description" content="Apprendre à lire un footprint chart : bid × ask, delta, imbalances, absorption. Outils footprint comparés (Sierra, ATAS, TradingView) et 3 lectures Nasdaq.">
+  <link rel="canonical" href="https://basstrading.fr/blog/nfp-trading/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","@id":"https://basstrading.fr/blog/nfp-trading/#article","headline":"NFP trading : trader le Non Farm Payroll sur le Nasdaq futures","description":"NFP : l'heure du Non Farm Payroll à Paris, le contenu du rapport et comment gérer ton risque sur le Nasdaq futures (NQ, MNQ) à 14 h 30.","datePublished":"2026-12-05","dateModified":"2026-12-05","inLanguage":"fr-FR","image":"https://basstrading.fr/blog/nfp-trading/blog-nfp-trading-1.webp","mainEntityOfPage":"https://basstrading.fr/blog/nfp-trading/","isPartOf":{"@type":"WebSite","@id":"https://basstrading.fr/#website","name":"BASS Trading","url":"https://basstrading.fr/"},"author":{"@type":"Person","@id":"https://basstrading.fr/#sebastien-constant","name":"Sébastien Constant","url":"https://basstrading.fr/auteur/sebastien-constant/"},"publisher":{"@type":"Organization","@id":"https://basstrading.fr/#organisation","name":"BASS Trading","url":"https://basstrading.fr/","logo":{"@type":"ImageObject","url":"https://basstrading.fr/images/logo-basstrading.png","width":512,"height":512}}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://basstrading.fr"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://basstrading.fr/blog/"},{"@type":"ListItem","position":3,"name":"NFP trading","item":"https://basstrading.fr/blog/nfp-trading/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"À quelle heure est le NFP en France ?","acceptedAnswer":{"@type":"Answer","text":"Le NFP est publié à 8 h 30 heure de New York, soit 14 h 30 à Paris la plupart de l'année. Pendant les quelques semaines où les États-Unis et l'Europe n'ont pas encore changé d'heure en même temps, il tombe à 13 h 30. La date exacte se vérifie chaque mois sur le calendrier officiel du Bureau of Labor Statistics."}},{"@type":"Question","name":"Que veut dire NFP en trading ?","acceptedAnswer":{"@type":"Answer","text":"NFP signifie Non Farm Payroll : c'est le nombre d'emplois créés ou détruits aux États-Unis hors secteur agricole sur un mois. Il fait partie du rapport mensuel sur l'emploi publié par le Bureau of Labor Statistics, qui contient aussi le taux de chômage, le salaire horaire moyen et les révisions des deux mois précédents."}},{"@type":"Question","name":"Le NFP est-il toujours le premier vendredi du mois ?","acceptedAnswer":{"@type":"Answer","text":"Souvent, mais pas toujours. Le BLS fixe ses dates à l'avance et certaines tombent le deuxième vendredi : en 2027, le rapport de décembre 2026 sort le 8 janvier et celui de septembre le 8 octobre. Le plus sûr est de consulter le calendrier du BLS au début de chaque mois."}},{"@type":"Question","name":"Faut-il trader pendant l'annonce du NFP ?","acceptedAnswer":{"@type":"Answer","text":"Je ne garde pas de position ouverte au moment du chiffre. Le carnet d'ordres se vide, le spread s'élargit et un stop peut être exécuté bien plus loin que prévu. J'attends que la liquidité revienne, puis je trade mes niveaux habituels avec une taille réduite, ou je reste à l'écart si le marché reste confus."}},{"@type":"Question","name":"Pourquoi le Nasdaq réagit-il autant au NFP ?","acceptedAnswer":{"@type":"Answer","text":"Le rapport sur l'emploi modifie ce que le marché attend de la Réserve fédérale sur les taux d'intérêt. Les valeurs technologiques du Nasdaq sont très sensibles aux taux, donc l'indice réagit fort. Le marché réagit surtout à l'écart entre le chiffre publié et le consensus des économistes, ainsi qu'aux salaires et aux révisions."}},{"@type":"Question","name":"Quelle taille prendre sur le MNQ un jour de NFP ?","acceptedAnswer":{"@type":"Answer","text":"Garde le même risque en dollars et adapte le nombre de contrats au stop. Le MNQ vaut 2 dollars par point : avec un stop de 40 points, un contrat représente 80 dollars de risque. Si ton budget est de 100 dollars par trade, cela fait un seul MNQ. Laisse toujours une marge pour le glissement."}},{"@type":"Question","name":"Les prop firms autorisent-elles le trading du NFP ?","acceptedAnswer":{"@type":"Answer","text":"Cela dépend de chaque prop firm et de chaque type de compte. Topstep, par exemple, restreint le trading pendant une courte période autour des annonces majeures, dont le rapport sur l'emploi. Lis les règles officielles de ta prop firm avant chaque annonce pour savoir ce qui est permis."}}]}
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bk:#1D1D1F;--bk2:#111;--bk3:#0A0A0A;--g1:#6E6E73;--g2:#86868B;--g3:#D2D2D7;--g4:#F5F5F7;--wh:#FBFBFD;--pure:#FFF;--green:#00B67A;--blue:#0066FF}
+    html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+    body{font-family:'DM Sans',sans-serif;color:var(--bk);background:var(--pure);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+    .preloader{position:fixed;inset:0;background:var(--bk3);z-index:10001;display:flex;align-items:center;justify-content:center}
+    .pre-word{font-family:'Outfit',sans-serif;font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:16px;text-transform:uppercase;color:var(--pure);overflow:hidden}
+    .pre-word span{display:inline-block;transform:translateY(110%);opacity:0}
+    .pre-line{width:0;height:1px;background:rgba(255,255,255,.3);margin-top:20px}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,245,247,.85);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid rgba(0,0,0,.04);transition:background .4s}
+    .nav-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase;color:var(--bk)}
+    .nav-links{display:flex;gap:28px;list-style:none}.nav-links a{font-size:.74rem;font-weight:500;letter-spacing:.3px;color:var(--g1);transition:color .3s}.nav-links a:hover{color:var(--bk)}
+    .nav-cta{padding:8px 20px;background:var(--bk);color:var(--pure);border:none;border-radius:980px;font-size:.72rem;font-weight:600;transition:all .3s;cursor:pointer;text-decoration:none;display:inline-block}.nav-cta:hover{background:var(--bk2)}
+    .blog-hero{padding:160px 48px 80px;background:var(--g4);position:relative;overflow:hidden}
+    .blog-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,var(--g4));pointer-events:none}
+    .blog-hero-inner{max-width:720px;margin:0 auto}
+    .breadcrumb{display:flex;gap:8px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+    .breadcrumb a,.breadcrumb span{font-size:.68rem;font-weight:500;letter-spacing:.3px;color:var(--g2);transition:color .3s}.breadcrumb a:hover{color:var(--bk)}.breadcrumb .sep{color:var(--g3)}
+    .blog-hero-cat{display:inline-block;padding:5px 14px;border:1px solid rgba(0,102,255,.15);border-radius:980px;font-size:.6rem;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+    .blog-hero-title{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--bk);margin-bottom:20px}
+    .blog-hero-desc{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-bottom:28px}
+    .blog-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .blog-meta-author{display:flex;align-items:center;gap:10px}
+    .blog-meta-avatar{width:36px;height:36px;border-radius:50%;background:var(--bk3);overflow:hidden;flex-shrink:0}.blog-meta-avatar img{width:100%;height:100%;object-fit:cover}
+    .blog-meta-name{font-size:.78rem;font-weight:600;color:var(--bk)}.blog-meta-role{font-size:.65rem;color:var(--g2)}
+    .blog-meta-sep{width:1px;height:24px;background:var(--g3)}
+    .blog-meta-info{font-size:.7rem;color:var(--g2)}.blog-meta-info span{margin-right:16px}
+    .toc{position:sticky;top:90px;background:var(--pure);border:1px solid rgba(0,0,0,.04);border-radius:14px;padding:24px;margin-bottom:32px}
+    .toc-title{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.5px;color:var(--bk);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .toc ol{list-style:none;counter-reset:toc}.toc li{counter-increment:toc}
+    .toc li a{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:.76rem;color:var(--g1);transition:color .3s;border-bottom:1px solid rgba(0,0,0,.03)}.toc li a:hover{color:var(--blue)}
+    .toc li a::before{content:counter(toc,decimal-leading-zero);font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:700;color:var(--g3);min-width:18px}
+    .toc li:last-child a{border-bottom:none}.toc li a.active{color:var(--blue);font-weight:600}.toc li a.active::before{color:var(--blue)}
+    .article-wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;max-width:1020px;margin:0 auto;padding:60px 48px 120px}
+    .article-sidebar{position:relative}.article-body{max-width:700px}
+    .article-body h2{font-family:'Outfit',sans-serif;font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:800;line-height:1.1;letter-spacing:-1px;color:var(--bk);margin:56px 0 16px;padding-top:20px}.article-body h2:first-of-type{margin-top:0}
+    .article-body h3{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.25;letter-spacing:-.3px;color:var(--bk);margin:36px 0 10px}
+    .article-body p{font-size:.9rem;color:var(--g1);line-height:1.85;margin-bottom:18px}
+    .article-body strong{color:var(--bk);font-weight:600}
+    .article-body ul,.article-body ol{margin:0 0 20px 0;padding-left:20px}
+    .article-body li{font-size:.88rem;color:var(--g1);line-height:1.8;margin-bottom:6px}.article-body li strong{color:var(--bk)}
+    .article-body blockquote{margin:28px 0;padding:20px 24px;background:var(--g4);border-left:3px solid var(--bk);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--g1);line-height:1.8;font-style:italic}
+    .article-body blockquote strong{color:var(--bk);font-style:normal}
+    .article-body hr{border:none;border-top:1px solid var(--g4);margin:48px 0}
+    .info-box{margin:28px 0;padding:24px;background:rgba(0,102,255,.03);border:1px solid rgba(0,102,255,.08);border-radius:14px}
+    .info-box-title{font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .info-box p{font-size:.82rem;color:var(--g1);line-height:1.7;margin-bottom:0}
+    .key-concept{margin:32px 0;padding:28px;background:var(--bk3);border-radius:16px;color:var(--pure)}
+    .key-concept-label{font-size:.55rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:10px}
+    .key-concept h4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}
+    .key-concept p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:0}
+    .compare-table{width:100%;margin:24px 0 28px;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+    .compare-table th{background:var(--bk3);color:var(--pure);font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:14px 16px;text-align:left}
+    .compare-table td{padding:12px 16px;font-size:.82rem;color:var(--g1);line-height:1.6;border-bottom:1px solid rgba(0,0,0,.04);background:var(--pure)}
+    .compare-table tr:last-child td{border-bottom:none}.compare-table td:first-child{font-weight:600;color:var(--bk)}
+    .cta-card{margin:48px 0;padding:40px;background:var(--bk3);border-radius:20px;text-align:center;position:relative;overflow:hidden}
+    .cta-card::before{content:'';position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,102,255,.08) 0%,transparent 70%);pointer-events:none}
+    .cta-card-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px}
+    .cta-card h3{font-family:'Outfit',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;color:var(--pure);letter-spacing:-.5px;margin-bottom:8px}
+    .cta-card p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:380px;margin:0 auto 24px}
+    .cta-card .btn-p{background:var(--pure);color:var(--bk)}.cta-card .btn-p:hover{box-shadow:0 8px 30px rgba(255,255,255,.15)}
+    .faq-sec{padding:80px 48px 100px;background:var(--g4)}
+    .faq-list{max-width:680px;margin:40px auto 0}.fi{border-bottom:1px solid rgba(0,0,0,.06)}
+    .fq{width:100%;text-align:left;padding:18px 0;background:none;border:none;font-size:.85rem;font-weight:600;font-family:'DM Sans',sans-serif;color:var(--bk);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px;transition:color .3s}.fq:hover{color:var(--g1)}
+    .fq-icon{width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.04);display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:all .4s;flex-shrink:0;color:var(--g2)}
+    .fa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}.fa.open{max-height:280px;padding-bottom:14px}
+    .fa p{font-size:.8rem;color:var(--g1);line-height:1.7;margin-bottom:0}.fi.active .fq-icon{background:var(--bk);color:var(--pure);transform:rotate(45deg)}
+    .related-sec{padding:80px 48px;background:var(--pure);border-top:1px solid var(--g4)}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1060px;margin:40px auto 0}
+    .related-card{display:block;padding:28px;background:var(--g4);border-radius:16px;transition:all .4s;text-decoration:none;color:var(--bk)}
+    .related-card:hover{background:var(--pure);box-shadow:0 8px 30px rgba(0,0,0,.06);transform:translateY(-2px)}
+    .related-cat{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+    .related-card h3{font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;line-height:1.3;letter-spacing:-.3px;margin-bottom:8px}
+    .related-card p{font-size:.78rem;color:var(--g1);line-height:1.6;margin-bottom:14px}
+    .related-link{font-size:.72rem;font-weight:600;color:var(--blue);letter-spacing:.3px}
+    .footer{background:var(--bk3);color:var(--pure);padding:56px 48px 28px}
+    .ft-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:48px;flex-wrap:wrap;gap:32px}
+    .ft-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase}
+    .ft-cols{display:flex;gap:80px}
+    .ft-col-title{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:12px}
+    .ft-col a{display:block;font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .3s}.ft-col a:hover{color:var(--pure)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:.6rem;color:rgba(255,255,255,.2)}
+    .ft-bottom a{color:rgba(255,255,255,.2);transition:color .3s;margin-left:20px}.ft-bottom a:hover{color:rgba(255,255,255,.5)}
+    .disclaimer{padding:12px 48px;background:var(--bk3);font-size:.58rem;color:rgba(255,255,255,.12);text-align:center;line-height:1.6;border-top:1px solid rgba(255,255,255,.03)}
+    .sec-center{text-align:center;max-width:680px;margin:0 auto}
+    .sec-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--g2);margin-bottom:10px}
+    .sec-title{font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px;color:var(--bk);margin-bottom:16px}
+    .btn-p{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--bk);color:var(--pure);border-radius:980px;font-size:.85rem;font-weight:600;transition:all .3s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;text-decoration:none}
+    .btn-p:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+    .btn-p svg{width:13px;height:13px;transition:transform .3s}.btn-p:hover svg{transform:translateX(3px)}
+    .reading-progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9999;width:0;transition:width .1s linear}
+    @media(max-width:900px){.nav{padding:14px 20px}.nav-links{display:none}.blog-hero{padding:120px 20px 60px}.article-wrap{grid-template-columns:1fr;padding:40px 20px 80px}.article-sidebar{display:none}.related-grid{grid-template-columns:1fr}.related-sec,.faq-sec{padding:60px 20px}.ft-cols{flex-direction:column;gap:28px}.footer{padding:40px 20px 20px}.disclaimer{padding:10px 16px}.cta-card{padding:28px 20px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .article-body a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500}.article-body a:hover{text-decoration-thickness:2px}
+</style>
+<style>/* 28/10/2026 : débordement mobile (colonne de grille sans min-width) */.article-wrap>*,.article-layout>*{min-width:0}.article-body table,.compare-table{display:block;overflow-x:auto;max-width:100%}.article-body pre{overflow-x:auto}.article-body img{max-width:100%;height:auto}</style>
+<style>/* 25/11/2026 : h4 passés en h3 (niveaux de titres sans saut), même rendu */.article-body h3.hh4{font-family:inherit;font-size:1em;font-weight:700;color:inherit;margin:0;line-height:inherit}.key-concept h3.hh4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader"><div style="text-align:center"><div class="pre-word"><span>B</span><span>A</span><span>S</span><span>S</span></div><div class="pre-line" id="preLine"></div></div></div>
+<div class="reading-progress" id="readingProgress"></div>
+
+<nav class="nav" id="nav">
+  <a href="https://basstrading.fr" class="nav-logo">BASS</a>
+  <ul class="nav-links">
+    <li><a href="https://basstrading.fr/#methode">Méthode</a></li>
+    <li><a href="https://basstrading.fr#resultats">Résultats</a></li>
+    <li><a href="https://basstrading.fr#avis">Avis</a></li>
+    <li><a href="https://basstrading.fr#faq">FAQ</a></li>
+    <li><a href="/formations/">Formations</a></li>
+    <li><a href="https://basstrading.fr/blog/">Blog</a></li>
+  </ul>
+  <a href="https://basstrading.fr/p/formation-offerte/?src=blog-nfp-trading-menu" class="nav-cta">Formation offerte</a>
+</nav>
+<main id="contenu">
+
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="https://basstrading.fr">Accueil</a><span class="sep">/</span>
+      <a href="https://basstrading.fr/blog/">Blog</a><span class="sep">/</span>
+      <span>NFP trading</span>
+    </nav>
+    <div class="blog-hero-cat">Futures</div>
+    <h1 class="blog-hero-title">NFP trading : trader le Non Farm Payroll sur le Nasdaq futures</h1>
+    <p class="blog-hero-desc">Le NFP (Non Farm Payroll) est le rapport sur l&#39;emploi américain publié un vendredi par mois à 14 h 30, heure de Paris. Sur le Nasdaq futures, il vide le carnet d&#39;ordres et élargit le spread pendant quelques secondes. Voici ce que contient le rapport, pourquoi il fait bouger le NQ et comment je gère mon risque ce jour-là.</p>
+    <div class="blog-meta">
+      <div class="blog-meta-author">
+        <div class="blog-meta-avatar"><img src="../../images/bass-presenting.jpg" alt="Sébastien Constant" loading="lazy"></div>
+        <div><div class="blog-meta-name"><a href="/auteur/sebastien-constant/" rel="author" style="color:inherit;text-decoration:none">Sébastien Constant</a></div><div class="blog-meta-role">Trader & Formateur Order Flow</div></div>
+      </div>
+      <div class="blog-meta-sep"></div>
+      <div class="blog-meta-info"><span>Décembre 2026</span><span>20 min de lecture</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="article-wrap">
+  <aside class="article-sidebar">
+    <div class="toc">
+      <div class="toc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg> Sommaire</div>
+      <ol>
+        <li><a href="#nfp-de-quoi-parle-t-on-exactement">NFP : de quoi parle-t-on exactement ?</a></li>
+        <li><a href="#a-quelle-heure-tombe-le-nfp-a-paris">À quelle heure tombe le NFP à Paris ?</a></li>
+        <li><a href="#que-contient-le-rapport-sur-l-emploi-ame">Que contient le rapport sur l&#39;emploi américain ?</a></li>
+        <li><a href="#pourquoi-le-nfp-fait-il-bouger-le-nasdaq">Pourquoi le NFP fait-il bouger le Nasdaq futures ?</a></li>
+        <li><a href="#que-se-passe-t-il-dans-le-carnet-d-ordre">Que se passe-t-il dans le carnet d&#39;ordres à 14 h 30 ?</a></li>
+        <li><a href="#comment-je-gere-un-jour-de-nfp-sur-le-na">Comment je gère un jour de NFP sur le Nasdaq ?</a></li>
+        <li><a href="#quelle-taille-de-position-prendre-en-mnq">Quelle taille de position prendre en MNQ un jour de NFP ?</a></li>
+        <li><a href="#peut-on-trader-le-nfp-avec-une-prop-firm">Peut-on trader le NFP avec une prop firm ?</a></li>
+        <li><a href="#quelles-erreurs-eviter-en-tradant-le-nfp">Quelles erreurs éviter en tradant le NFP ?</a></li>
+        <li><a href="#quand-vaut-il-mieux-ne-pas-trader-le-nfp">Quand vaut-il mieux ne pas trader le NFP ?</a></li>
+        <li><a href="#quelles-sont-les-dates-du-nfp-en-2027">Quelles sont les dates du NFP en 2027 ?</a></li>
+        <li><a href="#nfp-ce-qu-il-faut-retenir-et-quoi-faire-">NFP : ce qu&#39;il faut retenir et quoi faire ce soir</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <article class="article-body">
+    <h2 id="nfp-de-quoi-parle-t-on-exactement">NFP : de quoi parle-t-on exactement ?</h2>
+    <p>Mis à jour le 05/12/2026 · chiffres relus sur bls.gov</p>
+<p>Tu as vu « NFP 14h30 » dans ton calendrier économique, et tu te demandes s&#39;il faut trader ce moment-là, l&#39;éviter, ou juste réduire ta taille. C&#39;est exactement ce que je vais régler ici : à la fin, tu sauras quand tombe le chiffre, ce qu&#39;il contient, ce qu&#39;il fait au carnet d&#39;ordres du Nasdaq et comment je cale mon risque autour.</p>
+<p>Le NFP (Non Farm Payroll) est le nombre d&#39;emplois créés ou détruits dans les entreprises et administrations américaines hors secteur agricole sur un mois, publié par le Bureau of Labor Statistics dans le rapport mensuel sur l&#39;emploi.</p>
+<p>On ne parle donc ni du Nouveau Front populaire, ni d&#39;une prise de sang : en trading, « NFP » désigne ce rapport, que le BLS appelle officiellement The Employment Situation.</p>
+<h3>Pourquoi les traders en parlent autant</h3>
+<p>Parce que c&#39;est la photographie la plus suivie de l&#39;économie américaine, et qu&#39;elle tombe d&#39;un coup, à heure fixe. Les investisseurs du monde entier, sur les actions, les taux, le dollar ou l&#39;or, lisent le même chiffre à la même seconde. Les marchés européens (CAC 40, DAX) sont encore ouverts, les futures américains aussi. Sur un contrat aussi nerveux que le Nasdaq futures, ça se voit tout de suite sur le graphique en 1 minute.</p>
+<p>J&#39;ai d&#39;ailleurs consacré une vidéo à ce rendez-vous en mars 2025 : tu la trouves avec cet article.</p>
+<p>Commençons par l&#39;heure exacte.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/nfp-trading/blog-nfp-trading-1.webp" alt="Façade du Frances Perkins Building, siège du Department of Labor américain à Washington, dont dépend le BLS" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Le Department of Labor, à Washington : c&#39;est son bureau des statistiques, le BLS, qui publie le NFP.<br><span style="font-size:.85em">Photo : <a href="https://commons.wikimedia.org/wiki/File:Frances_Perkins_Building_of_the_United_States_Department_of_Labor_in_Washington,_D.C._-_5.jpg" rel="noopener" target="_blank">US Department of Labor</a>, <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener license" target="_blank">CC BY 2.0</a></span></figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="a-quelle-heure-tombe-le-nfp-a-paris">À quelle heure tombe le NFP à Paris ?</h2>
+    <p>Le NFP est publié à 8 h 30 heure de New York, soit 14 h 30 à Paris la plupart de l&#39;année. Le BLS le publie en général le premier vendredi du mois, et c&#39;est écrit sur son <a href="https://www.bls.gov/schedule/news_release/empsit.htm">calendrier officiel des publications du rapport sur l&#39;emploi</a>.</p>
+<h3>Les semaines où c&#39;est 13 h 30</h3>
+<p>Les États-Unis et l&#39;Europe ne changent pas d&#39;heure le même jour. Pendant ces semaines décalées, l&#39;écart avec New York tombe à 5 heures et le NFP sort à 13 h 30 à Paris. En 2027, la période décalée de printemps va du 15 au 26 mars. Le NFP du 5 mars tombe avant, celui du 2 avril après : tous deux restent à 14 h 30. À l&#39;automne, la période décalée va du 1er au 5 novembre 2027 : le NFP du 5 novembre sort donc à 13 h 30.</p>
+<h3>« Premier vendredi » n&#39;est pas une règle absolue</h3>
+<p>Le BLS publie souvent le premier vendredi, mais pas toujours. En 2027, le rapport de décembre 2026 sort le 8 janvier, et celui de septembre le 8 octobre : deux deuxièmes vendredis. Ne déduis jamais la date : vérifie-la sur le calendrier du BLS en début de mois.</p>
+<p>Si tu veux le détail de toutes les sessions du Nasdaq futures vues de France (ouverture, cash, clôture, changements d&#39;heure), je l&#39;ai mis dans mon guide des <a href="https://basstrading.fr/blog/horaires-futures-nasdaq-heure-paris/">horaires du Nasdaq futures à l&#39;heure de Paris</a>.</p>
+<h3>À retenir</h3>
+<ul><li>14 h 30 à Paris en temps normal, 13 h 30 pendant les semaines décalées.</li><li>La date exacte se lit sur bls.gov, pas dans une règle de tête.</li><li>L&#39;annonce tombe une heure avant l&#39;ouverture du cash américain (15 h 30) : le NFP prépare souvent le terrain de la séance.</li></ul>
+<p>Maintenant que tu as l&#39;heure, regardons ce que contient ce fameux rapport.</p>
+
+    <hr>
+
+    <h2 id="que-contient-le-rapport-sur-l-emploi-ame">Que contient le rapport sur l&#39;emploi américain ?</h2>
+    <p>Le rapport ne se limite pas au chiffre d&#39;emplois. Il repose sur deux enquêtes différentes, et le marché lit les deux.</p>
+<h3>L&#39;enquête auprès des entreprises</h3>
+<p>C&#39;est l&#39;enquête establishment : elle mesure les emplois salariés, les heures travaillées et les salaires. C&#39;est elle qui donne le chiffre NFP proprement dit, et aussi le salaire horaire moyen, que les marchés surveillent de près parce qu&#39;il parle d&#39;inflation.</p>
+<p>Elle détaille enfin les emplois par secteurs d&#39;activité (santé, industrie, construction, commerce, administrations…) : utile pour savoir si une hausse est large ou portée par un seul secteur. L&#39;agriculture, elle, ne concerne pas ce chiffre : elle en est exclue, d&#39;où le nom « non farm ».</p>
+<h3>L&#39;enquête auprès des ménages</h3>
+<p>C&#39;est l&#39;enquête household : elle interroge des foyers et donne le taux de chômage. Les deux enquêtes peuvent raconter des histoires un peu différentes le même mois, et c&#39;est une des raisons pour lesquelles la réaction du marché est parfois confuse.</p>
+<h3>L&#39;exemple du rapport publié le 4 décembre 2026</h3>
+<p>Pour que ce soit concret, voici les chiffres du rapport de novembre 2026, publié le vendredi 4 décembre et relus sur la <a href="https://www.bls.gov/news.release/empsit.nr0.htm">publication officielle du BLS</a> :</p>
+<ul><li>emplois non agricoles : −6 000, un chiffre que le BLS qualifie d&#39;« essentially unchanged », c&#39;est-à-dire quasiment stable ;</li><li>taux de chômage : 4,0 % ;</li><li>salaire horaire moyen : +8 cents, soit +0,2 %, à 38,10 $.</li></ul>
+<h3>Les révisions, la partie que les débutants ne lisent pas</h3>
+<p>Chaque rapport corrige aussi les deux mois précédents. Dans celui du 4 décembre, septembre passe de +60 000 à +3 000 emplois (−57 000), et octobre de +165 000 à +144 000 (−21 000).</p>
+<p>Une révision de −78 000 sur deux mois peut peser plus lourd que le chiffre du mois lui-même. Si tu ne lis que la première ligne, tu ne comprends pas pourquoi le marché part dans l&#39;autre sens.</p>
+<p>Tu vois déjà que le NFP n&#39;est pas « un chiffre ». C&#39;est un paquet d&#39;informations, et le marché le décortique en quelques secondes. Reste à comprendre pourquoi ce paquet fait bouger le Nasdaq.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/nfp-trading/blog-nfp-trading-2.webp" alt="Chiffres clés du rapport NFP de novembre 2026 : emplois, taux de chômage et salaire horaire moyen" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Rapport publié le 04/12/2026 : emploi quasi stable, mais révisions de −78 000 sur deux mois.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="pourquoi-le-nfp-fait-il-bouger-le-nasdaq">Pourquoi le NFP fait-il bouger le Nasdaq futures ?</h2>
+    <p>Le NFP fait bouger le Nasdaq parce qu&#39;il change ce que le marché attend de la Réserve fédérale sur les taux d&#39;intérêt. Et le Nasdaq, rempli de valeurs technologiques valorisées sur leurs bénéfices futurs, est très sensible aux taux : des taux plus hauts alourdissent les intérêts payés par les entreprises endettées et réduisent la valeur actuelle de ces bénéfices à venir.</p>
+<h3>La chaîne de raisonnement du marché</h3>
+<p>En simplifiant beaucoup :</p>
+<ul><li>emploi plus fort que prévu et salaires qui accélèrent : le marché craint que la Fed garde des taux hauts ;</li><li>emploi faible et chômage qui monte : le marché imagine des baisses de taux, mais aussi un ralentissement ;</li><li>les taux et le dollar bougent en premier, les indices actions suivent.</li></ul>
+<p>Toutefois, le point 2 est piégeux : une mauvaise nouvelle peut être lue comme une bonne (« la Fed va baisser ») ou comme une mauvaise (« l&#39;économie cale »). Selon le contexte du moment, la même surprise ne produit pas la même réaction.</p>
+<h3>Le Nasdaq n&#39;est pas seul à réagir</h3>
+<p>Le S&amp;P 500 réagit lui aussi, en général avec moins d&#39;amplitude en pourcentage que le Nasdaq ; je compare les deux contrats dans mon guide des <a href="https://basstrading.fr/blog/sp-500-futures-es-mes/">futures sur le S&amp;P 500 (ES et MES)</a>.</p>
+<p>Côté marché européen, le DAX et le CAC 40 sont en pleine séance à 14 h 30 et bougent souvent dans la foulée. L&#39;or réagit aussi, par le dollar et les taux : si tu trades le métal jaune, mon guide des <a href="https://basstrading.fr/blog/gold-futures-gc-mgc/">futures sur l&#39;or (GC et MGC)</a> t&#39;explique ce contrat.</p>
+<h3>Le consensus et l&#39;écart</h3>
+<p>Le marché ne réagit pas au chiffre brut, il réagit à l&#39;écart avec le consensus, la prévision moyenne des économistes publiée dans les calendriers économiques. Un chiffre faible mais attendu bouge peu ; un chiffre moyen mais très loin des attentes peut tout secouer.</p>
+<h3>Le calendrier de la Fed compte aussi</h3>
+<p>Un NFP qui tombe juste avant une réunion de la Fed pèse plus lourd. Celui du 4 décembre 2026 précède la réunion des 8 et 9 décembre, accompagnée de nouvelles projections économiques, selon le <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">calendrier officiel du FOMC</a>. En 2027, les réunions sont prévues les 26-27 janvier, 16-17 mars, 27-28 avril, 8-9 juin, 27-28 juillet, 14-15 septembre, 26-27 octobre et 16-17 novembre. Note-les à côté des dates du NFP.</p>
+<h3>Pourquoi la première bougie ment souvent</h3>
+<p>Les premières secondes réagissent au titre. Le mouvement est rapide, parfois violent. Puis les gros intervenants lisent les révisions, les salaires, le chômage, et parfois le marché repart dans l&#39;autre sens. Je ne fais jamais confiance au premier mouvement d&#39;un NFP. Je le regarde comme une information sur la liquidité, pas comme un signal d&#39;entrée.</p>
+<p>Et cette liquidité, justement, c&#39;est là que tout se joue pour un trader de futures. Regardons le carnet d&#39;ordres à 14 h 30.</p>
+
+    <hr>
+
+    <h2 id="que-se-passe-t-il-dans-le-carnet-d-ordre">Que se passe-t-il dans le carnet d&#39;ordres à 14 h 30 ?</h2>
+    <p>À 14 h 30, juste avant et juste après le chiffre, le carnet d&#39;ordres se vide : beaucoup d&#39;intervenants retirent leurs ordres limites pour ne pas se faire exécuter sur un mouvement brutal. Résultat : moins de contrats affichés sur chaque ligne de prix, et un spread qui s&#39;élargit.</p>
+<h3>Le spread, rappel de base</h3>
+<p>Dans ma vidéo sur le carnet d&#39;ordres, je le définis ainsi : « Qu&#39;est-ce que c&#39;est le spread ? C&#39;est l&#39;écart entre le premier acheteur et le premier vendeur. Et cet écart, il va se réduire ou s&#39;agrandir en fonction de la liquidité. » (<a href="https://www.youtube.com/watch?v=R4Mu52hCJTg&amp;t=888">vers la 15e minute de la vidéo</a>).</p>
+<p>Juste après, j&#39;explique que plus il y a de liquidité, plus le spread est serré, et que moins il y en a, plus il s&#39;élargit, avec un effet direct de la conjoncture économique et de l&#39;heure. Un NFP coche les deux cases d&#39;un coup : une annonce économique majeure, à une heure précise.</p>
+<h3>Ce que ça change pour ton ordre</h3>
+<p>Sur le Nasdaq futures en temps normal, le prix passe déjà très vite d&#39;une ligne à l&#39;autre. À 14 h 30, il peut sauter plusieurs lignes d&#39;un coup, parce qu&#39;il n&#39;y a plus assez de contrats en face pour absorber les ordres au marché.</p>
+<p>Concrètement :</p>
+<ul><li>ton ordre au marché est exécuté au prix disponible, qui peut être bien plus loin que celui que tu voyais ;</li><li>ton stop, qui devient un ordre au marché quand il est touché, peut sortir plusieurs ticks plus loin que prévu ;</li><li>ton ordre limite garantit le prix, mais peut ne pas être exécuté du tout si le marché saute par-dessus.</li></ul>
+<p>Je détaille la mécanique de chaque type d&#39;ordre, et la lecture du DOM ligne par ligne, dans mon guide du <a href="https://basstrading.fr/blog/carnet-ordres-dom-futures/">carnet d&#39;ordres sur les futures</a>.</p>
+<h3>Le glissement n&#39;est pas une panne</h3>
+<p>Ce qui surprend le plus les débutants, c&#39;est le slippage (glissement) : l&#39;écart entre le prix demandé et le prix obtenu. Un jour de NFP, c&#39;est normal. La prop firm Topstep l&#39;écrit noir sur blanc dans sa <a href="https://help.topstep.com/en/articles/8284211-economic-releases">page d&#39;aide sur les annonces économiques</a> : « Slippage is common during these events. » et « That&#39;s not a bug — that&#39;s the market. »</p>
+<h3>Les faux ordres affichés</h3>
+<p>Dernier piège : un carnet ne montre que des intentions. Vers la 44e minute de la <a href="https://www.youtube.com/watch?v=R4Mu52hCJTg&amp;t=2640">même vidéo</a>, j&#39;explique que de gros opérateurs peuvent afficher des ordres pour attirer les gens, puis les retirer. Dans un carnet déjà maigre à 14 h 30, un gros ordre affiché pèse visuellement très lourd… et peut disparaître une seconde avant que le prix l&#39;atteigne.</p>
+<h3>À retenir</h3>
+<ul><li>Moins de liquidité = spread plus large = exécution moins prévisible.</li><li>Ton stop n&#39;est pas un prix garanti, surtout à 14 h 30.</li><li>Un gros ordre dans le carnet n&#39;est pas une promesse.</li></ul>
+<p>Alors, avec un carnet pareil, comment je m&#39;organise concrètement ce jour-là ?</p>
+
+    <hr>
+
+    <h2 id="comment-je-gere-un-jour-de-nfp-sur-le-na">Comment je gère un jour de NFP sur le Nasdaq ?</h2>
+    <p>Je trade le Nasdaq futures en 1 minute sur Sierra Chart, avec le Market Profile, la VWAP, le CVD et le carnet d&#39;ordres. Un jour de NFP, je ne change pas d&#39;outils, je change de rythme. Voici le protocole que j&#39;enseigne.</p>
+<h3>Avant 14 h 30 : le plan écrit</h3>
+<p>Le matin, je fais ma préparation habituelle : les niveaux de la veille, la zone de valeur du Market Profile, la VWAP. Puis j&#39;écris noir sur blanc :</p>
+<ul><li>l&#39;heure exacte de l&#39;annonce (14 h 30 ou 13 h 30) ;</li><li>les niveaux importants au-dessus et en dessous du prix ;</li><li>ma perte maximale de la journée, déjà en dollars ;</li><li>la taille que je m&#39;autorise après l&#39;annonce, en général réduite.</li></ul>
+<p>Tout se décide avant. Une fois le chiffre tombé, il est trop tard pour réfléchir à ton risque.</p>
+<h3>Quelques minutes avant : pas de position ouverte</h3>
+<p>Je ne garde pas de trade ouvert pendant l&#39;annonce. Ce n&#39;est pas de la prudence excessive : je ne peux pas savoir où mon stop sera réellement exécuté si le carnet se vide. Je préfère rater un mouvement que subir un glissement que je n&#39;ai pas choisi.</p>
+<p>C&#39;est une idée que je répète souvent : on n&#39;est pas obligé de passer des ordres. Ne rien faire est une décision, et parfois la meilleure (<a href="https://www.youtube.com/watch?v=i0CR6xpQpWg&amp;t=840">j&#39;en parle dans ce podcast, vers la 14e minute</a>).</p>
+<h3>À 14 h 30 : mains hors du clavier</h3>
+<p>Pendant la première minute, je regarde sans agir :</p>
+<ul><li>le spread : est-ce qu&#39;il revient à la normale ?</li><li>le carnet : est-ce que les ordres reviennent sur les lignes de prix ?</li><li>le CVD : est-ce que les acheteurs ou les vendeurs agressifs dominent vraiment, ou est-ce un aller-retour ?</li></ul>
+<p>Tant que le carnet n&#39;est pas redevenu lisible, je n&#39;entre pas.</p>
+<h3>Après l&#39;annonce : revenir aux niveaux</h3>
+<p>Quand la liquidité revient, je retourne à mes repères habituels. Le prix revient-il vers la VWAP ? Accepte-t-il de rester au-dessus ou en dessous de la zone de valeur ? Est-ce qu&#39;un niveau important tient ? J&#39;explique comment je lis ce repère dans mon guide de la <a href="https://basstrading.fr/blog/vwap-trading/">VWAP en trading</a>.</p>
+<p>Si je trade, c&#39;est avec un setup que je connais, sur un niveau préparé le matin, et avec une taille réduite. Pas parce que « ça bouge ».</p>
+<h3>À retenir</h3>
+<ul><li>Le plan s&#39;écrit le matin, pas à 14 h 29.</li><li>Aucune position ouverte au moment du chiffre.</li><li>On attend que le carnet redevienne lisible.</li><li>Après, mêmes niveaux, même méthode, taille réduite.</li></ul>
+<p>Reste la question qui fâche : réduite de combien ? Faisons le calcul.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/nfp-trading/blog-nfp-trading-3.webp" alt="Les quatre étapes du protocole pour gérer un jour de NFP sur le Nasdaq futures" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Le plan se décide le matin ; à 14 h 30, on regarde sans agir.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="quelle-taille-de-position-prendre-en-mnq">Quelle taille de position prendre en MNQ un jour de NFP ?</h2>
+    <p>Ma règle est simple : je garde le même risque en dollars, et c&#39;est la taille qui s&#39;adapte au stop. Un jour de NFP, le stop doit souvent être plus large, donc la taille baisse.</p>
+<h3>Les chiffres du contrat</h3>
+<p>Sur le Nasdaq futures, selon les spécifications du CME :</p>
+<ul><li>le NQ vaut 20 $ par point, avec un tick de 0,25 point, soit 5 $ ;</li><li>le MNQ (micro) vaut 2 $ par point, avec le même tick de 0,25, soit 0,50 $.</li></ul>
+<p>Un MNQ vaut donc un dixième de NQ. C&#39;est ce qui permet d&#39;ajuster finement sa taille. Je compare les deux contrats en détail dans <a href="https://basstrading.fr/blog/nq-ou-mnq/">NQ ou MNQ : lequel choisir</a>.</p>
+<h3>Un exemple chiffré (fictif)</h3>
+<p>Prenons un compte fictif où tu as décidé de risquer 100 $ maximum par trade.</p>
+<p>Un jour normal, ton setup demande un stop de 20 points :</p>
+<ul><li>20 points × 2 $ = 40 $ de risque par MNQ ;</li><li>100 $ ÷ 40 $ = 2,5, donc 2 MNQ (80 $ de risque).</li></ul>
+<p>Un jour de NFP, après l&#39;annonce, la volatilité impose un stop de 40 points pour le même setup :</p>
+<ul><li>40 points × 2 $ = 80 $ par MNQ ;</li><li>100 $ ÷ 80 $ = 1,25, donc 1 MNQ (80 $ de risque).</li></ul>
+<p>Le risque en dollars ne bouge pas. Ce qui change, c&#39;est le nombre de contrats. Et garde une marge de sécurité : avec le glissement possible, je ne remplis jamais mon budget jusqu&#39;au dernier dollar.</p>
+<h3>Pourquoi pas le NQ ce jour-là</h3>
+<p>Avec un stop de 40 points, un seul NQ représente 800 $ de risque. Pour un petit compte, c&#39;est souvent bien au-delà de ce qui est raisonnable sur un seul trade. Le MNQ te laisse appliquer la même méthode avec un risque adapté.</p>
+<p>Pour fixer ton pourcentage de risque, je t&#39;ai tout expliqué dans <a href="https://basstrading.fr/blog/combien-risquer-par-trade/">combien risquer par trade</a>, et pour placer le stop au bon endroit plutôt qu&#39;à une distance au hasard, lis mon guide du <a href="https://basstrading.fr/blog/stop-loss-trading/">stop-loss en trading</a>.</p>
+<h3>Et la perte maximale de la journée</h3>
+<p>Un NFP peut enchaîner deux ou trois mouvements violents. Fixe une perte maximale journalière avant la séance et arrête-toi quand elle est touchée. J&#39;explique comment la calculer dans mon article sur la <a href="https://basstrading.fr/blog/perte-maximale-journaliere-trading/">perte maximale journalière</a>.</p>
+<p>Si tu passes par une prop firm, il y a une couche de règles en plus. Voyons laquelle.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/nfp-trading/blog-nfp-trading-4.webp" alt="Comparaison de la taille de position en MNQ entre un jour normal et un jour de NFP, à risque constant de 100 dollars" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Exemple fictif : le risque en dollars reste le même, c&#39;est le nombre de MNQ qui baisse.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="peut-on-trader-le-nfp-avec-une-prop-firm">Peut-on trader le NFP avec une prop firm ?</h2>
+    <p>Ça dépend de la prop firm, et c&#39;est à toi de lire ses règles avant le jour J. Certaines encadrent le trading autour des annonces majeures, d&#39;autres non, et les conditions changent selon les comptes.</p>
+<h3>Un exemple : Topstep</h3>
+<p>Topstep écrit dans sa <a href="https://help.topstep.com/en/articles/8284211-economic-releases">page d&#39;aide sur les annonces économiques</a> : « Topstep restricts trading for a short period during Tier 1 News Events ». Le rapport sur l&#39;emploi figure dans la liste de ces annonces, à 7 h 30 heure de Chicago, soit 14 h 30 à Paris.</p>
+<p>La même page rappelle que le glissement est courant ces jours-là et qu&#39;un ordre peut être exécuté à un prix moins bon que prévu. Elle ne présente pas ce glissement comme une erreur de la plateforme.</p>
+<h3>Ce que je te conseille de vérifier</h3>
+<p>Avant d&#39;ouvrir un compte financé ou un challenge, puis avant chaque NFP, vérifie :</p>
+<ul><li>est-ce que des positions sont interdites ou limitées autour de l&#39;annonce, et pendant combien de minutes ?</li><li>est-ce que la règle concerne l&#39;ouverture d&#39;un trade, une position déjà ouverte, ou les deux ?</li><li>comment le glissement est-il compté dans ta perte maximale ?</li></ul>
+<p>La réponse se trouve dans les règles officielles de ta prop firm, pas dans un groupe de discussion. Pour le reste du fonctionnement (challenge, drawdown, retraits), je te renvoie à mon guide des <a href="https://basstrading.fr/blog/prop-firm-futures/">prop firms sur les futures</a>.</p>
+<p>Une prop firm ne change pas la nature du NFP. Elle ajoute seulement des règles. La méthode reste la même : plan écrit, pas de position au moment du chiffre, taille réduite après.</p>
+<p>Voyons maintenant les erreurs que je vois revenir le plus souvent.</p>
+
+    <hr>
+
+    <h2 id="quelles-erreurs-eviter-en-tradant-le-nfp">Quelles erreurs éviter en tradant le NFP ?</h2>
+    <p>Les erreurs autour du NFP se ressemblent toutes : elles viennent d&#39;une décision prise dans la précipitation, au lieu d&#39;un plan préparé.</p>
+<h3>Entrer avant le chiffre pour « anticiper »</h3>
+<p>Parier sur le résultat du NFP, c&#39;est parier sur une prévision économique. Même si tu as raison sur le chiffre, tu peux avoir tort sur la réaction, à cause des révisions ou des salaires. Et ton stop risque d&#39;être exécuté loin de son prix.</p>
+<h3>Courir après la première bougie</h3>
+<p>La première bougie est souvent énorme. L&#39;envie de monter dedans est forte. Mais c&#39;est précisément le moment où le spread est le plus large et où le carnet est le plus vide. Entrer au marché à ce moment-là, c&#39;est payer cher une information que tout le monde a déjà.</p>
+<p>C&#39;est encore plus vrai si tu fais du scalping : quand ton objectif ne vaut que quelques ticks, un seul glissement peut l&#39;effacer. J&#39;en parle dans mon guide du <a href="https://basstrading.fr/blog/scalping-trading/">scalping en trading</a>.</p>
+<h3>Garder sa taille habituelle</h3>
+<p>Même taille + stop plus large = risque plus gros. Si tu ne recalcules pas, tu risques le double sans t&#39;en rendre compte. Le calcul de la section précédente prend deux minutes.</p>
+<h3>Déplacer son stop pendant la mèche</h3>
+<p>Le prix peut faire une mèche violente puis revenir. Écarter ton stop « juste pour cette fois » transforme une perte prévue en perte non maîtrisée. Les mèches autour des annonces balaient souvent des zones de stops évidentes ; j&#39;explique ce phénomène dans mon article sur la <a href="https://basstrading.fr/blog/chasse-aux-stops-trading/">chasse aux stops</a>.</p>
+<h3>Oublier le changement d&#39;heure</h3>
+<p>Pendant les semaines décalées, le NFP tombe à 13 h 30. Si tu l&#39;attends à 14 h 30 avec une position ouverte, tu le prends en pleine face sans l&#39;avoir vu venir.</p>
+<h3>Confondre volatilité et opportunité</h3>
+<p>Un marché qui bouge beaucoup n&#39;est pas un marché lisible. Trade ce que tu vois, pas ce que tu crois. Si ce que tu vois est confus, la bonne décision est d&#39;attendre.</p>
+<h3>À retenir</h3>
+<ul><li>Pas de pari sur le chiffre.</li><li>Pas d&#39;ordre au marché dans la première bougie.</li><li>Taille recalculée, stop jamais élargi en cours de route.</li></ul>
+<p>Ces erreurs évitées, il reste une vérité : le NFP n&#39;est pas toujours tradable. Voyons quand je m&#39;abstiens.</p>
+
+    <hr>
+
+    <h2 id="quand-vaut-il-mieux-ne-pas-trader-le-nfp">Quand vaut-il mieux ne pas trader le NFP ?</h2>
+    <p>Il y a des jours où la meilleure décision est de rester à l&#39;écart jusqu&#39;à ce que le marché se calme, voire toute la séance. Ce n&#39;est pas un aveu de faiblesse, c&#39;est de la gestion du risque.</p>
+<h3>Les situations où je m&#39;abstiens</h3>
+<ul><li>Le carnet ne redevient pas lisible : le spread reste large, les ordres ne reviennent pas.</li><li>Le marché fait des allers-retours violents entre deux niveaux, sans acceptation d&#39;un côté ou de l&#39;autre.</li><li>J&#39;ai déjà atteint une partie importante de ma perte maximale de la journée.</li><li>Une autre annonce majeure tombe dans la même heure.</li><li>Je n&#39;avais pas préparé mes niveaux le matin.</li></ul>
+<h3>Les limites de ce que je t&#39;explique</h3>
+<p>Je ne connais pas l&#39;avenir, et personne ne le connaît. Il n&#39;y a aucune façon fiable de prévoir le chiffre du NFP, ni la réaction du marché. Ce que je te donne ici, c&#39;est une façon de protéger ton capital autour d&#39;un moment à risque, pas une stratégie pour gagner sur l&#39;annonce.</p>
+<p>Les chiffres du rapport sont aussi des estimations, révisées les mois suivants. Le marché le sait, et c&#39;est pour ça qu&#39;il lit les révisions. Un chiffre « choc » peut être corrigé un mois plus tard.</p>
+<h3>Le levier joue dans les deux sens</h3>
+<p>Un contrat à terme porte un effet de levier : une petite variation du Nasdaq change beaucoup ton compte. Je l&#39;explique en détail dans mon article sur l&#39;<a href="https://basstrading.fr/blog/effet-de-levier-trading/">effet de levier en trading</a>.</p>
+<p>Les instruments financiers complexes à effet de levier sont risqués pour les investisseurs particuliers. Quand l&#39;autorité européenne des marchés (ESMA) a restreint les CFD en 2018, elle relevait que <a href="https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors">74 à 89 % des comptes d&#39;investisseurs particuliers perdent de l&#39;argent</a> sur ces produits. Les futures ne sont pas des CFD, mais le levier, lui, agit de la même façon sur tes pertes que sur tes gains : avec du levier, tu peux perdre de l&#39;argent de façon très rapide, parfois plus que ta mise.</p>
+<p>Pour finir, voici le calendrier complet des NFP de 2027, à recopier dans ton agenda.</p>
+
+    <hr>
+
+    <h2 id="quelles-sont-les-dates-du-nfp-en-2027">Quelles sont les dates du NFP en 2027 ?</h2>
+    <p>Voici les dates de publication prévues par le BLS pour 2027, relues sur son calendrier officiel le 05/12/2026. L&#39;heure indiquée est celle de Paris.</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Mois mesuré</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Publication</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Heure à Paris</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Décembre 2026</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">8 janvier 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">14 h 30</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Janvier 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">5 février 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">14 h 30</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Février 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">5 mars 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">14 h 30</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Mars 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">2 avril 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">14 h 30</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Avril 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">7 mai 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">14 h 30</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Mai 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">4 juin 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">14 h 30</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Juin 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">2 juillet 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">14 h 30</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Juillet 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">6 août 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">14 h 30</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Août 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">3 septembre 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">14 h 30</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Septembre 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">8 octobre 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">14 h 30</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Octobre 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">5 novembre 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)"><b>13 h 30</b></td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Novembre 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">3 décembre 2027</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">14 h 30</td></tr></tbody></table></div>
+<p>Attention au 5 novembre 2027 : l&#39;Europe est déjà passée à l&#39;heure d&#39;hiver, pas encore les États-Unis, donc le NFP tombe à 13 h 30.</p>
+<h3>Comment utiliser ce tableau</h3>
+<p>Recopie ces dates dans ton agenda dès maintenant, avec un rappel la veille. Le BLS peut modifier son calendrier : un coup d&#39;œil à sa page en début de mois suffit pour confirmer.</p>
+<p>Garde aussi en tête l&#39;autre grand rendez-vous des indices : la décision de la Fed, le dernier jour des réunions listées plus haut. Un mois où NFP et Fed se suivent de près est un mois où je réduis encore ma taille.</p>
+<p>Si tu découvres le Nasdaq futures, commence par mon guide complet du <a href="https://basstrading.fr/blog/nasdaq-futures-nq-mnq/">Nasdaq futures NQ et MNQ</a> : contrat, horaires, marges, tout y est.</p>
+
+    <hr>
+
+    <h2 id="nfp-ce-qu-il-faut-retenir-et-quoi-faire-">NFP : ce qu&#39;il faut retenir et quoi faire ce soir</h2>
+    <p>Le NFP n&#39;est ni un piège à éviter à tout prix, ni une machine à opportunités. C&#39;est un moment où la liquidité disparaît pendant quelques secondes, et où ton exécution devient moins prévisible.</p>
+<h3>Le récapitulatif</h3>
+<ul><li>L&#39;heure : 14 h 30 à Paris, 13 h 30 pendant les semaines décalées, date à vérifier sur bls.gov.</li><li>Le contenu : emplois, chômage, salaires et révisions des deux mois précédents.</li><li>Le carnet : il se vide, le spread s&#39;élargit, ton stop peut glisser.</li><li>Mon protocole : plan écrit le matin, aucune position au moment du chiffre, retour aux niveaux une fois le carnet lisible.</li><li>La taille : même risque en dollars, moins de contrats si le stop s&#39;élargit.</li></ul>
+<h3>Ta prochaine action</h3>
+<p>Ce soir, ouvre ton agenda et note la date du prochain NFP, le 8 janvier 2027 à 14 h 30. Puis, sur ton graphique, repère les deux niveaux que tu surveillerais ce jour-là, et calcule ta taille en MNQ avec un stop deux fois plus large que d&#39;habitude. Le jour venu, tu n&#39;auras plus qu&#39;à suivre ton plan.</p>
+<h3>Comment cet article est fait</h3>
+<p>Je l&#39;ai écrit à partir de ma vidéo sur le carnet d&#39;ordres et de ma façon de trader le Nasdaq futures, avec l&#39;aide d&#39;une IA pour la mise en forme. Les chiffres du rapport, le calendrier et les dates de la Fed ont été relus sur les sites officiels (BLS, Réserve fédérale) le 05/12/2026. L&#39;exemple de taille de position est fictif.</p>
+<h3>Avertissement</h3>
+<p>Le trading de contrats à terme comporte un risque élevé de perte, pouvant dépasser la mise initiale. Contenu éducatif, pas un conseil en investissement.</p>
+<h3>La suite</h3>
+<p>Si tu veux comprendre comment je lis le marché au quotidien, avec le Market Profile et le carnet d&#39;ordres, la méthode est dans ma <a href="https://basstrading.fr/l/YUbrFA">formation offerte</a> : 7 leçons et une démonstration du Market Profile, à suivre à ton rythme.</p>
+<p>Ensuite, le plus logique est de lire mon guide du <a href="https://basstrading.fr/blog/day-trading-futures/">day trading sur les futures</a>, pour organiser toute ta séance autour de ces rendez-vous.</p>
+
+    <p><a href="https://www.youtube.com/watch?v=MnbxseJAUT4" target="_blank" rel="noopener">▶ Voir la vidéo de Sébastien sur ce sujet</a></p>
+
+    <div class="cta-card cta-aimant">
+      <div class="cta-card-label">Gratuit</div>
+      <h3>Tu viens de lire la théorie. Regarde-⁠la en vrai.</h3>
+      <p>Je trade une séance complète sur le Nasdaq et je dis à voix haute ce que je regarde. 35 minutes, gratuit.</p>
+      <a href="https://basstrading.fr/p/formation-offerte/?src=blog-nfp-trading" class="btn-p">Je regarde la séance →</a>
+    </div>
+    
+  </article>
+</div>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="sec-center"><div class="sec-label">FAQ</div><h2 class="sec-title">Questions fréquentes</h2></div>
+  <div class="faq-list">
+    <div class="fi"><button class="fq" onclick="tf(this)">À quelle heure est le NFP en France ? <span class="fq-icon">+</span></button><div class="fa"><p>Le NFP est publié à 8 h 30 heure de New York, soit 14 h 30 à Paris la plupart de l&#39;année. Pendant les quelques semaines où les États-Unis et l&#39;Europe n&#39;ont pas encore changé d&#39;heure en même temps, il tombe à 13 h 30. La date exacte se vérifie chaque mois sur le calendrier officiel du Bureau of Labor Statistics.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Que veut dire NFP en trading ? <span class="fq-icon">+</span></button><div class="fa"><p>NFP signifie Non Farm Payroll : c&#39;est le nombre d&#39;emplois créés ou détruits aux États-Unis hors secteur agricole sur un mois. Il fait partie du rapport mensuel sur l&#39;emploi publié par le Bureau of Labor Statistics, qui contient aussi le taux de chômage, le salaire horaire moyen et les révisions des deux mois précédents.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Le NFP est-il toujours le premier vendredi du mois ? <span class="fq-icon">+</span></button><div class="fa"><p>Souvent, mais pas toujours. Le BLS fixe ses dates à l&#39;avance et certaines tombent le deuxième vendredi : en 2027, le rapport de décembre 2026 sort le 8 janvier et celui de septembre le 8 octobre. Le plus sûr est de consulter le calendrier du BLS au début de chaque mois.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Faut-il trader pendant l&#39;annonce du NFP ? <span class="fq-icon">+</span></button><div class="fa"><p>Je ne garde pas de position ouverte au moment du chiffre. Le carnet d&#39;ordres se vide, le spread s&#39;élargit et un stop peut être exécuté bien plus loin que prévu. J&#39;attends que la liquidité revienne, puis je trade mes niveaux habituels avec une taille réduite, ou je reste à l&#39;écart si le marché reste confus.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Pourquoi le Nasdaq réagit-il autant au NFP ? <span class="fq-icon">+</span></button><div class="fa"><p>Le rapport sur l&#39;emploi modifie ce que le marché attend de la Réserve fédérale sur les taux d&#39;intérêt. Les valeurs technologiques du Nasdaq sont très sensibles aux taux, donc l&#39;indice réagit fort. Le marché réagit surtout à l&#39;écart entre le chiffre publié et le consensus des économistes, ainsi qu&#39;aux salaires et aux révisions.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quelle taille prendre sur le MNQ un jour de NFP ? <span class="fq-icon">+</span></button><div class="fa"><p>Garde le même risque en dollars et adapte le nombre de contrats au stop. Le MNQ vaut 2 dollars par point : avec un stop de 40 points, un contrat représente 80 dollars de risque. Si ton budget est de 100 dollars par trade, cela fait un seul MNQ. Laisse toujours une marge pour le glissement.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Les prop firms autorisent-elles le trading du NFP ? <span class="fq-icon">+</span></button><div class="fa"><p>Cela dépend de chaque prop firm et de chaque type de compte. Topstep, par exemple, restreint le trading pendant une courte période autour des annonces majeures, dont le rapport sur l&#39;emploi. Lis les règles officielles de ta prop firm avant chaque annonce pour savoir ce qui est permis.</p></div></div>
+  </div>
+</section>
+
+<!-- Related -->
+<section class="related-sec">
+  <div class="sec-center"><div class="sec-label">Continuer la lecture</div><h2 class="sec-title">Articles connexes</h2></div>
+  <div class="related-grid">
+    <a href="/blog/market-profile-guide-complet/" class="related-card"><div class="related-cat">Guide</div><h3>Market Profile : le guide complet pour débutants</h3><p>Value Area, POC, types de journées — tout pour commencer.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/order-flow-trading-france/" class="related-card"><div class="related-cat">Méthode</div><h3>Order Flow Trading : pourquoi personne ne l'enseigne en France</h3><p>Le carnet d'ordres et le flux institutionnel décryptés.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/sierra-chart-configuration/" class="related-card"><div class="related-cat">Tutoriel</div><h3>Sierra Chart : configuration complète</h3><p>Le setup pas à pas pour le Market Profile et le Footprint.</p><span class="related-link">Lire &rarr;</span></a>
+  </div>
+</section>
+
+</main>
+<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Trouver sa méthode de trading</h2><ul><li class="pil"><a href="/blog/methode-de-trading/">Méthode de trading : 4 profils pour trouver celle qui te va</a></li><li class=""><a href="/blog/types-trading-differences/">Les Types de Trading : Lequel Choisir Selon Ton Profil ? (2026)</a></li><li class=""><a href="/blog/debuter-trading-zero-guide/">Débuter le trading de zéro : par où commencer (guide 2026)</a></li><li class=""><a href="/blog/devenir-trader-sans-diplome/">Devenir trader sans diplôme ni formation : 5 étapes réalistes</a></li><li class=""><a href="/blog/livre-trading/">Livre trading : les meilleurs pour apprendre (et l'ordre)</a></li><li class=""><a href="/blog/formation-trading/">Formation trading : contenu, prix, CPF et pièges à éviter</a></li><li class=""><a href="/blog/formation-trading-gratuite/">Formation trading gratuite : ce qu'on apprend sans payer</a></li><li class=""><a href="/blog/quelle-formation-trading-choisir/">Meilleure formation trading en ligne : 7 critères pour choisir</a></li><li class=""><a href="/blog/arnaque-trading/">Arnaque au trading : 7 pièges et que faire si tu es victime</a></li><li class=""><a href="/blog/apex-trader-funding/">Apex Trader Funding avis 2026 : règles 4.0, drawdown, payout</a></li><li class=""><a href="/blog/bookmap-heatmap/">Bookmap : lire la heatmap, prix réels et avis de trader</a></li><li class=""><a href="/blog/cfd-trading/">CFD : c'est quoi, comment ça marche, et CFD ou futures ?</a></li><li class=""><a href="/blog/couper-ses-gains-trop-tot/">Couper ses gains trop tôt : ce n'est pas ta discipline</a></li><li class=""><a href="/blog/deepcharts-avis/">DeepCharts avis : prix, Mac, MBO et limites (2026)</a></li><li class=""><a href="/blog/effet-de-levier-trading/">Effet de levier en trading : calcul, risques, quel levier ?</a></li><li class=""><a href="/blog/fibonacci-trading/">Fibonacci trading : niveaux, tracé et ce qui tient vraiment</a></li><li class=""><a href="/blog/flux-ordres-tradingview/">Order flow sur TradingView : ce qu'on voit et ses limites</a></li><li class=""><a href="/blog/ftmo/">FTMO avis : règles futures, drawdown et payouts (2026)</a></li><li class=""><a href="/blog/gocharting-avis/">GoCharting : mon avis sur l'order flow dans le navigateur</a></li><li class=""><a href="/blog/ichimoku-trading/">Ichimoku : comment lire le nuage, ses signaux et ses limites</a></li><li class=""><a href="/blog/interactive-brokers/">Interactive Brokers : mon avis pour trader les futures</a></li><li class=""><a href="/blog/krach-boursier/">Krach boursier : comment ça se passe et que faire en trading</a></li><li class=""><a href="/blog/lucid-trading/">Lucid Trading avis : règles, drawdown et payout (2026)</a></li><li class=""><a href="/blog/metatrader-5/">MetaTrader 5 : mon avis de trader futures, ses limites et pour qui il est fait</a></li><li class=""><a href="/blog/methode-wyckoff/">Méthode Wyckoff : accumulation, distribution et spring</a></li><li class=""><a href="/blog/motivewave-avis/">MotiveWave avis : prix, version gratuite, Mac et order flow</a></li><li class=""><a href="/blog/price-action-trading/">Price action : ce que c'est, ce que la bougie ne montre pas</a></li><li class=""><a href="/blog/quantower-avis/">Quantower avis 2026 : version gratuite, footprint, Mac, prix</a></li><li class=""><a href="/blog/rsi-trading/">RSI trading : réglages, divergences et limites (guide)</a></li><li class=""><a href="/blog/stochastique-trading/">Stochastique : calcul, réglages, divergences et limites</a></li><li class=""><a href="/blog/take-profit-trading/">Take profit : où placer ton objectif (exemples sur MNQ)</a></li><li class=""><a href="/blog/topstep/">Topstep avis : règles, drawdown et payout expliqués (2026)</a></li><li class=""><a href="/blog/tqqq-etf-levier/">TQQQ : l'ETF x3 sur le Nasdaq-100 expliqué simplement</a></li><li class=""><a href="/blog/tradeify/">Tradeify avis 2026 : règles, drawdown, payouts et pièges</a></li><li class=""><a href="/blog/tradingview/">TradingView : gratuit ou payant pour trader les futures ?</a></li></ul><div class="serie-o"><a href="/formations/">Toutes les formations de Bass</a> : plus de 250 leçons vidéo, du débutant au Market Profile avancé. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-nfp-trading">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
+<footer class="footer">
+  <div class="ft-top"><div class="ft-logo">BASS</div><div class="ft-cols">
+    <div class="ft-col"><div class="ft-col-title">Programme</div><a href="/formations/">Toutes les formations</a><a href="https://basstrading.fr/#methode">Méthode</a><a href="https://basstrading.fr/#programme">Programme</a><a href="https://basstrading.fr/p/formation-offerte/?src=blog-nfp-trading-pied">Formation offerte</a></div>
+    <div class="ft-col"><div class="ft-col-title">Ressources</div><a href="/blog/market-profile-guide-complet/">Market Profile</a><a href="/blog/footprint-chart-trading/">Footprint Chart</a><a href="/blog/order-flow-trading-france/">Order Flow</a></div>
+  </div></div>
+  <div class="ft-bottom"><span>&copy; 2026 BASS — Sébastien Constant</span><div><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/cgv/">CGV</a><a href="mailto:contact@basstrading.fr">Contact</a></div></div>
+</footer>
+<div class="disclaimer">Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Ce site ne constitue pas un conseil en investissement.</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+const tl=gsap.timeline();
+tl.to('.pre-word span',{y:0,opacity:1,duration:.5,stagger:.1,ease:'power3.out',delay:.3}).to('#preLine',{width:'80px',duration:.7,ease:'power2.inOut'},'<+.2').to('.preloader',{yPercent:-100,duration:.8,ease:'power3.inOut',delay:.4}).set('.preloader',{display:'none'}).to('#nav',{opacity:1,y:0,duration:.5},'<+.1');
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('readingProgress').style.width=(window.scrollY/h*100)+'%'});
+const tocLinks=document.querySelectorAll('.toc a');const sections=Array.from(tocLinks).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});tocLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+function tf(b){const i=b.closest('.fi'),a=b.nextElementSibling,o=i.classList.contains('active');document.querySelectorAll('.fi').forEach(x=>{x.classList.remove('active');x.querySelector('.fa').classList.remove('open')});if(!o){i.classList.add('active');a.classList.add('open')}}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})});
+</script>
+<script src="/v.js" defer></script>
+</body>
+</html>
