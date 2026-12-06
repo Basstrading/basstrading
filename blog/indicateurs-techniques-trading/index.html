@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indicateurs techniques : les meilleurs pour débuter (guide) — BASS Trading</title>
+  <meta name="description" content="Indicateurs techniques : les 4 familles, leurs réglages sourcés, combien en mettre et pourquoi le volume passe avant. Le guide pour bien débuter.">
+  <meta property="og:title" content="Indicateurs techniques : les meilleurs pour débuter (guide) — BASS Trading">
+  <meta property="og:description" content="Indicateurs techniques : les 4 familles, leurs réglages sourcés, combien en mettre et pourquoi le volume passe avant. Le guide pour bien débuter.">
+  <meta property="og:image" content="https://basstrading.fr/blog/indicateurs-techniques-trading/blog-indicateurs-techniques-trading-1.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basstrading.fr/blog/indicateurs-techniques-trading/blog-indicateurs-techniques-trading-1.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://basstrading.fr/blog/indicateurs-techniques-trading/">
+  <meta property="og:site_name" content="BASS Trading">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Footprint trading : apprendre à analyser un footprint chart">
+  <meta name="twitter:description" content="Apprendre à lire un footprint chart : bid × ask, delta, imbalances, absorption. Outils footprint comparés (Sierra, ATAS, TradingView) et 3 lectures Nasdaq.">
+  <link rel="canonical" href="https://basstrading.fr/blog/indicateurs-techniques-trading/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","@id":"https://basstrading.fr/blog/indicateurs-techniques-trading/#article","headline":"Indicateurs techniques : les meilleurs pour débuter (guide)","description":"Indicateurs techniques : les 4 familles, leurs réglages sourcés, combien en mettre et pourquoi le volume passe avant. Le guide pour bien débuter.","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"fr-FR","image":"https://basstrading.fr/blog/indicateurs-techniques-trading/blog-indicateurs-techniques-trading-1.webp","mainEntityOfPage":"https://basstrading.fr/blog/indicateurs-techniques-trading/","isPartOf":{"@type":"WebSite","@id":"https://basstrading.fr/#website","name":"BASS Trading","url":"https://basstrading.fr/"},"author":{"@type":"Person","@id":"https://basstrading.fr/#sebastien-constant","name":"Sébastien Constant","url":"https://basstrading.fr/auteur/sebastien-constant/"},"publisher":{"@type":"Organization","@id":"https://basstrading.fr/#organisation","name":"BASS Trading","url":"https://basstrading.fr/","logo":{"@type":"ImageObject","url":"https://basstrading.fr/images/logo-basstrading.png","width":512,"height":512}}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://basstrading.fr"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://basstrading.fr/blog/"},{"@type":"ListItem","position":3,"name":"Indicateurs techniques","item":"https://basstrading.fr/blog/indicateurs-techniques-trading/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quel est le meilleur indicateur technique pour le trading ?","acceptedAnswer":{"@type":"Answer","text":"Il n'y en a pas un seul qui gagne partout : chaque indicateur répond à une question (tendance, momentum, volatilité ou volume). Pour débuter, combine trois ou quatre indicateurs de familles différentes avec leurs réglages de référence. Si je ne devais en garder qu'un, ce serait un indicateur de volume comme le CVD, parce qu'il montre qui pousse le prix au lieu de transformer le prix lui-même."}},{"@type":"Question","name":"Quels sont les types d'indicateurs techniques ?","acceptedAnswer":{"@type":"Answer","text":"On distingue quatre familles : les indicateurs de tendance (moyennes mobiles, MACD, Ichimoku), les oscillateurs de momentum (RSI, stochastique), les indicateurs de volatilité (bandes de Bollinger, ATR) et les indicateurs de volume (volume, VWAP, OBV, profil de volume, CVD). On les classe aussi en indicateurs retardés et avancés, mais tous ceux qui sont calculés sur le prix décrivent le passé."}},{"@type":"Question","name":"Quelle est la différence entre un indicateur boursier et un indice boursier ?","acceptedAnswer":{"@type":"Answer","text":"Un indice boursier, comme le CAC 40 ou le Nasdaq-100, mesure la valeur d'un panier d'actions. Un indicateur technique est un calcul tracé sur un graphique (RSI, moyenne mobile, VWAP) pour analyser le prix d'un actif, qu'il s'agisse d'une action, d'un indice ou d'un contrat future. Les deux mots se ressemblent, mais ils ne désignent pas du tout la même chose."}},{"@type":"Question","name":"Combien d'indicateurs faut-il utiliser en trading ?","acceptedAnswer":{"@type":"Answer","text":"Trois ou quatre au maximum pour débuter, un par famille. Au-delà, tu ajoutes surtout des doublons : RSI, stochastique et MACD sont calculés sur les mêmes clôtures et disent souvent la même chose. Garde toujours le prix et tes niveaux lisibles, ce sont eux qui décident."}},{"@type":"Question","name":"Quel est le meilleur indicateur pour le scalping ?","acceptedAnswer":{"@type":"Answer","text":"En scalping, les indicateurs calculés sur la clôture arrivent presque toujours trop tard, puisque tes décisions se prennent en quelques secondes ou minutes. Ce qui sert le plus, ce sont les outils qui montrent ce qui se passe dans la bougie : volume, VWAP, footprint, CVD et carnet d'ordres. Un oscillateur peut servir de contexte sur une unité de temps plus grande, pas de déclencheur."}},{"@type":"Question","name":"Les indicateurs techniques fonctionnent-ils vraiment ?","acceptedAnswer":{"@type":"Answer","text":"Ils mesurent correctement ce que dit leur formule, mais aucun ne donne d'avantage garanti. La revue de Park et Irwin (2007) montre que beaucoup d'études positives souffrent de biais de méthode : règles choisies après coup, combinaisons testées jusqu'à trouver la bonne, coûts mal estimés. Teste toujours une règle écrite à l'avance, avec les réglages de référence et tous les coûts."}},{"@type":"Question","name":"Quels réglages utiliser pour le RSI, le MACD et les bandes de Bollinger ?","acceptedAnswer":{"@type":"Answer","text":"Les réglages usuels : RSI sur 14 périodes (avec les seuils 70/30 proposés par Wilder), MACD 12, 26, 9, bandes de Bollinger sur une SMA de 20 périodes à 2 écarts-types. Ce ne sont pas des réglages optimaux, ce sont ceux que la majorité des traders partagent. Les modifier pour coller au passé, c'est le meilleur moyen de sur-optimiser."}},{"@type":"Question","name":"Qu'est-ce qu'un indicateur de superposition ?","acceptedAnswer":{"@type":"Answer","text":"C'est un indicateur tracé directement sur le prix, dans la même fenêtre que les bougies : moyennes mobiles, bandes de Bollinger, VWAP, Ichimoku. Il s'oppose à l'oscillateur (RSI, MACD, stochastique), tracé dans une fenêtre séparée. Ce qui compte n'est pas l'emplacement de la ligne mais la question à laquelle elle répond."}}]}
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bk:#1D1D1F;--bk2:#111;--bk3:#0A0A0A;--g1:#6E6E73;--g2:#86868B;--g3:#D2D2D7;--g4:#F5F5F7;--wh:#FBFBFD;--pure:#FFF;--green:#00B67A;--blue:#0066FF}
+    html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+    body{font-family:'DM Sans',sans-serif;color:var(--bk);background:var(--pure);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+    .preloader{position:fixed;inset:0;background:var(--bk3);z-index:10001;display:flex;align-items:center;justify-content:center}
+    .pre-word{font-family:'Outfit',sans-serif;font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:16px;text-transform:uppercase;color:var(--pure);overflow:hidden}
+    .pre-word span{display:inline-block;transform:translateY(110%);opacity:0}
+    .pre-line{width:0;height:1px;background:rgba(255,255,255,.3);margin-top:20px}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,245,247,.85);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid rgba(0,0,0,.04);transition:background .4s}
+    .nav-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase;color:var(--bk)}
+    .nav-links{display:flex;gap:28px;list-style:none}.nav-links a{font-size:.74rem;font-weight:500;letter-spacing:.3px;color:var(--g1);transition:color .3s}.nav-links a:hover{color:var(--bk)}
+    .nav-cta{padding:8px 20px;background:var(--bk);color:var(--pure);border:none;border-radius:980px;font-size:.72rem;font-weight:600;transition:all .3s;cursor:pointer;text-decoration:none;display:inline-block}.nav-cta:hover{background:var(--bk2)}
+    .blog-hero{padding:160px 48px 80px;background:var(--g4);position:relative;overflow:hidden}
+    .blog-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,var(--g4));pointer-events:none}
+    .blog-hero-inner{max-width:720px;margin:0 auto}
+    .breadcrumb{display:flex;gap:8px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+    .breadcrumb a,.breadcrumb span{font-size:.68rem;font-weight:500;letter-spacing:.3px;color:var(--g2);transition:color .3s}.breadcrumb a:hover{color:var(--bk)}.breadcrumb .sep{color:var(--g3)}
+    .blog-hero-cat{display:inline-block;padding:5px 14px;border:1px solid rgba(0,102,255,.15);border-radius:980px;font-size:.6rem;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+    .blog-hero-title{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--bk);margin-bottom:20px}
+    .blog-hero-desc{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-bottom:28px}
+    .blog-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .blog-meta-author{display:flex;align-items:center;gap:10px}
+    .blog-meta-avatar{width:36px;height:36px;border-radius:50%;background:var(--bk3);overflow:hidden;flex-shrink:0}.blog-meta-avatar img{width:100%;height:100%;object-fit:cover}
+    .blog-meta-name{font-size:.78rem;font-weight:600;color:var(--bk)}.blog-meta-role{font-size:.65rem;color:var(--g2)}
+    .blog-meta-sep{width:1px;height:24px;background:var(--g3)}
+    .blog-meta-info{font-size:.7rem;color:var(--g2)}.blog-meta-info span{margin-right:16px}
+    .toc{position:sticky;top:90px;background:var(--pure);border:1px solid rgba(0,0,0,.04);border-radius:14px;padding:24px;margin-bottom:32px}
+    .toc-title{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.5px;color:var(--bk);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .toc ol{list-style:none;counter-reset:toc}.toc li{counter-increment:toc}
+    .toc li a{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:.76rem;color:var(--g1);transition:color .3s;border-bottom:1px solid rgba(0,0,0,.03)}.toc li a:hover{color:var(--blue)}
+    .toc li a::before{content:counter(toc,decimal-leading-zero);font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:700;color:var(--g3);min-width:18px}
+    .toc li:last-child a{border-bottom:none}.toc li a.active{color:var(--blue);font-weight:600}.toc li a.active::before{color:var(--blue)}
+    .article-wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;max-width:1020px;margin:0 auto;padding:60px 48px 120px}
+    .article-sidebar{position:relative}.article-body{max-width:700px}
+    .article-body h2{font-family:'Outfit',sans-serif;font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:800;line-height:1.1;letter-spacing:-1px;color:var(--bk);margin:56px 0 16px;padding-top:20px}.article-body h2:first-of-type{margin-top:0}
+    .article-body h3{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.25;letter-spacing:-.3px;color:var(--bk);margin:36px 0 10px}
+    .article-body p{font-size:.9rem;color:var(--g1);line-height:1.85;margin-bottom:18px}
+    .article-body strong{color:var(--bk);font-weight:600}
+    .article-body ul,.article-body ol{margin:0 0 20px 0;padding-left:20px}
+    .article-body li{font-size:.88rem;color:var(--g1);line-height:1.8;margin-bottom:6px}.article-body li strong{color:var(--bk)}
+    .article-body blockquote{margin:28px 0;padding:20px 24px;background:var(--g4);border-left:3px solid var(--bk);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--g1);line-height:1.8;font-style:italic}
+    .article-body blockquote strong{color:var(--bk);font-style:normal}
+    .article-body hr{border:none;border-top:1px solid var(--g4);margin:48px 0}
+    .info-box{margin:28px 0;padding:24px;background:rgba(0,102,255,.03);border:1px solid rgba(0,102,255,.08);border-radius:14px}
+    .info-box-title{font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .info-box p{font-size:.82rem;color:var(--g1);line-height:1.7;margin-bottom:0}
+    .key-concept{margin:32px 0;padding:28px;background:var(--bk3);border-radius:16px;color:var(--pure)}
+    .key-concept-label{font-size:.55rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:10px}
+    .key-concept h4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}
+    .key-concept p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:0}
+    .compare-table{width:100%;margin:24px 0 28px;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+    .compare-table th{background:var(--bk3);color:var(--pure);font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:14px 16px;text-align:left}
+    .compare-table td{padding:12px 16px;font-size:.82rem;color:var(--g1);line-height:1.6;border-bottom:1px solid rgba(0,0,0,.04);background:var(--pure)}
+    .compare-table tr:last-child td{border-bottom:none}.compare-table td:first-child{font-weight:600;color:var(--bk)}
+    .cta-card{margin:48px 0;padding:40px;background:var(--bk3);border-radius:20px;text-align:center;position:relative;overflow:hidden}
+    .cta-card::before{content:'';position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,102,255,.08) 0%,transparent 70%);pointer-events:none}
+    .cta-card-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px}
+    .cta-card h3{font-family:'Outfit',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;color:var(--pure);letter-spacing:-.5px;margin-bottom:8px}
+    .cta-card p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:380px;margin:0 auto 24px}
+    .cta-card .btn-p{background:var(--pure);color:var(--bk)}.cta-card .btn-p:hover{box-shadow:0 8px 30px rgba(255,255,255,.15)}
+    .faq-sec{padding:80px 48px 100px;background:var(--g4)}
+    .faq-list{max-width:680px;margin:40px auto 0}.fi{border-bottom:1px solid rgba(0,0,0,.06)}
+    .fq{width:100%;text-align:left;padding:18px 0;background:none;border:none;font-size:.85rem;font-weight:600;font-family:'DM Sans',sans-serif;color:var(--bk);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px;transition:color .3s}.fq:hover{color:var(--g1)}
+    .fq-icon{width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.04);display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:all .4s;flex-shrink:0;color:var(--g2)}
+    .fa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}.fa.open{max-height:280px;padding-bottom:14px}
+    .fa p{font-size:.8rem;color:var(--g1);line-height:1.7;margin-bottom:0}.fi.active .fq-icon{background:var(--bk);color:var(--pure);transform:rotate(45deg)}
+    .related-sec{padding:80px 48px;background:var(--pure);border-top:1px solid var(--g4)}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1060px;margin:40px auto 0}
+    .related-card{display:block;padding:28px;background:var(--g4);border-radius:16px;transition:all .4s;text-decoration:none;color:var(--bk)}
+    .related-card:hover{background:var(--pure);box-shadow:0 8px 30px rgba(0,0,0,.06);transform:translateY(-2px)}
+    .related-cat{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+    .related-card h3{font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;line-height:1.3;letter-spacing:-.3px;margin-bottom:8px}
+    .related-card p{font-size:.78rem;color:var(--g1);line-height:1.6;margin-bottom:14px}
+    .related-link{font-size:.72rem;font-weight:600;color:var(--blue);letter-spacing:.3px}
+    .footer{background:var(--bk3);color:var(--pure);padding:56px 48px 28px}
+    .ft-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:48px;flex-wrap:wrap;gap:32px}
+    .ft-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase}
+    .ft-cols{display:flex;gap:80px}
+    .ft-col-title{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:12px}
+    .ft-col a{display:block;font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .3s}.ft-col a:hover{color:var(--pure)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:.6rem;color:rgba(255,255,255,.2)}
+    .ft-bottom a{color:rgba(255,255,255,.2);transition:color .3s;margin-left:20px}.ft-bottom a:hover{color:rgba(255,255,255,.5)}
+    .disclaimer{padding:12px 48px;background:var(--bk3);font-size:.58rem;color:rgba(255,255,255,.12);text-align:center;line-height:1.6;border-top:1px solid rgba(255,255,255,.03)}
+    .sec-center{text-align:center;max-width:680px;margin:0 auto}
+    .sec-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--g2);margin-bottom:10px}
+    .sec-title{font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px;color:var(--bk);margin-bottom:16px}
+    .btn-p{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--bk);color:var(--pure);border-radius:980px;font-size:.85rem;font-weight:600;transition:all .3s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;text-decoration:none}
+    .btn-p:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+    .btn-p svg{width:13px;height:13px;transition:transform .3s}.btn-p:hover svg{transform:translateX(3px)}
+    .reading-progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9999;width:0;transition:width .1s linear}
+    @media(max-width:900px){.nav{padding:14px 20px}.nav-links{display:none}.blog-hero{padding:120px 20px 60px}.article-wrap{grid-template-columns:1fr;padding:40px 20px 80px}.article-sidebar{display:none}.related-grid{grid-template-columns:1fr}.related-sec,.faq-sec{padding:60px 20px}.ft-cols{flex-direction:column;gap:28px}.footer{padding:40px 20px 20px}.disclaimer{padding:10px 16px}.cta-card{padding:28px 20px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .article-body a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500}.article-body a:hover{text-decoration-thickness:2px}
+</style>
+<style>/* 28/10/2026 : débordement mobile (colonne de grille sans min-width) */.article-wrap>*,.article-layout>*{min-width:0}.article-body table,.compare-table{display:block;overflow-x:auto;max-width:100%}.article-body pre{overflow-x:auto}.article-body img{max-width:100%;height:auto}</style>
+<style>/* 25/11/2026 : h4 passés en h3 (niveaux de titres sans saut), même rendu */.article-body h3.hh4{font-family:inherit;font-size:1em;font-weight:700;color:inherit;margin:0;line-height:inherit}.key-concept h3.hh4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader"><div style="text-align:center"><div class="pre-word"><span>B</span><span>A</span><span>S</span><span>S</span></div><div class="pre-line" id="preLine"></div></div></div>
+<div class="reading-progress" id="readingProgress"></div>
+
+<nav class="nav" id="nav">
+  <a href="https://basstrading.fr" class="nav-logo">BASS</a>
+  <ul class="nav-links">
+    <li><a href="https://basstrading.fr/#methode">Méthode</a></li>
+    <li><a href="https://basstrading.fr#resultats">Résultats</a></li>
+    <li><a href="https://basstrading.fr#avis">Avis</a></li>
+    <li><a href="https://basstrading.fr#faq">FAQ</a></li>
+    <li><a href="/formations/">Formations</a></li>
+    <li><a href="https://basstrading.fr/blog/">Blog</a></li>
+  </ul>
+  <a href="https://basstrading.fr/p/formation-offerte/?src=blog-indicateurs-techniques-trading-menu" class="nav-cta">Formation offerte</a>
+</nav>
+<main id="contenu">
+
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="https://basstrading.fr">Accueil</a><span class="sep">/</span>
+      <a href="https://basstrading.fr/blog/">Blog</a><span class="sep">/</span>
+      <span>Indicateurs techniques</span>
+    </nav>
+    <div class="blog-hero-cat">Analyse technique</div>
+    <h1 class="blog-hero-title">Indicateurs techniques : les meilleurs pour débuter (guide)</h1>
+    <p class="blog-hero-desc">Il n&#39;existe pas de meilleur indicateur technique universel : chacun répond à une seule question (tendance, vitesse, volatilité ou volume). Pour débuter, 3 ou 4 indicateurs de familles différentes suffisent, et le prix et le volume passent avant tout le reste. Voici les réglages sourcés, l&#39;usage et le piège de chacun.</p>
+    <div class="blog-meta">
+      <div class="blog-meta-author">
+        <div class="blog-meta-avatar"><img src="../../images/bass-presenting.jpg" alt="Sébastien Constant" loading="lazy"></div>
+        <div><div class="blog-meta-name"><a href="/auteur/sebastien-constant/" rel="author" style="color:inherit;text-decoration:none">Sébastien Constant</a></div><div class="blog-meta-role">Trader & Formateur Order Flow</div></div>
+      </div>
+      <div class="blog-meta-sep"></div>
+      <div class="blog-meta-info"><span>Décembre 2026</span><span>24 min de lecture</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="article-wrap">
+  <aside class="article-sidebar">
+    <div class="toc">
+      <div class="toc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg> Sommaire</div>
+      <ol>
+        <li><a href="#un-indicateur-technique-c-est-quoi-et-po">Un indicateur technique, c&#39;est quoi (et pourquoi ce n&#39;est pas un indice boursier) ?</a></li>
+        <li><a href="#quelles-sont-les-4-familles-d-indicateur">Quelles sont les 4 familles d&#39;indicateurs techniques ?</a></li>
+        <li><a href="#moyennes-mobiles-macd-ichimoku-a-quoi-se">Moyennes mobiles, MACD, Ichimoku : à quoi servent les indicateurs de tendance ?</a></li>
+        <li><a href="#rsi-et-stochastique-que-mesurent-vraimen">RSI et stochastique : que mesurent vraiment les oscillateurs de momentum ?</a></li>
+        <li><a href="#bandes-de-bollinger-et-atr-a-quoi-serven">Bandes de Bollinger et ATR : à quoi servent les indicateurs de volatilité ?</a></li>
+        <li><a href="#volume-vwap-obv-profil-de-volume-cvd-pou">Volume, VWAP, OBV, profil de volume, CVD : pourquoi les indicateurs de volume sont-ils à part ?</a></li>
+        <li><a href="#quel-indicateur-pour-quel-usage-le-table">Quel indicateur pour quel usage ? Le tableau de synthèse</a></li>
+        <li><a href="#indicateurs-avances-ou-retardes-lesquels">Indicateurs avancés ou retardés : lesquels anticipent vraiment ?</a></li>
+        <li><a href="#combien-d-indicateurs-mettre-sur-son-gra">Combien d&#39;indicateurs mettre sur son graphique ?</a></li>
+        <li><a href="#que-voit-un-trader-au-carnet-d-ordres-qu">Que voit un trader au carnet d&#39;ordres que les indicateurs calculent après coup ?</a></li>
+        <li><a href="#comment-tester-un-indicateur-sans-te-men">Comment tester un indicateur sans te mentir ?</a></li>
+        <li><a href="#quelles-erreurs-font-les-debutants-avec-">Quelles erreurs font les débutants avec les indicateurs ?</a></li>
+        <li><a href="#ce-qu-il-faut-retenir-sur-les-indicateur">Ce qu&#39;il faut retenir sur les indicateurs techniques, et quoi faire ce soir</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <article class="article-body">
+    <h2 id="un-indicateur-technique-c-est-quoi-et-po">Un indicateur technique, c&#39;est quoi (et pourquoi ce n&#39;est pas un indice boursier) ?</h2>
+    <p>Un indicateur technique est un calcul fait à partir du prix et parfois du volume d&#39;un actif, tracé sur ou sous le graphique pour répondre à une question précise : dans quel sens va le marché, à quelle vitesse, avec quelle amplitude, et avec quelle participation.</p>
+<p>Une précision avant d&#39;aller plus loin, parce que Google mélange les deux : si tu as tapé « indicateur bourse » pour suivre le CAC 40 ou le Nasdaq-100, tu cherches un <b>indice boursier</b>, c&#39;est-à-dire la valeur d&#39;un panier d&#39;actions (je l&#39;explique pour le Nasdaq dans mon guide des <a href="https://basstrading.fr/blog/nasdaq-futures-nq-mnq/">futures sur le Nasdaq, NQ et MNQ</a>). Ici, on parle d&#39;indicateurs techniques : RSI, moyennes mobiles, VWAP, et compagnie.</p>
+<h3>Le problème que tu as sûrement</h3>
+<p>Tu as ouvert TradingView, tapé « indicateurs », et tu es tombé sur des centaines de noms. Tu en as ajouté quatre, puis six, puis huit. Ton graphique ressemble à un tableau de bord d&#39;avion, et chaque ligne te dit autre chose.</p>
+<p>À la fin de cet article, tu sauras ranger chaque indicateur dans sa famille, connaître son réglage (sourcé à la documentation officielle, consultée le 05/12/2026), savoir à quoi il sert, et surtout où il te piège. Tu sauras aussi combien en garder.</p>
+<h3>D&#39;où je parle</h3>
+<p>Je trade les futures du Nasdaq (NQ et MNQ) sur Sierra Chart. Sur mon graphique, il n&#39;y a ni RSI, ni MACD, ni stochastique : il y a le prix, le Market Profile, la VWAP et le CVD, et je lis le carnet d&#39;ordres en direct. Je ne vais pas te dire « enlève tout ». Je vais te montrer ce que chaque outil fait vraiment, pour que tu choisisses en connaissance de cause.</p>
+<p>Dans ma vidéo sur <a href="https://www.youtube.com/watch?v=IGaGUCBAD6g&amp;t=0">le meilleur indicateur de trading</a>, j&#39;ouvre sur cette phrase : « S&#39;il y a bien un indicateur de trading que tu dois garder, c&#39;est celui-ci. Il va te permettre de voir en temps réel l&#39;agressivité des acheteurs et des vendeurs. » On verra plus bas de quel indicateur je parle, et pourquoi il n&#39;est pas dans la même catégorie que les autres.</p>
+<h3>Investisseur à long terme ou trader : les mêmes outils ?</h3>
+<p>Les indicateurs s&#39;appliquent à tous les instruments financiers qui ont un prix et un volume : actions, indices, futures, devises. Un investisseur à long terme les regarde en journalier ou en hebdomadaire pour comprendre la tendance de fond ; un trader intraday comme moi travaille en minutes. Mêmes formules, autre sens : un RSI 14 en journalier couvre près de trois semaines de bourse, en 1 minute il couvre 14 minutes.</p>
+<h3>Ce qu&#39;un indicateur n&#39;est pas</h3>
+<p><b>Un indicateur n&#39;est pas un signal d&#39;achat ou de vente, ni une prévision. C&#39;est une mesure.</b> La documentation du RSI chez TradingView le dit sans détour : « no one indicator is a magic bullet », aucun indicateur n&#39;est une solution miracle (<a href="https://www.tradingview.com/support/solutions/43000502338-relative-strength-index-rsi/">fiche RSI de TradingView, consultée le 05/12/2026</a>).</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/indicateurs-techniques-trading/blog-indicateurs-techniques-trading-1.webp" alt="Règle de base : un indicateur technique répond à une seule question, pas à plusieurs" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Un indicateur = une question. Si deux indicateurs posent la même, l&#39;un des deux est en trop.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="quelles-sont-les-4-familles-d-indicateur">Quelles sont les 4 familles d&#39;indicateurs techniques ?</h2>
+    <p>Les indicateurs techniques se rangent en quatre familles, selon la question à laquelle ils répondent : la tendance (dans quel sens ?), le momentum (à quelle vitesse ?), la volatilité (de combien le prix bouge ?) et le volume (qui participe, et combien ?).</p>
+<p><b>Cette grille est la chose la plus utile de cet article.</b> Deux indicateurs de la même famille posent la même question ; deux indicateurs de familles différentes se complètent.</p>
+<h3>Les familles en un coup d&#39;œil</h3>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Famille</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">La question</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Exemples</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Tendance</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Dans quel sens va le marché ?</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Moyennes mobiles, MACD, Ichimoku</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Momentum</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Le mouvement accélère-t-il ou s&#39;essouffle-t-il ?</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">RSI, stochastique</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Volatilité</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">De combien le prix bouge-t-il ?</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Bollinger, ATR</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Volume</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Qui participe, et à quel prix ?</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Volume, VWAP, OBV, profil de volume, CVD</td></tr></tbody></table></div>
+<h3>Qu&#39;est-ce qu&#39;un indicateur de superposition ?</h3>
+<p>Un indicateur de superposition est un indicateur tracé directement sur les bougies, dans la même fenêtre que le prix : moyennes mobiles, bandes de Bollinger, VWAP, Ichimoku. Il se lit en comparant sa ligne au cours. À l&#39;inverse, un oscillateur (RSI, MACD, stochastique) se trace dans une fenêtre séparée, sous le graphique, sur une échelle qui lui est propre.</p>
+<p>Cette distinction est pratique, pas théorique. Les indicateurs de superposition permettent d&#39;identifier les tendances du cours et les niveaux où il réagit, parce que tu vois tout au même endroit. Les oscillateurs, eux, servent surtout lorsque tu veux mesurer la vitesse du mouvement sans te soucier du niveau de prix. Quelle que soit ta stratégie, un indicateur de superposition ne vaut pas mieux qu&#39;un oscillateur : ce qui compte, c&#39;est la famille (la question posée), pas l&#39;endroit où la ligne est dessinée.</p>
+<h3>Pourquoi la quatrième famille est à part</h3>
+<p>Les trois premières familles partent du même matériau, le prix (ouverture, plus haut, plus bas, clôture), et ne savent rien de plus que ce que tes bougies montrent déjà. La famille du volume ajoute une information absente des bougies : combien de contrats se sont échangés, à quel prix, et (pour le CVD) de quel côté se trouvait l&#39;acheteur ou le vendeur pressé. C&#39;est là que je passe le plus de temps en séance.</p>
+<h3>Et Fibonacci, les points pivots, les supports ?</h3>
+<p>Ce ne sont pas des indicateurs au sens strict, mais des outils de tracé ou des niveaux calculés. Je les traite dans des guides dédiés : <a href="https://basstrading.fr/blog/fibonacci-trading/">Fibonacci en trading</a> et la <a href="https://basstrading.fr/blog/price-action-trading/">lecture du prix sans indicateur (price action)</a>.</p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p><b>À retenir</b></p>
+<ul><li>Quatre familles : tendance, momentum, volatilité, volume.</li><li>Une famille = une question. Deux indicateurs d&#39;une même famille font doublon.</li><li>Seule la famille du volume apporte une information absente des bougies.</li></ul></aside>
+<p>Reste à voir chaque famille de près, en commençant par celle que tout le monde installe en premier : la tendance.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/indicateurs-techniques-trading/blog-indicateurs-techniques-trading-2.webp" alt="Tableau des quatre familles d&#39;indicateurs techniques : tendance, momentum, volatilité et volume, avec leur question et des exemples" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Une famille, une question : deux indicateurs de la même ligne font doublon.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="moyennes-mobiles-macd-ichimoku-a-quoi-se">Moyennes mobiles, MACD, Ichimoku : à quoi servent les indicateurs de tendance ?</h2>
+    <p>Les indicateurs de tendance lissent le prix pour montrer sa direction de fond : ils servent à savoir dans quel camp tu devrais chercher tes trades, pas à choisir ton point d&#39;entrée.</p>
+<h3>Les moyennes mobiles</h3>
+<p><b>Définition.</b> Une moyenne mobile est le prix moyen des N dernières bougies, recalculé à chaque nouvelle bougie : simple (SMA, toutes les bougies pèsent pareil) ou exponentielle (EMA, les plus récentes pèsent plus).</p>
+<p><b>Réglage par défaut.</b> Sur TradingView, la moyenne mobile s&#39;ajoute avec une longueur de 9 périodes, calculée sur la clôture (<a href="https://www.tradingview.com/support/solutions/43000502589-moving-averages/">fiche Moving Averages de TradingView, consultée le 05/12/2026</a>). Tu verras souvent 20, 50 ou 200 périodes : ce sont des habitudes de marché, pas des réglages magiques.</p>
+<p><b>À quoi elle sert.</b> Lire la pente (monte, descend, à plat) et savoir si le prix est au-dessus ou en dessous de la moyenne des dernières séances.</p>
+<p><b>Son piège.</b> Le retard. La même fiche TradingView le précise : les moyennes mobiles ont un retard « inherently built into them », et plus la période est longue, plus le retard est grand. Le croisement de deux moyennes arrive donc toujours après le début du mouvement, et lorsqu&#39;un marché n&#39;a pas de direction, il se produit dans un sens puis dans l&#39;autre.</p>
+<h3>Le MACD</h3>
+<p><b>Définition.</b> Le MACD est l&#39;écart entre deux moyennes mobiles exponentielles du prix, accompagné d&#39;une ligne de signal (une moyenne de cet écart) et d&#39;un histogramme (la différence entre les deux).</p>
+<p><b>Réglage usuel.</b> 12, 26 et 9 : la documentation française de MetaTrader 5 donne MACD = EMA(clôture, 12) − EMA(clôture, 26), et une ligne de signal sur 9 périodes (<a href="https://www.metatrader5.com/fr/terminal/help/indicators/oscillators/macd">aide MetaTrader 5 sur le MACD, consultée le 05/12/2026</a>). C&#39;est le réglage de référence de l&#39;indicateur, mais toutes les plateformes ne l&#39;imposent pas comme valeur initiale : vérifie les paramètres de la tienne. Détail que peu de gens connaissent : le type de moyenne de la ligne de signal se modifie dans les réglages. MetaTrader 5 y applique une moyenne simple (SMA 9), et sur Sierra Chart le type de moyenne est lui aussi réglable (<a href="https://www.sierrachart.com/index.php?page=doc/StudiesReference.php&amp;ID=32">documentation de Sierra Chart</a>). Même réglage 12-26-9, courbes un peu différentes selon la plateforme.</p>
+<p><b>Son origine.</b> Il a été créé par Gerald Appel dans les années 1970 ; Thomas Aspray y a ajouté l&#39;histogramme en 1986 (<a href="https://www.tradingview.com/support/solutions/43000502344-macd-moving-average-convergence-divergence/">fiche MACD de TradingView, consultée le 05/12/2026</a>).</p>
+<p><b>À quoi il sert.</b> Voir si la moyenne rapide s&#39;éloigne de la lente (le mouvement prend de l&#39;élan) ou s&#39;en rapproche (il ralentit).</p>
+<p><b>Son piège.</b> Le MACD n&#39;est pas borné : il n&#39;a pas de zone de surachat fixe. Et comme il est construit avec des moyennes de moyennes, il est encore plus tardif qu&#39;une moyenne mobile seule. Si tu as déjà deux moyennes mobiles sur ton graphique, le MACD te dit presque la même chose sous une autre forme.</p>
+<h3>L&#39;Ichimoku</h3>
+<p><b>Définition.</b> L&#39;Ichimoku (Ichimoku Kinko Hyo) est un ensemble de cinq lignes construites sur des milieux de plus haut et plus bas, dont deux forment un « nuage » décalé vers l&#39;avant.</p>
+<p><b>Réglage.</b> 9, 26 et 52 périodes, avec un décalage de 26 bougies : le nuage est projeté 26 bougies vers l&#39;avant et la ligne retardée (Chikou) est reportée 26 bougies vers le passé. C&#39;est ce que donne la <a href="https://help.cqg.com/cqgic/21/Documents/ichimokukinkouhyouimoku.htm">documentation de la plateforme CQG</a> (consultée le 05/12/2026).</p>
+<p><b>À quoi il sert.</b> Donner en un seul coup d&#39;œil la tendance, des zones de support et de résistance, et l&#39;équilibre du marché.</p>
+<p><b>Son piège.</b> Le nuage projeté vers l&#39;avant donne l&#39;impression de voir le futur. Ce n&#39;est qu&#39;un décalage mécanique de données passées. Et il couvre ton graphique : je détaille tout ça dans mon <a href="https://basstrading.fr/blog/ichimoku-trading/">guide complet de l&#39;Ichimoku</a>.</p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p><b>À retenir</b></p>
+<ul><li>Les indicateurs de tendance disent dans quel sens regarder, jamais où cliquer.</li><li>Moyennes mobiles, MACD et Ichimoku sont tous des moyennes de prix passés : un seul suffit.</li><li>Leur défaut commun, c&#39;est le retard, et il grandit avec la période.</li></ul></aside>
+<p>La tendance dit « dans quel sens ». Mais le mouvement est-il encore costaud, ou déjà à bout de souffle ? C&#39;est le rôle des oscillateurs.</p>
+
+    <hr>
+
+    <h2 id="rsi-et-stochastique-que-mesurent-vraimen">RSI et stochastique : que mesurent vraiment les oscillateurs de momentum ?</h2>
+    <p>Les oscillateurs de momentum mesurent la vitesse des clôtures récentes sur une échelle bornée (de 0 à 100) : ils disent si un mouvement accélère ou s&#39;essouffle, pas s&#39;il va se retourner.</p>
+<h3>Le RSI</h3>
+<p><b>Définition.</b> Le RSI (Relative Strength Index) compare la taille des hausses récentes à celle des baisses récentes, et la transforme en un chiffre entre 0 et 100.</p>
+<p><b>Réglage par défaut.</b> 14 périodes, calculé sur la clôture (<a href="https://www.tradingview.com/support/solutions/43000502338-relative-strength-index-rsi/">fiche RSI de TradingView, consultée le 05/12/2026</a>). Les seuils 70 (surachat) et 30 (survente) sont ceux que son créateur, J. Welles Wilder, a proposés quand il a publié l&#39;indicateur en 1978 : ce sont des repères classiques, pas un réglage imposé par la plateforme.</p>
+<p><b>À quoi il sert.</b> Savoir si le mouvement récent est étiré, et éviter d&#39;acheter un mouvement déjà très avancé.</p>
+<p><b>Son piège.</b> Croire que « surachat » veut dire « va baisser ». <b>En tendance forte, le RSI peut rester au-dessus de 70 très longtemps.</b> Le calcul, le lissage de Wilder et la lecture des divergences sont dans mon <a href="https://basstrading.fr/blog/rsi-trading/">guide complet du RSI</a>.</p>
+<h3>Le stochastique</h3>
+<p><b>Définition.</b> Le stochastique situe la dernière clôture dans la fourchette (plus haut, plus bas) des N dernières bougies : près de 100, on clôture en haut de la fourchette ; près de 0, en bas.</p>
+<p><b>Réglage par défaut.</b> 14 pour %K, 3 pour %D, 3 pour le lissage, avec des seuils à 80 et 20 (<a href="https://www.tradingview.com/support/solutions/43000502332-stochastic-stoch/">fiche Stochastic de TradingView, consultée le 05/12/2026</a>). Il a été développé par George Lane dans les années 1950, selon la même fiche.</p>
+<p><b>À quoi il sert.</b> Repérer les clôtures qui se font systématiquement en haut ou en bas de la fourchette récente.</p>
+<p><b>Son piège.</b> Il est encore plus nerveux que le RSI : sur une petite unité de temps, il passe d&#39;un extrême à l&#39;autre en quelques bougies. Les réglages 14-3-3 et 5-3-3, et ce qu&#39;il devient en 1 minute sur le Nasdaq, sont dans mon <a href="https://basstrading.fr/blog/stochastique-trading/">guide du stochastique</a>.</p>
+<h3>RSI ou stochastique : il faut choisir</h3>
+<p>Les deux répondent à la même question (la vitesse des clôtures récentes) avec une formule différente, et c&#39;est vrai aussi pour le CCI ou le Williams %R. Si tu tiens à un oscillateur, prends-en un, garde ses réglages de référence et regarde-le sur une unité de temps plus grande que celle où tu entres.</p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p><b>À retenir</b></p>
+<ul><li>RSI et stochastique mesurent la vitesse des clôtures, pas la direction future.</li><li>70/30 (RSI) et 80/20 (stochastique) délimitent des excès, pas des signaux de retournement.</li><li>Un seul oscillateur suffit : le deuxième fait doublon.</li></ul></aside>
+<p>Direction, vitesse : il manque encore l&#39;amplitude. De combien le prix bouge-t-il, et ton stop en tient-il compte ?</p>
+
+    <hr>
+
+    <h2 id="bandes-de-bollinger-et-atr-a-quoi-serven">Bandes de Bollinger et ATR : à quoi servent les indicateurs de volatilité ?</h2>
+    <p>Les indicateurs de volatilité mesurent de combien le prix bouge, sans rien dire de sa direction : ils servent à adapter ton stop, ta taille de position et tes attentes au marché du moment.</p>
+<h3>Les bandes de Bollinger</h3>
+<p><b>Définition.</b> Les bandes de Bollinger sont une moyenne mobile entourée de deux bandes placées à un certain nombre d&#39;écarts-types au-dessus et en dessous : elles s&#39;écartent lorsqu&#39;un marché s&#39;agite et se resserrent quand il se calme.</p>
+<p><b>Réglage par défaut.</b> Une moyenne mobile simple (SMA) de 20 périodes, et des bandes à 2 écarts-types (<a href="https://www.tradingview.com/support/solutions/43000501840-bollinger-bands-bb/">fiche Bollinger Bands de TradingView, consultée le 05/12/2026</a>). Elles ont été créées par John Bollinger au début des années 1980, selon la même fiche.</p>
+<p><b>À quoi elles servent.</b> Voir d&#39;un coup d&#39;œil si la volatilité est basse (bandes serrées) ou haute (bandes larges), et où le prix se situe par rapport à sa moyenne récente.</p>
+<p><b>Leur piège.</b> Lire un contact avec la bande haute comme un signal de vente. La fiche TradingView décrit elle-même le cas où le prix « marche le long des bandes » (« walking the bands ») en tendance forte : chaque contact est alors un signe de force, pas de faiblesse. Et un resserrement annonce souvent une sortie de calme, jamais son sens.</p>
+<h3>L&#39;ATR</h3>
+<p><b>Définition.</b> L&#39;ATR (Average True Range) est la moyenne de l&#39;amplitude réelle des bougies, en tenant compte des écarts d&#39;ouverture avec la clôture précédente.</p>
+<p><b>Réglage par défaut.</b> 14 périodes ; sur TradingView, la moyenne utilisée par défaut est le lissage de Wilder (RMA). Wilder l&#39;a présenté dans le même livre de 1978 que le RSI (<a href="https://www.tradingview.com/support/solutions/43000501823-average-true-range-atr/">fiche ATR de TradingView, consultée le 05/12/2026</a>).</p>
+<p><b>À quoi il sert.</b> C&#39;est l&#39;indicateur le plus concret pour un débutant : il te dit de combien le marché bouge en moyenne par bougie, donc si ton stop est réaliste ou s&#39;il va sauter sur un simple bruit.</p>
+<p><b>Son piège.</b> L&#39;ATR est exprimé en points de prix : la même fiche TradingView rappelle qu&#39;on ne peut pas comparer l&#39;ATR de deux actifs de prix différents. Et il ne donne aucune direction. Il ne te dit pas où mettre ton stop, il te dit si ton stop a une chance de survivre : le placement lui-même se fait derrière un niveau, comme je l&#39;explique dans mon guide du <a href="https://basstrading.fr/blog/stop-loss-trading/">stop loss en trading</a>.</p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p><b>À retenir</b></p>
+<ul><li>La volatilité dit « combien », jamais « dans quel sens ».</li><li>Bollinger : SMA 20 et bandes à 2 écarts-types ; le prix peut longer une bande.</li><li>ATR : 14 périodes ; c&#39;est l&#39;outil qui relie ton stop à la réalité du marché.</li></ul></aside>
+<p>Il reste la famille qui change la donne, parce qu&#39;elle sort enfin du prix : le volume.</p>
+
+    <hr>
+
+    <h2 id="volume-vwap-obv-profil-de-volume-cvd-pou">Volume, VWAP, OBV, profil de volume, CVD : pourquoi les indicateurs de volume sont-ils à part ?</h2>
+    <p>Les indicateurs de volume sont à part parce qu&#39;ils ajoutent une information que le prix ne contient pas : combien de contrats se sont échangés, à quel prix et de quel côté. C&#39;est la famille sur laquelle je travaille tous les jours.</p>
+<p>Dans ma <a href="https://www.youtube.com/watch?v=IGaGUCBAD6g&amp;t=8">vidéo sur le meilleur indicateur de trading</a>, je résume l&#39;idée en une phrase : « Le prix, on peut lui faire dire ce qu&#39;on veut. En revanche, de voir réellement qui est en train d&#39;agresser qui va te donner une information qui est capitale. »</p>
+<h3>Le volume</h3>
+<p><b>Définition.</b> Le volume est le nombre de contrats (ou d&#39;actions) échangés pendant une bougie. Il n&#39;a pas de réglage : c&#39;est une donnée brute.</p>
+<p><b>À quoi il sert.</b> Savoir si un mouvement est soutenu. Dans la même vidéo, je le dis ainsi : « <a href="https://www.youtube.com/watch?v=IGaGUCBAD6g&amp;t=182">on veut voir un prix qui monte avec des volumes qui montent</a> ».</p>
+<p><b>Son piège.</b> Le volume d&#39;une bougie te dit combien, pas où ni qui. Pour voir le volume prix par prix à l&#39;intérieur de la bougie, il faut un <a href="https://basstrading.fr/blog/footprint-chart-trading/">footprint chart</a>.</p>
+<h3>La VWAP</h3>
+<p><b>Définition.</b> La VWAP (Volume Weighted Average Price) est le prix moyen de la séance pondéré par le volume échangé à chaque prix : le « prix moyen payé » depuis l&#39;ouverture.</p>
+<p><b>Réglage par défaut.</b> Sur TradingView, la VWAP se calcule par défaut sur la source hlc3 (la moyenne du plus haut, du plus bas et de la clôture). L&#39;ancrage « Session » (remise à zéro à chaque séance) est l&#39;une des options, à côté de Semaine, Mois et d&#39;autres (<a href="https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/">fiche VWAP de TradingView, consultée le 05/12/2026</a>).</p>
+<p><b>À quoi elle sert.</b> Savoir si ceux qui ont traité aujourd&#39;hui sont en moyenne gagnants ou perdants, et suivre la pente de la valeur pendant la séance. C&#39;est un de mes outils de séance : ma lecture pas à pas est dans mon <a href="https://basstrading.fr/blog/vwap-trading/">guide de la VWAP</a>.</p>
+<p><b>Son piège.</b> Elle aussi est une moyenne : la fiche TradingView précise que la VWAP a du retard. Plus la séance avance, plus elle est lourde à bouger. Le contact avec la ligne ne suffit pas, c&#39;est la réaction du prix autour qui compte. Si tu travailles sur TradingView, le réglage pas à pas est dans mon article sur la <a href="https://basstrading.fr/blog/vwap-tradingview/">VWAP sur TradingView</a>.</p>
+<h3>L&#39;OBV</h3>
+<p><b>Définition.</b> L&#39;OBV (On Balance Volume) ajoute le volume de la bougie quand la clôture monte et le retranche quand elle baisse, en cumul.</p>
+<p><b>Réglage.</b> Aucun : l&#39;étude n&#39;a pas de paramètre dans la <a href="https://www.sierrachart.com/index.php?page=doc/StudiesReference.php&amp;ID=15">documentation de Sierra Chart</a>. Elle a été créée par Joe Granville et présentée dans son livre de 1963 (<a href="https://www.tradingview.com/support/solutions/43000502593-on-balance-volume-obv/">fiche OBV de TradingView, consultée le 05/12/2026</a>).</p>
+<p><b>À quoi il sert.</b> Voir si le volume accompagne plutôt les bougies haussières ou baissières sur la durée.</p>
+<p><b>Son piège.</b> C&#39;est un raccourci grossier : tout le volume d&#39;une bougie est compté comme acheteur si elle clôture plus haut, même si la majorité des échanges s&#39;est faite à la vente. Le CVD répond à la même question avec une mesure plus fine.</p>
+<h3>Le profil de volume (et son POC)</h3>
+<p><b>Définition.</b> Le profil de volume affiche, à côté du prix, le volume échangé à chaque niveau sur une période : il montre où le marché a accepté de traiter.</p>
+<p><b>Réglage.</b> La zone de valeur regroupe en général 70 % du volume de la période ; la <a href="https://www.tradingview.com/support/solutions/43000502040-volume-profile/">fiche Volume Profile de TradingView</a> (consultée le 05/12/2026) précise que ce pourcentage est au choix du trader.</p>
+<p><b>À quoi il sert.</b> Repérer les prix les plus échangés (dont le POC, le prix le plus traité) et les zones que le marché a traversées vite. C&#39;est la base de mes niveaux, détaillée dans mon <a href="https://basstrading.fr/blog/volume-profile-guide/">guide du volume profile</a> et dans mon article sur le <a href="https://basstrading.fr/blog/poc-trading/">POC en trading</a>. La zone de valeur et ses bords ont leur propre guide : la <a href="https://basstrading.fr/blog/value-area-trading/">value area en trading</a>. Si tu travailles le temps passé à chaque prix plutôt que le volume, c&#39;est le <a href="https://basstrading.fr/blog/market-profile-guide-complet/">Market Profile</a>.</p>
+<p><b>Son piège.</b> Un profil décrit le passé. Une zone de gros volume freine souvent le prix, elle ne l&#39;arrête pas à coup sûr.</p>
+<h3>Le CVD</h3>
+<p><b>Définition.</b> Le CVD (Cumulative Volume Delta) additionne, bougie après bougie, la différence entre le volume exécuté à l&#39;achat agressif et le volume exécuté à la vente agressive.</p>
+<p><b>Réglage.</b> Sur Sierra Chart, l&#39;étude « Cumulative Delta Bars - Volume » cumule la différence entre le volume à l&#39;ask et le volume au bid, et une option permet de le remettre à zéro chaque jour (<a href="https://www.sierrachart.com/index.php?page=doc/StudiesReference.php&amp;ID=292">documentation Sierra Chart, consultée le 05/12/2026</a>). Attention sur TradingView : par défaut, le <a href="https://www.tradingview.com/support/solutions/43000725058-cumulative-volume-delta/">CVD y est estimé</a> à partir des mouvements de prix à l&#39;intérieur de la bougie ; le calcul à partir des transactions réelles est une option à activer (« Tick-based calculation »), quand le symbole a des données tick. Ce qu&#39;on peut vraiment voir du flux d&#39;ordres sur cette plateforme, je l&#39;ai détaillé dans <a href="https://basstrading.fr/blog/flux-ordres-tradingview/">le flux d&#39;ordres sur TradingView</a>.</p>
+<p><b>À quoi il sert.</b> Voir qui pousse : si le prix monte avec un CVD qui monte, les acheteurs sont vraiment là ; si le prix monte avec un CVD qui baisse, le mouvement manque de participation. C&#39;est l&#39;indicateur dont je parle au début de ma vidéo. Tout est dans mon <a href="https://basstrading.fr/blog/cvd-cumulative-volume-delta/">guide du CVD</a>.</p>
+<p><b>Son piège.</b> Un CVD calculé sur des données approximatives raconte une histoire approximative. Et une divergence ne se lit que sur un niveau qui compte, jamais au milieu de nulle part.</p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p><b>À retenir</b></p>
+<ul><li>Le volume est la seule famille qui sait combien, où, et (avec le CVD) de quel côté.</li><li>VWAP et profil de volume te donnent des niveaux ; volume et CVD te disent si le mouvement est soutenu.</li><li>Vérifie comment ta plateforme calcule le delta avant de lui faire confiance.</li></ul></aside>
+<p>Avec douze indicateurs sous les yeux, un tableau pour s&#39;y retrouver s&#39;impose.</p>
+
+    <hr>
+
+    <h2 id="quel-indicateur-pour-quel-usage-le-table">Quel indicateur pour quel usage ? Le tableau de synthèse</h2>
+    <p>Le meilleur indicateur est celui qui répond à la question que tu te poses à ce moment-là : voici les douze indicateurs les plus utilisés, leur famille, leur réglage (documentation officielle consultée le 05/12/2026) et leur limite principale.</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Indicateur</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Famille</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Réglage</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Limite principale</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Moyenne mobile</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Tendance</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">9 périodes (TradingView)</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Retard, faux croisements en range</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">MACD</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Tendance</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">12, 26, 9 (usuel)</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Non borné, très tardif</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Ichimoku</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Tendance</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">9, 26, 52, décalage 26</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Surcharge le graphique</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">RSI</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Momentum</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">14, repères 70/30</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Reste en surachat en tendance</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Stochastique</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Momentum</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">14, 3, 3, seuils 80/20</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Très nerveux, faux signaux</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Bollinger</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Volatilité</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">SMA 20, 2 écarts-types</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Le prix peut longer une bande</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">ATR</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Volatilité</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">14 périodes</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Pas de direction</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Volume</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Volume</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Aucun</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Ne dit ni où ni qui</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">VWAP</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Volume</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Source hlc3, remise à zéro par séance (option)</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Lourde en fin de séance</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">OBV</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Volume</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Aucun</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Compte toute la bougie d&#39;un côté</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Profil de volume</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Volume</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Zone de valeur 70 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Décrit le passé</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">CVD</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Volume</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Cumul ask − bid, remise à zéro possible (Sierra Chart)</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Dépend de la qualité des données</td></tr></tbody></table></div>
+<p>Lis-le par la colonne « Famille » avant de le lire par ligne : c&#39;est la façon la plus rapide de repérer tes doublons.</p>
+<h3>Pourquoi garder les réglages de référence</h3>
+<p>Pas parce qu&#39;ils sont optimaux : parce qu&#39;ils sont partagés. Tous ceux qui regardent un RSI 14 voient le même chiffre que toi. Et si tu ajustes tes réglages jusqu&#39;à ce qu&#39;ils collent au passé, tu ajustes l&#39;outil au bruit, pas au marché (on y revient dans la partie sur les tests).</p>
+
+    <hr>
+
+    <h2 id="indicateurs-avances-ou-retardes-lesquels">Indicateurs avancés ou retardés : lesquels anticipent vraiment ?</h2>
+    <p>Tous les indicateurs calculés à partir du prix sont retardés par construction, y compris les oscillateurs qu&#39;on présente parfois comme « avancés » : ils décrivent ce qui s&#39;est déjà produit. Seule la lecture du flux d&#39;ordres montre ce qui se passe pendant que ça se passe.</p>
+<h3>Pourquoi on parle d&#39;indicateurs « avancés »</h3>
+<p>On classe souvent les moyennes mobiles et le MACD parmi les indicateurs retardés (ils confirment une tendance déjà installée) et le RSI ou le stochastique parmi les indicateurs avancés (le momentum ralentit parfois avant que le prix ne tourne). La distinction a du sens pour décrire leur comportement.</p>
+<p>Mais regarde leur formule : RSI, stochastique, MACD, Bollinger, ATR travaillent tous sur des clôtures, des plus hauts et des plus bas déjà imprimés. <b>Lorsqu&#39;un indicateur a « anticipé » un retournement sur l&#39;exemple qu&#39;on te montre, il en a raté beaucoup d&#39;autres sur les graphiques qu&#39;on ne te montre pas.</b></p>
+<h3>Les trois sources de retard</h3>
+<ul><li><b>La clôture.</b> La plupart des indicateurs attendent la fin de la bougie. Ce qui s&#39;est passé dedans (une mèche, un rejet, une absorption) leur échappe.</li><li><b>La moyenne.</b> 14 ou 26 bougies d&#39;historique, c&#39;est autant de bougies qu&#39;il faut pour que l&#39;indicateur change d&#39;avis.</li><li><b>Le lissage.</b> Les moyennes de moyennes (MACD, stochastique lissé) ajoutent du retard au retard.</li></ul>
+<p>Je le dis dans ma vidéo <a href="https://www.youtube.com/watch?v=zUSZ9dfr3x0&amp;t=60">Trader sans indicateur</a> : « tu verras que tu n&#39;as pas besoin d&#39;indicateurs, la plupart des indicateurs sont juste en retard ». Ce n&#39;est pas un défaut de fabrication : c&#39;est leur nature. Un thermomètre te dit la température qu&#39;il a fait, pas celle qu&#39;il fera.</p>
+<h3>Ce qui n&#39;est pas en retard</h3>
+<p>Le carnet d&#39;ordres et les transactions exécutées ne sont pas des calculs : ce sont les ordres eux-mêmes. Quand un vendeur passif encaisse des achats agressifs sans que le prix monte, ça se voit au moment où ça se produit, pas trois bougies plus tard. Dans ma vidéo sur le CVD, je parle de <a href="https://www.youtube.com/watch?v=IGaGUCBAD6g&amp;t=398">« choses qui sont avant-gardistes puisque le prix ensuite réagira »</a>.</p>
+<p>Attention à ne pas en faire une boule de cristal : le flux d&#39;ordres ne prédit pas, il montre plus tôt. C&#39;est déjà énorme.</p>
+
+    <hr>
+
+    <h2 id="combien-d-indicateurs-mettre-sur-son-gra">Combien d&#39;indicateurs mettre sur son graphique ?</h2>
+    <p>Pour débuter, trois ou quatre indicateurs suffisent, à condition qu&#39;ils viennent de familles différentes : au-delà, tu ajoutes des lignes, pas de l&#39;information.</p>
+<h3>Pourquoi trop d&#39;indicateurs te nuit</h3>
+<p>Le problème a un nom : la redondance. RSI, stochastique et MACD sont tous calculés sur les mêmes clôtures passées. <b>Quand ils sont d&#39;accord, ce n&#39;est pas trois confirmations : c&#39;est la même information répétée trois fois.</b> Et quand ils ne sont pas d&#39;accord, tu choisis celui qui te donne raison.</p>
+<p>Trop d&#39;indicateurs crée aussi un problème pratique : ils cachent les bougies. Or le prix reste la donnée de base. Comme je le dis dans <a href="https://www.youtube.com/watch?v=zUSZ9dfr3x0&amp;t=1296">ma vidéo</a> : « vous n&#39;avez pas besoin d&#39;indicateurs et de choses qui vous pourrissent les graphiques, vous avez besoin en fait d&#39;être observateur ».</p>
+<h3>Le kit de départ</h3>
+<ul><li><b>Le prix lui-même</b>, avec tes niveaux tracés à la main (plus haut et plus bas de la veille, zones où le marché a passé du temps).</li><li><b>Une tendance</b> : une seule moyenne mobile, ou rien si tu lis déjà la structure du prix.</li><li><b>Une volatilité</b> : l&#39;ATR, pour savoir si ton stop tient la route.</li><li><b>Un volume</b> : le volume sous le graphique, puis la VWAP de séance.</li></ul>
+<p>Si tu veux absolument un oscillateur, il prend la place de la moyenne mobile, pas une place en plus.</p>
+<h3>Débutant, intermédiaire ou confirmé : le même kit ?</h3>
+<p>Le nombre ne change pas, c&#39;est la part du volume qui grandit. Lorsque tu débutes, le kit ci-dessus suffit : il t&#39;apprend à lire une pente, une amplitude et une participation sans noyer les bougies. Lorsque tu sais déjà repérer un niveau et une réaction du prix, remplace la moyenne mobile par le profil de volume et ajoute le CVD : tu passes d&#39;une lecture du prix à une lecture de qui pousse le prix. Un trader confirmé finit souvent avec zéro indicateur de prix, comme moi : ce n&#39;est pas une obligation, c&#39;est l&#39;aboutissement d&#39;une méthode qui a fait le tri.</p>
+<h3>Ce que j&#39;ai, moi, sur mon graphique</h3>
+<p>Sur le Nasdaq futures, je n&#39;ai aucun indicateur de prix. J&#39;ai le prix, le Market Profile (pour les niveaux), la VWAP (pour le prix moyen de la séance) et le CVD (pour savoir qui pousse). Et je lis le <a href="https://basstrading.fr/blog/carnet-ordres-dom-futures/">carnet d&#39;ordres (DOM)</a> pour le moment précis. Quatre outils, quatre questions différentes, et trois d&#39;entre eux sont construits avec le volume.</p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p><b>À retenir</b></p>
+<ul><li>Trois ou quatre indicateurs maximum, un par famille.</li><li>Des indicateurs d&#39;accord entre eux ne sont pas des confirmations s&#39;ils viennent de la même famille.</li><li>Le prix et tes niveaux passent avant n&#39;importe quel indicateur.</li></ul></aside>
+<p>Une question reste ouverte : que voit-on au carnet d&#39;ordres que tous ces indicateurs ne feront que calculer après coup ? C&#39;est la suite.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/indicateurs-techniques-trading/blog-indicateurs-techniques-trading-3.webp" alt="Kit de départ en quatre étapes : le prix et ses niveaux, une tendance, une volatilité, un volume" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Pour débuter : un outil par question, et aucune question posée deux fois.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="que-voit-un-trader-au-carnet-d-ordres-qu">Que voit un trader au carnet d&#39;ordres que les indicateurs calculent après coup ?</h2>
+    <p>Un trader qui lit le carnet d&#39;ordres et le flux d&#39;ordres voit les ordres eux-mêmes : qui achète au marché, qui attend en limite, et si le prix avance quand on le pousse. Les indicateurs de prix ne voient que le résultat, une fois la bougie fermée.</p>
+<h3>Le prix est un résultat, pas une cause</h3>
+<p>Une bougie se forme parce que des ordres se sont exécutés : des acheteurs pressés ont pris les offres, des vendeurs pressés ont frappé les demandes. Le RSI, le MACD ou les moyennes mobiles résument ensuite ce résultat. Le flux d&#39;ordres te montre la cause.</p>
+<p>Dans ma <a href="https://www.youtube.com/watch?v=IGaGUCBAD6g&amp;t=0">vidéo sur le meilleur indicateur</a>, je commence par là : une bougie, c&#39;est le résultat d&#39;un combat entre acheteurs et vendeurs, et la différence entre les volumes exécutés des deux côtés, c&#39;est le delta. Le CVD en est le cumul.</p>
+<h3>Un exemple d&#39;école</h3>
+<p>Exemple d&#39;école, pas un relevé de séance. Le prix monte vers l&#39;ancien plus haut de la veille. Le RSI passe 70, la moyenne mobile monte, le MACD est positif : tous tes indicateurs de prix disent « tendance haussière ».</p>
+<p>Au carnet d&#39;ordres, sur ce plus haut, une grosse offre se recharge à chaque fois qu&#39;elle est entamée. Les achats agressifs continuent, le prix ne passe pas. Sur le CVD, le delta grimpe pendant que le prix fait du surplace. <b>C&#39;est de l&#39;absorption : un vendeur passif encaisse tout ce que les acheteurs envoient.</b></p>
+<p>Tes indicateurs de prix ne le verront qu&#39;au moment où le prix commencera à redescendre. Le lecteur du flux d&#39;ordres l&#39;a vu pendant que ça se produisait. Ça ne garantit pas la suite ; ça donne une information que les autres n&#39;ont pas encore. Je décris ce mécanisme dans mon guide de <a href="https://basstrading.fr/blog/absorption-order-flow/">l&#39;absorption en order flow</a>.</p>
+<h3>Le volume se voit, les intentions se lisent</h3>
+<p>Il y a une autre idée que j&#39;explique dans la vidéo : un gros opérateur doit passer beaucoup de contrats, et ça laisse des traces. Ce qui compte, ce n&#39;est pas le nombre de personnes mais la quantité de contrats de chaque côté. Les indicateurs de prix ne voient pas ces quantités ; le footprint, le CVD et le carnet d&#39;ordres, si.</p>
+<h3>Faut-il passer au flux d&#39;ordres dès le début ?</h3>
+<p>Pas forcément. Commence par le prix, les niveaux et le volume : c&#39;est déjà un grand pas. Quand tu sauras lire une zone de volume et une réaction du prix, le <a href="https://basstrading.fr/blog/delta-footprint-trading/">delta du footprint</a> et le carnet d&#39;ordres prendront tout leur sens. C&#39;est l&#39;ordre que je suis dans mon <a href="https://basstrading.fr/blog/order-flow-trading-france/">guide de l&#39;order flow en France</a>.</p>
+
+    <hr>
+
+    <h2 id="comment-tester-un-indicateur-sans-te-men">Comment tester un indicateur sans te mentir ?</h2>
+    <p>Pour tester un indicateur honnêtement, écris ta règle avant de regarder les résultats, garde les réglages de référence, teste-la sur une période que tu n&#39;as pas utilisée pour la construire, compte tous les coûts, puis confirme en temps réel dans un journal.</p>
+<h3>Pourquoi la plupart des tests sont faux</h3>
+<p>En 2007, Cheol-Ho Park et Scott Irwin ont passé en revue la recherche sur la rentabilité de l&#39;analyse technique : sur 95 études récentes, 56 trouvaient des résultats positifs, 20 négatifs et 19 mitigés. Mais ils soulignent que la plupart de ces tests souffrent de problèmes de méthode : le data snooping (on essaie des combinaisons jusqu&#39;à en trouver une qui marche sur le passé), le choix des règles après avoir vu les données, et des coûts de transaction mal estimés (<a href="https://ideas.repec.org/a/bla/jecsur/v21y2007i4p786-826.html">résumé de l&#39;étude sur RePEc, consulté le 05/12/2026</a>). C&#39;est exactement ce que fait un débutant qui teste un indicateur à la main.</p>
+<h3>La méthode en cinq étapes</h3>
+<ol><li><b>Écris ta règle avant de tester.</b> Entrée, stop, objectif, marché, unité de temps, horaires. Si la règle tient en une phrase vague, ce n&#39;est pas une règle.</li><li><b>Garde les réglages de référence.</b> Si ta règle ne marche qu&#39;avec un RSI 11 et pas 14, elle ne marche pas : elle colle au passé.</li><li><b>Coupe ton historique en deux.</b> Tu construis sur la première partie, tu vérifies sur la seconde sans rien toucher. Si les résultats s&#39;effondrent, tu as sur-optimisé.</li><li><b>Compte tous les coûts.</b> Commission, frais de bourse, glissement à l&#39;exécution. Sur des petits objectifs, ils mangent une bonne partie du résultat.</li><li><b>Passe en temps réel avant l&#39;argent réel.</b> En simulation ou en mode relecture (replay) de ta plateforme, puis dans un journal : capture du graphique, raison de l&#39;entrée, résultat, émotion.</li></ol>
+<h3>Le journal, ton meilleur indicateur</h3>
+<p>Au bout de quelques semaines, ton journal te dira des choses qu&#39;aucun indicateur ne te dira : sur quels niveaux tu gagnes, à quelle heure tu te trompes, quand tu sors trop tôt. Si tu veux une méthode de travail complète, mon guide sur la <a href="https://basstrading.fr/blog/methode-de-trading/">méthode de trading</a> t&#39;aide à poser ce cadre.</p>
+<h3>Et la taille de position</h3>
+<p>Un test, même honnête, ne dit rien de ta taille. Décide ton risque par trade avant de commencer, comme je l&#39;explique dans <a href="https://basstrading.fr/blog/combien-risquer-par-trade/">combien risquer par trade</a>. Aucun indicateur ne protège d&#39;un levier trop élevé.</p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p><b>À retenir</b></p>
+<ul><li>Une règle écrite avant le test, des réglages de référence, deux périodes séparées.</li><li>Les coûts réels changent souvent la conclusion d&#39;un test.</li><li>Le journal en temps réel vaut plus que n&#39;importe quel backtest flatteur.</li></ul></aside>
+<p>Il ne reste qu&#39;à éviter les erreurs que je vois revenir sans cesse.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/indicateurs-techniques-trading/blog-indicateurs-techniques-trading-4.webp" alt="Méthode en cinq étapes pour tester un indicateur technique sans sur-optimiser ses réglages" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Un test qui n&#39;est pas écrit à l&#39;avance finit toujours par donner raison à celui qui le fait.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="quelles-erreurs-font-les-debutants-avec-">Quelles erreurs font les débutants avec les indicateurs ?</h2>
+    <p>Les erreurs les plus fréquentes avec les indicateurs viennent toutes de la même confusion : prendre une mesure du passé pour un signal sur l&#39;avenir. Voici les six que je vois le plus souvent, et quoi faire à la place.</p>
+<h3>1. Empiler les indicateurs d&#39;une même famille</h3>
+<p>RSI, stochastique et MACD sur le même graphique. À la place : un indicateur par famille, et le tableau ci-dessus pour vérifier.</p>
+<h3>2. Vendre parce qu&#39;un oscillateur est en surachat</h3>
+<p>En tendance, le RSI ou le stochastique peuvent rester en haut longtemps. À la place : lis d&#39;abord la structure du prix (plus hauts et plus bas) et le niveau où tu te trouves.</p>
+<h3>3. Changer de réglages à chaque perte</h3>
+<p>Passer de 14 à 9, puis à 21, parce que « ça aurait marché hier ». À la place : garde les réglages de référence et travaille ta lecture du contexte.</p>
+<h3>4. Utiliser un indicateur comme déclencheur sur la minute</h3>
+<p>Sur une petite unité de temps, les oscillateurs passent d&#39;un extrême à l&#39;autre en quelques bougies. À la place : comme je l&#39;explique dans mon guide du <a href="https://basstrading.fr/blog/scalping-trading/">scalping</a>, regarde le contexte plus haut et exécute sur des niveaux de prix.</p>
+<h3>5. Placer le stop selon un indicateur</h3>
+<p>« Je sors si le MACD recroise. » Ton idée peut être invalidée bien avant, ou rester valide bien après. À la place : le stop se place derrière le niveau de prix qui invalide ton idée, et l&#39;ATR te dit seulement s&#39;il est réaliste.</p>
+<h3>6. Ignorer le volume</h3>
+<p>Construire toute sa lecture sur des transformations du prix, sans jamais regarder combien s&#39;est échangé. À la place : ajoute au moins le volume et la VWAP ; c&#39;est la famille qui t&#39;apprendra le plus.</p>
+<h3>Le rappel qui va avec</h3>
+<p>Le trading de contrats à terme comporte un risque de perte en capital, qui peut dépasser la mise initiale à cause de l&#39;effet de levier. Cet article est éducatif : ce n&#39;est pas un conseil en investissement, et aucun indicateur ne garantit un résultat.</p>
+
+    <hr>
+
+    <h2 id="ce-qu-il-faut-retenir-sur-les-indicateur">Ce qu&#39;il faut retenir sur les indicateurs techniques, et quoi faire ce soir</h2>
+    <p>Le meilleur indicateur technique pour débuter n&#39;existe pas seul : c&#39;est un petit ensemble d&#39;outils de familles différentes, posé sur un graphique où le prix et le volume restent lisibles.</p>
+<h3>Les 5 points à garder</h3>
+<ul><li>Il y a quatre familles d&#39;indicateurs : tendance, momentum, volatilité, volume. Chacune répond à une seule question.</li><li>Les indicateurs de prix (moyennes mobiles, MACD, Ichimoku, RSI, stochastique, Bollinger, ATR) sont tous retardés par construction.</li><li>Pour débuter, trois ou quatre indicateurs suffisent, un par famille, avec leurs réglages de référence.</li><li>Le volume (volume, VWAP, profil de volume, CVD) est la seule famille qui ajoute une information absente des bougies.</li><li>Un indicateur se teste avec une règle écrite à l&#39;avance, deux périodes séparées, tous les coûts, puis un journal.</li></ul>
+<h3>Ce soir, sur ton graphique</h3>
+<p>Ouvre ton graphique habituel et retire tout. Remets le volume, puis un seul indicateur par famille, avec ses réglages de référence. Pour chacun, écris en une phrase la question à laquelle il répond. Si deux indicateurs ont la même phrase, retires-en un.</p>
+<p>Ensuite, fais défiler la dernière semaine et note trois moments où le prix a réagi fort. Regarde ce que disait chaque indicateur à ce moment-là, et surtout quand il l&#39;a dit : avant, pendant ou après le mouvement. En vingt minutes, tu sauras lesquels t&#39;aident vraiment.</p>
+<p>Pour voir comment je lis tout ça en séance, sur le Nasdaq, avec le Market Profile, la VWAP et le flux d&#39;ordres, l&#39;étape suivante est <a href="https://basstrading.fr/l/O9fX_A">ma formation gratuite</a>.</p>
+
+    <p><a href="https://www.youtube.com/watch?v=IGaGUCBAD6g" target="_blank" rel="noopener">▶ Voir la vidéo de Sébastien sur ce sujet</a></p>
+
+    <div class="cta-card cta-aimant">
+      <div class="cta-card-label">Gratuit</div>
+      <h3>Tu viens de lire la théorie. Regarde-⁠la en vrai.</h3>
+      <p>Je trade une séance complète sur le Nasdaq et je dis à voix haute ce que je regarde, la VWAP compris. 35 minutes, gratuit.</p>
+      <a href="https://basstrading.fr/p/formation-offerte/?src=blog-indicateurs-techniques-trading" class="btn-p">Je regarde la séance →</a>
+    </div>
+    
+  </article>
+</div>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="sec-center"><div class="sec-label">FAQ</div><h2 class="sec-title">Questions fréquentes</h2></div>
+  <div class="faq-list">
+    <div class="fi"><button class="fq" onclick="tf(this)">Quel est le meilleur indicateur technique pour le trading ? <span class="fq-icon">+</span></button><div class="fa"><p>Il n&#39;y en a pas un seul qui gagne partout : chaque indicateur répond à une question (tendance, momentum, volatilité ou volume). Pour débuter, combine trois ou quatre indicateurs de familles différentes avec leurs réglages de référence. Si je ne devais en garder qu&#39;un, ce serait un indicateur de volume comme le CVD, parce qu&#39;il montre qui pousse le prix au lieu de transformer le prix lui-même.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quels sont les types d&#39;indicateurs techniques ? <span class="fq-icon">+</span></button><div class="fa"><p>On distingue quatre familles : les indicateurs de tendance (moyennes mobiles, MACD, Ichimoku), les oscillateurs de momentum (RSI, stochastique), les indicateurs de volatilité (bandes de Bollinger, ATR) et les indicateurs de volume (volume, VWAP, OBV, profil de volume, CVD). On les classe aussi en indicateurs retardés et avancés, mais tous ceux qui sont calculés sur le prix décrivent le passé.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quelle est la différence entre un indicateur boursier et un indice boursier ? <span class="fq-icon">+</span></button><div class="fa"><p>Un indice boursier, comme le CAC 40 ou le Nasdaq-100, mesure la valeur d&#39;un panier d&#39;actions. Un indicateur technique est un calcul tracé sur un graphique (RSI, moyenne mobile, VWAP) pour analyser le prix d&#39;un actif, qu&#39;il s&#39;agisse d&#39;une action, d&#39;un indice ou d&#39;un contrat future. Les deux mots se ressemblent, mais ils ne désignent pas du tout la même chose.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Combien d&#39;indicateurs faut-il utiliser en trading ? <span class="fq-icon">+</span></button><div class="fa"><p>Trois ou quatre au maximum pour débuter, un par famille. Au-delà, tu ajoutes surtout des doublons : RSI, stochastique et MACD sont calculés sur les mêmes clôtures et disent souvent la même chose. Garde toujours le prix et tes niveaux lisibles, ce sont eux qui décident.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quel est le meilleur indicateur pour le scalping ? <span class="fq-icon">+</span></button><div class="fa"><p>En scalping, les indicateurs calculés sur la clôture arrivent presque toujours trop tard, puisque tes décisions se prennent en quelques secondes ou minutes. Ce qui sert le plus, ce sont les outils qui montrent ce qui se passe dans la bougie : volume, VWAP, footprint, CVD et carnet d&#39;ordres. Un oscillateur peut servir de contexte sur une unité de temps plus grande, pas de déclencheur.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Les indicateurs techniques fonctionnent-ils vraiment ? <span class="fq-icon">+</span></button><div class="fa"><p>Ils mesurent correctement ce que dit leur formule, mais aucun ne donne d&#39;avantage garanti. La revue de Park et Irwin (2007) montre que beaucoup d&#39;études positives souffrent de biais de méthode : règles choisies après coup, combinaisons testées jusqu&#39;à trouver la bonne, coûts mal estimés. Teste toujours une règle écrite à l&#39;avance, avec les réglages de référence et tous les coûts.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quels réglages utiliser pour le RSI, le MACD et les bandes de Bollinger ? <span class="fq-icon">+</span></button><div class="fa"><p>Les réglages usuels : RSI sur 14 périodes (avec les seuils 70/30 proposés par Wilder), MACD 12, 26, 9, bandes de Bollinger sur une SMA de 20 périodes à 2 écarts-types. Ce ne sont pas des réglages optimaux, ce sont ceux que la majorité des traders partagent. Les modifier pour coller au passé, c&#39;est le meilleur moyen de sur-optimiser.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Qu&#39;est-ce qu&#39;un indicateur de superposition ? <span class="fq-icon">+</span></button><div class="fa"><p>C&#39;est un indicateur tracé directement sur le prix, dans la même fenêtre que les bougies : moyennes mobiles, bandes de Bollinger, VWAP, Ichimoku. Il s&#39;oppose à l&#39;oscillateur (RSI, MACD, stochastique), tracé dans une fenêtre séparée. Ce qui compte n&#39;est pas l&#39;emplacement de la ligne mais la question à laquelle elle répond.</p></div></div>
+  </div>
+</section>
+
+<!-- Related -->
+<section class="related-sec">
+  <div class="sec-center"><div class="sec-label">Continuer la lecture</div><h2 class="sec-title">Articles connexes</h2></div>
+  <div class="related-grid">
+    <a href="/blog/market-profile-guide-complet/" class="related-card"><div class="related-cat">Guide</div><h3>Market Profile : le guide complet pour débutants</h3><p>Value Area, POC, types de journées — tout pour commencer.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/order-flow-trading-france/" class="related-card"><div class="related-cat">Méthode</div><h3>Order Flow Trading : pourquoi personne ne l'enseigne en France</h3><p>Le carnet d'ordres et le flux institutionnel décryptés.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/sierra-chart-configuration/" class="related-card"><div class="related-cat">Tutoriel</div><h3>Sierra Chart : configuration complète</h3><p>Le setup pas à pas pour le Market Profile et le Footprint.</p><span class="related-link">Lire &rarr;</span></a>
+  </div>
+</section>
+
+</main>
+<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Trouver sa méthode de trading</h2><ul><li class="pil"><a href="/blog/methode-de-trading/">Méthode de trading : 4 profils pour trouver celle qui te va</a></li><li class=""><a href="/blog/types-trading-differences/">Les Types de Trading : Lequel Choisir Selon Ton Profil ? (2026)</a></li><li class=""><a href="/blog/debuter-trading-zero-guide/">Débuter le trading de zéro : par où commencer (guide 2026)</a></li><li class=""><a href="/blog/devenir-trader-sans-diplome/">Devenir trader sans diplôme ni formation : 5 étapes réalistes</a></li><li class=""><a href="/blog/livre-trading/">Livre trading : les meilleurs pour apprendre (et l'ordre)</a></li><li class=""><a href="/blog/formation-trading/">Formation trading : prix réels, CPF, pièges + cours offert</a></li><li class=""><a href="/blog/formation-trading-gratuite/">Formation trading gratuite : ce qu'on apprend sans payer</a></li><li class=""><a href="/blog/quelle-formation-trading-choisir/">Meilleure formation trading en ligne : 7 critères pour choisir</a></li><li class=""><a href="/blog/arnaque-trading/">Arnaque au trading : 7 pièges et que faire si tu es victime</a></li><li class=""><a href="/blog/apex-trader-funding/">Apex Trader Funding avis 2026 : règles 4.0, drawdown, payout</a></li><li class=""><a href="/blog/bookmap-heatmap/">Bookmap : lire la heatmap, prix réels et avis de trader</a></li><li class=""><a href="/blog/cfd-trading/">CFD : c'est quoi, comment ça marche, et CFD ou futures ?</a></li><li class=""><a href="/blog/couper-ses-gains-trop-tot/">Couper ses gains trop tôt : ce n'est pas ta discipline</a></li><li class=""><a href="/blog/deepcharts-avis/">DeepCharts avis : prix, Mac, MBO et limites (2026)</a></li><li class=""><a href="/blog/effet-de-levier-trading/">Effet de levier en trading : calcul, risques, quel levier ?</a></li><li class=""><a href="/blog/fibonacci-trading/">Fibonacci trading : niveaux, tracé et ce qui tient vraiment</a></li><li class=""><a href="/blog/flux-ordres-tradingview/">Order flow sur TradingView : ce qu'on voit et ses limites</a></li><li class=""><a href="/blog/ftmo/">FTMO avis : règles futures, drawdown et payouts (2026)</a></li><li class=""><a href="/blog/gocharting-avis/">GoCharting : mon avis sur l'order flow dans le navigateur</a></li><li class=""><a href="/blog/ichimoku-trading/">Ichimoku : comment lire le nuage, ses signaux et ses limites</a></li><li class=""><a href="/blog/interactive-brokers/">Interactive Brokers : mon avis pour trader les futures</a></li><li class=""><a href="/blog/krach-boursier/">Krach boursier : comment ça se passe et que faire en trading</a></li><li class=""><a href="/blog/lucid-trading/">Lucid Trading avis : règles, drawdown et payout (2026)</a></li><li class=""><a href="/blog/metatrader-5/">MetaTrader 5 : mon avis de trader futures, ses limites et pour qui il est fait</a></li><li class=""><a href="/blog/methode-wyckoff/">Méthode Wyckoff : accumulation, distribution et spring</a></li><li class=""><a href="/blog/motivewave-avis/">MotiveWave avis : prix, version gratuite, Mac et order flow</a></li><li class=""><a href="/blog/nfp-trading/">NFP trading : trader le Non Farm Payroll sur le Nasdaq futures</a></li><li class=""><a href="/blog/price-action-trading/">Price action : ce que c'est, ce que la bougie ne montre pas</a></li><li class=""><a href="/blog/quantower-avis/">Quantower avis 2026 : version gratuite, footprint, Mac, prix</a></li><li class=""><a href="/blog/rsi-trading/">RSI trading : réglages, divergences et limites (guide)</a></li><li class=""><a href="/blog/stochastique-trading/">Stochastique : calcul, réglages, divergences et limites</a></li><li class=""><a href="/blog/take-profit-trading/">Take profit : où placer ton objectif (exemples sur MNQ)</a></li><li class=""><a href="/blog/topstep/">Topstep avis : règles, drawdown et payout expliqués (2026)</a></li><li class=""><a href="/blog/tqqq-etf-levier/">TQQQ : l'ETF x3 sur le Nasdaq-100 expliqué simplement</a></li><li class=""><a href="/blog/tradeify/">Tradeify avis 2026 : règles, drawdown, payouts et pièges</a></li><li class=""><a href="/blog/tradingview/">TradingView : gratuit ou payant pour trader les futures ?</a></li></ul><div class="serie-o"><a href="/formations/">Toutes les formations de Bass</a> : plus de 250 leçons vidéo, du débutant au Market Profile avancé. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-indicateurs-techniques-trading">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
+<footer class="footer">
+  <div class="ft-top"><div class="ft-logo">BASS</div><div class="ft-cols">
+    <div class="ft-col"><div class="ft-col-title">Programme</div><a href="/formations/">Toutes les formations</a><a href="https://basstrading.fr/#methode">Méthode</a><a href="https://basstrading.fr/#programme">Programme</a><a href="https://basstrading.fr/p/formation-offerte/?src=blog-indicateurs-techniques-trading-pied">Formation offerte</a></div>
+    <div class="ft-col"><div class="ft-col-title">Ressources</div><a href="/blog/market-profile-guide-complet/">Market Profile</a><a href="/blog/footprint-chart-trading/">Footprint Chart</a><a href="/blog/order-flow-trading-france/">Order Flow</a></div>
+  </div></div>
+  <div class="ft-bottom"><span>&copy; 2026 BASS — Sébastien Constant</span><div><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/cgv/">CGV</a><a href="mailto:contact@basstrading.fr">Contact</a></div></div>
+</footer>
+<div class="disclaimer">Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Ce site ne constitue pas un conseil en investissement.</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+const tl=gsap.timeline();
+tl.to('.pre-word span',{y:0,opacity:1,duration:.5,stagger:.1,ease:'power3.out',delay:.3}).to('#preLine',{width:'80px',duration:.7,ease:'power2.inOut'},'<+.2').to('.preloader',{yPercent:-100,duration:.8,ease:'power3.inOut',delay:.4}).set('.preloader',{display:'none'}).to('#nav',{opacity:1,y:0,duration:.5},'<+.1');
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('readingProgress').style.width=(window.scrollY/h*100)+'%'});
+const tocLinks=document.querySelectorAll('.toc a');const sections=Array.from(tocLinks).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});tocLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+function tf(b){const i=b.closest('.fi'),a=b.nextElementSibling,o=i.classList.contains('active');document.querySelectorAll('.fi').forEach(x=>{x.classList.remove('active');x.querySelector('.fa').classList.remove('open')});if(!o){i.classList.add('active');a.classList.add('open')}}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})});
+</script>
+<script src="/v.js" defer></script>
+</body>
+</html>
