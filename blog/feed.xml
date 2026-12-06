@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-05T00:00:00Z</updated>
+  <updated>2026-12-06T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Indicateurs techniques : les meilleurs pour débuter (guide)</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/indicateurs-techniques-trading/"/>
+    <id>https://basstrading.fr/blog/indicateurs-techniques-trading/</id>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Indicateurs techniques : les 4 familles, leurs réglages sourcés, combien en mettre et pourquoi le volume passe avant. Le guide pour bien débuter.</summary>
+  </entry>
   <entry>
     <title>NFP trading : trader le Non Farm Payroll sur le Nasdaq futures</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/nfp-trading/"/>
