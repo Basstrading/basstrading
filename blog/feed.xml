@@ -17,12 +17,28 @@
     <summary>Plateformes de trading futures : Sierra Chart, NinjaTrader, Quantower, TradingView… Mes critères de trader order flow, les prix 2026, les pièges.</summary>
   </entry>
   <entry>
+    <title>NQ (Nasdaq futures) : c&#x27;est quoi ? 20 $ le point, MNQ 2 $</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/nasdaq-futures-nq-mnq/"/>
+    <id>https://basstrading.fr/blog/nasdaq-futures-nq-mnq/</id>
+    <published>2026-10-24T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Le NQ, c&#x27;est le future du Nasdaq-100 au CME : 20 $ le point, 2 $ sur le MNQ. Tu sauras lire NQZ6 ou MNQZ6, quand changer d&#x27;échéance et quels pièges éviter.</summary>
+  </entry>
+  <entry>
     <title>Volume Profile : comment l&#x27;utiliser (POC, VAH, VAL, HVN)</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/volume-profile-guide/"/>
     <id>https://basstrading.fr/blog/volume-profile-guide/</id>
     <published>2026-03-28T00:00:00Z</published>
     <updated>2026-12-07T00:00:00Z</updated>
     <summary>Comment utiliser le Volume Profile en trading : repère le POC, la Value Area (VAH, VAL), les HVN et LVN, puis attends la réaction du prix sur ces niveaux.</summary>
+  </entry>
+  <entry>
+    <title>Tape reading : lire le tape (Time &amp; Sales) en trading</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/tape-reading-flux-ordres/"/>
+    <id>https://basstrading.fr/blog/tape-reading-flux-ordres/</id>
+    <published>2026-03-28T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Le tape, c&#x27;est le Time &amp; Sales : chaque transaction, son prix, sa taille, son côté. Tu y repères les gros ordres, l&#x27;accélération du flux et les pièges.</summary>
   </entry>
   <entry>
     <title>Absorption en order flow : c&#x27;est quoi, comment la repérer</title>
@@ -345,14 +361,6 @@
     <summary>Gold futures : GC ou MGC, valeur du tick et du point, marge, horaires à Paris et taille de position pour trader l&#x27;or sans te brûler les ailes.</summary>
   </entry>
   <entry>
-    <title>NQ et MNQ : les futures Nasdaq expliqués (valeur du point)</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/nasdaq-futures-nq-mnq/"/>
-    <id>https://basstrading.fr/blog/nasdaq-futures-nq-mnq/</id>
-    <published>2026-10-24T00:00:00Z</published>
-    <updated>2026-11-19T00:00:00Z</updated>
-    <summary>NQ = 20 $ le point, MNQ = 2 $ : ce que sont les futures Nasdaq-100 du CME, échéances, rollover, horaires et différence avec un CFD. Guide de trader.</summary>
-  </entry>
-  <entry>
     <title>Devenir trader sans formation ni diplôme : est-ce possible ?</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/devenir-trader-sans-diplome/"/>
     <id>https://basstrading.fr/blog/devenir-trader-sans-diplome/</id>
@@ -607,13 +615,5 @@
     <published>2026-10-20T00:00:00Z</published>
     <updated>2026-10-20T00:00:00Z</updated>
     <summary>Chasse aux stops : pourquoi ton stop saute juste avant le bon mouvement, et comment lire la mèche sur le Footprint (delta, CVD, réintégration).</summary>
-  </entry>
-  <entry>
-    <title>Tape reading : lire le Time &amp; Sales en temps réel</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/tape-reading-flux-ordres/"/>
-    <id>https://basstrading.fr/blog/tape-reading-flux-ordres/</id>
-    <published>2026-03-28T00:00:00Z</published>
-    <updated>2026-03-28T00:00:00Z</updated>
-    <summary>Le tape reading, c&#x27;est lire le Time &amp; Sales : chaque transaction, sa taille, son côté. Repérer les gros ordres, l&#x27;accélération du flux et les pièges.</summary>
   </entry>
 </feed>
