@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sierra Chart : configurer Market Profile, footprint, CVD</title>
-  <meta name="description" content="Configurer Sierra Chart pas à pas : profil TPO, Volume Profile, footprint (Numbers Bars) et CVD, pour lire les futures du Nasdaq.">
-  <meta property="og:title" content="Sierra Chart : configurer Market Profile, footprint et CVD">
-  <meta property="og:description" content="Configurer Sierra Chart pas à pas : profil TPO, Volume Profile, footprint (Numbers Bars) et CVD, pour lire les futures du Nasdaq.">
+  <title>Sierra Chart : configurer l'order flow (footprint, CVD, TPO)</title>
+  <meta name="description" content="Configurer Sierra Chart pour l&#x27;order flow : le bon package, puis Numbers Bars (footprint), Cumulative Delta (CVD), Volume by Price et TPO, avec les menus exacts.">
+  <meta property="og:title" content="Sierra Chart : configurer l&#x27;order flow (footprint, CVD, TPO)">
+  <meta property="og:description" content="Configurer Sierra Chart pour l&#x27;order flow : le bon package, puis Numbers Bars (footprint), Cumulative Delta (CVD), Volume by Price et TPO, avec les menus exacts.">
   <meta property="og:image" content="https://basstrading.fr/images/og-basstrading.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,9 +19,9 @@
   <link rel="canonical" href="https://basstrading.fr/blog/sierra-chart-configuration/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://basstrading.fr/blog/sierra-chart-configuration/#article", "headline": "Sierra Chart : configurer Market Profile, footprint et CVD", "description": "Tutoriel complet pour configurer Sierra Chart avec Market Profile, Footprint et CVD.", "datePublished": "2026-03-27", "dateModified": "2026-03-27", "inLanguage": "fr-FR", "image": "https://basstrading.fr/images/og-basstrading.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://basstrading.fr/blog/sierra-chart-configuration/"}, "isPartOf": {"@type": "WebSite", "@id": "https://basstrading.fr/#website", "name": "BASS Trading", "url": "https://basstrading.fr/"}, "author": {"@type": "Person", "@id": "https://basstrading.fr/#sebastien-constant", "name": "Sébastien Constant", "url": "https://basstrading.fr/auteur/sebastien-constant/"}, "publisher": {"@type": "Organization", "@id": "https://basstrading.fr/#organisation", "name": "BASS Trading", "url": "https://basstrading.fr/", "logo": {"@type": "ImageObject", "url": "https://basstrading.fr/images/logo-basstrading.png", "width": 512, "height": 512}}, "keywords": ["Sierra Chart", "configuration", "Market Profile", "Footprint Chart", "Numbers Bars", "CVD", "TPO", "trading"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://basstrading.fr/blog/sierra-chart-configuration/#article", "headline": "Sierra Chart : configurer l'order flow (footprint, CVD, TPO)", "description": "Configurer Sierra Chart pour l'order flow : le bon package, puis Numbers Bars (footprint), Cumulative Delta (CVD), Volume by Price et TPO, avec les menus exacts.", "datePublished": "2026-03-27", "dateModified": "2026-12-07", "inLanguage": "fr-FR", "image": "https://basstrading.fr/images/og-basstrading.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://basstrading.fr/blog/sierra-chart-configuration/"}, "isPartOf": {"@type": "WebSite", "@id": "https://basstrading.fr/#website", "name": "BASS Trading", "url": "https://basstrading.fr/"}, "author": {"@type": "Person", "@id": "https://basstrading.fr/#sebastien-constant", "name": "Sébastien Constant", "url": "https://basstrading.fr/auteur/sebastien-constant/"}, "publisher": {"@type": "Organization", "@id": "https://basstrading.fr/#organisation", "name": "BASS Trading", "url": "https://basstrading.fr/", "logo": {"@type": "ImageObject", "url": "https://basstrading.fr/images/logo-basstrading.png", "width": 512, "height": 512}}, "keywords": ["Sierra Chart", "configuration", "Market Profile", "Footprint Chart", "Numbers Bars", "CVD", "TPO", "trading"]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://basstrading.fr"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://basstrading.fr/blog/"}, {"@type": "ListItem", "position": 3, "name": "Sierra Chart Configuration"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien coûte Sierra Chart ?", "acceptedAnswer": {"@type": "Answer", "text": "Le Package 3 coûte $46/mois. Avec les données CME Non-Professional (~$9/mois), le total est d'environ $35/mois pour un outil professionnel complet."}}, {"@type": "Question", "name": "Sierra Chart est-il difficile à configurer ?", "acceptedAnswer": {"@type": "Answer", "text": "La courbe d'apprentissage est de 2-3 jours. Le mentorat BASS fournit des templates pré-configurés qui éliminent cette étape — tout est prêt en 5 minutes après import."}}, {"@type": "Question", "name": "Pourquoi pas ATAS ou Quantower ?", "acceptedAnswer": {"@type": "Answer", "text": "Sierra Chart offre la meilleure fiabilité de données (CME Denali natif), la plus grande profondeur de personnalisation, et la meilleure stabilité. ATAS a une interface plus jolie, Quantower est un bon compromis."}}, {"@type": "Question", "name": "Faut-il un abonnement CME ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, pour les données temps réel sur les Futures. ~$9/mois pour le CME Non-Professional via Denali Exchange. Sans ça, les données sont retardées de 10-15 minutes."}}, {"@type": "Question", "name": "Les templates BASS sont-ils inclus ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le mentorat inclut un workspace complet : Market Profile, Footprint, CVD, DOM, et les études personnalisées de Sébastien. Import en 5 minutes."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment configurer Sierra Chart pour l'order flow ?", "acceptedAnswer": {"@type": "Answer", "text": "Prends un package avec les fonctions avancées (5 ou 11), ouvre un graphique intraday enregistré au tick, puis ajoute par Analysis > Studies les études Numbers Bars (footprint), Cumulative Delta Bars - Volume (CVD) et Volume by Price (profil de volume). Le profil TPO (Market Profile) s'ajoute de la même façon."}}, {"@type": "Question", "name": "Quel package Sierra Chart pour le footprint ?", "acceptedAnswer": {"@type": "Answer", "text": "Les Numbers Bars (footprint) et le profil TPO demandent un package avec les fonctions avancées : le 5 (36 $ par mois, sans le flux Denali) ou le 11 (46 $ par mois, avec Denali). Le package 3 (26 $) ne les inclut pas. Tarifs de la page officielle des packages, relevés le 7 décembre 2026."}}, {"@type": "Question", "name": "Faut-il payer les données du CME en plus ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Pour les données des futures en temps réel, Sierra Chart indique que des frais de bourse s'ajoutent, que les données passent par Denali ou par ton courtier. Le montant dépend de ton statut (particulier ou professionnel) et s'affiche au moment de l'activation."}}, {"@type": "Question", "name": "Pourquoi mon footprint est vide ou faux ?", "acceptedAnswer": {"@type": "Answer", "text": "Les Numbers Bars ont besoin d'un graphique intraday avec des données enregistrées au tick, et du volume au bid et à l'ask. Sur un graphique journalier ou avec des données agrégées, l'étude ne peut rien afficher de juste. Vérifie aussi que ton package inclut les fonctions avancées."}}, {"@type": "Question", "name": "Où trouver un template Sierra Chart pour le footprint ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans ma formation Footprint Mastery, les leçons 9 à 14 montrent le réglage complet du footprint sur Sierra Chart, avec mon template."}}]}</script>
 
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -69,12 +69,12 @@
   <div class="blog-hero-inner">
     <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="https://basstrading.fr">Accueil</a><span class="sep">/</span><a href="https://basstrading.fr/blog/">Blog</a><span class="sep">/</span><span>Sierra Chart</span></nav>
     <div class="blog-hero-cat">Tutoriel</div>
-    <h1 class="blog-hero-title">Sierra Chart :<br>configurer Market Profile, footprint et CVD</h1>
-    <p class="blog-hero-desc">Le guide pas à pas pour configurer Sierra Chart avec le Market Profile, le Footprint Chart, le Numbers Bars et le CVD. Le setup professionnel utilisé dans le mentorat BASS Trading.</p>
+    <h1 class="blog-hero-title">Sierra Chart :<br>configurer l'order flow (footprint, CVD, Market Profile)</h1>
+    <p class="blog-hero-desc">Le pas à pas pour configurer Sierra Chart pour l'order flow : footprint (Numbers Bars), CVD, Volume Profile et Market Profile. Menus, noms d'études et tarifs vérifiés dans la documentation officielle le 7 décembre 2026.</p>
     <div class="blog-meta">
       <div class="blog-meta-author"><div class="blog-meta-avatar"><img src="../../images/bass-presenting.jpg" alt="Sébastien Constant" loading="lazy"></div><div><div class="blog-meta-name"><a href="/auteur/sebastien-constant/" rel="author" style="color:inherit;text-decoration:none">Sébastien Constant</a></div><div class="blog-meta-role">Trader & Formateur</div></div></div>
       <div class="blog-meta-sep"></div>
-      <div class="blog-meta-info"><span>Mars 2026</span><span>14 min de lecture</span></div>
+      <div class="blog-meta-info"><span>Publié en mars 2026 · mis à jour le 7 décembre 2026</span><span>14 min de lecture</span></div>
     </div>
   </div>
 </section>
@@ -84,7 +84,7 @@
     <div class="toc">
       <div class="toc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg> Sommaire</div>
       <ol>
-        <li><a href="#pourquoi">Pourquoi Sierra Chart</a></li>
+        <li><a href="#configurer">Configurer l'order flow</a></li><li><a href="#pourquoi">Pourquoi Sierra Chart</a></li>
         <li><a href="#installation">Installation et données</a></li>
         <li><a href="#market-profile">Configurer le Market Profile</a></li>
         <li><a href="#volume-profile">Configurer le Volume Profile</a></li>
@@ -98,183 +98,193 @@
   </aside>
 
   <article class="article-body">
+    <h2 id="configurer">Comment configurer Sierra Chart pour l'order flow ?</h2>
+    <style>.reponse-courte strong,.reponse-courte p{color:#1D1D1F!important}</style><div class="reponse-courte" style="border-left:3px solid #0066FF;background:#F5F5F7;border-radius:0 12px 12px 0;padding:18px 20px;margin:0 0 28px;font-size:.95rem;line-height:1.65;color:#1D1D1F;max-width:100%;box-sizing:border-box"><div style="font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:6px">Réponse courte</div><p style="margin:0;color:#1D1D1F">Prends un package avec les fonctions avancées (5 ou 11), ouvre un graphique intraday enregistré au tick, puis ajoute par <strong>Analysis &gt; Studies</strong> les études <strong>Numbers Bars</strong> (footprint), <strong>Cumulative Delta Bars - Volume</strong> (CVD) et <strong>Volume by Price</strong> (profil de volume). Le profil TPO (Market Profile) s'ajoute de la même façon.</p></div>
+    <p>En quatre étapes :</p>
+    <ol>
+      <li><strong>Le package</strong> : 5 ou 11 (fonctions avancées), sinon pas de footprint ni de TPO.</li>
+      <li><strong>Les données</strong> : un graphique intraday avec le volume au bid et à l'ask, enregistré au tick.</li>
+      <li><strong>Les études</strong> : Numbers Bars, Cumulative Delta Bars - Volume, Volume by Price, TPO Profile Chart, par <strong>Analysis &gt; Studies</strong>.</li>
+      <li><strong>Le chartbook</strong> : tu sauvegardes le tout pour le retrouver à chaque séance.</li>
+    </ol>
+    <p>Le détail de chaque étape suit. Si tu découvres l'order flow, lis d'abord <a href="/blog/order-flow-trading-france/">le guide complet de l'order flow</a> et <a href="/blog/footprint-chart-trading/">comment lire un footprint</a> : ici, on ne parle que des réglages.</p>
+
     <h2 id="pourquoi">Pourquoi Sierra Chart ?</h2>
-    <p>Sierra Chart est le logiciel de trading utilisé par les professionnels du Market Profile et de l'Order Flow. Pas le plus joli — mais <strong>le plus fiable, le plus configurable, et le plus stable</strong>.</p>
-    <p>Trois raisons qui en font le standard :</p>
+    <p>Sierra Chart est une plateforme très utilisée en Market Profile et en order flow sur les futures. C'est celle que j'utilise. Pas la plus jolie, mais elle a tout ce qu'il faut pour lire le flux :</p>
     <ul>
-      <li><strong>Intégration native CME Denali</strong> — Les données de marché les plus fiables, directement depuis la source. Pas de broker intermédiaire qui filtre ou retarde.</li>
-      <li><strong>Market Profile natif</strong> — Le TPO Chart est intégré avec une personnalisation complète (couleurs, périodes, Value Area, POC, Initial Balance).</li>
-      <li><strong>Numbers Bars (Footprint)</strong> — L'implémentation la plus complète du Footprint Chart : Bid × Ask, delta, imbalances, volume total par niveau.</li>
+      <li><strong>Son propre flux de données</strong> (Denali Exchange Data Feed), disponible avec les packages 10, 11 et 12.</li>
+      <li><strong>Le profil TPO</strong> (Market Profile), avec Value Area, POC et Initial Balance réglables.</li>
+      <li><strong>Les Numbers Bars</strong>, son footprint : volume au bid et à l'ask à chaque prix, delta, comparaisons en diagonale.</li>
     </ul>
 
     <div class="key-concept">
-      <div class="key-concept-label">Le standard</div>
-      <h3 class="hh4">L'outil ne fait pas le trader — mais le mauvais outil le freine</h3>
-      <p>Sierra Chart est austère. Son interface ressemble à un logiciel des années 2000. Mais sous le capot, c'est le moteur le plus puissant du marché pour l'analyse du flux. La forme est secondaire — la fiabilité des données est tout.</p>
+      <div class="key-concept-label">Le principe</div>
+      <h3 class="hh4">L'outil ne fait pas le trader, mais le mauvais outil le freine</h3>
+      <p>Sierra Chart est austère. Son interface date. Ce qui compte pour l'order flow, c'est que les données soient complètes (chaque contrat rangé au bid ou à l'ask) et que les études se règlent finement.</p>
     </div>
 
     <hr>
 
-    <h2 id="installation">Installation et premier lancement</h2>
+    <h2 id="installation">Installation, package et données</h2>
 
-    <h3>Téléchargement et licence</h3>
-    <ol>
-      <li>Télécharge Sierra Chart sur le site officiel (sierrachart.com)</li>
-      <li>Installe le logiciel (Windows uniquement, fonctionne sous Wine/Parallels sur Mac)</li>
-      <li>Crée un compte et choisis le <strong>Package 3</strong> ($46/mois) — c'est celui qui inclut le Market Profile, les Numbers Bars et le CVD</li>
-      <li>Active le service de données <strong>Denali Exchange</strong> — c'est le flux CME natif de Sierra Chart</li>
-    </ol>
+    <h3>Le bon package</h3>
+    <p>Tarifs relevés le 7 décembre 2026 sur la page officielle des packages :</p>
+    <table class="compare-table">
+      <thead><tr><th>Package</th><th>Prix par mois</th><th>Footprint et TPO</th><th>Flux Denali</th></tr></thead>
+      <tbody>
+        <tr><td>3 (Base Standard)</td><td>26 $</td><td>Non</td><td>Non</td></tr>
+        <tr><td>5 (Base, Advanced Features)</td><td>36 $</td><td>Oui</td><td>Non</td></tr>
+        <tr><td>10 (Integrated Standard)</td><td>36 $</td><td>Non</td><td>Oui</td></tr>
+        <tr><td>11 (Integrated, Advanced Features)</td><td>46 $</td><td>Oui</td><td>Oui</td></tr>
+        <tr><td>12 (Advanced Features et Market by Order)</td><td>56 $</td><td>Oui</td><td>Oui</td></tr>
+      </tbody>
+    </table>
+    <p>Pour l'order flow, il te faut donc au moins le <strong>package 5</strong> (si tes données viennent de ton courtier) ou le <strong>package 11</strong> (si tu prends le flux Denali). Le package se choisit dans <strong>Help &gt; Account Control Panel</strong>, puis redémarre Sierra Chart.</p>
 
-    <h3>Connexion aux données</h3>
-    <p>Une fois le package activé, connecte-toi : <strong>File > Data/Trade Service Settings</strong>. Sélectionne "SC Data - All Services" et entre tes identifiants. La connexion est automatique.</p>
-    <p>Pour les données CME (Futures ES, NQ, CL, etc.), tu devras accepter les accords d'échange CME. Coût : <strong>~$9/mois pour les non-professionnels</strong> (CME Non-Professional Market Data).</p>
-
-    <div class="info-box">
-      <div class="info-box-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Coût total</div>
-      <p>Sierra Chart Package 3 ($46) + CME Non-Pro ($9) = ~$55/mois. C'est le coût d'un outil professionnel complet. À comparer avec ATAS ($69/mois) ou Bookmap ($49/mois) qui offrent moins de profondeur.</p>
-    </div>
+    <h3>Les données</h3>
+    <p>Le service de données se règle dans <strong>Global Settings &gt; Data/Trade Service Settings</strong>. Avec Denali, tu actives les bourses voulues (le CME pour ES et NQ) dans ton espace compte Sierra Chart.</p>
+    <p>Pour les futures en temps réel, des <strong>frais de bourse</strong> s'ajoutent à l'abonnement, que les données viennent de Denali ou de ton courtier (c'est écrit sur la page des packages). Leur montant dépend de ton statut (particulier ou professionnel) : tu le vois au moment de l'activation.</p>
 
     <hr>
 
-    <h2 id="market-profile">Configurer le Market Profile (TPO Chart)</h2>
-    <p>Le Market Profile dans Sierra Chart s'appelle <strong>TPO Profile Chart</strong>. Voici la configuration étape par étape :</p>
-
-    <h3>Créer un nouveau graphique TPO</h3>
+    <h2 id="market-profile">Configurer le Market Profile (TPO)</h2>
+    <p>Dans Sierra Chart, le Market Profile est une <strong>étude</strong>, pas un type de graphique : <strong>TPO Profile Chart</strong>.</p>
     <ol>
-      <li><strong>File > Find Symbol</strong> — Tape le symbole (ex: ESH26.CME pour l'E-mini S&P 500)</li>
-      <li><strong>Chart > Chart Settings</strong> — Dans "Chart Type", sélectionne "TPO Profile Chart"</li>
-      <li>Règle la période TPO sur <strong>30 minutes</strong> (standard pour les Futures US)</li>
+      <li>Ouvre un graphique intraday du contrat (par exemple l'E-mini S&amp;P 500 ou l'E-mini Nasdaq-100 du trimestre en cours).</li>
+      <li><strong>Analysis &gt; Studies</strong>, choisis <strong>TPO Profile Chart</strong>, puis <strong>Add</strong>.</li>
+      <li>Règle l'étude dans <strong>Settings</strong>.</li>
     </ol>
 
     <h3>Paramètres essentiels</h3>
     <table class="compare-table">
-      <thead><tr><th>Paramètre</th><th>Valeur recommandée</th><th>Pourquoi</th></tr></thead>
+      <thead><tr><th>Paramètre</th><th>Valeur</th><th>Pourquoi</th></tr></thead>
       <tbody>
-        <tr><td>TPO Letter Period</td><td>30 minutes</td><td>Standard du marché pour les Futures</td></tr>
-        <tr><td>Value Area %</td><td>70%</td><td>Règle de Steidlmayer (68.2% arrondi)</td></tr>
-        <tr><td>Display POC</td><td>Activé</td><td>Point of Control — le prix le plus échangé</td></tr>
-        <tr><td>Display VA Lines</td><td>Activé</td><td>Value Area High et Low</td></tr>
-        <tr><td>Initial Balance</td><td>Activé (60 min)</td><td>Le range de la première heure</td></tr>
-        <tr><td>Split Profile At</td><td>Daily</td><td>Un profil par jour de trading</td></tr>
+        <tr><td>Durée d'une lettre (TPO Letter/Block Time Period Length)</td><td>30 minutes</td><td>Valeur par défaut, la plus répandue</td></tr>
+        <tr><td>Période du profil</td><td>1 jour</td><td>Valeur par défaut : un profil par séance</td></tr>
+        <tr><td>Value Area</td><td>70 %</td><td>Valeur par défaut de Sierra Chart</td></tr>
+        <tr><td>Initial Balance Range</td><td>2</td><td>2 périodes de 30 minutes = la première heure</td></tr>
       </tbody>
     </table>
 
     <h3>Couleurs et lisibilité</h3>
-    <p>Le défaut de Sierra Chart est moche. Personnalise : fond noir ou gris très foncé, TPO en couleur par période (lettres colorées), POC en trait rouge ou blanc épais, Value Area en zone semi-transparente. <strong>La lisibilité prime sur l'esthétique.</strong></p>
+    <p>Personnalise : fond sombre, lettres colorées par période, POC en trait épais, Value Area en zone semi-transparente. <strong>La lisibilité prime sur l'esthétique.</strong> Pour lire ce profil, le <a href="/blog/market-profile-guide-complet/">guide complet du Market Profile</a> prend le relais.</p>
 
     <hr>
 
     <h2 id="volume-profile">Configurer le Volume Profile</h2>
-    <p>Le Volume Profile complète le TPO en montrant le <strong>volume réel échangé</strong> à chaque niveau de prix (pas le temps passé).</p>
-    <p>Dans Sierra Chart : <strong>Studies > Add Study > Volume by Price</strong>. Configure :</p>
+    <p>Le Volume Profile complète le TPO en montrant les <strong>contrats échangés</strong> à chaque prix (pas le temps passé). Dans Sierra Chart : <strong>Analysis &gt; Studies &gt; Volume by Price</strong>, puis <strong>Add</strong>. Vérifie d'abord le Tick Size dans les réglages du graphique.</p>
     <ul>
-      <li><strong>VPOC (Volume Point of Control)</strong> — Le prix avec le plus grand volume</li>
-      <li><strong>Value Area High/Low</strong> — La zone de 70% du volume total</li>
-      <li><strong>Histogramme</strong> — Barres horizontales montrant la distribution du volume</li>
+      <li><strong>Volume Graph Period Type</strong> : la période du profil (séance, plage de dates, barres visibles, plusieurs profils…).</li>
+      <li><strong>Draw Mode</strong> : le profil seul, les lignes POC, VAH, VAL et VWAP seules, ou les deux.</li>
+      <li><strong>Value Area Percentage</strong> : la part du volume dans la Value Area (70 % est la valeur la plus courante).</li>
+      <li><strong>Extend Point of Control</strong> : « Until Future Intersection » prolonge le POC jusqu'à ce que le prix y revienne (le naked POC).</li>
     </ul>
-    <p>Astuce : affiche le TPO et le Volume Profile sur le même graphique, l'un à gauche et l'autre à droite. La convergence entre le POC du TPO et le VPOC est un signal de haute conviction.</p>
+    <p>Astuce : affiche le TPO et le Volume Profile sur le même graphique. Quand le POC du temps et celui du volume coïncident, le prix d'équilibre est net. Le <a href="/blog/volume-profile-guide/">guide du Volume Profile</a> explique comment t'en servir.</p>
 
     <hr>
 
-    <h2 id="footprint">Ajouter le Footprint Chart</h2>
-    <p>Le Footprint Chart dans Sierra Chart s'appelle <strong>Numbers Bars</strong>. C'est l'implémentation la plus complète du marché.</p>
-
-    <h3>Activation</h3>
+    <h2 id="footprint">Ajouter le footprint (Numbers Bars)</h2>
+    <p>Le footprint de Sierra Chart s'appelle <strong>Numbers Bars</strong>.</p>
     <ol>
-      <li><strong>Chart > Chart Settings > Chart Type</strong> — Sélectionne un graphique en bougies classique (pas TPO)</li>
-      <li><strong>Studies > Add Study > Numbers Bars Calculated Values</strong></li>
-      <li>Dans les settings, choisis le mode <strong>"AskVol x BidVol"</strong> — c'est le format Footprint standard</li>
+      <li>Ouvre un graphique intraday dont les données sont enregistrées au tick (<strong>1 Tick</strong>) : les Numbers Bars ne marchent pas sur un graphique journalier.</li>
+      <li><strong>Analysis &gt; Studies</strong>, choisis <strong>Numbers Bars</strong>, puis <strong>Add</strong>.</li>
+      <li>Dans <strong>Settings</strong>, onglet <strong>Settings and Inputs</strong>, choisis ce qu'affiche chaque colonne.</li>
     </ol>
 
     <h3>Paramètres clés</h3>
     <ul>
-      <li><strong>Imbalance Ratio</strong> — Règle sur 300% (3:1). C'est le seuil standard pour détecter les déséquilibres.</li>
-      <li><strong>Couleurs</strong> — Ask en vert/bleu, Bid en rouge, imbalances surlignées en couleur vive</li>
-      <li><strong>Delta total</strong> — Active l'affichage du delta cumulé en bas de chaque bougie</li>
-      <li><strong>Volume total</strong> — Affiche le volume total par bougie à côté du delta</li>
+      <li><strong>Colonne principale</strong> : <strong>Bid Vol x Ask Vol</strong>, le format footprint classique (volume au bid à gauche, à l'ask à droite).</li>
+      <li><strong>Couleurs</strong> : une couleur pour le bid, une pour l'ask, et les déséquilibres surlignés.</li>
+      <li><strong>Seuil d'imbalance</strong> : 300 % (trois fois plus d'un côté que de l'autre, en diagonale) est un réglage courant ; ajuste-le à ton marché. Le détail est dans <a href="/blog/imbalance-footprint/">le guide des imbalances</a>.</li>
     </ul>
 
     <hr>
 
-    <h2 id="numbers">Les Numbers Bars en détail</h2>
-    <p>Les Numbers Bars de Sierra Chart offrent plusieurs modes d'affichage :</p>
-
+    <h2 id="numbers">Les colonnes des Numbers Bars</h2>
+    <p>Chaque colonne des Numbers Bars peut afficher une valeur différente. Les principales :</p>
     <table class="compare-table">
-      <thead><tr><th>Mode</th><th>Affichage</th><th>Utilisation</th></tr></thead>
+      <thead><tr><th>Choix (nom exact)</th><th>Ce que ça affiche</th><th>Utilisation</th></tr></thead>
       <tbody>
-        <tr><td>AskVol x BidVol</td><td>Volume acheteur × vendeur par niveau</td><td>Footprint standard — déséquilibres et absorption</td></tr>
-        <tr><td>Delta</td><td>Ask - Bid par niveau</td><td>Pression nette à chaque prix</td></tr>
-        <tr><td>Total Volume</td><td>Volume total par niveau</td><td>Identifier les niveaux d'intérêt institutionnel</td></tr>
-        <tr><td>Bid/Ask Volume</td><td>Bid et Ask séparés en colonnes</td><td>Vue détaillée pour le tape reading avancé</td></tr>
+        <tr><td>Bid Vol x Ask Vol</td><td>Volume au bid et à l'ask à chaque prix</td><td>Footprint standard : déséquilibres et absorption</td></tr>
+        <tr><td>Ask Vol Bid Vol Difference</td><td>Ask moins bid à chaque prix</td><td>Le delta prix par prix</td></tr>
+        <tr><td>Volume</td><td>Volume total à chaque prix</td><td>Repérer les prix les plus échangés</td></tr>
+        <tr><td>Trades</td><td>Nombre de transactions</td><td>Voir si le volume vient de gros ou de petits ordres</td></tr>
+        <tr><td>Ask Vol Bid Vol Difference Diagonal</td><td>Le même écart, comparé en diagonale</td><td>Lecture des imbalances</td></tr>
       </tbody>
     </table>
-
-    <p>Pour commencer, utilise <strong>"AskVol x BidVol"</strong>. C'est le mode le plus lisible et le plus utile pour repérer les imbalances et l'absorption.</p>
+    <p>Pour commencer, garde <strong>Bid Vol x Ask Vol</strong> : c'est le plus lisible pour repérer les imbalances et <a href="/blog/absorption-order-flow/">l'absorption</a>.</p>
 
     <hr>
 
     <h2 id="cvd">Configurer le CVD</h2>
-    <p>Le CVD (Cumulative Volume Delta) trace la somme cumulée de tous les deltas dans le temps. C'est un indicateur de momentum basé sur le flux réel.</p>
-    <p>Configuration : <strong>Studies > Add Study > Cumulative Delta Bars - Volume</strong>. Affiche-le dans un sous-graphique séparé sous ton graphique principal.</p>
-    <p>Paramètres recommandés :</p>
+    <p>Le CVD (Cumulative Volume Delta) additionne au fil du temps l'écart entre le volume à l'ask et le volume au bid. Dans Sierra Chart : <strong>Analysis &gt; Studies &gt; Cumulative Delta Bars - Volume</strong>, affiché dans un sous-graphique sous ton graphique principal.</p>
     <ul>
-      <li><strong>Reset period</strong> — Daily (reset à chaque session)</li>
-      <li><strong>Display</strong> — Barres colorées (vert si delta positif, rouge si négatif)</li>
-      <li><strong>MA overlay</strong> — Ajoute une moyenne mobile 20 périodes pour lisser le signal</li>
+      <li><strong>Reset at Start of Trading Day</strong> : remet le compteur à zéro à chaque début de séance (selon les horaires de session du graphique).</li>
+      <li><strong>Données</strong> : l'étude ne marche que sur un graphique intraday. La documentation demande un enregistrement à 2 secondes ou moins, et conseille le tick par tick pour la meilleure précision.</li>
     </ul>
 
     <div class="key-concept">
-      <div class="key-concept-label">Signal clé</div>
-      <h3 class="hh4">La divergence prix/CVD</h3>
-      <p>Si le prix fait de nouveaux plus hauts mais le CVD ne suit pas (divergence baissière), le rallye manque de conviction acheteuse. C'est un des signaux les plus fiables de retournement imminent. L'inverse est vrai pour les divergences haussières.</p>
+      <div class="key-concept-label">À surveiller</div>
+      <h3 class="hh4">La divergence prix / CVD</h3>
+      <p>Si le prix fait un nouveau plus haut mais que le CVD ne suit pas, la hausse manque d'achats agressifs. C'est un avertissement, pas un signal d'entrée : attends la réaction du prix. L'inverse vaut pour les plus bas.</p>
     </div>
 
     <hr>
 
-    <h2 id="workspace">Le workspace optimal</h2>
-    <p>Un workspace Sierra Chart bien organisé est crucial pour l'efficacité. Voici la disposition recommandée pour un setup à 2 écrans :</p>
+    <h2 id="workspace">Le workspace</h2>
+    <p>Une disposition simple sur deux écrans :</p>
 
-    <h3>Écran 1 — Analyse</h3>
+    <h3>Écran 1 : analyse</h3>
     <ul>
-      <li><strong>Gauche</strong> — Market Profile TPO (session courante + veille)</li>
-      <li><strong>Centre</strong> — Footprint Chart (Numbers Bars) en 5 minutes</li>
-      <li><strong>Bas</strong> — CVD en sous-graphique</li>
+      <li><strong>Gauche</strong> : profil TPO (séance en cours et veille)</li>
+      <li><strong>Centre</strong> : footprint (Numbers Bars)</li>
+      <li><strong>Bas</strong> : CVD en sous-graphique</li>
     </ul>
 
-    <h3>Écran 2 — Exécution</h3>
+    <h3>Écran 2 : exécution</h3>
     <ul>
-      <li><strong>Gauche</strong> — DOM (Depth of Market) avec ordres</li>
-      <li><strong>Centre</strong> — Graphique en bougies 1 minute (pour le timing)</li>
-      <li><strong>Droite</strong> — Time & Sales / Tape</li>
+      <li><strong>Gauche</strong> : DOM (carnet d'ordres)</li>
+      <li><strong>Centre</strong> : graphique en bougies courtes pour le timing</li>
+      <li><strong>Droite</strong> : Time &amp; Sales</li>
     </ul>
 
-    <p>Sauvegarde ton workspace : <strong>File > Save Chartbook As</strong>. Crée des templates pour chaque marché (ES, NQ, CL) que tu trades.</p>
+    <p>Sauvegarde le tout dans un chartbook (<strong>File &gt; Save Chartbook As</strong>), un par marché tradé.</p>
 
     <div class="info-box">
-      <div class="info-box-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Templates BASS</div>
-      <p>Le mentorat BASS Trading fournit un Chartbook Sierra Chart complet avec tous les graphiques pré-configurés : Market Profile, Footprint, CVD, DOM. Tu l'importes et tout est opérationnel en 5 minutes — sans passer 3 jours à configurer.</p>
+      <div class="info-box-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Mon réglage</div>
+      <p>Dans ma formation <a href="/formation-footprint/">Footprint Mastery</a>, les leçons 9 à 14 montrent le réglage complet du footprint sur Sierra Chart, avec mon template.</p>
     </div>
 
     <hr>
 
     <h2 id="erreurs">Erreurs courantes de configuration</h2>
 
-    <h3>1. Trop d'indicateurs</h3>
-    <p>Sierra Chart permet d'ajouter des centaines d'études. <strong>N'en abuse pas.</strong> Market Profile + Footprint + CVD + DOM = suffisant. Chaque indicateur supplémentaire ajoute du bruit, pas du signal.</p>
+    <h3>1. Le mauvais package</h3>
+    <p>Avec le package 3 ou 10, tu ne trouveras ni les Numbers Bars ni le profil TPO. Il faut le 5, le 11 ou le 12.</p>
 
-    <h3>2. Mauvaise période TPO</h3>
-    <p>30 minutes est le standard pour les Futures US. Ne passe pas à 15 minutes ou 1 heure sans raison — tu perds la comparabilité avec les autres traders et les études historiques.</p>
+    <h3>2. Des données qui ne vont pas jusqu'au tick</h3>
+    <p>Un footprint ou un CVD calculé sur des données agrégées est faux sans prévenir. Vérifie que ton graphique est en intraday et que les données sont enregistrées au tick.</p>
 
-    <h3>3. Seuil d'imbalance trop bas</h3>
-    <p>Un seuil de 150% génère trop de faux signaux. Garde <strong>300% minimum</strong>. Mieux vaut moins de signaux mais de meilleure qualité.</p>
+    <h3>3. Trop d'études</h3>
+    <p>Sierra Chart permet d'en ajouter des centaines. TPO, footprint, CVD et DOM suffisent pour lire le flux. Chaque étude en plus ajoute du bruit.</p>
 
-    <h3>4. Ne pas sauvegarder les templates</h3>
-    <p>Sierra Chart peut planter (rarement, mais ça arrive). Sauvegarde tes Chartbooks régulièrement et fais un backup de ton dossier Sierra Chart.</p>
+    <h3>4. Un seuil d'imbalance trop bas</h3>
+    <p>Trop bas, presque chaque bougie se colore et tu ne vois plus rien. Mieux vaut moins de déséquilibres, mais plus nets.</p>
 
-    <h3>5. Données retardées sans le savoir</h3>
-    <p>Si tu n'as pas activé les données CME en temps réel, tu trades avec un retard de 10-15 minutes. Vérifie : <strong>Window > Message Log</strong> — si tu vois "delayed data", active les données CME Non-Professional.</p>
+    <h3>5. Ne pas sauvegarder</h3>
+    <p>Sauvegarde tes chartbooks régulièrement et garde une copie de ton dossier Sierra Chart.</p>
 
     <p><strong>Ce tutoriel fait partie de la série Market Profile.</strong> Pour la lecture des profils, commence par <a href="/blog/market-profile-guide-complet/">le guide complet du Market Profile</a>, puis <a href="/blog/volume-profile-guide/">le guide du Volume Profile</a>. Pour apprendre à lire tes profils en vidéo : ma <a href="/marketprofile/">formation Market Profile</a>.</p>
+
+    <h2 id="sources">Sources</h2>
+    <p>Pages consultées le 7 décembre 2026 :</p>
+    <ul>
+      <li><a href="https://www.sierrachart.com/index.php?page=doc/Packages.php" rel="noopener" target="_blank">Sierra Chart, « Service Packages »</a> : packages, prix, Numbers Bars, TPO, Denali, frais de bourse</li>
+      <li><a href="https://www.sierrachart.com/index.php?page=doc/NumbersBars.php" rel="noopener" target="_blank">Sierra Chart, « Numbers Bars »</a> : ajout de l'étude, données au tick, colonnes</li>
+      <li><a href="https://www.sierrachart.com/index.php?page=doc/StudiesReference/TimePriceOpportunityCharts.html" rel="noopener" target="_blank">Sierra Chart, « TPO Profile Chart »</a> : 30 minutes, 1 jour et 70 % par défaut, Initial Balance</li>
+      <li><a href="https://www.sierrachart.com/index.php?page=doc/StudiesReference.php&ID=141" rel="noopener" target="_blank">Sierra Chart, « Volume by Price »</a> : Volume Graph Period Type, Draw Mode, Extend Point of Control</li>
+      <li><a href="https://www.sierrachart.com/index.php?page=doc/StudiesReference.php&ID=292" rel="noopener" target="_blank">Sierra Chart, « Cumulative Delta Bars - Volume »</a> : Reset at Start of Trading Day, données intraday</li>
+    </ul>
 
     <div class="cta-card cta-aimant">
       <div class="cta-card-label">Gratuit</div>
@@ -288,11 +298,11 @@
 <section class="faq-sec">
   <div class="sec-center"><div class="sec-label">FAQ</div><h2 class="sec-title">Questions fréquentes</h2></div>
   <div class="faq-list">
-    <div class="fi"><button class="fq" onclick="tf(this)">Combien coûte Sierra Chart ? <span class="fq-icon">+</span></button><div class="fa"><p>Le Package 3 coûte $46/mois. Avec les données CME Non-Professional (~$9/mois), le total est d'environ $35/mois pour un outil professionnel complet.</p></div></div>
-    <div class="fi"><button class="fq" onclick="tf(this)">Sierra Chart est-il difficile à configurer ? <span class="fq-icon">+</span></button><div class="fa"><p>La courbe d'apprentissage est de 2-3 jours. Le mentorat BASS fournit des templates pré-configurés qui éliminent cette étape — tout est prêt en 5 minutes après import.</p></div></div>
-    <div class="fi"><button class="fq" onclick="tf(this)">Pourquoi pas ATAS ou Quantower ? <span class="fq-icon">+</span></button><div class="fa"><p>Sierra Chart offre la meilleure fiabilité de données (CME Denali natif), la plus grande profondeur de personnalisation, et la meilleure stabilité. ATAS a une interface plus jolie, Quantower est un bon compromis.</p></div></div>
-    <div class="fi"><button class="fq" onclick="tf(this)">Faut-il un abonnement CME ? <span class="fq-icon">+</span></button><div class="fa"><p>Oui, pour les données temps réel sur les Futures. ~$9/mois pour le CME Non-Professional via Denali Exchange. Sans ça, les données sont retardées de 10-15 minutes.</p></div></div>
-    <div class="fi"><button class="fq" onclick="tf(this)">Les templates BASS sont-ils inclus ? <span class="fq-icon">+</span></button><div class="fa"><p>Oui. Le mentorat inclut un workspace complet : Market Profile, Footprint, CVD, DOM, et les études personnalisées de Sébastien. Import en 5 minutes.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Comment configurer Sierra Chart pour l'order flow ? <span class="fq-icon">+</span></button><div class="fa"><p>Prends un package avec les fonctions avancées (5 ou 11), ouvre un graphique intraday enregistré au tick, puis ajoute par Analysis &gt; Studies les études Numbers Bars (footprint), Cumulative Delta Bars - Volume (CVD) et Volume by Price (profil de volume). Le profil TPO (Market Profile) s'ajoute de la même façon.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quel package Sierra Chart pour le footprint ? <span class="fq-icon">+</span></button><div class="fa"><p>Les Numbers Bars (footprint) et le profil TPO demandent un package avec les fonctions avancées : le 5 (36 $ par mois, sans le flux Denali) ou le 11 (46 $ par mois, avec Denali). Le package 3 (26 $) ne les inclut pas. Tarifs de la page officielle des packages, relevés le 7 décembre 2026.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Faut-il payer les données du CME en plus ? <span class="fq-icon">+</span></button><div class="fa"><p>Oui. Pour les données des futures en temps réel, Sierra Chart indique que des frais de bourse s'ajoutent, que les données passent par Denali ou par ton courtier. Le montant dépend de ton statut (particulier ou professionnel) et s'affiche au moment de l'activation.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Pourquoi mon footprint est vide ou faux ? <span class="fq-icon">+</span></button><div class="fa"><p>Les Numbers Bars ont besoin d'un graphique intraday avec des données enregistrées au tick, et du volume au bid et à l'ask. Sur un graphique journalier ou avec des données agrégées, l'étude ne peut rien afficher de juste. Vérifie aussi que ton package inclut les fonctions avancées.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Où trouver un template Sierra Chart pour le footprint ? <span class="fq-icon">+</span></button><div class="fa"><p>Dans ma formation Footprint Mastery, les leçons 9 à 14 montrent le réglage complet du footprint sur Sierra Chart, avec mon template.</p></div></div>
   </div>
 </section>
 
@@ -306,7 +316,7 @@
 </section>
 
 </main>
-<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Market Profile</h2><ul><li class="pil"><a href="/blog/market-profile-guide-complet/">Market Profile et TPO : le guide complet en français</a></li><li class=""><a href="/blog/volume-profile-guide/">Volume Profile : lire le POC, la VAH, la VAL et les HVN/LVN</a></li><li class=""><a href="/blog/value-area-trading/">Value Area : définition, calcul à 70 % et règle des 80 %</a></li><li class=""><a href="/blog/market-profile-vs-volume-profile/">Market Profile vs Volume Profile : les vraies différences</a></li><li class=""><a href="/blog/auction-market-theory/">Auction Market Theory : Comprendre la Logique du Marché</a></li><li class=""><a href="/blog/poc-trading/">POC en trading : comment je lis le point of control</a></li></ul><div class="serie-o"><a href="/marketprofile/">La formation Market Profile</a> : 16 leçons vidéo pour lire un profil TPO, 57 €. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-sierra-chart-configuration">la formation offerte</a> (7 leçons vidéo).</div></aside><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Futures du Nasdaq et plateformes</h2><ul><li class="pil"><a href="/blog/nasdaq-futures-nq-mnq/">NQ et MNQ : les futures Nasdaq expliqués (valeur du point)</a></li><li class=""><a href="/blog/nq-ou-mnq/">NQ ou MNQ : quel contrat Nasdaq choisir pour débuter ?</a></li><li class=""><a href="/blog/horaires-futures-nasdaq-heure-paris/">Horaires futures Nasdaq (NQ, MNQ) en heure de Paris + fériés</a></li><li class=""><a href="/blog/day-trading-futures/">Day trading : définition, journée type et risques sur les futures</a></li><li class=""><a href="/blog/vwap-trading/">VWAP : définition, calcul et stratégie de trading sur le Nasdaq</a></li><li class=""><a href="/blog/ninjatrader-avis/">NinjaTrader avis : prix, France, order flow et limites</a></li><li class=""><a href="/blog/tradovate-avis/">Tradovate avis : prix, démo, France et limites (2026)</a></li><li class=""><a href="/blog/gold-futures-gc-mgc/">Gold futures : GC ou MGC, valeur du point et risque</a></li><li class=""><a href="/blog/plateforme-trading-futures/">Plateformes de trading futures : mon comparatif 2026</a></li><li class=""><a href="/blog/prop-firm-futures/">Prop firm : c'est quoi, comment ça marche et laquelle choisir</a></li><li class=""><a href="/blog/rithmic-futures/">Rithmic : c'est quoi, R Trader Pro, prop firms et Mac</a></li><li class=""><a href="/blog/sp-500-futures-es-mes/">S&amp;P 500 futures : ES ou MES, valeur du point et horaires</a></li><li class=""><a href="/blog/vwap-tradingview/">VWAP TradingView : réglages, bandes et VWAP ancrée (guide)</a></li></ul><div class="serie-o"><a href="/formations/">Toutes les formations de Bass</a> : plus de 250 leçons vidéo, du débutant au Market Profile avancé. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-sierra-chart-configuration">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
+<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Market Profile</h2><ul><li class="pil"><a href="/blog/market-profile-guide-complet/">Market Profile et TPO : le guide complet en français</a></li><li class=""><a href="/blog/volume-profile-guide/">Volume Profile : comment l'utiliser (POC, VAH, VAL, HVN)</a></li><li class=""><a href="/blog/value-area-trading/">Value Area : définition, calcul à 70 % et règle des 80 %</a></li><li class=""><a href="/blog/market-profile-vs-volume-profile/">Market Profile vs Volume Profile : les vraies différences</a></li><li class=""><a href="/blog/auction-market-theory/">Auction Market Theory : Comprendre la Logique du Marché</a></li><li class=""><a href="/blog/poc-trading/">POC en trading : comment je lis le point of control</a></li></ul><div class="serie-o"><a href="/marketprofile/">La formation Market Profile</a> : 16 leçons vidéo pour lire un profil TPO, 57 €. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-sierra-chart-configuration">la formation offerte</a> (7 leçons vidéo).</div></aside><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Futures du Nasdaq et plateformes</h2><ul><li class="pil"><a href="/blog/nasdaq-futures-nq-mnq/">NQ et MNQ : les futures Nasdaq expliqués (valeur du point)</a></li><li class=""><a href="/blog/nq-ou-mnq/">NQ ou MNQ : quel contrat Nasdaq choisir pour débuter ?</a></li><li class=""><a href="/blog/horaires-futures-nasdaq-heure-paris/">Horaires futures Nasdaq (NQ, MNQ) en heure de Paris + fériés</a></li><li class=""><a href="/blog/day-trading-futures/">Day trading : définition, journée type et risques sur les futures</a></li><li class=""><a href="/blog/vwap-trading/">VWAP : définition, calcul et stratégie de trading sur le Nasdaq</a></li><li class=""><a href="/blog/ninjatrader-avis/">NinjaTrader avis : prix, France, order flow et limites</a></li><li class=""><a href="/blog/tradovate-avis/">Tradovate avis : prix, démo, France et limites (2026)</a></li><li class=""><a href="/blog/gold-futures-gc-mgc/">Gold futures : GC ou MGC, valeur du point et risque</a></li><li class=""><a href="/blog/plateforme-trading-futures/">Plateformes de trading futures : mon comparatif 2026</a></li><li class=""><a href="/blog/prop-firm-futures/">Prop firm : c'est quoi, comment ça marche et laquelle choisir</a></li><li class=""><a href="/blog/rithmic-futures/">Rithmic : c'est quoi, R Trader Pro, prop firms et Mac</a></li><li class=""><a href="/blog/sp-500-futures-es-mes/">S&amp;P 500 futures : ES ou MES, valeur du point et horaires</a></li><li class=""><a href="/blog/vwap-tradingview/">VWAP TradingView : réglages, bandes et VWAP ancrée (guide)</a></li></ul><div class="serie-o"><a href="/formations/">Toutes les formations de Bass</a> : plus de 250 leçons vidéo, du débutant au Market Profile avancé. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-sierra-chart-configuration">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
 <footer class="footer">
   <div class="ft-top"><div class="ft-logo">BASS</div><div class="ft-cols">
     <div class="ft-col"><div class="ft-col-title">Programme</div><a href="/formations/">Toutes les formations</a><a href="https://basstrading.fr/#methode">Méthode</a><a href="https://basstrading.fr/#programme">Programme</a><a href="https://basstrading.fr/p/formation-offerte/?src=blog-sierra-chart-configuration-pied">Formation offerte</a></div>

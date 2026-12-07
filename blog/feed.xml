@@ -17,6 +17,30 @@
     <summary>Plateformes de trading futures : Sierra Chart, NinjaTrader, Quantower, TradingView… Mes critères de trader order flow, les prix 2026, les pièges.</summary>
   </entry>
   <entry>
+    <title>Volume Profile : comment l&#x27;utiliser (POC, VAH, VAL, HVN)</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/volume-profile-guide/"/>
+    <id>https://basstrading.fr/blog/volume-profile-guide/</id>
+    <published>2026-03-28T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Comment utiliser le Volume Profile en trading : repère le POC, la Value Area (VAH, VAL), les HVN et LVN, puis attends la réaction du prix sur ces niveaux.</summary>
+  </entry>
+  <entry>
+    <title>Absorption en order flow : c&#x27;est quoi, comment la repérer</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/absorption-order-flow/"/>
+    <id>https://basstrading.fr/blog/absorption-order-flow/</id>
+    <published>2026-03-28T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>L&#x27;absorption en order flow : des ordres limites encaissent les ordres au marché sans que le prix avance. Comment la repérer sur le footprint et le CVD.</summary>
+  </entry>
+  <entry>
+    <title>Sierra Chart : configurer l&#x27;order flow (footprint, CVD, TPO)</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/sierra-chart-configuration/"/>
+    <id>https://basstrading.fr/blog/sierra-chart-configuration/</id>
+    <published>2026-03-27T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Configurer Sierra Chart pour l&#x27;order flow : le bon package, puis Numbers Bars (footprint), Cumulative Delta (CVD), Volume by Price et TPO, avec les menus exacts.</summary>
+  </entry>
+  <entry>
     <title>Indicateurs techniques : les meilleurs pour débuter (guide)</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/indicateurs-techniques-trading/"/>
     <id>https://basstrading.fr/blog/indicateurs-techniques-trading/</id>
@@ -569,12 +593,12 @@
     <summary>Arnaque trading : les 7 pièges que je vois le plus (signaux Telegram, faux courtiers, robots, faux conseillers) et que faire si tu es victime.</summary>
   </entry>
   <entry>
-    <title>Footprint TradingView : vrai bid × ask ou estimation ?</title>
+    <title>Footprint TradingView : vrai bid/ask ou estimation ? Le test</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/footprint-tradingview/"/>
     <id>https://basstrading.fr/blog/footprint-tradingview/</id>
     <published>2026-10-21T00:00:00Z</published>
     <updated>2026-10-21T00:00:00Z</updated>
-    <summary>Le footprint de TradingView estime le côté acheteur ou vendeur selon la direction du prix. Ce que ça change face à un vrai bid × ask, et comment tester.</summary>
+    <summary>Le Volume footprint de TradingView devine le côté acheteur ou vendeur selon la direction du prix. L&#x27;écart avec un vrai bid × ask, et comment le tester toi-même.</summary>
   </entry>
   <entry>
     <title>Chasse aux stops : pourquoi ton stop saute, comment la lire</title>
@@ -585,35 +609,11 @@
     <summary>Chasse aux stops : pourquoi ton stop saute juste avant le bon mouvement, et comment lire la mèche sur le Footprint (delta, CVD, réintégration).</summary>
   </entry>
   <entry>
-    <title>Volume Profile : lire le POC, la VAH, la VAL et les HVN/LVN</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/volume-profile-guide/"/>
-    <id>https://basstrading.fr/blog/volume-profile-guide/</id>
-    <published>2026-03-28T00:00:00Z</published>
-    <updated>2026-03-28T00:00:00Z</updated>
-    <summary>Le Volume Profile montre le volume échangé à chaque prix. Lis le POC, la Value Area (VAH, VAL), les HVN et LVN, et place tes niveaux sur le Nasdaq.</summary>
-  </entry>
-  <entry>
     <title>Tape reading : lire le Time &amp; Sales en temps réel</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/tape-reading-flux-ordres/"/>
     <id>https://basstrading.fr/blog/tape-reading-flux-ordres/</id>
     <published>2026-03-28T00:00:00Z</published>
     <updated>2026-03-28T00:00:00Z</updated>
     <summary>Le tape reading, c&#x27;est lire le Time &amp; Sales : chaque transaction, sa taille, son côté. Repérer les gros ordres, l&#x27;accélération du flux et les pièges.</summary>
-  </entry>
-  <entry>
-    <title>Absorption en Order Flow : Quand les Institutionnels Mangent les Ordres</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/absorption-order-flow/"/>
-    <id>https://basstrading.fr/blog/absorption-order-flow/</id>
-    <published>2026-03-28T00:00:00Z</published>
-    <updated>2026-03-28T00:00:00Z</updated>
-    <summary>Guide complet de l&#x27;absorption en order flow : mécanismes, identification sur le Footprint, patterns bullish et bearish, exemples sur ES et NQ. Apprends à détecter quand les gros joueurs absorbent silencieusement. Par Sébastien Constant.</summary>
-  </entry>
-  <entry>
-    <title>Sierra Chart : configurer Market Profile, footprint, CVD</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/sierra-chart-configuration/"/>
-    <id>https://basstrading.fr/blog/sierra-chart-configuration/</id>
-    <published>2026-03-27T00:00:00Z</published>
-    <updated>2026-03-27T00:00:00Z</updated>
-    <summary>Configurer Sierra Chart pas à pas : profil TPO, Volume Profile, footprint (Numbers Bars) et CVD, pour lire les futures du Nasdaq.</summary>
   </entry>
 </feed>
