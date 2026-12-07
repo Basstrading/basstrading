@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-06T00:00:00Z</updated>
+  <updated>2026-12-07T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Plateformes de trading futures : mon comparatif 2026</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/plateforme-trading-futures/"/>
+    <id>https://basstrading.fr/blog/plateforme-trading-futures/</id>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Plateformes de trading futures : Sierra Chart, NinjaTrader, Quantower, TradingView… Mes critères de trader order flow, les prix 2026, les pièges.</summary>
+  </entry>
   <entry>
     <title>Indicateurs techniques : les meilleurs pour débuter (guide)</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/indicateurs-techniques-trading/"/>
@@ -321,12 +329,12 @@
     <summary>NQ = 20 $ le point, MNQ = 2 $ : ce que sont les futures Nasdaq-100 du CME, échéances, rollover, horaires et différence avec un CFD. Guide de trader.</summary>
   </entry>
   <entry>
-    <title>Devenir trader sans diplôme ni formation : 5 étapes réalistes</title>
+    <title>Devenir trader sans formation ni diplôme : est-ce possible ?</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/devenir-trader-sans-diplome/"/>
     <id>https://basstrading.fr/blog/devenir-trader-sans-diplome/</id>
     <published>2026-03-28T00:00:00Z</published>
     <updated>2026-11-19T00:00:00Z</updated>
-    <summary>Aucun diplôme n&#x27;est exigé pour trader ton argent. Les 5 étapes concrètes : méthode, risque par trade, temps d&#x27;écran, compte démo, puis prop firm ou réel.</summary>
+    <summary>Oui : aucun diplôme n&#x27;est exigé pour trader ton argent, mais il faut apprendre. Les 5 étapes réalistes : méthode, risque par trade, démo, puis prop firm ou réel.</summary>
   </entry>
   <entry>
     <title>Order flow trading : c&#x27;est quoi, comment le lire (Nasdaq)</title>
