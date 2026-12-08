@@ -47,7 +47,7 @@
 - Formation liée : [La formation Market Profile](https://basstrading.fr/marketprofile/), 16 leçons vidéo pour lire un profil TPO, 57 €.
 
 ### Order flow et carnet d'ordres
-- [Order flow trading : c'est quoi, comment le lire (Nasdaq)](https://basstrading.fr/blog/order-flow-trading-france/) (guide pilier): Qui achète, qui vend, à quel prix ? Lis l'order flow : carnet d'ordres, Time & Sales, footprint et delta. Définition, outils et exemple sur le Nasdaq.
+- [Order flow trading : le guide en français (DOM, footprint)](https://basstrading.fr/blog/order-flow-trading-france/) (guide pilier): L'order flow (orderflow), c'est lire qui achète et qui vend, prix par prix : carnet d'ordres, Time & Sales, footprint, delta. Guide gratuit sur le Nasdaq.
 - [Carnet d'Ordres DOM Futures : Guide Complet du Depth of Market](https://basstrading.fr/blog/carnet-ordres-dom-futures/): Maîtrise le DOM (Depth of Market) en trading futures : structure du carnet d'ordres, murs d'achat/vente, DOM dynamique, spoofing et confluence Footprint. Guide expert complet.
 - [Tape reading : lire le tape (Time & Sales) en trading](https://basstrading.fr/blog/tape-reading-flux-ordres/): Le tape, c'est le Time & Sales : chaque transaction, son prix, sa taille, son côté. Tu y repères les gros ordres, l'accélération du flux et les pièges.
 - [Absorption en order flow : c'est quoi, comment la repérer](https://basstrading.fr/blog/absorption-order-flow/): L'absorption en order flow : des ordres limites encaissent les ordres au marché sans que le prix avance. Comment la repérer sur le footprint et le CVD.
