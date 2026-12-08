@@ -15,7 +15,7 @@ SITE = "https://basstrading.fr"
 # chaque inscrit) : on annonce la page servie par le Studio ; l'ancien fichier ne sert plus qu'à dater l'entrée.
 PAGES = [("index.html", "/", "1.0"), ("blog/index.html", "/blog/", "0.9"), ("formation-offerte/index.html", "/p/formation-offerte/", "0.9"),
          ("avignon/index.html", "/avignon/", "0.8"), ("marketprofile/index.html", "/marketprofile/", "0.8"), ("formation-footprint/index.html", "/formation-footprint/", "0.8"), ("formations/index.html", "/formations/", "0.8"),
-         ("formation-carnet-d-ordres/index.html", "/formation-carnet-d-ordres/", "0.8"), ("avis-bass-trading/index.html", "/avis-bass-trading/", "0.6"),
+         ("formation-carnet-d-ordres/index.html", "/formation-carnet-d-ordres/", "0.8"), ("avis-bass-trading/index.html", "/avis-bass-trading/", "0.6"), ("etudes/heure-nasdaq-paris/index.html", "/etudes/heure-nasdaq-paris/", "0.8"),
          ("cgv.html", "/cgv/", "0.2"), ("confidentialite.html", "/confidentialite/", "0.2"),
          ("mentions-legales.html", "/mentions-legales/", "0.2"), ("auteur/sebastien-constant/index.html", "/auteur/sebastien-constant/", "0.6")]
 
