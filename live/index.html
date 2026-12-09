@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Le live du 17 décembre | BASS Trading</title>
+  <title>Le live du 21 janvier | BASS Trading</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +28,7 @@
 <body>
 <header class="top"><a class="logo" href="/">BASS</a></header>
 <main><div class="inner">
-  <h1 id="titre">Le live, c'est jeudi 17 décembre à 20 h 30</h1>
+  <h1 id="titre">Le live, c'est jeudi 21 janvier à 20 h 30</h1>
   <p id="texte">Heure de Paris. Le direct s'affichera ici : garde cette page, et recharge-la à 20 h 30.</p>
   <div class="video" id="cadre" hidden></div>
   <a class="btn" id="lien" hidden>Ouvrir sur YouTube pour écrire dans le chat</a>
@@ -36,8 +36,8 @@
 <script>
 // Renseigner l'identifiant du direct YouTube dès qu'il est créé.
 var VIDEO = '';
-var DEBUT = Date.UTC(2026, 11, 17, 19, 15); // 20 h 15 à Paris : le lecteur s'affiche avant l'heure
-var FIN = Date.UTC(2026, 11, 21, 23, 0);    // lundi 21/12 à minuit à Paris : fin du replay
+var DEBUT = Date.UTC(2027, 0, 21, 19, 15); // 20 h 15 à Paris : le lecteur s'affiche avant l'heure
+var FIN = Date.UTC(2027, 0, 25, 23, 0);    // lundi 25/01 à minuit à Paris : fin du replay
 
 function etat(maintenant, video) {
   if (maintenant >= FIN) return 'fini';
@@ -56,7 +56,7 @@ if (e === 'video') {
   l.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(VIDEO);
 } else if (e === 'fini') {
   document.getElementById('titre').textContent = 'Le replay est terminé';
-  document.getElementById('texte').textContent = 'Il était disponible jusqu\'au lundi 21 décembre.';
+  document.getElementById('texte').textContent = 'Il était disponible jusqu\'au lundi 25 janvier.';
 }
 </script>
 <script src="/v.js" defer></script>
