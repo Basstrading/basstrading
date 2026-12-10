@@ -6,8 +6,24 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-09T00:00:00Z</updated>
+  <updated>2026-12-10T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>WTI et Brent : comment trader le pétrole en futures (CL, MCL)</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/petrole-wti-brent-futures/"/>
+    <id>https://basstrading.fr/blog/petrole-wti-brent-futures/</id>
+    <published>2026-12-10T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>WTI, Brent, CL et MCL expliqués : taille des contrats, valeur du tick, horaires en heure de Paris, stocks EIA, risque. Le guide d&#x27;un trader futures.</summary>
+  </entry>
+  <entry>
+    <title>Formation trading : prix réels, CPF, pièges + cours offert</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/formation-trading/"/>
+    <id>https://basstrading.fr/blog/formation-trading/</id>
+    <published>2026-10-26T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Formation trading : prix relevés (100 € à 14 900 €), CPF, en ligne ou en salle, arnaques, ce qu&#x27;elle doit contenir. Et 7 leçons offertes pour juger.</summary>
+  </entry>
   <entry>
     <title>Bund allemand : comprendre son taux et trader le future FGBL</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/future-bund/"/>
@@ -119,14 +135,6 @@
     <published>2026-11-14T00:00:00Z</published>
     <updated>2026-12-05T00:00:00Z</updated>
     <summary>Le scalping, c&#x27;est quoi ? Définition, exemple sur le Nasdaq, unité de temps, frais, rentabilité selon les études, et s&#x27;il est adapté aux débutants.</summary>
-  </entry>
-  <entry>
-    <title>Formation trading : prix réels, CPF, pièges + cours offert</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/formation-trading/"/>
-    <id>https://basstrading.fr/blog/formation-trading/</id>
-    <published>2026-10-26T00:00:00Z</published>
-    <updated>2026-12-05T00:00:00Z</updated>
-    <summary>Formation trading : prix relevés (100 € à 14 900 €), CPF, en ligne ou en salle, arnaques, ce qu&#x27;elle doit contenir. Et 7 leçons offertes pour juger.</summary>
   </entry>
   <entry>
     <title>POC en trading : comment je lis le point of control</title>
