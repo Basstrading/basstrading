@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WTI et Brent : comment trader le pétrole en futures (CL, MCL)</title>
+  <meta name="description" content="WTI, Brent, CL et MCL expliqués : taille des contrats, valeur du tick, horaires en heure de Paris, stocks EIA, risque. Le guide d&#39;un trader futures.">
+  <meta property="og:title" content="WTI et Brent : comment trader le pétrole en futures (CL, MCL)">
+  <meta property="og:description" content="WTI, Brent, CL et MCL expliqués : taille des contrats, valeur du tick, horaires en heure de Paris, stocks EIA, risque. Le guide d&#39;un trader futures.">
+  <meta property="og:image" content="https://basstrading.fr/blog/petrole-wti-brent-futures/blog-petrole-wti-brent-futures-1.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basstrading.fr/blog/petrole-wti-brent-futures/blog-petrole-wti-brent-futures-1.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://basstrading.fr/blog/petrole-wti-brent-futures/">
+  <meta property="og:site_name" content="BASS Trading">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WTI et Brent : comment trader le pétrole en futures (CL, MCL)">
+  <meta name="twitter:description" content="WTI, Brent, CL et MCL expliqués : taille des contrats, valeur du tick, horaires en heure de Paris, stocks EIA, risque. Le guide d&#39;un trader futures.">
+  <link rel="canonical" href="https://basstrading.fr/blog/petrole-wti-brent-futures/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","@id":"https://basstrading.fr/blog/petrole-wti-brent-futures/#article","headline":"WTI et Brent : comment trader le pétrole en futures (CL, MCL)","description":"WTI, Brent, CL et MCL expliqués : taille des contrats, valeur du tick, horaires en heure de Paris, stocks EIA, risque. Le guide d'un trader futures.","datePublished":"2026-12-10","dateModified":"2026-12-10","inLanguage":"fr-FR","image":"https://basstrading.fr/blog/petrole-wti-brent-futures/blog-petrole-wti-brent-futures-1.webp","mainEntityOfPage":"https://basstrading.fr/blog/petrole-wti-brent-futures/","isPartOf":{"@type":"WebSite","@id":"https://basstrading.fr/#website","name":"BASS Trading","url":"https://basstrading.fr/"},"author":{"@type":"Person","@id":"https://basstrading.fr/#sebastien-constant","name":"Sébastien Constant","url":"https://basstrading.fr/auteur/sebastien-constant/"},"publisher":{"@type":"Organization","@id":"https://basstrading.fr/#organisation","name":"BASS Trading","url":"https://basstrading.fr/","logo":{"@type":"ImageObject","url":"https://basstrading.fr/images/logo-basstrading.png","width":512,"height":512}}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://basstrading.fr"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://basstrading.fr/blog/"},{"@type":"ListItem","position":3,"name":"Pétrole WTI et Brent","item":"https://basstrading.fr/blog/petrole-wti-brent-futures/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"WTI, c'est quoi ?","acceptedAnswer":{"@type":"Answer","text":"Le WTI (West Texas Intermediate) est un pétrole brut léger et peu soufré produit aux États-Unis. Son prix sert de référence mondiale à travers le contrat à terme CL du NYMEX, qui porte sur 1 000 barils livrables à Cushing, dans l'Oklahoma. Quand on parle du « prix du pétrole américain », c'est de lui qu'il s'agit."}},{"@type":"Question","name":"Pourquoi le Brent est-il plus cher que le WTI ?","acceptedAnswer":{"@type":"Answer","text":"Le WTI est livré à Cushing, au milieu des terres : il doit encore être transporté vers les côtes pour être exporté. Le Brent, extrait en mer du Nord, est déjà chargé sur des tankers. Cet écart de coût logistique, et l'équilibre entre l'offre américaine et la demande mondiale, expliquent que le Brent cote le plus souvent au-dessus du WTI, alors que le WTI est un peu plus léger."}},{"@type":"Question","name":"Peut-on trader le pétrole le week-end ?","acceptedAnswer":{"@type":"Answer","text":"Non, pas sur le marché à terme. Les futures WTI du CME ferment le vendredi à 23 h (heure de Paris) et rouvrent le lundi à 0 h. Les prix « week-end » de certains courtiers CFD sont leurs propres cotations. Une nouvelle tombée le week-end peut provoquer un gap à l'ouverture, d'où l'intérêt de fermer ses positions intraday avant le vendredi soir."}},{"@type":"Question","name":"Quand expire un contrat de pétrole ?","acceptedAnswer":{"@type":"Answer","text":"Le contrat WTI standard (CL) cesse de coter 3 jours ouvrés avant le 25 du mois qui précède le mois de livraison, soit vers le 20. Le micro MCL s'arrête un jour ouvré plus tôt. Le Brent d'ICE cesse de coter le dernier jour ouvré du deuxième mois précédant le mois du contrat. Il faut changer d'échéance quelques jours avant."}},{"@type":"Question","name":"À quelle heure ouvre le pétrole en heure de Paris ?","acceptedAnswer":{"@type":"Answer","text":"Le WTI ouvre le lundi à 0 h (heure de Paris), ce qui correspond au dimanche 17 h à Chicago. Il cote ensuite de 0 h à 23 h chaque jour, avec une pause d'une heure, jusqu'au vendredi 23 h. Lors des semaines de changement d'heure décalé entre les États-Unis et l'Europe, tout est avancé d'une heure."}},{"@type":"Question","name":"Combien faut-il pour trader le pétrole en futures ?","acceptedAnswer":{"@type":"Answer","text":"Le micro MCL (100 barils, 1 $ par tick) permet d'aborder le pétrole avec un risque par trade mesuré, à condition de respecter la marge demandée par ton courtier, qui varie avec la volatilité. La vraie question n'est pas le minimum d'ouverture, mais la somme que tu acceptes de perdre par trade : c'est elle qui fixe ton stop et ta taille."}}]}
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bk:#1D1D1F;--bk2:#111;--bk3:#0A0A0A;--g1:#6E6E73;--g2:#86868B;--g3:#D2D2D7;--g4:#F5F5F7;--wh:#FBFBFD;--pure:#FFF;--green:#00B67A;--blue:#0066FF}
+    html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+    body{font-family:'DM Sans',sans-serif;color:var(--bk);background:var(--pure);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+    .preloader{position:fixed;inset:0;background:var(--bk3);z-index:10001;display:flex;align-items:center;justify-content:center}
+    .pre-word{font-family:'Outfit',sans-serif;font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:16px;text-transform:uppercase;color:var(--pure);overflow:hidden}
+    .pre-word span{display:inline-block;transform:translateY(110%);opacity:0}
+    .pre-line{width:0;height:1px;background:rgba(255,255,255,.3);margin-top:20px}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,245,247,.85);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid rgba(0,0,0,.04);transition:background .4s}
+    .nav-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase;color:var(--bk)}
+    .nav-links{display:flex;gap:28px;list-style:none}.nav-links a{font-size:.74rem;font-weight:500;letter-spacing:.3px;color:var(--g1);transition:color .3s}.nav-links a:hover{color:var(--bk)}
+    .nav-cta{padding:8px 20px;background:var(--bk);color:var(--pure);border:none;border-radius:980px;font-size:.72rem;font-weight:600;transition:all .3s;cursor:pointer;text-decoration:none;display:inline-block}.nav-cta:hover{background:var(--bk2)}
+    .blog-hero{padding:160px 48px 80px;background:var(--g4);position:relative;overflow:hidden}
+    .blog-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,var(--g4));pointer-events:none}
+    .blog-hero-inner{max-width:720px;margin:0 auto}
+    .breadcrumb{display:flex;gap:8px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+    .breadcrumb a,.breadcrumb span{font-size:.68rem;font-weight:500;letter-spacing:.3px;color:var(--g2);transition:color .3s}.breadcrumb a:hover{color:var(--bk)}.breadcrumb .sep{color:var(--g3)}
+    .blog-hero-cat{display:inline-block;padding:5px 14px;border:1px solid rgba(0,102,255,.15);border-radius:980px;font-size:.6rem;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+    .blog-hero-title{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--bk);margin-bottom:20px}
+    .blog-hero-desc{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-bottom:28px}
+    .blog-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .blog-meta-author{display:flex;align-items:center;gap:10px}
+    .blog-meta-avatar{width:36px;height:36px;border-radius:50%;background:var(--bk3);overflow:hidden;flex-shrink:0}.blog-meta-avatar img{width:100%;height:100%;object-fit:cover}
+    .blog-meta-name{font-size:.78rem;font-weight:600;color:var(--bk)}.blog-meta-role{font-size:.65rem;color:var(--g2)}
+    .blog-meta-sep{width:1px;height:24px;background:var(--g3)}
+    .blog-meta-info{font-size:.7rem;color:var(--g2)}.blog-meta-info span{margin-right:16px}
+    .toc{position:sticky;top:90px;background:var(--pure);border:1px solid rgba(0,0,0,.04);border-radius:14px;padding:24px;margin-bottom:32px}
+    .toc-title{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.5px;color:var(--bk);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .toc ol{list-style:none;counter-reset:toc}.toc li{counter-increment:toc}
+    .toc li a{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:.76rem;color:var(--g1);transition:color .3s;border-bottom:1px solid rgba(0,0,0,.03)}.toc li a:hover{color:var(--blue)}
+    .toc li a::before{content:counter(toc,decimal-leading-zero);font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:700;color:var(--g3);min-width:18px}
+    .toc li:last-child a{border-bottom:none}.toc li a.active{color:var(--blue);font-weight:600}.toc li a.active::before{color:var(--blue)}
+    .article-wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;max-width:1020px;margin:0 auto;padding:60px 48px 120px}
+    .article-sidebar{position:relative}.article-body{max-width:700px}
+    .article-body h2{font-family:'Outfit',sans-serif;font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:800;line-height:1.1;letter-spacing:-1px;color:var(--bk);margin:56px 0 16px;padding-top:20px}.article-body h2:first-of-type{margin-top:0}
+    .article-body h3{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.25;letter-spacing:-.3px;color:var(--bk);margin:36px 0 10px}
+    .article-body p{font-size:.9rem;color:var(--g1);line-height:1.85;margin-bottom:18px}
+    .article-body strong{color:var(--bk);font-weight:600}
+    .article-body ul,.article-body ol{margin:0 0 20px 0;padding-left:20px}
+    .article-body li{font-size:.88rem;color:var(--g1);line-height:1.8;margin-bottom:6px}.article-body li strong{color:var(--bk)}
+    .article-body blockquote{margin:28px 0;padding:20px 24px;background:var(--g4);border-left:3px solid var(--bk);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--g1);line-height:1.8;font-style:italic}
+    .article-body blockquote strong{color:var(--bk);font-style:normal}
+    .article-body hr{border:none;border-top:1px solid var(--g4);margin:48px 0}
+    .info-box{margin:28px 0;padding:24px;background:rgba(0,102,255,.03);border:1px solid rgba(0,102,255,.08);border-radius:14px}
+    .info-box-title{font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .info-box p{font-size:.82rem;color:var(--g1);line-height:1.7;margin-bottom:0}
+    .key-concept{margin:32px 0;padding:28px;background:var(--bk3);border-radius:16px;color:var(--pure)}
+    .key-concept-label{font-size:.55rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:10px}
+    .key-concept h4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}
+    .key-concept p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:0}
+    .compare-table{width:100%;margin:24px 0 28px;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+    .compare-table th{background:var(--bk3);color:var(--pure);font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:14px 16px;text-align:left}
+    .compare-table td{padding:12px 16px;font-size:.82rem;color:var(--g1);line-height:1.6;border-bottom:1px solid rgba(0,0,0,.04);background:var(--pure)}
+    .compare-table tr:last-child td{border-bottom:none}.compare-table td:first-child{font-weight:600;color:var(--bk)}
+    .cta-card{margin:48px 0;padding:40px;background:var(--bk3);border-radius:20px;text-align:center;position:relative;overflow:hidden}
+    .cta-card::before{content:'';position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,102,255,.08) 0%,transparent 70%);pointer-events:none}
+    .cta-card-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px}
+    .cta-card h3{font-family:'Outfit',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;color:var(--pure);letter-spacing:-.5px;margin-bottom:8px}
+    .cta-card p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:380px;margin:0 auto 24px}
+    .cta-card .btn-p{background:var(--pure);color:var(--bk)}.cta-card .btn-p:hover{box-shadow:0 8px 30px rgba(255,255,255,.15)}
+    .faq-sec{padding:80px 48px 100px;background:var(--g4)}
+    .faq-list{max-width:680px;margin:40px auto 0}.fi{border-bottom:1px solid rgba(0,0,0,.06)}
+    .fq{width:100%;text-align:left;padding:18px 0;background:none;border:none;font-size:.85rem;font-weight:600;font-family:'DM Sans',sans-serif;color:var(--bk);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px;transition:color .3s}.fq:hover{color:var(--g1)}
+    .fq-icon{width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.04);display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:all .4s;flex-shrink:0;color:var(--g2)}
+    .fa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}.fa.open{max-height:280px;padding-bottom:14px}
+    .fa p{font-size:.8rem;color:var(--g1);line-height:1.7;margin-bottom:0}.fi.active .fq-icon{background:var(--bk);color:var(--pure);transform:rotate(45deg)}
+    .related-sec{padding:80px 48px;background:var(--pure);border-top:1px solid var(--g4)}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1060px;margin:40px auto 0}
+    .related-card{display:block;padding:28px;background:var(--g4);border-radius:16px;transition:all .4s;text-decoration:none;color:var(--bk)}
+    .related-card:hover{background:var(--pure);box-shadow:0 8px 30px rgba(0,0,0,.06);transform:translateY(-2px)}
+    .related-cat{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+    .related-card h3{font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;line-height:1.3;letter-spacing:-.3px;margin-bottom:8px}
+    .related-card p{font-size:.78rem;color:var(--g1);line-height:1.6;margin-bottom:14px}
+    .related-link{font-size:.72rem;font-weight:600;color:var(--blue);letter-spacing:.3px}
+    .footer{background:var(--bk3);color:var(--pure);padding:56px 48px 28px}
+    .ft-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:48px;flex-wrap:wrap;gap:32px}
+    .ft-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase}
+    .ft-cols{display:flex;gap:80px}
+    .ft-col-title{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:12px}
+    .ft-col a{display:block;font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .3s}.ft-col a:hover{color:var(--pure)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:.6rem;color:rgba(255,255,255,.2)}
+    .ft-bottom a{color:rgba(255,255,255,.2);transition:color .3s;margin-left:20px}.ft-bottom a:hover{color:rgba(255,255,255,.5)}
+    .disclaimer{padding:12px 48px;background:var(--bk3);font-size:.58rem;color:rgba(255,255,255,.12);text-align:center;line-height:1.6;border-top:1px solid rgba(255,255,255,.03)}
+    .sec-center{text-align:center;max-width:680px;margin:0 auto}
+    .sec-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--g2);margin-bottom:10px}
+    .sec-title{font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px;color:var(--bk);margin-bottom:16px}
+    .btn-p{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--bk);color:var(--pure);border-radius:980px;font-size:.85rem;font-weight:600;transition:all .3s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;text-decoration:none}
+    .btn-p:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+    .btn-p svg{width:13px;height:13px;transition:transform .3s}.btn-p:hover svg{transform:translateX(3px)}
+    .reading-progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9999;width:0;transition:width .1s linear}
+    @media(max-width:900px){.nav{padding:14px 20px}.nav-links{display:none}.blog-hero{padding:120px 20px 60px}.article-wrap{grid-template-columns:1fr;padding:40px 20px 80px}.article-sidebar{display:none}.related-grid{grid-template-columns:1fr}.related-sec,.faq-sec{padding:60px 20px}.ft-cols{flex-direction:column;gap:28px}.footer{padding:40px 20px 20px}.disclaimer{padding:10px 16px}.cta-card{padding:28px 20px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .article-body a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500}.article-body a:hover{text-decoration-thickness:2px}
+</style>
+<style>/* 28/10/2026 : débordement mobile (colonne de grille sans min-width) */.article-wrap>*,.article-layout>*{min-width:0}.article-body table,.compare-table{display:block;overflow-x:auto;max-width:100%}.article-body pre{overflow-x:auto}.article-body img{max-width:100%;height:auto}</style>
+<style>/* 25/11/2026 : h4 passés en h3 (niveaux de titres sans saut), même rendu */.article-body h3.hh4{font-family:inherit;font-size:1em;font-weight:700;color:inherit;margin:0;line-height:inherit}.key-concept h3.hh4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader"><div style="text-align:center"><div class="pre-word"><span>B</span><span>A</span><span>S</span><span>S</span></div><div class="pre-line" id="preLine"></div></div></div>
+<div class="reading-progress" id="readingProgress"></div>
+
+<nav class="nav" id="nav">
+  <a href="https://basstrading.fr" class="nav-logo">BASS</a>
+  <ul class="nav-links">
+    <li><a href="https://basstrading.fr/#methode">Méthode</a></li>
+    <li><a href="https://basstrading.fr#resultats">Résultats</a></li>
+    <li><a href="https://basstrading.fr#avis">Avis</a></li>
+    <li><a href="https://basstrading.fr#faq">FAQ</a></li>
+    <li><a href="/formations/">Formations</a></li>
+    <li><a href="https://basstrading.fr/blog/">Blog</a></li>
+  </ul>
+  <a href="https://basstrading.fr/p/formation-offerte/?src=blog-petrole-wti-brent-futures-menu" class="nav-cta">Formation offerte</a>
+</nav>
+<main id="contenu">
+
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="https://basstrading.fr">Accueil</a><span class="sep">/</span>
+      <a href="https://basstrading.fr/blog/">Blog</a><span class="sep">/</span>
+      <span>Pétrole WTI et Brent</span>
+    </nav>
+    <div class="blog-hero-cat">Marchés futures</div>
+    <h1 class="blog-hero-title">WTI et Brent : comment trader le pétrole en futures (CL, MCL)</h1>
+    <p class="blog-hero-desc">Le WTI est le pétrole brut de référence américain, coté en contrats à terme sur le NYMEX (code CL, 1 000 barils, 10 $ par tick). Le Brent est son cousin de la mer du Nord. Je te montre comment ils fonctionnent, ce qu&#39;ils coûtent en risque réel, quand ils bougent et les pièges qui ont déjà ruiné des traders.</p>
+    <div class="blog-meta">
+      <div class="blog-meta-author">
+        <div class="blog-meta-avatar"><img src="../../images/bass-presenting.jpg" alt="Sébastien Constant" loading="lazy"></div>
+        <div><div class="blog-meta-name"><a href="/auteur/sebastien-constant/" rel="author" style="color:inherit;text-decoration:none">Sébastien Constant</a></div><div class="blog-meta-role">Trader & Formateur Order Flow</div></div>
+      </div>
+      <div class="blog-meta-sep"></div>
+      <div class="blog-meta-info"><span>Décembre 2026</span><span>22 min de lecture</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="article-wrap">
+  <aside class="article-sidebar">
+    <div class="toc">
+      <div class="toc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg> Sommaire</div>
+      <ol>
+        <li><a href="#qu-est-ce-que-le-wti-exactement">Qu&#39;est-ce que le WTI, exactement ?</a></li>
+        <li><a href="#wti-ou-brent-quelle-difference-et-pourqu">WTI ou Brent : quelle différence et pourquoi deux prix ?</a></li>
+        <li><a href="#comment-fonctionne-un-contrat-future-sur">Comment fonctionne un contrat future sur le pétrole (CL, MCL, Brent) ?</a></li>
+        <li><a href="#combien-vaut-un-tick-et-combien-tu-risqu">Combien vaut un tick et combien tu risques vraiment ?</a></li>
+        <li><a href="#quand-le-petrole-cote-t-il-en-heure-de-p">Quand le pétrole cote-t-il, en heure de Paris ?</a></li>
+        <li><a href="#qu-est-ce-qui-fait-bouger-le-prix-du-bar">Qu&#39;est-ce qui fait bouger le prix du baril ?</a></li>
+        <li><a href="#comment-le-petrole-a-t-il-pu-coter-40-en">Comment le pétrole a-t-il pu coter −40 $ en avril 2020 ?</a></li>
+        <li><a href="#futures-cfd-etf-ou-options-par-ou-trader">Futures, CFD, ETF ou options : par où trader le pétrole ?</a></li>
+        <li><a href="#l-order-flow-fonctionne-t-il-sur-le-petr">L&#39;order flow fonctionne-t-il sur le pétrole comme sur le Nasdaq ?</a></li>
+        <li><a href="#petrole-ou-nasdaq-lequel-choisir-quand-o">Pétrole ou Nasdaq : lequel choisir quand on débute ?</a></li>
+        <li><a href="#quelles-erreurs-coutent-le-plus-cher-sur">Quelles erreurs coûtent le plus cher sur le pétrole ?</a></li>
+        <li><a href="#comment-je-te-conseille-de-commencer-con">Comment je te conseille de commencer, concrètement ?</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <article class="article-body">
+    <h2 id="qu-est-ce-que-le-wti-exactement">Qu&#39;est-ce que le WTI, exactement ?</h2>
+    <p>Le WTI (West Texas Intermediate) est un pétrole brut léger et peu soufré produit aux États-Unis, dont le prix sert de référence mondiale à travers les contrats à terme cotés sur le NYMEX et livrables à Cushing, dans l&#39;Oklahoma.</p>
+<p>Quand tu lis « le pétrole prend 3 % » dans un journal, on parle presque toujours de l&#39;un de deux prix : le brut WTI pour l&#39;Amérique, le Brent pour l&#39;Europe et une grande partie du reste du monde. Ensemble, ils servent de base à la plupart des échanges mondiaux de pétrole. Ces deux prix ne sortent pas d&#39;un catalogue : ils naissent sur des marchés à terme, là où producteurs, raffineurs, compagnies aériennes, investisseurs, fonds et traders se rencontrent.</p>
+<p>Je vais être franc avec toi dès le départ : mon marché, c&#39;est le Nasdaq en futures. Le pétrole n&#39;est pas mon terrain principal. C&#39;est un contrat qui bouge le reste du marché et qui revient souvent dans les questions de ceux qui débutent. Cet article, c&#39;est la réponse : la fiche technique complète, les calculs refaits, et les pièges à connaître.</p>
+<p>Commençons par la question que tout le monde se pose en voyant deux prix différents pour « le » pétrole.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/petrole-wti-brent-futures/blog-petrole-wti-brent-futures-1.webp" alt="Chevalet de pompage pétrolier en silhouette au coucher du soleil dans un champ" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Le prix de chaque baril pompé aux États-Unis se forme en partie sur le contrat WTI du NYMEX.<br><span style="font-size:.85em">Photo : <a href="https://www.rawpixel.com/image/5945203/free-public-domain-cc0-photo" rel="noopener" target="_blank">auteur inconnu</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener license" target="_blank">CC0</a></span></figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="wti-ou-brent-quelle-difference-et-pourqu">WTI ou Brent : quelle différence et pourquoi deux prix ?</h2>
+    <p>Le WTI et le Brent sont deux bruts différents, extraits à deux endroits différents, livrés à deux endroits différents : leurs prix sont proches, mais jamais identiques.</p>
+<p>Le WTI vient des champs américains et il est livré à Cushing, un gigantesque carrefour de réservoirs et de pipelines au milieu des terres. Le Brent est un panier de bruts de la mer du Nord, chargé sur des tankers : c&#39;est un pétrole qui voyage par la mer, ce qui en fait la référence naturelle pour l&#39;Europe, l&#39;Afrique et une bonne partie de l&#39;Asie.</p>
+<h3>La qualité : léger et peu soufré</h3>
+<p>Les deux sont des bruts dits « légers » (peu denses) et « doux » (peu de soufre), donc faciles à raffiner en essence et en gazole. Le WTI est même légèrement plus léger et moins soufré que le Brent. Sur le papier, il devrait donc valoir un peu plus cher.</p>
+<h3>Pourquoi le Brent est souvent plus cher que le WTI</h3>
+<p>En pratique, c&#39;est l&#39;inverse depuis une quinzaine d&#39;années : le Brent cote le plus souvent au-dessus du WTI. La raison tient en un mot : la géographie. Un baril de WTI à Cushing doit encore être acheminé vers les côtes pour être exporté, et ce transport a un coût. Un baril de Brent est déjà sur l&#39;eau, prêt à partir. L&#39;écart entre les deux (le « spread Brent-WTI ») reflète surtout ces coûts logistiques et l&#39;équilibre entre l&#39;offre américaine et la demande mondiale.</p>
+<h3>Le tableau pour s&#39;y retrouver</h3>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Critère</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">WTI (CL)</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Brent</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Origine</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">États-Unis</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Mer du Nord</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Bourse</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">NYMEX (groupe CME)</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">ICE Futures Europe</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Taille</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">1 000 barils</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">1 000 barils</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Règlement</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Livraison physique à Cushing</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Livrable par EFP, avec une option de règlement en espèces sur l&#39;indice ICE Brent</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Fin de cotation</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Vers le 20 du mois précédent</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Dernier jour ouvré du 2e mois précédent</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Version réduite</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">MCL (100 barils)</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Pas d&#39;équivalent aussi répandu</td></tr></tbody></table></div>
+<p>L&#39;écart qui doit retenir ton attention dans ce tableau, c&#39;est la ligne « Règlement ». Sur le WTI, un contrat standard qui n&#39;est pas soldé à temps oblige à recevoir (ou livrer) de vrais barils à Cushing. Le Brent suit un autre mécanisme : d&#39;après la <a href="https://www.ice.com/products/219/Brent-Crude-Futures/specs">fiche du contrat sur ICE</a>, c&#39;est un contrat livrable par EFP (échange contre le physique), avec une option de règlement en espèces. On verra plus bas ce que ça a donné en avril 2020.</p>
+<h3>À retenir</h3>
+<ul><li>WTI = brut américain, livré à Cushing ; Brent = brut de la mer du Nord, livrable par EFP avec option de règlement en espèces.</li><li>Le Brent cote le plus souvent au-dessus du WTI, surtout pour des raisons de transport.</li><li>Pour un trader particulier en Europe, le WTI est en général le plus accessible, grâce au micro contrat MCL.</li></ul>
+<p>Maintenant, ouvrons la fiche du contrat, parce que c&#39;est là que se cache ton risque.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/petrole-wti-brent-futures/blog-petrole-wti-brent-futures-2.webp" alt="Tableau comparatif WTI et Brent : origine, bourse, règlement et fin de cotation" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Même taille de contrat, mais pas le même mode de règlement : livraison physique pour le CL, EFP avec option de règlement en espèces pour le Brent.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="comment-fonctionne-un-contrat-future-sur">Comment fonctionne un contrat future sur le pétrole (CL, MCL, Brent) ?</h2>
+    <p>Un future sur le pétrole est un engagement à acheter ou vendre une quantité fixe de barils à une date future, à un prix fixé aujourd&#39;hui ; le trader, lui, le revend ou le rachète avant l&#39;échéance pour ne garder que la différence de prix.</p>
+<p>C&#39;est le même principe que les contrats que je trade sur le Nasdaq, que j&#39;explique dans mon guide des <a href="https://basstrading.fr/blog/nasdaq-futures-nq-mnq/">futures Nasdaq NQ et MNQ</a>. Ce qui change, c&#39;est la matière sous-jacente : ici, des barils physiques.</p>
+<h3>Le contrat standard : CL</h3>
+<p>Le CL est le contrat phare du NYMEX. Ses caractéristiques, telles que les résume le courtier StoneX dans sa <a href="https://futures.stonex.com/blog/the-nuances-of-wti-crude-oil-contract-specifications">fiche sur les spécifications du WTI</a> (mise à jour le 15/01/2025) :</p>
+<ul><li>taille : 1 000 barils ;</li><li>pas de cotation (tick) : 0,01 $ par baril, soit 10 $ par tick ;</li><li>règlement : livraison physique ;</li><li>échéances : une par mois, cotées sur des années ;</li><li>fin de négociation : 3 jours ouvrés avant le 25 du mois qui précède le mois de livraison.</li></ul>
+<p>Concrètement, le contrat « février » arrête de coter vers le 20 janvier. C&#39;est pour ça que le contrat le plus échangé change chaque mois : les volumes glissent vers l&#39;échéance suivante quelques jours avant la fin.</p>
+<h3>Le micro : MCL</h3>
+<p>Le MCL (Micro WTI) a été lancé par le CME en juillet 2021. Il porte sur 100 barils, soit un dixième du CL. Son tick vaut donc 1 $. Autre différence de taille : il est réglé en espèces, sans livraison physique, et il expire un jour ouvré avant le contrat standard. C&#39;est le contrat que je recommande à quiconque veut apprendre le pétrole sans mettre en jeu des sommes disproportionnées, exactement comme je recommande le MNQ plutôt que le NQ quand on débute (je détaille ce choix dans <a href="https://basstrading.fr/blog/nq-ou-mnq/">NQ ou MNQ : lequel choisir</a>).</p>
+<p>Il existe aussi un contrat intermédiaire, le QM (E-mini, 500 barils), beaucoup moins utilisé depuis l&#39;arrivée du micro.</p>
+<h3>Le Brent sur ICE</h3>
+<p>Le Brent se traite principalement sur ICE Futures Europe, à Londres. Même taille que le CL (1 000 barils), même tick de 0,01 $, mais un mode de règlement différent : le contrat est livrable par EFP, avec une option de règlement en espèces sur l&#39;indice ICE Brent, et sa fin de cotation est plus précoce : le dernier jour ouvré du deuxième mois avant le mois du contrat. Le Brent « mars » cesse donc de coter fin janvier.</p>
+<p>Attention à un point que beaucoup découvrent trop tard : chez de nombreux courtiers futures grand public, l&#39;accès aux données ICE est payant à part, et le Brent n&#39;est pas toujours proposé. C&#39;est une raison de plus pour laquelle la plupart des particuliers européens qui tradent le pétrole en futures passent par le WTI.</p>
+<h3>Et sur TradingView ?</h3>
+<p>Sur TradingView, le symbole CL1! affiche le contrat WTI le plus proche (le « 1! » veut dire « première échéance »), MCL1! le micro. Méfie-toi des symboles du type « USOIL » ou « UKOIL » : ce sont des cotations de CFD fournies par des courtiers, pas le marché à terme lui-même.</p>
+<p>Une fiche, c&#39;est bien. Mais ce qui compte vraiment, c&#39;est ce qu&#39;un mouvement du prix fait à ton compte.</p>
+
+    <hr>
+
+    <h2 id="combien-vaut-un-tick-et-combien-tu-risqu">Combien vaut un tick et combien tu risques vraiment ?</h2>
+    <p>Sur le CL, chaque mouvement de 1 $ du baril vaut 1 000 $ par contrat ; sur le MCL, il vaut 100 $. Tout ton calcul de risque part de là.</p>
+<p>La formule est toujours la même : nombre de barils × variation du prix. 1 000 barils × 0,01 $ = 10 $ par tick sur le CL. 100 barils × 0,01 $ = 1 $ par tick sur le MCL.</p>
+<h3>Un exemple pas à pas</h3>
+<p>Imagine que tu repères une zone d&#39;achat à 70,00 $ et que ton invalidation logique est sous 69,70 $. Ton stop est donc à 30 ticks (0,30 $).</p>
+<ul><li>avec 1 CL : 30 ticks × 10 $ = 300 $ de risque ;</li><li>avec 1 MCL : 30 ticks × 1 $ = 30 $ de risque ;</li><li>avec 3 MCL : 90 $ de risque.</li></ul>
+<p>Un stop de 30 centimes sur le pétrole, c&#39;est serré : le prix peut parcourir cette distance en quelques secondes autour des stocks du mercredi. Avec un stop plus logique de 60 ticks, le CL te coûte 600 $ si tu as tort. Voilà pourquoi le contrat doit s&#39;adapter à ton capital, et pas l&#39;inverse.</p>
+<h3>Le stop se choisit au capital, pas à l&#39;humeur</h3>
+<p>Dans <a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=2205s">ma vidéo sur le risque par trade</a>, je le dis comme ça : le stop, on le choisit « pas en fonction de notre humeur […] en fonction du capital qu&#39;on est prêt à perdre sur ce trade ». Sur le Nasdaq, j&#39;y prends <a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=2079s">l&#39;exemple de 2 micros avec un stop de 20 points</a>, soit 80 $ de risque. Sur le pétrole, le raisonnement est identique : tu pars de la somme maximale que tu acceptes de perdre, tu poses ton stop là où ton idée est fausse, et tu en déduis le nombre de micros. Je détaille la méthode complète dans <a href="https://basstrading.fr/blog/combien-risquer-par-trade/">combien risquer par trade</a>.</p>
+<h3>Le point mort de ta stratégie</h3>
+<p>La formule à retenir : le taux de réussite minimum pour ne pas perdre d&#39;argent est égal à 1 / (1 + ratio gain/risque). Avec un ratio de 1, il te faut 50 % de trades gagnants. Avec un ratio de 2, 33 %. Avec un ratio de 3, 25 %. Frais et glissement non compris : sur un marché qui peut glisser comme le pétrole, compte-les.</p>
+<h3>Le dollar, ce risque que les Européens oublient</h3>
+<p>Le pétrole se cote en dollars, et ton compte futures aussi, la plupart du temps. Si tu raisonnes en euros, tes gains et tes pertes bougent aussi avec l&#39;euro-dollar. Ce n&#39;est pas énorme sur un trade d&#39;une heure, mais c&#39;est réel sur un compte tenu des mois.</p>
+<h3>À retenir</h3>
+<ul><li>CL : 10 $ par tick, 1 000 $ par dollar de mouvement.</li><li>MCL : 1 $ par tick, 100 $ par dollar de mouvement.</li><li>Pars toujours du capital que tu acceptes de perdre, puis du stop, puis seulement du nombre de contrats.</li></ul>
+<p>Ces chiffres changent d&#39;allure selon l&#39;heure : le même contrat n&#39;a pas le même visage à 3 h du matin et à 16 h 30.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/petrole-wti-brent-futures/blog-petrole-wti-brent-futures-3.webp" alt="Valeur d&#39;un tick et d&#39;un dollar de mouvement sur les contrats pétrole CL et MCL" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Le même mouvement de prix coûte dix fois plus cher sur le CL que sur le micro MCL.</figcaption>
+    </figure>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/petrole-wti-brent-futures/blog-petrole-wti-brent-futures-5.webp" alt="Formule du taux de réussite minimum selon le ratio gain sur risque" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Ratio 1 : 50 % de trades gagnants nécessaires. Ratio 2 : 33 %. Ratio 3 : 25 %. Hors frais et glissement.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="quand-le-petrole-cote-t-il-en-heure-de-p">Quand le pétrole cote-t-il, en heure de Paris ?</h2>
+    <p>Le WTI se négocie sur la plateforme électronique Globex presque 24 h/24, du dimanche soir au vendredi soir : en heure de Paris, de minuit à 23 h, avec une pause d&#39;une heure chaque soir.</p>
+<p>Le CME exprime ses horaires en heure de Chicago : de 17 h à 16 h le lendemain, du dimanche au vendredi. Comme Paris a 7 heures d&#39;avance sur Chicago la majeure partie de l&#39;année, cela donne :</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Moment</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Heure de Chicago</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Heure de Paris</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Ouverture de la semaine</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Dimanche 17 h</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Lundi 0 h</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Pause quotidienne</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">16 h à 17 h</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">23 h à 0 h</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Clôture de la semaine</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Vendredi 16 h</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Vendredi 23 h</td></tr></tbody></table></div>
+<p>Attention aux deux ou trois semaines par an où les États-Unis et l&#39;Europe ne changent pas d&#39;heure le même jour (en mars et en fin octobre) : le décalage passe à 6 heures. C&#39;est le même piège que sur le Nasdaq, que j&#39;explique dans mon article sur les <a href="https://basstrading.fr/blog/horaires-futures-nasdaq-heure-paris/">horaires des futures Nasdaq en heure de Paris</a>.</p>
+<h3>Peut-on trader le pétrole le week-end ?</h3>
+<p>Non, pas sur le marché à terme : il est fermé du vendredi 23 h au lundi 0 h, heure de Paris. Certains courtiers CFD affichent des prix « week-end », mais ce sont leurs propres cotations, sans lien avec le carnet d&#39;ordres officiel. Et le lundi à l&#39;ouverture, le prix peut démarrer loin de la clôture du vendredi si une nouvelle est tombée entre-temps : c&#39;est ce qu&#39;on appelle un gap, et aucun stop ne t&#39;en protège complètement.</p>
+<h3>Les heures où il se passe vraiment quelque chose</h3>
+<p>Ouvert presque 24 h/24 ne veut pas dire liquide 24 h/24. La nuit européenne, le carnet est mince et le prix peut se promener sans raison. L&#39;activité monte avec l&#39;Europe le matin, puis surtout avec l&#39;ouverture américaine l&#39;après-midi. Et il y a un rendez-vous fixe chaque semaine : le mercredi à 16 h 30.</p>
+<p>Pourquoi ce rendez-vous-là fait-il autant trembler les écrans ? Parce que c&#39;est le jour où l&#39;on compte les barils.</p>
+
+    <hr>
+
+    <h2 id="qu-est-ce-qui-fait-bouger-le-prix-du-bar">Qu&#39;est-ce qui fait bouger le prix du baril ?</h2>
+    <p>Le prix du pétrole bouge avec l&#39;équilibre entre l&#39;offre (production, décisions de l&#39;OPEP+, stocks) et la demande (activité économique mondiale, saison), le tout mesuré en dollars et amplifié par la géopolitique.</p>
+<p>Tu n&#39;as pas besoin d&#39;être économiste pour trader le pétrole à l&#39;intraday. Mais tu dois connaître le calendrier, parce que c&#39;est lui qui fabrique les mouvements violents.</p>
+<h3>Les stocks EIA du mercredi</h3>
+<p>Chaque semaine, l&#39;Agence américaine d&#39;information sur l&#39;énergie (EIA) publie son rapport sur les stocks de pétrole, le Weekly Petroleum Status Report. Selon le calendrier officiel publié par l&#39;EIA, il sort le mercredi à 10 h 30 heure de New York, soit 16 h 30 à Paris. Les semaines de jour férié américain, il est décalé, en général au jeudi à 12 h (18 h à Paris) : l&#39;EIA liste ces exceptions à l&#39;avance, il y en a six en 2026.</p>
+<p>Le marché compare le chiffre publié à ce qu&#39;il attendait. Une baisse de stocks plus forte que prévu suggère une demande solide ; une hausse surprise suggère l&#39;inverse. Dans les secondes qui suivent, le spread s&#39;élargit, le carnet se vide et le prix peut sauter plusieurs dizaines de ticks.</p>
+<p>Au moment où le chiffre tombe, le spread et le glissement peuvent exploser : beaucoup de traders préfèrent être à plat. C&#39;est la même prudence que sur le Nasdaq avec l&#39;emploi américain, que je décris dans <a href="https://basstrading.fr/blog/nfp-trading/">comment trader le NFP</a>. L&#39;idée : regarder la réaction, laisser le marché choisir, et chercher une entrée seulement quand le carnet s&#39;est reconstitué.</p>
+<h3>L&#39;OPEP+ et la géopolitique</h3>
+<p>Les réunions de l&#39;OPEP+ (les pays producteurs et leurs alliés, dont notamment la Russie) peuvent décider de baisser ou d&#39;augmenter la production. Leurs annonces, souvent faites le week-end ou en marge des réunions, provoquent des gaps à l&#39;ouverture. Les tensions au Moyen-Orient, les sanctions, une attaque sur une installation : le pétrole réagit à tout ce qui menace l&#39;offre mondiale.</p>
+<h3>La demande et le dollar</h3>
+<p>Quand l&#39;économie ralentit, on consomme moins de carburant, et le prix baisse. Un dollar fort rend aussi le baril plus cher pour les acheteurs étrangers, ce qui pèse souvent sur le prix. Ces forces jouent sur des semaines et des mois ; à l&#39;intraday, elles se traduisent surtout par l&#39;humeur générale du marché, ce qu&#39;on appelle le contexte.</p>
+<h3>À retenir</h3>
+<ul><li>Le mercredi 16 h 30 (heure de Paris) est le rendez-vous le plus dangereux de la semaine.</li><li>Les décisions de l&#39;OPEP+ et la géopolitique créent des gaps qu&#39;aucun stop ne maîtrise totalement.</li><li>À l&#39;intraday, le contexte compte plus que l&#39;explication du journal.</li></ul>
+<p>Et parfois, ces forces se combinent d&#39;une façon que personne n&#39;avait imaginée. Le 20 avril 2020, elles ont produit un prix que les manuels jugeaient impossible.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/petrole-wti-brent-futures/blog-petrole-wti-brent-futures-4.webp" alt="Les étapes du passage du pétrole WTI sous zéro le 20 avril 2020" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Source : EIA, 27/04/2020. Le Brent, sans livraison physique à Cushing, est resté positif.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="comment-le-petrole-a-t-il-pu-coter-40-en">Comment le pétrole a-t-il pu coter −40 $ en avril 2020 ?</h2>
+    <p>Le 20 avril 2020, le contrat WTI de mai est passé sous zéro pour la première fois depuis sa création en 1983, jusqu&#39;à environ −40,32 $ le baril, parce que ses détenteurs ne pouvaient plus stocker le pétrole qu&#39;ils allaient devoir recevoir.</p>
+<p>Si tu veux le récit en vidéo, ma vidéo « Pétrole négatif : l&#39;histoire d&#39;un crash impossible » est liée à cette page. Voici les faits, tels que l&#39;EIA les a reconstitués dans son <a href="https://www.eia.gov/todayinenergy/detail.php?id=43495">analyse du 27 avril 2020</a>.</p>
+<h3>La scène</h3>
+<p>Printemps 2020 : le monde est confiné, les avions sont cloués au sol, les voitures au garage. Les raffineries américaines tournent à 12,8 millions de barils par jour, 24 % de moins qu&#39;un an plus tôt. Le pétrole continue de sortir des puits, mais personne n&#39;en veut.</p>
+<p>À Cushing, là où le CL est livré, les réservoirs se remplissent : environ 60 millions de barils stockés au 17 avril, pour une capacité utile d&#39;environ 76 millions. Il ne reste presque plus de place.</p>
+<h3>Le piège de la livraison physique</h3>
+<p>Le contrat de mai arrive à échéance le 21 avril. Tous ceux qui détiennent encore des contrats à l&#39;achat vont devoir recevoir du pétrole à Cushing. Normalement, seule une toute petite partie des futures va jusqu&#39;à la livraison (environ 1 % selon l&#39;EIA) : les traders revendent avant. Mais cette fois, en face, il n&#39;y a plus d&#39;acheteurs. Personne ne veut de barils qu&#39;il ne pourra pas stocker.</p>
+<p>Le 20 avril, la veille de l&#39;échéance, les vendeurs paient littéralement pour qu&#39;on les débarrasse de leurs contrats. Le prix descend jusqu&#39;à environ −40,32 $ vers 14 h 30 à New York (20 h 30 à Paris). Pendant ce temps, le Brent de juin, qui n&#39;a pas ce mécanisme de livraison physique à Cushing (il est livrable par EFP, avec option de règlement en espèces), cote encore 19,33 $ le 21 avril : le problème venait de la livraison du WTI à Cushing, pas d&#39;un pétrole qui ne valait plus rien.</p>
+<h3>Ce que j&#39;en retiens pour toi</h3>
+<p>La leçon n&#39;est pas « le pétrole peut devenir négatif ». La leçon, c&#39;est que tu dois toujours savoir ce que dit la fiche du contrat que tu trades, et surtout sa date de fin. Un trader qui sort de ses positions plusieurs jours avant l&#39;échéance ne vit jamais ce genre de cauchemar. <a href="https://www.youtube.com/watch?v=R4Mu52hCJTg&amp;t=208s">« Il n&#39;y a jamais de certitude dans les marchés »</a> : le scénario « impossible » n&#39;est qu&#39;un scénario que personne n&#39;avait encore vu.</p>
+<p>J&#39;ai décortiqué d&#39;autres chutes de ce type dans mon article sur les <a href="https://basstrading.fr/blog/krach-boursier/">krachs boursiers</a> : la mécanique de la panique se ressemble toujours.</p>
+<h3>À retenir</h3>
+<ul><li>Le −40 $ d&#39;avril 2020 vient du stockage saturé à Cushing et de la livraison physique du CL.</li><li>Le Brent, sans livraison physique à Cushing, est resté positif.</li><li>Règle simple : ne jamais garder un contrat de pétrole jusqu&#39;aux derniers jours de cotation.</li></ul>
+<p>Cette histoire pose une question très concrète : quel produit utiliser pour trader le pétrole, et lequel t&#39;expose à quoi ?</p>
+
+    <hr>
+
+    <h2 id="futures-cfd-etf-ou-options-par-ou-trader">Futures, CFD, ETF ou options : par où trader le pétrole ?</h2>
+    <p>Plusieurs portes mènent au prix du pétrole : le future (le marché réel, centralisé), le CFD (un contrat avec ton courtier qui réplique ce prix), l&#39;ETF ou ETC (un titre de bourse qui suit des futures) et l&#39;option sur future. Elles n&#39;ont ni le même coût, ni le même risque, ni la même transparence.</p>
+<h3>Le future : le vrai marché</h3>
+<p>Dans <a href="https://www.youtube.com/watch?v=R4Mu52hCJTg&amp;t=31s">ma vidéo sur le carnet d&#39;ordres</a>, je le résume ainsi : « les futurs, c&#39;est un marché centralisé… tous les ordres qui sont passés, ils sont directement enregistrés auprès de cette bourse ». Tu vois le vrai carnet, le vrai volume, les vrais échanges. Pour quelqu&#39;un qui travaille l&#39;order flow comme moi, c&#39;est indispensable. Le revers : des contrats de taille fixe, un dépôt de garantie (la marge) exigé par ton courtier, et des échéances à gérer. Je compare les plateformes possibles dans mon guide des <a href="https://basstrading.fr/blog/plateforme-trading-futures/">plateformes de trading futures</a>.</p>
+<h3>Le CFD : la réplique</h3>
+<p>Un CFD suit le prix du pétrole, mais tu ne traites pas sur la bourse : [« les CFD […] sont une réplique du vrai marché »](https://www.youtube.com/watch?v=R4Mu52hCJTg&amp;t=63s), et bien souvent tu es sur le marché de ton courtier. Tu peux choisir une taille très petite, ce qui est pratique, mais le volume que tu vois n&#39;est pas celui du marché, et ton courtier est souvent la contrepartie de ton ordre.</p>
+<p>En Europe, l&#39;ESMA encadre ces produits depuis 2018 : selon ses <a href="https://www.esma.europa.eu/press-news/esma-news/esma-adopts-final-product-intervention-measures-cfds-and-binary-options">mesures d&#39;intervention sur les CFD</a>, l&#39;effet de levier proposé aux particuliers est plafonné à 10:1 sur les matières premières hors or, avec une protection contre le solde négatif par compte. Je reviens sur ces différences dans mon article sur le <a href="https://basstrading.fr/blog/cfd-trading/">trading de CFD</a>.</p>
+<h3>L&#39;ETF ou ETC : l&#39;investissement, pas l&#39;intraday</h3>
+<p>Les fonds cotés qui suivent le pétrole achètent eux-mêmes des futures et doivent les renouveler chaque mois. Ce renouvellement a un coût qui peut, sur la durée, faire diverger le fonds du prix du baril. C&#39;est un outil d&#39;exposition de moyen terme pour des investisseurs, pas un outil de trading intraday.</p>
+<h3>Les options sur le pétrole</h3>
+<p>Il existe aussi des options sur les futures WTI, cotées notamment sur le NYMEX : elles donnent le droit, pas l&#39;obligation, d&#39;acheter ou de vendre un contrat à un prix fixé d&#39;avance. Ce sont des instruments très utilisés par les producteurs et les compagnies qui veulent se couvrir. Mais leur prix dépend aussi de la volatilité et du temps restant, ce qui ajoute deux variables à maîtriser. Je ne les conseille pas pour débuter.</p>
+<h3>Le comparatif</h3>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Critère</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Future (CL / MCL)</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">CFD pétrole</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Marché</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Bourse centralisée (NYMEX)</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Prix du courtier</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Volume et carnet réels</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Oui</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Non</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Taille minimale</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">100 barils (MCL)</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Très petite</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Levier</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Fixé par la marge du courtier</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Plafonné à 10:1 (ESMA)</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Échéance</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Mensuelle, à gérer</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Souvent renouvelée par le courtier</td></tr></tbody></table></div>
+<p>Quel que soit le produit, le levier reste le levier : il agrandit les gains comme les pertes. Si tu veux comprendre ce que ce mot recouvre vraiment, je l&#39;ai expliqué sans jargon dans <a href="https://basstrading.fr/blog/effet-de-levier-trading/">l&#39;effet de levier en trading</a>.</p>
+<p>Si tu choisis le future, une autre question arrive vite : est-ce que les outils que j&#39;utilise sur le Nasdaq fonctionnent aussi sur le pétrole ?</p>
+
+    <hr>
+
+    <h2 id="l-order-flow-fonctionne-t-il-sur-le-petr">L&#39;order flow fonctionne-t-il sur le pétrole comme sur le Nasdaq ?</h2>
+    <p>Oui, la lecture du carnet d&#39;ordres et du footprint s&#39;applique au pétrole, parce que c&#39;est un future centralisé ; mais son carnet est plus léger et ses écarts plus larges, ce qui demande d&#39;adapter ta lecture.</p>
+<p>Dans <a href="https://www.youtube.com/watch?v=R4Mu52hCJTg&amp;t=345s">ma vidéo sur le carnet d&#39;ordres</a>, je classe les marchés selon l&#39;épaisseur de leur carnet : « Vous avez d&#39;autres carnets qui sont légers. Vous avez le DAX, vous avez le pétrole, vous avez le gold ». Un carnet léger, ça veut dire peu de contrats affichés à chaque prix : un gros ordre suffit à faire bouger le cours de plusieurs ticks.</p>
+<h3>Ce qui ne change pas</h3>
+<p>Les principes restent les mêmes. Je le dis dans <a href="https://www.youtube.com/watch?v=R4Mu52hCJTg&amp;t=2952s">la même vidéo</a> : le Nasdaq, « le Dow Jones […] le pétrole […] avec les mêmes stratégies », ce sont des marchés qu&#39;on peut travailler de la même façon. Tu cherches toujours :</p>
+<ul><li>les zones où le volume s&#39;accumule et où les acheteurs ou les vendeurs se font absorber ;</li><li>les déséquilibres nets entre achats et ventes agressifs ;</li><li>la réaction du prix aux niveaux clés de la séance.</li></ul>
+<h3>Ce qui change</h3>
+<p>Le spread et la vitesse. <a href="https://www.youtube.com/watch?v=R4Mu52hCJTg&amp;t=928s">« Le spread peut s&#39;élargir en fonction aussi de la conjoncture économique et en fonction des heures de trading »</a>. Sur le pétrole, c&#39;est flagrant la nuit européenne et dans les secondes qui entourent les stocks du mercredi. Concrètement :</p>
+<ul><li>ton stop doit être plus large en ticks qu&#39;il ne le serait sur un marché très épais, donc ta taille plus petite ;</li><li>ton entrée doit tenir compte du glissement : un ordre au marché sur un carnet mince peut être exécuté quelques ticks plus loin ;</li><li>les gros ordres affichés se déplacent vite : comme sur tous les marchés, ce qu&#39;on voit dans le carnet peut disparaître avant d&#39;être touché.</li></ul>
+<p>Si tu découvres ces notions, mon guide du <a href="https://basstrading.fr/blog/footprint-chart-trading/">footprint</a> te montre comment se lit cet outil, bougie par bougie.</p>
+<h3>À retenir</h3>
+<ul><li>L&#39;order flow marche sur le pétrole, avec un carnet plus léger que sur les indices majeurs.</li><li>Stop plus large en ticks, taille plus petite, attention au glissement.</li><li>Les heures et les annonces changent complètement le comportement du carnet.</li></ul>
+<p>Tout ça est vrai pour un trader qui a déjà ses bases. Mais si tu débutes, faut-il commencer par le pétrole ?</p>
+
+    <hr>
+
+    <h2 id="petrole-ou-nasdaq-lequel-choisir-quand-o">Pétrole ou Nasdaq : lequel choisir quand on débute ?</h2>
+    <p>Pour un débutant, je conseille de commencer par un seul marché liquide et régulier, et je préfère le Nasdaq en micro (MNQ) au pétrole : moins d&#39;échéances piégeuses, pas de livraison physique, et une séance au rythme plus prévisible.</p>
+<p>Ce n&#39;est pas un jugement définitif sur le pétrole : c&#39;est un marché passionnant, que des traders travaillent très bien. Mais au début, ton objectif n&#39;est pas de trouver le marché le plus excitant, c&#39;est de répéter la même lecture sur le même marché jusqu&#39;à la connaître par cœur.</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Critère</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Pétrole (MCL)</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Nasdaq (MNQ)</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Valeur du tick</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">1 $</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">0,50 $</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Échéance</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Mensuelle</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Trimestrielle</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Annonce hebdo dédiée</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Stocks EIA (mercredi)</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Non</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Sensibilité géopolitique</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Très forte</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Forte</td></tr></tbody></table></div>
+<h3>Pourquoi le Nasdaq d&#39;abord</h3>
+<p>Un contrat trimestriel, c&#39;est quatre changements d&#39;échéance par an au lieu de douze. Pas de risque de livraison, et un comportement de séance plus régulier. Je compare aussi les autres indices dans mon guide du <a href="https://basstrading.fr/blog/sp-500-futures-es-mes/">S&amp;P 500 en futures (ES et MES)</a>, et l&#39;autre grande matière première des traders dans mon article sur <a href="https://basstrading.fr/blog/gold-futures-gc-mgc/">l&#39;or en futures (GC et MGC)</a>, et un marché de taux européen dans mon guide du <a href="https://basstrading.fr/blog/future-bund/">Bund allemand et de son future FGBL</a>.</p>
+<h3>Quand le pétrole devient intéressant</h3>
+<p>Quand tu as une méthode qui tient sur un marché, avec un journal de trading et des règles de risque que tu respectes, tu peux observer le pétrole comme un deuxième marché. Commence en simulation, sur le micro, et regarde plusieurs mercredis de suite sans trader, juste pour voir comment le carnet se comporte à 16 h 30.</p>
+<p>Même avec ce bon ordre de marche, certaines erreurs reviennent encore et encore sur le pétrole.</p>
+
+    <hr>
+
+    <h2 id="quelles-erreurs-coutent-le-plus-cher-sur">Quelles erreurs coûtent le plus cher sur le pétrole ?</h2>
+    <p>Les pertes les plus lourdes sur le pétrole viennent rarement d&#39;une mauvaise analyse : elles viennent d&#39;une taille trop grosse, d&#39;une échéance oubliée ou d&#39;une position ouverte au mauvais moment.</p>
+<h3>1. Prendre le CL au lieu du MCL</h3>
+<p>Dix fois la taille, dix fois le risque. Une erreur de 50 ticks coûte 50 $ sur un MCL et 500 $ sur un CL. Tant que ton risque par trade ne justifie pas le contrat standard, reste sur le micro.</p>
+<h3>2. Oublier la date de fin du contrat</h3>
+<p>Le CL s&#39;arrête vers le 20 du mois précédent, le MCL un jour ouvré plus tôt. Les derniers jours, la liquidité quitte l&#39;échéance qui expire. Beaucoup de courtiers ferment d&#39;office les positions avant la fin, parfois au pire prix. Note les dates dans ton agenda et passe sur l&#39;échéance suivante à temps.</p>
+<h3>3. Être en position à 16 h 30 le mercredi</h3>
+<p>Un spread qui s&#39;ouvre, un stop exécuté plusieurs ticks plus loin, puis un retour du prix : c&#39;est le scénario classique. Regarde, n&#39;agis qu&#39;après.</p>
+<h3>4. Agrandir la position pour se refaire</h3>
+<p>C&#39;est l&#39;erreur qui transforme une mauvaise journée en mauvais mois. Dans <a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=2268s">ma vidéo sur le risque</a>, je le dis sans détour : « ne jamais sur-tailler des entrées pour te refaire […] c&#39;est comme ça que tu rentres dans la spirale infernale ». Moyenner une position perdante fait aussi partie des <a href="https://www.youtube.com/watch?v=78bV0-4z6BE&amp;t=417s">erreurs que je liste dans cette vidéo</a>. Mon article sur le <a href="https://basstrading.fr/blog/stop-loss-trading/">stop loss</a> détaille comment le placer pour ne plus avoir à le déplacer.</p>
+<h3>5. Garder une position le week-end</h3>
+<p>Une décision de l&#39;OPEP+ annoncée un samedi, et le lundi à minuit le prix ouvre loin de ton stop. Tant que tu trades à l&#39;intraday, ferme avant le vendredi soir.</p>
+<h3>6. Confondre l&#39;histoire du jour et le signal</h3>
+<p>« Le pétrole monte à cause de telle tension » : c&#39;est vrai après coup, rarement utile avant. Ton entrée vient de ce que tu vois dans le prix et le volume, pas du titre d&#39;un article.</p>
+<p><a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=2458s">« Pense aux pertes avant de penser aux gains »</a> : sur le pétrole plus qu&#39;ailleurs, c&#39;est la seule façon de durer.</p>
+
+    <hr>
+
+    <h2 id="comment-je-te-conseille-de-commencer-con">Comment je te conseille de commencer, concrètement ?</h2>
+    <p>Commence par observer avant de trader : une échéance repérée, un micro contrat, un calendrier des annonces, et plusieurs semaines de simulation.</p>
+<h3>Récapitulatif</h3>
+<ul><li>Le WTI (CL) est le pétrole américain coté sur le NYMEX : 1 000 barils, 10 $ par tick, livraison physique à Cushing. Le MCL en est la version au dixième, réglée en espèces.</li><li>Le Brent, coté sur ICE à Londres, est livrable par EFP avec une option de règlement en espèces, et cote le plus souvent au-dessus du WTI.</li><li>Le marché ouvre de minuit à 23 h (heure de Paris), du lundi au vendredi ; les stocks EIA tombent le mercredi à 16 h 30.</li><li>Avril 2020 rappelle qu&#39;il faut toujours connaître la date de fin de son contrat.</li><li>L&#39;order flow fonctionne sur le pétrole, avec un carnet plus léger : stop plus large en ticks, taille plus petite.</li></ul>
+<h3>Ta prochaine action</h3>
+<p>Ce soir, ouvre CL1! sur ton logiciel de graphiques. Repère la date de fin de l&#39;échéance en cours. Puis, mercredi prochain, observe le prix de 16 h 15 à 17 h sans passer d&#39;ordre : note la taille du mouvement, le temps que met le carnet à se reconstituer, et ce que ton stop habituel serait devenu. Tu sauras en une séance si ce marché est fait pour toi maintenant, ou plus tard.</p>
+<p>Si tu veux apprendre à lire le carnet d&#39;ordres et le volume sur un marché futures avec une méthode structurée, j&#39;ai mis à disposition une formation offerte où je te montre ma façon de préparer une séance, de lire le marché et de gérer le risque : <a href="https://basstrading.fr/l/dcjaIw">accéder à la formation offerte</a>.</p>
+<p>Et si tu préfères rester sur les indices pour l&#39;instant, la suite logique est mon guide complet des <a href="https://basstrading.fr/blog/nasdaq-futures-nq-mnq/">futures Nasdaq NQ et MNQ</a>.</p>
+<p>Le trading de contrats à terme comporte un risque élevé de perte, pouvant dépasser la mise initiale. Contenu éducatif, pas un conseil en investissement. Les exemples chiffrés de cet article sont des calculs illustratifs, pas des résultats.</p>
+
+    <p><a href="https://www.youtube.com/watch?v=TFJyVm4tj6Y" target="_blank" rel="noopener">▶ Voir la vidéo de Sébastien sur ce sujet</a></p>
+
+    <div class="cta-card cta-aimant">
+      <div class="cta-card-label">Gratuit</div>
+      <h3>Tu viens de lire la théorie. Regarde-⁠la en vrai.</h3>
+      <p>Je trade une séance complète sur le Nasdaq et je dis à voix haute ce que je regarde. 35 minutes, gratuit.</p>
+      <a href="https://basstrading.fr/p/formation-offerte/?src=blog-petrole-wti-brent-futures" class="btn-p">Je regarde la séance →</a>
+    </div>
+    
+  </article>
+</div>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="sec-center"><div class="sec-label">FAQ</div><h2 class="sec-title">Questions fréquentes</h2></div>
+  <div class="faq-list">
+    <div class="fi"><button class="fq" onclick="tf(this)">WTI, c&#39;est quoi ? <span class="fq-icon">+</span></button><div class="fa"><p>Le WTI (West Texas Intermediate) est un pétrole brut léger et peu soufré produit aux États-Unis. Son prix sert de référence mondiale à travers le contrat à terme CL du NYMEX, qui porte sur 1 000 barils livrables à Cushing, dans l&#39;Oklahoma. Quand on parle du « prix du pétrole américain », c&#39;est de lui qu&#39;il s&#39;agit.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Pourquoi le Brent est-il plus cher que le WTI ? <span class="fq-icon">+</span></button><div class="fa"><p>Le WTI est livré à Cushing, au milieu des terres : il doit encore être transporté vers les côtes pour être exporté. Le Brent, extrait en mer du Nord, est déjà chargé sur des tankers. Cet écart de coût logistique, et l&#39;équilibre entre l&#39;offre américaine et la demande mondiale, expliquent que le Brent cote le plus souvent au-dessus du WTI, alors que le WTI est un peu plus léger.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Peut-on trader le pétrole le week-end ? <span class="fq-icon">+</span></button><div class="fa"><p>Non, pas sur le marché à terme. Les futures WTI du CME ferment le vendredi à 23 h (heure de Paris) et rouvrent le lundi à 0 h. Les prix « week-end » de certains courtiers CFD sont leurs propres cotations. Une nouvelle tombée le week-end peut provoquer un gap à l&#39;ouverture, d&#39;où l&#39;intérêt de fermer ses positions intraday avant le vendredi soir.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quand expire un contrat de pétrole ? <span class="fq-icon">+</span></button><div class="fa"><p>Le contrat WTI standard (CL) cesse de coter 3 jours ouvrés avant le 25 du mois qui précède le mois de livraison, soit vers le 20. Le micro MCL s&#39;arrête un jour ouvré plus tôt. Le Brent d&#39;ICE cesse de coter le dernier jour ouvré du deuxième mois précédant le mois du contrat. Il faut changer d&#39;échéance quelques jours avant.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">À quelle heure ouvre le pétrole en heure de Paris ? <span class="fq-icon">+</span></button><div class="fa"><p>Le WTI ouvre le lundi à 0 h (heure de Paris), ce qui correspond au dimanche 17 h à Chicago. Il cote ensuite de 0 h à 23 h chaque jour, avec une pause d&#39;une heure, jusqu&#39;au vendredi 23 h. Lors des semaines de changement d&#39;heure décalé entre les États-Unis et l&#39;Europe, tout est avancé d&#39;une heure.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Combien faut-il pour trader le pétrole en futures ? <span class="fq-icon">+</span></button><div class="fa"><p>Le micro MCL (100 barils, 1 $ par tick) permet d&#39;aborder le pétrole avec un risque par trade mesuré, à condition de respecter la marge demandée par ton courtier, qui varie avec la volatilité. La vraie question n&#39;est pas le minimum d&#39;ouverture, mais la somme que tu acceptes de perdre par trade : c&#39;est elle qui fixe ton stop et ta taille.</p></div></div>
+  </div>
+</section>
+
+<!-- Related -->
+<section class="related-sec">
+  <div class="sec-center"><div class="sec-label">Continuer la lecture</div><h2 class="sec-title">Articles connexes</h2></div>
+  <div class="related-grid">
+    <a href="/blog/market-profile-guide-complet/" class="related-card"><div class="related-cat">Guide</div><h3>Market Profile : le guide complet pour débutants</h3><p>Value Area, POC, types de journées — tout pour commencer.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/order-flow-trading-france/" class="related-card"><div class="related-cat">Méthode</div><h3>Order Flow Trading : pourquoi personne ne l'enseigne en France</h3><p>Le carnet d'ordres et le flux institutionnel décryptés.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/sierra-chart-configuration/" class="related-card"><div class="related-cat">Tutoriel</div><h3>Sierra Chart : configuration complète</h3><p>Le setup pas à pas pour le Market Profile et le Footprint.</p><span class="related-link">Lire &rarr;</span></a>
+  </div>
+</section>
+
+</main>
+<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Futures du Nasdaq et plateformes</h2><ul><li class="pil"><a href="/blog/nasdaq-futures-nq-mnq/">NQ (Nasdaq futures) : c'est quoi ? 20 $ le point, MNQ 2 $</a></li><li class=""><a href="/blog/nq-ou-mnq/">NQ ou MNQ : quel contrat Nasdaq choisir pour débuter ?</a></li><li class=""><a href="/blog/horaires-futures-nasdaq-heure-paris/">Horaires futures Nasdaq (NQ, MNQ) en heure de Paris + fériés</a></li><li class=""><a href="/blog/day-trading-futures/">Day trading : définition, journée type et risques sur les futures</a></li><li class=""><a href="/blog/vwap-trading/">VWAP : définition, calcul et stratégie de trading sur le Nasdaq</a></li><li class=""><a href="/blog/ninjatrader-avis/">NinjaTrader avis : prix, France, order flow et limites</a></li><li class=""><a href="/blog/tradovate-avis/">Tradovate avis : prix, démo, France et limites (2026)</a></li><li class=""><a href="/blog/sierra-chart-configuration/">Sierra Chart : configurer l'order flow (footprint, CVD, TPO)</a></li><li class=""><a href="/blog/gold-futures-gc-mgc/">Gold futures : GC ou MGC, valeur du point et risque</a></li><li class=""><a href="/blog/plateforme-trading-futures/">Plateformes de trading futures : mon comparatif 2026</a></li><li class=""><a href="/blog/prop-firm-futures/">Prop firm : c'est quoi, comment ça marche et laquelle choisir</a></li><li class=""><a href="/blog/rithmic-futures/">Rithmic : c'est quoi, R Trader Pro, prop firms et Mac</a></li><li class=""><a href="/blog/sp-500-futures-es-mes/">S&amp;P 500 futures : ES ou MES, valeur du point et horaires</a></li><li class=""><a href="/blog/vwap-tradingview/">VWAP TradingView : réglages, bandes et VWAP ancrée (guide)</a></li></ul><div class="serie-o"><a href="/formations/">Toutes les formations de Bass</a> : plus de 250 leçons vidéo, du débutant au Market Profile avancé. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-petrole-wti-brent-futures">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
+<footer class="footer">
+  <div class="ft-top"><div class="ft-logo">BASS</div><div class="ft-cols">
+    <div class="ft-col"><div class="ft-col-title">Programme</div><a href="/formations/">Toutes les formations</a><a href="https://basstrading.fr/#methode">Méthode</a><a href="https://basstrading.fr/#programme">Programme</a><a href="https://basstrading.fr/p/formation-offerte/?src=blog-petrole-wti-brent-futures-pied">Formation offerte</a></div>
+    <div class="ft-col"><div class="ft-col-title">Ressources</div><a href="/blog/market-profile-guide-complet/">Market Profile</a><a href="/blog/footprint-chart-trading/">Footprint Chart</a><a href="/blog/order-flow-trading-france/">Order Flow</a></div>
+  </div></div>
+  <div class="ft-bottom"><span>&copy; 2026 BASS — Sébastien Constant</span><div><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/cgv/">CGV</a><a href="mailto:contact@basstrading.fr">Contact</a></div></div>
+</footer>
+<div class="disclaimer">Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Ce site ne constitue pas un conseil en investissement.</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+const tl=gsap.timeline();
+tl.to('.pre-word span',{y:0,opacity:1,duration:.5,stagger:.1,ease:'power3.out',delay:.3}).to('#preLine',{width:'80px',duration:.7,ease:'power2.inOut'},'<+.2').to('.preloader',{yPercent:-100,duration:.8,ease:'power3.inOut',delay:.4}).set('.preloader',{display:'none'}).to('#nav',{opacity:1,y:0,duration:.5},'<+.1');
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('readingProgress').style.width=(window.scrollY/h*100)+'%'});
+const tocLinks=document.querySelectorAll('.toc a');const sections=Array.from(tocLinks).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});tocLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+function tf(b){const i=b.closest('.fi'),a=b.nextElementSibling,o=i.classList.contains('active');document.querySelectorAll('.fi').forEach(x=>{x.classList.remove('active');x.querySelector('.fa').classList.remove('open')});if(!o){i.classList.add('active');a.classList.add('open')}}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})});
+</script>
+<script src="/v.js" defer></script>
+</body>
+</html>
