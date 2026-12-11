@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barchart : mon avis de trader Nasdaq (options, COT, futures)</title>
+  <meta name="description" content="Barchart, gratuit ou payant ? Mon avis de trader de futures Nasdaq : chaînes d&#39;options, expected move, rapport COT, limites et routine du matin.">
+  <meta property="og:title" content="Barchart : mon avis de trader Nasdaq (options, COT, futures)">
+  <meta property="og:description" content="Barchart, gratuit ou payant ? Mon avis de trader de futures Nasdaq : chaînes d&#39;options, expected move, rapport COT, limites et routine du matin.">
+  <meta property="og:image" content="https://basstrading.fr/blog/barchart-avis/blog-barchart-avis-1.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basstrading.fr/blog/barchart-avis/blog-barchart-avis-1.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://basstrading.fr/blog/barchart-avis/">
+  <meta property="og:site_name" content="BASS Trading">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Barchart : mon avis de trader Nasdaq (options, COT, futures)">
+  <meta name="twitter:description" content="Barchart, gratuit ou payant ? Mon avis de trader de futures Nasdaq : chaînes d&#39;options, expected move, rapport COT, limites et routine du matin.">
+  <link rel="canonical" href="https://basstrading.fr/blog/barchart-avis/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","@id":"https://basstrading.fr/blog/barchart-avis/#article","headline":"Barchart : mon avis de trader Nasdaq (options, COT, futures)","description":"Barchart, gratuit ou payant ? Mon avis de trader de futures Nasdaq : chaînes d'options, expected move, rapport COT, limites et routine du matin.","datePublished":"2026-12-11","dateModified":"2026-12-11","inLanguage":"fr-FR","image":"https://basstrading.fr/blog/barchart-avis/blog-barchart-avis-1.webp","mainEntityOfPage":"https://basstrading.fr/blog/barchart-avis/","isPartOf":{"@type":"WebSite","@id":"https://basstrading.fr/#website","name":"BASS Trading","url":"https://basstrading.fr/"},"author":{"@type":"Person","@id":"https://basstrading.fr/#sebastien-constant","name":"Sébastien Constant","url":"https://basstrading.fr/auteur/sebastien-constant/"},"publisher":{"@type":"Organization","@id":"https://basstrading.fr/#organisation","name":"BASS Trading","url":"https://basstrading.fr/","logo":{"@type":"ImageObject","url":"https://basstrading.fr/images/logo-basstrading.png","width":512,"height":512}}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://basstrading.fr"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://basstrading.fr/blog/"},{"@type":"ListItem","position":3,"name":"Barchart avis","item":"https://basstrading.fr/blog/barchart-avis/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Barchart est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Avec un compte gratuit, tu as les cotations de futures et d'actions avec un différé de plusieurs minutes (il varie selon la bourse), les chaînes d'options de base, les rapports COT et le calendrier économique. Les formules Plus et Premier retirent la publicité et débloquent des outils d'options plus poussés. Pour préparer une séance sur le Nasdaq, la version gratuite suffit."}},{"@type":"Question","name":"Combien coûte Barchart Premier ?","acceptedAnswer":{"@type":"Answer","text":"Barchart Premier coûte 29,95 $ par mois ou 239,95 $ par an, avec 30 jours d'essai gratuit (tarifs affichés sur barchart.com, relevés en décembre 2026). Sans annulation avant la fin de l'essai, il devient un abonnement payant. Les données temps réel des bourses de futures sont en général facturées à part. Revérifie le prix le jour où tu t'abonnes."}},{"@type":"Question","name":"Peut-on annuler un abonnement Barchart à tout moment ?","acceptedAnswer":{"@type":"Answer","text":"Les formules payantes sont des abonnements, mensuels ou annuels. Avant de souscrire, lis les conditions de résiliation et de remboursement affichées sur la page tarifs et dans ton compte : elles diffèrent souvent entre l'offre mensuelle et l'offre annuelle. Mon conseil reste de commencer en gratuit, ce qui règle la question."}},{"@type":"Question","name":"Peut-on trader directement sur Barchart ?","acceptedAnswer":{"@type":"Answer","text":"Non, barchart.com est un site de données. L'application Barchart Trader peut envoyer des ordres, mais via l'un des courtiers de futures partenaires (plus de 40, selon la fiche App Store de Barchart Trader), qui détient ton compte. Si tu passes par elle, c'est la régulation et les frais de ce courtier qu'il faut vérifier avant d'ouvrir un compte."}},{"@type":"Question","name":"Barchart ou TradingView, lequel choisir ?","acceptedAnswer":{"@type":"Answer","text":"Les deux, car ils ne font pas le même métier. TradingView est meilleur pour les graphiques et les alertes. Barchart est meilleur pour les chaînes d'options sur futures, l'open interest et le COT. J'utilise Barchart pour relever les niveaux d'options et je les trace ensuite sur mon graphique."}},{"@type":"Question","name":"Quand le rapport COT est-il publié ?","acceptedAnswer":{"@type":"Answer","text":"La CFTC publie le rapport COT en général le vendredi à 15 h 30 heure de New York, soit 21 h 30 à Paris, avec les positions arrêtées au mardi précédent. Barchart le met ensuite en graphique. C'est un outil de contexte hebdomadaire, pas un signal pour trader en intraday."}},{"@type":"Question","name":"Barchart est-il fiable ?","acceptedAnswer":{"@type":"Answer","text":"Barchart est un fournisseur de données basé à Chicago, présent depuis 1995, société constituée en 2000 (selon sa page À propos). Pour préparer une séance, il est fiable. En gratuit, les prix sont différés : ne prends jamais une décision de trading en direct sur un prix Barchart gratuit, utilise les données de ta plateforme."}}]}
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bk:#1D1D1F;--bk2:#111;--bk3:#0A0A0A;--g1:#6E6E73;--g2:#86868B;--g3:#D2D2D7;--g4:#F5F5F7;--wh:#FBFBFD;--pure:#FFF;--green:#00B67A;--blue:#0066FF}
+    html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+    body{font-family:'DM Sans',sans-serif;color:var(--bk);background:var(--pure);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+    .preloader{position:fixed;inset:0;background:var(--bk3);z-index:10001;display:flex;align-items:center;justify-content:center}
+    .pre-word{font-family:'Outfit',sans-serif;font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:16px;text-transform:uppercase;color:var(--pure);overflow:hidden}
+    .pre-word span{display:inline-block;transform:translateY(110%);opacity:0}
+    .pre-line{width:0;height:1px;background:rgba(255,255,255,.3);margin-top:20px}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,245,247,.85);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid rgba(0,0,0,.04);transition:background .4s}
+    .nav-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase;color:var(--bk)}
+    .nav-links{display:flex;gap:28px;list-style:none}.nav-links a{font-size:.74rem;font-weight:500;letter-spacing:.3px;color:var(--g1);transition:color .3s}.nav-links a:hover{color:var(--bk)}
+    .nav-cta{padding:8px 20px;background:var(--bk);color:var(--pure);border:none;border-radius:980px;font-size:.72rem;font-weight:600;transition:all .3s;cursor:pointer;text-decoration:none;display:inline-block}.nav-cta:hover{background:var(--bk2)}
+    .blog-hero{padding:160px 48px 80px;background:var(--g4);position:relative;overflow:hidden}
+    .blog-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,var(--g4));pointer-events:none}
+    .blog-hero-inner{max-width:720px;margin:0 auto}
+    .breadcrumb{display:flex;gap:8px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+    .breadcrumb a,.breadcrumb span{font-size:.68rem;font-weight:500;letter-spacing:.3px;color:var(--g2);transition:color .3s}.breadcrumb a:hover{color:var(--bk)}.breadcrumb .sep{color:var(--g3)}
+    .blog-hero-cat{display:inline-block;padding:5px 14px;border:1px solid rgba(0,102,255,.15);border-radius:980px;font-size:.6rem;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+    .blog-hero-title{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--bk);margin-bottom:20px}
+    .blog-hero-desc{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-bottom:28px}
+    .blog-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .blog-meta-author{display:flex;align-items:center;gap:10px}
+    .blog-meta-avatar{width:36px;height:36px;border-radius:50%;background:var(--bk3);overflow:hidden;flex-shrink:0}.blog-meta-avatar img{width:100%;height:100%;object-fit:cover}
+    .blog-meta-name{font-size:.78rem;font-weight:600;color:var(--bk)}.blog-meta-role{font-size:.65rem;color:var(--g2)}
+    .blog-meta-sep{width:1px;height:24px;background:var(--g3)}
+    .blog-meta-info{font-size:.7rem;color:var(--g2)}.blog-meta-info span{margin-right:16px}
+    .toc{position:sticky;top:90px;background:var(--pure);border:1px solid rgba(0,0,0,.04);border-radius:14px;padding:24px;margin-bottom:32px}
+    .toc-title{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.5px;color:var(--bk);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .toc ol{list-style:none;counter-reset:toc}.toc li{counter-increment:toc}
+    .toc li a{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:.76rem;color:var(--g1);transition:color .3s;border-bottom:1px solid rgba(0,0,0,.03)}.toc li a:hover{color:var(--blue)}
+    .toc li a::before{content:counter(toc,decimal-leading-zero);font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:700;color:var(--g3);min-width:18px}
+    .toc li:last-child a{border-bottom:none}.toc li a.active{color:var(--blue);font-weight:600}.toc li a.active::before{color:var(--blue)}
+    .article-wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;max-width:1020px;margin:0 auto;padding:60px 48px 120px}
+    .article-sidebar{position:relative}.article-body{max-width:700px}
+    .article-body h2{font-family:'Outfit',sans-serif;font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:800;line-height:1.1;letter-spacing:-1px;color:var(--bk);margin:56px 0 16px;padding-top:20px}.article-body h2:first-of-type{margin-top:0}
+    .article-body h3{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.25;letter-spacing:-.3px;color:var(--bk);margin:36px 0 10px}
+    .article-body p{font-size:.9rem;color:var(--g1);line-height:1.85;margin-bottom:18px}
+    .article-body strong{color:var(--bk);font-weight:600}
+    .article-body ul,.article-body ol{margin:0 0 20px 0;padding-left:20px}
+    .article-body li{font-size:.88rem;color:var(--g1);line-height:1.8;margin-bottom:6px}.article-body li strong{color:var(--bk)}
+    .article-body blockquote{margin:28px 0;padding:20px 24px;background:var(--g4);border-left:3px solid var(--bk);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--g1);line-height:1.8;font-style:italic}
+    .article-body blockquote strong{color:var(--bk);font-style:normal}
+    .article-body hr{border:none;border-top:1px solid var(--g4);margin:48px 0}
+    .info-box{margin:28px 0;padding:24px;background:rgba(0,102,255,.03);border:1px solid rgba(0,102,255,.08);border-radius:14px}
+    .info-box-title{font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .info-box p{font-size:.82rem;color:var(--g1);line-height:1.7;margin-bottom:0}
+    .key-concept{margin:32px 0;padding:28px;background:var(--bk3);border-radius:16px;color:var(--pure)}
+    .key-concept-label{font-size:.55rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:10px}
+    .key-concept h4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}
+    .key-concept p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:0}
+    .compare-table{width:100%;margin:24px 0 28px;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+    .compare-table th{background:var(--bk3);color:var(--pure);font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:14px 16px;text-align:left}
+    .compare-table td{padding:12px 16px;font-size:.82rem;color:var(--g1);line-height:1.6;border-bottom:1px solid rgba(0,0,0,.04);background:var(--pure)}
+    .compare-table tr:last-child td{border-bottom:none}.compare-table td:first-child{font-weight:600;color:var(--bk)}
+    .cta-card{margin:48px 0;padding:40px;background:var(--bk3);border-radius:20px;text-align:center;position:relative;overflow:hidden}
+    .cta-card::before{content:'';position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,102,255,.08) 0%,transparent 70%);pointer-events:none}
+    .cta-card-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px}
+    .cta-card h3{font-family:'Outfit',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;color:var(--pure);letter-spacing:-.5px;margin-bottom:8px}
+    .cta-card p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:380px;margin:0 auto 24px}
+    .cta-card .btn-p{background:var(--pure);color:var(--bk)}.cta-card .btn-p:hover{box-shadow:0 8px 30px rgba(255,255,255,.15)}
+    .faq-sec{padding:80px 48px 100px;background:var(--g4)}
+    .faq-list{max-width:680px;margin:40px auto 0}.fi{border-bottom:1px solid rgba(0,0,0,.06)}
+    .fq{width:100%;text-align:left;padding:18px 0;background:none;border:none;font-size:.85rem;font-weight:600;font-family:'DM Sans',sans-serif;color:var(--bk);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px;transition:color .3s}.fq:hover{color:var(--g1)}
+    .fq-icon{width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.04);display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:all .4s;flex-shrink:0;color:var(--g2)}
+    .fa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}.fa.open{max-height:280px;padding-bottom:14px}
+    .fa p{font-size:.8rem;color:var(--g1);line-height:1.7;margin-bottom:0}.fi.active .fq-icon{background:var(--bk);color:var(--pure);transform:rotate(45deg)}
+    .related-sec{padding:80px 48px;background:var(--pure);border-top:1px solid var(--g4)}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1060px;margin:40px auto 0}
+    .related-card{display:block;padding:28px;background:var(--g4);border-radius:16px;transition:all .4s;text-decoration:none;color:var(--bk)}
+    .related-card:hover{background:var(--pure);box-shadow:0 8px 30px rgba(0,0,0,.06);transform:translateY(-2px)}
+    .related-cat{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+    .related-card h3{font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;line-height:1.3;letter-spacing:-.3px;margin-bottom:8px}
+    .related-card p{font-size:.78rem;color:var(--g1);line-height:1.6;margin-bottom:14px}
+    .related-link{font-size:.72rem;font-weight:600;color:var(--blue);letter-spacing:.3px}
+    .footer{background:var(--bk3);color:var(--pure);padding:56px 48px 28px}
+    .ft-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:48px;flex-wrap:wrap;gap:32px}
+    .ft-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase}
+    .ft-cols{display:flex;gap:80px}
+    .ft-col-title{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:12px}
+    .ft-col a{display:block;font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .3s}.ft-col a:hover{color:var(--pure)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:.6rem;color:rgba(255,255,255,.2)}
+    .ft-bottom a{color:rgba(255,255,255,.2);transition:color .3s;margin-left:20px}.ft-bottom a:hover{color:rgba(255,255,255,.5)}
+    .disclaimer{padding:12px 48px;background:var(--bk3);font-size:.58rem;color:rgba(255,255,255,.12);text-align:center;line-height:1.6;border-top:1px solid rgba(255,255,255,.03)}
+    .sec-center{text-align:center;max-width:680px;margin:0 auto}
+    .sec-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--g2);margin-bottom:10px}
+    .sec-title{font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px;color:var(--bk);margin-bottom:16px}
+    .btn-p{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--bk);color:var(--pure);border-radius:980px;font-size:.85rem;font-weight:600;transition:all .3s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;text-decoration:none}
+    .btn-p:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+    .btn-p svg{width:13px;height:13px;transition:transform .3s}.btn-p:hover svg{transform:translateX(3px)}
+    .reading-progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9999;width:0;transition:width .1s linear}
+    @media(max-width:900px){.nav{padding:14px 20px}.nav-links{display:none}.blog-hero{padding:120px 20px 60px}.article-wrap{grid-template-columns:1fr;padding:40px 20px 80px}.article-sidebar{display:none}.related-grid{grid-template-columns:1fr}.related-sec,.faq-sec{padding:60px 20px}.ft-cols{flex-direction:column;gap:28px}.footer{padding:40px 20px 20px}.disclaimer{padding:10px 16px}.cta-card{padding:28px 20px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .article-body a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500}.article-body a:hover{text-decoration-thickness:2px}
+</style>
+<style>/* 28/10/2026 : débordement mobile (colonne de grille sans min-width) */.article-wrap>*,.article-layout>*{min-width:0}.article-body table,.compare-table{display:block;overflow-x:auto;max-width:100%}.article-body pre{overflow-x:auto}.article-body img{max-width:100%;height:auto}</style>
+<style>/* 25/11/2026 : h4 passés en h3 (niveaux de titres sans saut), même rendu */.article-body h3.hh4{font-family:inherit;font-size:1em;font-weight:700;color:inherit;margin:0;line-height:inherit}.key-concept h3.hh4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader"><div style="text-align:center"><div class="pre-word"><span>B</span><span>A</span><span>S</span><span>S</span></div><div class="pre-line" id="preLine"></div></div></div>
+<div class="reading-progress" id="readingProgress"></div>
+
+<nav class="nav" id="nav">
+  <a href="https://basstrading.fr" class="nav-logo">BASS</a>
+  <ul class="nav-links">
+    <li><a href="https://basstrading.fr/#methode">Méthode</a></li>
+    <li><a href="https://basstrading.fr#resultats">Résultats</a></li>
+    <li><a href="https://basstrading.fr#avis">Avis</a></li>
+    <li><a href="https://basstrading.fr#faq">FAQ</a></li>
+    <li><a href="/formations/">Formations</a></li>
+    <li><a href="https://basstrading.fr/blog/">Blog</a></li>
+  </ul>
+  <a href="https://basstrading.fr/p/formation-offerte/?src=blog-barchart-avis-menu" class="nav-cta">Formation offerte</a>
+</nav>
+<main id="contenu">
+
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="https://basstrading.fr">Accueil</a><span class="sep">/</span>
+      <a href="https://basstrading.fr/blog/">Blog</a><span class="sep">/</span>
+      <span>Barchart avis</span>
+    </nav>
+    <div class="blog-hero-cat">Outils</div>
+    <h1 class="blog-hero-title">Barchart : mon avis de trader Nasdaq (options, COT, futures)</h1>
+    <p class="blog-hero-desc">Barchart est un site américain de données de marché : cotations de futures, chaînes d&#39;options, rapports COT, screeners. Je ne m&#39;en sers pas pour passer mes ordres, mais pour cartographier le Nasdaq avant l&#39;ouverture : strikes chargés, expected move, positionnement des grands. La version gratuite suffit pour commencer ; Premier sert surtout à ceux qui travaillent les options en détail.</p>
+    <div class="blog-meta">
+      <div class="blog-meta-author">
+        <div class="blog-meta-avatar"><img src="../../images/bass-presenting.jpg" alt="Sébastien Constant" loading="lazy"></div>
+        <div><div class="blog-meta-name"><a href="/auteur/sebastien-constant/" rel="author" style="color:inherit;text-decoration:none">Sébastien Constant</a></div><div class="blog-meta-role">Trader & Formateur Order Flow</div></div>
+      </div>
+      <div class="blog-meta-sep"></div>
+      <div class="blog-meta-info"><span>Décembre 2026</span><span>17 min de lecture</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="article-wrap">
+  <aside class="article-sidebar">
+    <div class="toc">
+      <div class="toc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg> Sommaire</div>
+      <ol>
+        <li><a href="#barchart-c-est-quoi-exactement">Barchart, c&#39;est quoi exactement ?</a></li>
+        <li><a href="#barchart-est-il-gratuit-ce-que-donne-cha">Barchart est-il gratuit ? Ce que donne chaque formule</a></li>
+        <li><a href="#pourquoi-j-ouvre-barchart-alors-que-je-t">Pourquoi j&#39;ouvre Barchart alors que je trade le Nasdaq ailleurs ?</a></li>
+        <li><a href="#comment-je-lis-une-chaine-d-options-sur-">Comment je lis une chaîne d&#39;options sur Barchart</a></li>
+        <li><a href="#barchart-au-quotidien-menus-screeners-al">Barchart au quotidien : menus, screeners, alertes et application</a></li>
+        <li><a href="#le-rapport-cot-sur-barchart-utile-pour-u">Le rapport COT sur Barchart : utile pour un trader intraday ?</a></li>
+        <li><a href="#gamma-et-murs-d-options-ce-que-barchart-">Gamma et murs d&#39;options : ce que Barchart t&#39;aide à cartographier</a></li>
+        <li><a href="#les-limites-de-barchart-ce-qu-il-ne-fera">Les limites de Barchart : ce qu&#39;il ne fera pas pour toi</a></li>
+        <li><a href="#barchart-tradingview-investing-finviz-le">Barchart, TradingView, Investing, Finviz : lequel pour quoi ?</a></li>
+        <li><a href="#ma-routine-avant-la-seance-avec-barchart">Ma routine avant la séance avec Barchart, en 15 minutes</a></li>
+        <li><a href="#mon-avis-final-sur-barchart">Mon avis final sur Barchart</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <article class="article-body">
+    <h2 id="barchart-c-est-quoi-exactement">Barchart, c&#39;est quoi exactement ?</h2>
+    <p><b>Barchart est un fournisseur américain de données financières, basé à Chicago, qui publie sur barchart.com des cotations, graphiques, chaînes d&#39;options, rapports COT et screeners pour les actions, les ETF et surtout les contrats à terme.</b> C&#39;est un outil d&#39;analyse et d&#39;information : ce n&#39;est ni un courtier ni une plateforme d&#39;exécution.</p>
+<p>Si tu trades les futures du Nasdaq, tu tombes forcément dessus un jour. Tu cherches « options NQ », « open interest Nasdaq » ou « COT Nasdaq » sur Google, et Barchart sort en haut des résultats. La raison est simple : c&#39;est l&#39;un des rares sites grand public qui affiche gratuitement une grosse partie des données des marchés à terme américains.</p>
+<h3>Pourquoi je t&#39;en parle</h3>
+<p>Je trade le Nasdaq en futures, et mon exécution se fait sur une plateforme dédiée, avec le Market Profile et le carnet d&#39;ordres. Mais avant la séance, j&#39;ai besoin d&#39;une carte : où sont les gros strikes d&#39;options, quelle amplitude le marché des options anticipe pour la journée, comment les grands sont positionnés. <b>Barchart, je l&#39;ouvre dans mon navigateur pour ça, et uniquement pour ça.</b></p>
+<p>Tu vas voir ce que la version gratuite donne vraiment, ce que je regarde dedans, ce que l&#39;outil ne fera jamais pour toi, et la routine de 15 minutes que j&#39;en tire.</p>
+<h3>Ce que tu trouves sur le site</h3>
+<ul><li>Les cotations de futures : indices (NQ, ES, YM), énergie, métaux, taux, devises, agricoles, avec toutes les échéances.</li><li>Les chaînes d&#39;options sur actions, ETF et futures, avec volume, open interest et volatilité implicite.</li><li>Les rapports COT de la CFTC, mis en forme et en graphique.</li><li>Des screeners et des alertes pour filtrer actions, ETF et options.</li><li>Un calendrier économique et des actualités.</li><li>Une application mobile et un logiciel, Barchart Trader, qui peut passer des ordres via l&#39;un des courtiers de futures partenaires (plus de 40, selon la <a href="https://apps.apple.com/fr/app/barchart-trader/id780751618">fiche App Store de Barchart Trader</a>).</li></ul>
+<p>Reste la question que tout le monde se pose en premier : faut-il payer ?</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/barchart-avis/blog-barchart-avis-1.webp" alt="Salle de négociation du Cboe à Chicago, rangées de pupitres et d&#39;écrans, place historique des options et des futures américains" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Le parquet de Cboe à Chicago, la ville de Barchart. Il est installé depuis 2022 dans le bâtiment du Chicago Board of Trade, où se sont négociées les premières options cotées américaines, en 1973.<br><span style="font-size:.85em">Photo : <a href="https://commons.wikimedia.org/wiki/File:Trading_Floor_in_the_Chicago_Board_of_Trade_Building.png" rel="noopener" target="_blank">Fixedsun</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener license" target="_blank">CC0</a></span></figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="barchart-est-il-gratuit-ce-que-donne-cha">Barchart est-il gratuit ? Ce que donne chaque formule</h2>
+    <p><b>Oui, Barchart a une version gratuite, et elle suffit largement pour un trader de futures qui débute.</b> Il faut simplement créer un compte. Les formules payantes, Plus et Premier, ajoutent surtout du confort et des outils d&#39;options avancés.</p>
+<h3>La version gratuite</h3>
+<p>Avec un compte gratuit, tu as :</p>
+<ul><li>les cotations de futures et d&#39;actions avec un différé de plusieurs minutes (il varie selon la bourse) ;</li><li>les chaînes d&#39;options de base (strikes, volume, open interest) ;</li><li>les rapports COT ;</li><li>le calendrier économique et la vue d&#39;ensemble des marchés à terme.</li></ul>
+<p>Le différé ne me gêne pas. Je n&#39;utilise pas Barchart pour cliquer, je l&#39;utilise pour préparer. <b>Un strike chargé à 21 000 sur le Nasdaq ne bouge pas en quelques minutes.</b></p>
+<h3>Plus et Premier : combien ça coûte</h3>
+<p>Les formules payantes retirent la publicité et débloquent des outils d&#39;options plus poussés (le détail figure sur la <a href="https://www.barchart.com/membership-comparison">page de comparaison des formules</a> de barchart.com).</p>
+<p><b>Barchart Premier coûte 29,95 $ par mois ou 239,95 $ par an, avec 30 jours d&#39;essai gratuit</b> (tarifs affichés sur la <a href="https://www.barchart.com/get-barchart-premier">page Premier de barchart.com</a>, relevés en décembre 2026). Attention : si tu ne l&#39;annules pas avant la fin de l&#39;essai, il devient un abonnement payant. Les prix évoluent, revérifie-les le jour où tu t&#39;abonnes.</p>
+<p>Le temps réel sur les futures américains, lui, dépend des abonnements de données des bourses. C&#39;est le cas partout : chez ton courtier comme chez Barchart, les données CME en temps réel sont facturées à part.</p>
+<h3>Mon conseil</h3>
+<p>Commence en gratuit pendant un mois. Si au bout d&#39;un mois tu ouvres les outils d&#39;options tous les matins et que tu butes sur une limite précise, alors seulement la question de Premier se pose. Payer un outil que tu n&#39;utilises pas ne t&#39;a jamais rendu meilleur trader.</p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p><b>À retenir</b></p>
+<ul><li>La version gratuite couvre l&#39;essentiel : futures, options de base, COT, calendrier.</li><li>Le différé n&#39;est pas un problème pour préparer une séance.</li><li>Premier : 29,95 $ par mois ou 239,95 $ par an (décembre 2026), essai de 30 jours.</li><li>Il sert à ceux qui travaillent les options en profondeur.</li></ul></aside>
+<p>Maintenant, pourquoi un trader de futures irait-il regarder des options ?</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/barchart-avis/blog-barchart-avis-2.webp" alt="Comparatif Barchart gratuit et Barchart Premier pour un trader de futures" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Pour préparer une séance, le compte gratuit couvre l&#39;essentiel.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="pourquoi-j-ouvre-barchart-alors-que-je-t">Pourquoi j&#39;ouvre Barchart alors que je trade le Nasdaq ailleurs ?</h2>
+    <p><b>Parce que le marché des options influence le prix du Nasdaq, et que Barchart est le moyen le plus simple de voir ce marché sans plateforme spécialisée.</b> Je ne me sers pas des options pour trader : je les regarde pour savoir où le prix risque de ralentir, de rebondir ou d&#39;accélérer.</p>
+<h3>Le dealer, c&#39;est le bookmaker</h3>
+<p>Dans ma vidéo sur le gamma et le delta, j&#39;utilise une image simple : le dealer d&#39;options, c&#39;est le bookmaker d&#39;un match PSG contre Saint-Étienne. Le bookmaker ne parie pas sur le résultat. Il prend les paris des deux côtés et il se couvre pour ne pas perdre, quel que soit le score.</p>
+<p>Le teneur de marché qui vend des options fait la même chose. Il achète ou vend des futures pour rester neutre. <b>Et ces achats et ventes de couverture, ce sont de vrais ordres qui arrivent sur le Nasdaq.</b> Ils créent des zones où le prix colle, et d&#39;autres où il file.</p>
+<h3>Le poids des options a explosé</h3>
+<p>Ce n&#39;est pas un détail. Selon le <a href="https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Trading-Volume-for-December-and-Full-Year-2025/default.aspx">bilan annuel 2025 de Cboe</a>, publié le 6 janvier 2026, les options sur le S&amp;P 500 qui expirent le jour même (0DTE) ont atteint un record de <b>2,3 millions de contrats par jour en moyenne en 2025, soit 59 % du volume total des options SPX</b>.</p>
+<p>Ces options du jour même sont apparues il y a quelques années à peine, je le rappelle dans la vidéo. Elles ont changé la façon dont les indices américains se comportent pendant la séance. Le Nasdaq et le <a href="https://basstrading.fr/blog/sp-500-futures-es-mes/">S&amp;P 500 en futures</a> bougent ensemble la plupart du temps : ignorer ce flux, c&#39;est trader avec un œil fermé.</p>
+<h3>Ce que Barchart me donne que ma plateforme ne me donne pas</h3>
+<p>Ma plateforme d&#39;exécution me montre ce qui se passe maintenant : les ordres, l&#39;agressivité, l&#39;absorption. Barchart me montre ce qui est posé à l&#39;avance : les strikes où l&#39;open interest est énorme, la volatilité que le marché anticipe, les échéances qui tombent aujourd&#39;hui. Les deux se complètent.</p>
+<p>Si tu ne connais pas encore bien le contrat lui-même, commence par mon guide des <a href="https://basstrading.fr/blog/nasdaq-futures-nq-mnq/">futures Nasdaq NQ et MNQ</a> : on parle ici d&#39;un outil de préparation, pas d&#39;un point de départ.</p>
+<p>Voyons concrètement comment je lis une chaîne d&#39;options.</p>
+
+    <hr>
+
+    <h2 id="comment-je-lis-une-chaine-d-options-sur-">Comment je lis une chaîne d&#39;options sur Barchart</h2>
+    <p><b>Je cherche trois choses dans la chaîne d&#39;options : les strikes où l&#39;open interest est le plus élevé, l&#39;échéance la plus proche, et l&#39;amplitude que le marché anticipe (l&#39;expected move).</b> Le reste est du bruit pour un trader intraday.</p>
+<h3>Étape 1 : la bonne page et la bonne échéance</h3>
+<p>Sur Barchart, je tape le symbole du future Nasdaq (le contrat du trimestre en cours) et j&#39;ouvre l&#39;onglet des options. CME liste des <a href="https://www.cmegroup.com/media-room/press-releases/2022/9/08/cme_group_to_launche-mininasdaq-100tuesdayandthursdayweeklyoptio.html">échéances hebdomadaires sur le Nasdaq pour chaque jour, du lundi au vendredi</a>. Je sélectionne l&#39;échéance la plus proche, parce que c&#39;est elle qui pèse le plus sur la séance du jour.</p>
+<h3>Étape 2 : l&#39;open interest par strike</h3>
+<p>L&#39;open interest, c&#39;est le nombre de contrats ouverts et pas encore clôturés. La CFTC le définit ainsi dans ses <a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm">notes explicatives du rapport COT</a> : le total des contrats futures ou options conclus et pas encore compensés.</p>
+<p>Je trie la chaîne par open interest. Comme je l&#39;explique dans la vidéo à la 18e minute, les strikes sont des chiffres ronds, souvent des centaines : 21 000, 21 100, 21 200. <b>Les deux ou trois strikes les plus chargés, côté calls au-dessus du prix et côté puts en dessous, je les note.</b></p>
+<h3>Étape 3 : l&#39;expected move</h3>
+<p>L&#39;expected move, c&#39;est l&#39;amplitude que le marché des options anticipe pour une période. Une approximation courante consiste à prendre le prix du straddle à la monnaie (un call plus un put au strike le plus proche du prix) sur l&#39;échéance choisie. Certains sites l&#39;affichent directement ; sinon, tu l&#39;additionnes toi-même.</p>
+<p>Si le straddle du jour vaut 180 points, le marché des options anticipe en gros un mouvement de 180 points dans un sens ou dans l&#39;autre. <b>Ce n&#39;est pas une prédiction : c&#39;est un prix</b>, celui que les acheteurs d&#39;options acceptent de payer.</p>
+<h3>Étape 4 : je reporte sur mon graphique</h3>
+<p>Je trace les deux ou trois strikes les plus chargés et les bornes de l&#39;expected move sur mon graphique NQ. Ça prend cinq minutes et ça change la lecture de toute la séance. Quand le prix arrive sur une de ces lignes, je sais que quelque chose peut se passer, et je regarde le carnet d&#39;ordres de près.</p>
+<h3>L&#39;erreur que je vois souvent</h3>
+<p>Beaucoup de débutants lisent la chaîne d&#39;options comme une boule de cristal : « gros open interest sur les calls, donc ça va monter ». Non. <b>Un gros open interest dit seulement qu&#39;il y a beaucoup de contrats à ce strike.</b> Il ne dit pas qui est acheteur et qui est vendeur, ni dans quel but. C&#39;est une zone à surveiller, pas un signal.</p>
+<p>Et le reste du site, ça donne quoi au quotidien ?</p>
+
+    <hr>
+
+    <h2 id="barchart-au-quotidien-menus-screeners-al">Barchart au quotidien : menus, screeners, alertes et application</h2>
+    <p><b>Au quotidien, Barchart s&#39;organise autour de quelques menus en anglais : Stocks, Futures, Options, ETFs, News, plus des outils transversaux (screeners, alertes, watchlists, graphiques).</b> Une fois que tu sais où cliquer, le site devient rapide.</p>
+<h3>Les menus à connaître</h3>
+<ul><li><b>Futures</b> : la page d&#39;ensemble des marchés à terme, puis chaque contrat avec ses échéances, son graphique, ses options et son COT. C&#39;est ma porte d&#39;entrée.</li><li><b>Options</b> : les chaînes d&#39;options et la volatilité implicite.</li><li><b>Stocks</b> : les actions américaines, utile si tu suis les grosses valeurs du Nasdaq comme Apple ou Nvidia.</li><li><b>News</b> : les actualités et le calendrier économique.</li></ul>
+<h3>Screeners, alertes, graphiques</h3>
+<p>Le screener sert peu à un trader de futures. Je l&#39;ouvre surtout pour voir quelles grosses valeurs du Nasdaq bougent fort avant l&#39;ouverture, parce qu&#39;elles tirent l&#39;indice. Une watchlist suffit : NQ, ES, l&#39;or, le pétrole, le VIX. Les alertes sur un prix différé ne servent pas à trader, seulement à être prévenu qu&#39;un marché approche d&#39;une zone que tu surveilles.</p>
+<p>Pour les graphiques, je ne m&#39;en sers pas : pour tracer, <a href="https://basstrading.fr/blog/tradingview/">TradingView</a> est plus agréable. Quant à l&#39;application mobile, elle sert à jeter un œil au marché à l&#39;heure du déjeuner, pas à préparer une séance : une chaîne d&#39;options se lit mal sur un petit écran.</p>
+<p>Pour le positionnement à plus long terme, Barchart offre un autre outil : le COT.</p>
+
+    <hr>
+
+    <h2 id="le-rapport-cot-sur-barchart-utile-pour-u">Le rapport COT sur Barchart : utile pour un trader intraday ?</h2>
+    <p><b>Le rapport COT (Commitments of Traders) est publié chaque semaine par la CFTC, le régulateur américain des marchés à terme, et montre comment les grandes catégories de traders sont positionnées sur chaque contrat.</b> Barchart le met en graphique, ce qui le rend beaucoup plus lisible que les fichiers bruts.</p>
+<h3>Ce que contient le COT</h3>
+<p>D&#39;après la <a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm">page officielle de la CFTC</a>, le rapport ventile l&#39;open interest des futures et des options sur futures pour les marchés où au moins 20 traders dépassent les seuils de déclaration. <b>Il est publié en général le vendredi à 15 h 30 heure de New York, soit 21 h 30 à Paris, avec des données arrêtées au mardi précédent.</b></p>
+<p>Les notes explicatives de la CFTC précisent deux points utiles :</p>
+<ul><li>un trader est classé commercial (il se couvre) ou non commercial (il spécule), jamais les deux sur un même marché ;</li><li>les positions non déclarables, celles des petits traders, sont calculées par différence : open interest total moins positions déclarées.</li></ul>
+<h3>Ce que j&#39;en fais vraiment</h3>
+<p>Soyons honnêtes : le COT ne t&#39;aidera pas à prendre un trade à 15 h 45. Les données ont trois jours de retard quand elles sortent, et elles décrivent des positions sur des semaines.</p>
+<p>Je le regarde le week-end, une fois, pour une seule question : les grands spéculateurs sont-ils à un extrême sur le Nasdaq ? Un positionnement très chargé d&#39;un côté me rend plus prudent sur les cassures dans ce sens la semaine suivante. <b>Ça s&#39;arrête là. Je ne prends jamais une décision intraday à partir du COT.</b> Sur les matières premières comme l&#39;<a href="https://basstrading.fr/blog/gold-futures-gc-mgc/">or en futures</a>, le COT est plus suivi, mais la règle reste la même.</p>
+<h3>Le piège du COT</h3>
+<p>Le piège, c&#39;est de croire que « les commerciaux ont raison » et de copier leur position. Sur un indice actions, les commerciaux sont souvent des intermédiaires qui se couvrent : leur position nette peut être vendeuse alors que le marché monte pendant des mois. Le COT décrit, il ne prédit pas.</p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p><b>À retenir</b></p>
+<ul><li>Le COT sort le vendredi soir (heure de Paris), avec les positions du mardi.</li><li>C&#39;est un outil de contexte hebdomadaire, pas un signal d&#39;entrée.</li><li>Barchart le rend lisible en graphique, gratuitement.</li><li>Ne copie jamais une catégorie de traders.</li></ul></aside>
+<p>Le vrai cœur de mon usage de Barchart, c&#39;est le gamma.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/barchart-avis/blog-barchart-avis-3.webp" alt="Chiffres clés du rapport COT de la CFTC et du poids des options 0DTE en 2025" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Sources : CFTC (calendrier du COT) et Cboe (bilan 2025, publié le 06/01/2026).</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="gamma-et-murs-d-options-ce-que-barchart-">Gamma et murs d&#39;options : ce que Barchart t&#39;aide à cartographier</h2>
+    <p><b>Le gamma mesure à quelle vitesse le delta d&#39;une option change quand le prix bouge ; pour le trader de futures, il dit surtout si les couvertures des dealers vont calmer le marché ou l&#39;emballer.</b> C&#39;est le sujet de ma vidéo du 8 novembre 2026, et les données d&#39;options de Barchart aident à le cartographier.</p>
+<h3>Gamma positif, gamma négatif</h3>
+<p>Je le résume comme ça dans la vidéo, entre la 13e et la 17e minute :</p>
+<ul><li>en gamma positif, les dealers achètent quand ça baisse et vendent quand ça monte pour rester couverts : le marché est comprimé, les mouvements s&#39;amortissent ;</li><li>en gamma négatif, ils font l&#39;inverse, ils vendent dans la baisse et achètent dans la hausse : les mouvements sont amplifiés.</li></ul>
+<p>Et j&#39;insiste sur un point, comme je le dis dans la vidéo : « Le gamma, ça ne va pas nous donner la direction du marché. » <b>Il donne le régime : plutôt range ou plutôt tendance violente.</b> La direction, c&#39;est l&#39;<a href="https://basstrading.fr/blog/order-flow-trading-france/">order flow</a> qui la donne.</p>
+<h3>Les murs d&#39;options</h3>
+<p>Un strike avec un open interest énorme agit souvent comme un mur. Selon le contexte, il peut servir de support, de résistance, ou d&#39;accélérateur quand il cède. Je détaille ces trois cas à partir de la 19e minute de la vidéo.</p>
+<p>En gratuit, tu repères déjà les murs avec l&#39;open interest, c&#39;est ce que je t&#39;ai montré plus haut. Pour un trader qui débute, c&#39;est suffisant.</p>
+<h3>Cartographier, puis exécuter</h3>
+<p>C&#39;est la phrase qui résume ma méthode : <b>je cartographie avec les options, j&#39;exécute avec le Market Profile et le carnet d&#39;ordres.</b> Les niveaux d&#39;options me disent où regarder. Le carnet d&#39;ordres et le delta cumulé me disent si les gros défendent vraiment ce niveau au moment où le prix y arrive (si tu veux voir ces agressions bougie par bougie, lis mon guide du <a href="https://basstrading.fr/blog/footprint-chart-trading/">footprint</a>).</p>
+<p>Un mur d&#39;options sans réaction dans le carnet, je l&#39;ignore. Une absorption nette dans le carnet sur un mur d&#39;options, c&#39;est là que mon attention monte d&#39;un cran. Et même alors, mon stop est posé avant l&#39;entrée et mon risque est fixé à l&#39;avance : je l&#39;explique dans mon article sur <a href="https://basstrading.fr/blog/combien-risquer-par-trade/">combien risquer par trade</a>.</p>
+<p>Mais attention : Barchart a aussi de vraies limites.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/barchart-avis/blog-barchart-avis-4.webp" alt="Règle du gamma : gamma positif marché comprimé, gamma négatif mouvements amplifiés" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Le gamma donne le régime du marché, l&#39;order flow donne la direction.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="les-limites-de-barchart-ce-qu-il-ne-fera">Les limites de Barchart : ce qu&#39;il ne fera pas pour toi</h2>
+    <p><b>Barchart est un bon outil de préparation, mais il ne remplace ni une plateforme d&#39;exécution, ni une lecture de l&#39;order flow, ni une méthode.</b> Voici ses limites telles que je les vis.</p>
+<h3>Pas d&#39;order flow, et un différé en gratuit</h3>
+<p>Barchart n&#39;affiche ni footprint, ni delta par bougie, ni carnet d&#39;ordres exploitable en intraday. Pour lire qui agresse et qui absorbe, il te faut une plateforme spécialisée ou une heatmap du carnet comme <a href="https://basstrading.fr/blog/bookmap-heatmap/">Bookmap</a> ; j&#39;ai comparé les solutions dans mon guide des <a href="https://basstrading.fr/blog/plateforme-trading-futures/">plateformes pour trader les futures</a>. En gratuit, les prix ont un différé de plusieurs minutes (il varie selon la bourse) : <b>ne prends jamais une décision de trading sur un prix différé.</b></p>
+<h3>Un site en anglais, chargé</h3>
+<p>Tout est en anglais, avec des publicités en gratuit et des dizaines de colonnes. Mon conseil : enregistre l&#39;adresse de la chaîne d&#39;options du Nasdaq dans tes favoris, et n&#39;ouvre rien d&#39;autre.</p>
+<h3>L&#39;exécution passe par un tiers</h3>
+<p>Barchart Trader peut passer des ordres, mais via l&#39;un des courtiers de futures partenaires (plus de 40, selon la fiche App Store de Barchart Trader), pas via Barchart. C&#39;est le courtier qui détient ton compte, et c&#39;est sa régulation qui compte : vérifie-la avant d&#39;envoyer un euro, comme je le fais dans mon <a href="https://basstrading.fr/blog/tradovate-avis/">avis sur Tradovate</a>.</p>
+<h3>Le risque de la paralysie</h3>
+<p>La vraie limite, elle est chez toi. <b>Trois lignes d&#39;options sur ton graphique, c&#39;est utile. Quinze, c&#39;est un mur de bruit.</b></p>
+<h3>Un rappel sur le produit lui-même</h3>
+<p>Les futures sont des produits à fort levier. Si tu compares avec les CFD que te proposent certains courtiers, lis d&#39;abord mon article sur le <a href="https://basstrading.fr/blog/cfd-trading/">trading de CFD</a> : l&#39;<a href="https://www.esma.europa.eu/press-news/esma-news/esma-adopts-final-product-intervention-measures-cfds-and-binary-options">ESMA a encadré ces produits</a> précisément parce qu&#39;une majorité de particuliers y perdent.</p>
+<p>Alors, face aux autres sites que tu connais, où se place Barchart ?</p>
+
+    <hr>
+
+    <h2 id="barchart-tradingview-investing-finviz-le">Barchart, TradingView, Investing, Finviz : lequel pour quoi ?</h2>
+    <p><b>Barchart est le meilleur des quatre pour les données de futures et d&#39;options ; TradingView est meilleur pour les graphiques ; Finviz pour filtrer les actions ; Investing pour le calendrier économique en français.</b> Ils ne font pas le même métier.</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Outil</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Point fort</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Limite pour un trader de futures</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Barchart</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Chaînes d&#39;options sur futures, COT, toutes les échéances</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Pas d&#39;order flow, site en anglais</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">TradingView</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Graphiques, indicateurs, alertes</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Options sur futures peu détaillées</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Finviz</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Screener d&#39;actions américaines</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Presque rien sur les futures</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Investing</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Calendrier économique en français</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Données d&#39;options limitées</td></tr></tbody></table></div>
+<h3>Barchart ou TradingView ?</h3>
+<p>Ce n&#39;est pas l&#39;un ou l&#39;autre. TradingView est mon outil de graphique quand je ne suis pas sur ma plateforme. Barchart est mon outil de données d&#39;options. <b>Je trace sur TradingView les niveaux que je relève sur Barchart.</b> Les deux versions gratuites suffisent pour ce travail. Et si tu veux aller plus loin sur TradingView, j&#39;ai testé ce qu&#39;il permet côté <a href="https://basstrading.fr/blog/flux-ordres-tradingview/">order flow sur TradingView</a>.</p>
+<h3>Barchart ou Finviz ?</h3>
+<p>Si tu trades des actions américaines, Finviz est plus rapide pour filtrer. Si tu trades les futures, Finviz ne te sert presque à rien. La question tranche d&#39;elle-même selon ton marché.</p>
+<h3>Et ProRealTime ou GoCharting ?</h3>
+<p>ProRealTime est une plateforme de graphique et d&#39;exécution, très utilisée en France. Elle ne joue pas dans la même catégorie que Barchart, qui reste un site de données. Si tu cherches un outil de graphique en ligne qui affiche de l&#39;order flow, regarde plutôt mon <a href="https://basstrading.fr/blog/gocharting-avis/">avis sur GoCharting</a>.</p>
+<h3>Ce qui compte vraiment</h3>
+<p>Le choix de l&#39;outil compte beaucoup moins que la question qu&#39;on lui pose. <b>Un outil sert une méthode, jamais l&#39;inverse.</b> Si tu ne sais pas encore quel trader tu es (scalpeur, day trader, swing), aucun site de données ne le décidera pour toi.</p>
+<p>Voici comment j&#39;utilise Barchart concrètement, chaque jour de séance.</p>
+
+    <hr>
+
+    <h2 id="ma-routine-avant-la-seance-avec-barchart">Ma routine avant la séance avec Barchart, en 15 minutes</h2>
+    <p><b>Ma préparation avec Barchart tient en quatre étapes et ne dépasse pas 15 minutes, avant l&#39;ouverture de New York à 15 h 30 heure de Paris.</b> Au-delà, je suis en train de me noyer dans les données.</p>
+<h3>1. Le calendrier (2 minutes)</h3>
+<p>Je vérifie les annonces du jour : inflation, emploi, banque centrale. Un jour de chiffre important, comme le <a href="https://basstrading.fr/blog/nfp-trading/">rapport sur l&#39;emploi américain</a>, je réduis ma taille ou je reste à l&#39;écart de l&#39;annonce.</p>
+<h3>2. La chaîne d&#39;options du Nasdaq (6 minutes)</h3>
+<p>Échéance la plus proche, tri par open interest, je relève les deux ou trois strikes les plus chargés au-dessus et en dessous du prix.</p>
+<h3>3. L&#39;expected move (2 minutes)</h3>
+<p>Je note l&#39;amplitude anticipée par le straddle à la monnaie. Si le prix l&#39;a déjà presque entièrement parcourue à 17 h, je deviens méfiant envers les cassures supplémentaires.</p>
+<h3>4. Report sur le graphique (5 minutes)</h3>
+<p>Je trace ces niveaux sur mon graphique NQ, avec mes niveaux de Market Profile de la veille. Puis je ferme Barchart. <b>Pendant la séance, il reste fermé.</b> Je n&#39;ai plus besoin que du prix, du carnet d&#39;ordres et de mon Market Profile.</p>
+<p>Si les horaires te posent question, je les ai tous convertis en heure de Paris dans mon article sur les <a href="https://basstrading.fr/blog/horaires-futures-nasdaq-heure-paris/">horaires des futures Nasdaq</a>.</p>
+<h3>Le week-end : le COT (5 minutes)</h3>
+<p>Une fois par semaine, je regarde le positionnement sur le Nasdaq dans le COT. Je cherche un extrême, rien d&#39;autre.</p>
+<h3>Quel contrat suivre ?</h3>
+<p>Les options que je regarde portent sur le contrat principal du Nasdaq. Que tu trades le grand contrat ou le micro, les niveaux sont les mêmes : seule la valeur du point change. J&#39;ai détaillé la différence dans <a href="https://basstrading.fr/blog/nq-ou-mnq/">NQ ou MNQ</a>.</p>
+<p>Toute cette méthode, de la carte des options à l&#39;exécution au carnet d&#39;ordres, je la montre en séance réelle dans ma <a href="https://basstrading.fr/l/L3Dhtw">formation offerte</a>. C&#39;est la suite logique si cette routine te parle.</p>
+<p>Reste à trancher : Barchart, ça vaut le coup ?</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/barchart-avis/blog-barchart-avis-5.webp" alt="Routine avant la séance avec Barchart en quatre étapes avant l&#39;ouverture du Nasdaq" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Quinze minutes, puis Barchart reste fermé pendant la séance.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="mon-avis-final-sur-barchart">Mon avis final sur Barchart</h2>
+    <p><b>Mon avis : Barchart est un excellent outil gratuit pour préparer une séance sur les futures, à condition de l&#39;utiliser comme une carte, pas comme un signal.</b> Je le recommande à tout trader de Nasdaq qui veut connaître les niveaux d&#39;options sans payer une plateforme spécialisée.</p>
+<h3>Pour qui c&#39;est fait</h3>
+<ul><li><b>Oui</b> si tu trades les futures américains (Nasdaq, S&amp;P 500, or, pétrole) et que tu veux voir les options, l&#39;open interest et le COT.</li><li><b>Oui</b> si tu veux comprendre le gamma et les murs d&#39;options avant de les intégrer à ta lecture.</li><li><b>Non</b> si tu cherches une plateforme pour passer tes ordres ou lire l&#39;order flow.</li><li><b>Non</b> si tu débutes complètement : apprends d&#39;abord le contrat, le risque et l&#39;exécution.</li></ul>
+<h3>Gratuit ou Premier ?</h3>
+<p>Gratuit d&#39;abord. Premier seulement si tu travailles les options tous les jours et que tu as identifié précisément l&#39;outil payant qui te manque.</p>
+<h3>En résumé</h3>
+<ul><li>Barchart est un site de données, pas un courtier.</li><li>La version gratuite couvre futures, options de base, COT et calendrier.</li><li>Je m&#39;en sers pour trois choses : strikes chargés, expected move, COT le week-end.</li><li>Le gamma donne le régime du marché, jamais la direction.</li><li>Je cartographie avec les options, j&#39;exécute avec le Market Profile et le carnet d&#39;ordres.</li></ul>
+<h3>Ta prochaine action</h3>
+<p>Ce soir, ouvre la chaîne d&#39;options du Nasdaq sur Barchart, prends l&#39;échéance la plus proche et repère les trois strikes avec le plus d&#39;open interest. Trace-les sur ton graphique. Demain, regarde simplement comment le prix se comporte quand il les touche, sans trader. <b>Une semaine d&#39;observation t&#39;en apprendra plus que dix articles.</b></p>
+<p>Si tu veux aller plus loin sur l&#39;outil d&#39;exécution, le guide suivant à lire est celui des <a href="https://basstrading.fr/blog/plateforme-trading-futures/">plateformes de trading futures</a>.</p>
+<p><em>Le trading de contrats à terme comporte un risque élevé de perte, pouvant dépasser la mise initiale. Contenu éducatif, pas un conseil en investissement.</em></p>
+
+    <p><a href="https://www.youtube.com/watch?v=Jh26qvMpfiI" target="_blank" rel="noopener">▶ Voir la vidéo de Sébastien sur ce sujet</a></p>
+
+    <div class="cta-card cta-aimant">
+      <div class="cta-card-label">Gratuit</div>
+      <h3>Tu viens de lire la théorie. Regarde-⁠la en vrai.</h3>
+      <p>Je trade une séance complète sur le Nasdaq et je dis à voix haute ce que je regarde, les niveaux d&#39;options compris. 35 minutes, gratuit.</p>
+      <a href="https://basstrading.fr/p/formation-offerte/?src=blog-barchart-avis" class="btn-p">Je regarde la séance →</a>
+    </div>
+    
+  </article>
+</div>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="sec-center"><div class="sec-label">FAQ</div><h2 class="sec-title">Questions fréquentes</h2></div>
+  <div class="faq-list">
+    <div class="fi"><button class="fq" onclick="tf(this)">Barchart est-il gratuit ? <span class="fq-icon">+</span></button><div class="fa"><p>Oui. Avec un compte gratuit, tu as les cotations de futures et d&#39;actions avec un différé de plusieurs minutes (il varie selon la bourse), les chaînes d&#39;options de base, les rapports COT et le calendrier économique. Les formules Plus et Premier retirent la publicité et débloquent des outils d&#39;options plus poussés. Pour préparer une séance sur le Nasdaq, la version gratuite suffit.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Combien coûte Barchart Premier ? <span class="fq-icon">+</span></button><div class="fa"><p>Barchart Premier coûte 29,95 $ par mois ou 239,95 $ par an, avec 30 jours d&#39;essai gratuit (tarifs affichés sur barchart.com, relevés en décembre 2026). Sans annulation avant la fin de l&#39;essai, il devient un abonnement payant. Les données temps réel des bourses de futures sont en général facturées à part. Revérifie le prix le jour où tu t&#39;abonnes.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Peut-on annuler un abonnement Barchart à tout moment ? <span class="fq-icon">+</span></button><div class="fa"><p>Les formules payantes sont des abonnements, mensuels ou annuels. Avant de souscrire, lis les conditions de résiliation et de remboursement affichées sur la page tarifs et dans ton compte : elles diffèrent souvent entre l&#39;offre mensuelle et l&#39;offre annuelle. Mon conseil reste de commencer en gratuit, ce qui règle la question.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Peut-on trader directement sur Barchart ? <span class="fq-icon">+</span></button><div class="fa"><p>Non, barchart.com est un site de données. L&#39;application Barchart Trader peut envoyer des ordres, mais via l&#39;un des courtiers de futures partenaires (plus de 40, selon la fiche App Store de Barchart Trader), qui détient ton compte. Si tu passes par elle, c&#39;est la régulation et les frais de ce courtier qu&#39;il faut vérifier avant d&#39;ouvrir un compte.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Barchart ou TradingView, lequel choisir ? <span class="fq-icon">+</span></button><div class="fa"><p>Les deux, car ils ne font pas le même métier. TradingView est meilleur pour les graphiques et les alertes. Barchart est meilleur pour les chaînes d&#39;options sur futures, l&#39;open interest et le COT. J&#39;utilise Barchart pour relever les niveaux d&#39;options et je les trace ensuite sur mon graphique.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quand le rapport COT est-il publié ? <span class="fq-icon">+</span></button><div class="fa"><p>La CFTC publie le rapport COT en général le vendredi à 15 h 30 heure de New York, soit 21 h 30 à Paris, avec les positions arrêtées au mardi précédent. Barchart le met ensuite en graphique. C&#39;est un outil de contexte hebdomadaire, pas un signal pour trader en intraday.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Barchart est-il fiable ? <span class="fq-icon">+</span></button><div class="fa"><p>Barchart est un fournisseur de données basé à Chicago, présent depuis 1995, société constituée en 2000 (selon sa page À propos). Pour préparer une séance, il est fiable. En gratuit, les prix sont différés : ne prends jamais une décision de trading en direct sur un prix Barchart gratuit, utilise les données de ta plateforme.</p></div></div>
+  </div>
+</section>
+
+<!-- Related -->
+<section class="related-sec">
+  <div class="sec-center"><div class="sec-label">Continuer la lecture</div><h2 class="sec-title">Articles connexes</h2></div>
+  <div class="related-grid">
+    <a href="/blog/market-profile-guide-complet/" class="related-card"><div class="related-cat">Guide</div><h3>Market Profile : le guide complet pour débutants</h3><p>Value Area, POC, types de journées — tout pour commencer.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/order-flow-trading-france/" class="related-card"><div class="related-cat">Méthode</div><h3>Order Flow Trading : pourquoi personne ne l'enseigne en France</h3><p>Le carnet d'ordres et le flux institutionnel décryptés.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/sierra-chart-configuration/" class="related-card"><div class="related-cat">Tutoriel</div><h3>Sierra Chart : configuration complète</h3><p>Le setup pas à pas pour le Market Profile et le Footprint.</p><span class="related-link">Lire &rarr;</span></a>
+  </div>
+</section>
+
+</main>
+<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Trouver sa méthode de trading</h2><ul><li class="pil"><a href="/blog/methode-de-trading/">Méthode de trading : 4 profils pour trouver celle qui te va</a></li><li class=""><a href="/blog/types-trading-differences/">Les Types de Trading : Lequel Choisir Selon Ton Profil ? (2026)</a></li><li class=""><a href="/blog/debuter-trading-zero-guide/">Débuter le trading de zéro : par où commencer (guide 2026)</a></li><li class=""><a href="/blog/devenir-trader-sans-diplome/">Devenir trader sans formation ni diplôme : est-ce possible ?</a></li><li class=""><a href="/blog/livre-trading/">Livre trading : les meilleurs pour apprendre (et l'ordre)</a></li><li class=""><a href="/blog/formation-trading/">Formation trading : prix réels, CPF, pièges + cours offert</a></li><li class=""><a href="/blog/formation-trading-gratuite/">Formation trading gratuite : ce qu'on apprend sans payer</a></li><li class=""><a href="/blog/quelle-formation-trading-choisir/">Meilleure formation trading en ligne : 7 critères pour choisir</a></li><li class=""><a href="/blog/arnaque-trading/">Arnaque au trading : 7 pièges et que faire si tu es victime</a></li><li class=""><a href="/blog/apex-trader-funding/">Apex Trader Funding avis 2026 : règles 4.0, drawdown, payout</a></li><li class=""><a href="/blog/bookmap-heatmap/">Bookmap : lire la heatmap, prix réels et avis de trader</a></li><li class=""><a href="/blog/cfd-trading/">CFD : c'est quoi, comment ça marche, et CFD ou futures ?</a></li><li class=""><a href="/blog/couper-ses-gains-trop-tot/">Couper ses gains trop tôt : ce n'est pas ta discipline</a></li><li class=""><a href="/blog/deepcharts-avis/">DeepCharts avis : prix, Mac, MBO et limites (2026)</a></li><li class=""><a href="/blog/effet-de-levier-trading/">Effet de levier en trading : calcul, risques, quel levier ?</a></li><li class=""><a href="/blog/fibonacci-trading/">Fibonacci trading : niveaux, tracé et ce qui tient vraiment</a></li><li class=""><a href="/blog/flux-ordres-tradingview/">Order flow sur TradingView : ce qu'on voit et ses limites</a></li><li class=""><a href="/blog/ftmo/">FTMO avis : règles futures, drawdown et payouts (2026)</a></li><li class=""><a href="/blog/future-bund/">Bund allemand : comprendre son taux et trader le future FGBL</a></li><li class=""><a href="/blog/gocharting-avis/">GoCharting : mon avis sur l'order flow dans le navigateur</a></li><li class=""><a href="/blog/ichimoku-trading/">Ichimoku : comment lire le nuage, ses signaux et ses limites</a></li><li class=""><a href="/blog/indicateurs-techniques-trading/">Indicateurs techniques : les meilleurs pour débuter (guide)</a></li><li class=""><a href="/blog/interactive-brokers/">Interactive Brokers : mon avis pour trader les futures</a></li><li class=""><a href="/blog/krach-boursier/">Krach boursier : comment ça se passe et que faire en trading</a></li><li class=""><a href="/blog/lucid-trading/">Lucid Trading avis : règles, drawdown et payout (2026)</a></li><li class=""><a href="/blog/metatrader-5/">MetaTrader 5 : mon avis de trader futures, ses limites et pour qui il est fait</a></li><li class=""><a href="/blog/methode-wyckoff/">Méthode Wyckoff : accumulation, distribution et spring</a></li><li class=""><a href="/blog/motivewave-avis/">MotiveWave avis : prix, version gratuite, Mac et order flow</a></li><li class=""><a href="/blog/nfp-trading/">NFP trading : trader le Non Farm Payroll sur le Nasdaq futures</a></li><li class=""><a href="/blog/price-action-trading/">Price action : ce que c'est, ce que la bougie ne montre pas</a></li><li class=""><a href="/blog/quantower-avis/">Quantower avis 2026 : version gratuite, footprint, Mac, prix</a></li><li class=""><a href="/blog/rsi-trading/">RSI trading : réglages, divergences et limites (guide)</a></li><li class=""><a href="/blog/stochastique-trading/">Stochastique : calcul, réglages, divergences et limites</a></li><li class=""><a href="/blog/take-profit-trading/">Take profit : où placer ton objectif (exemples sur MNQ)</a></li><li class=""><a href="/blog/topstep/">Topstep avis : règles, drawdown et payout expliqués (2026)</a></li><li class=""><a href="/blog/tqqq-etf-levier/">TQQQ : l'ETF x3 sur le Nasdaq-100 expliqué simplement</a></li><li class=""><a href="/blog/tradeify/">Tradeify avis 2026 : règles, drawdown, payouts et pièges</a></li><li class=""><a href="/blog/trading-jeu-d-argent/">Le trading est-il un jeu d'argent ? Les 4 signes du trading casino</a></li><li class=""><a href="/blog/tradingview/">TradingView : gratuit ou payant pour trader les futures ?</a></li></ul><div class="serie-o"><a href="/formations/">Toutes les formations de Bass</a> : plus de 250 leçons vidéo, du débutant au Market Profile avancé. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-barchart-avis">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
+<footer class="footer">
+  <div class="ft-top"><div class="ft-logo">BASS</div><div class="ft-cols">
+    <div class="ft-col"><div class="ft-col-title">Programme</div><a href="/formations/">Toutes les formations</a><a href="https://basstrading.fr/#methode">Méthode</a><a href="https://basstrading.fr/#programme">Programme</a><a href="https://basstrading.fr/p/formation-offerte/?src=blog-barchart-avis-pied">Formation offerte</a></div>
+    <div class="ft-col"><div class="ft-col-title">Ressources</div><a href="/blog/market-profile-guide-complet/">Market Profile</a><a href="/blog/footprint-chart-trading/">Footprint Chart</a><a href="/blog/order-flow-trading-france/">Order Flow</a></div>
+  </div></div>
+  <div class="ft-bottom"><span>&copy; 2026 BASS — Sébastien Constant</span><div><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/cgv/">CGV</a><a href="mailto:contact@basstrading.fr">Contact</a></div></div>
+</footer>
+<div class="disclaimer">Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Ce site ne constitue pas un conseil en investissement.</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+const tl=gsap.timeline();
+tl.to('.pre-word span',{y:0,opacity:1,duration:.5,stagger:.1,ease:'power3.out',delay:.3}).to('#preLine',{width:'80px',duration:.7,ease:'power2.inOut'},'<+.2').to('.preloader',{yPercent:-100,duration:.8,ease:'power3.inOut',delay:.4}).set('.preloader',{display:'none'}).to('#nav',{opacity:1,y:0,duration:.5},'<+.1');
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('readingProgress').style.width=(window.scrollY/h*100)+'%'});
+const tocLinks=document.querySelectorAll('.toc a');const sections=Array.from(tocLinks).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});tocLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+function tf(b){const i=b.closest('.fi'),a=b.nextElementSibling,o=i.classList.contains('active');document.querySelectorAll('.fi').forEach(x=>{x.classList.remove('active');x.querySelector('.fa').classList.remove('open')});if(!o){i.classList.add('active');a.classList.add('open')}}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})});
+</script>
+<script src="/v.js" defer></script>
+</body>
+</html>
