@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-11T00:00:00Z</updated>
+  <updated>2026-12-12T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>FOMC : calendrier 2027 des réunions de la Fed et heure à Paris</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/calendrier-fomc/"/>
+    <id>https://basstrading.fr/blog/calendrier-fomc/</id>
+    <published>2026-12-12T00:00:00Z</published>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <summary>FOMC 2027 : les 8 réunions de la Fed, l&#x27;heure de la décision à Paris (20 h, sauf le 17 mars à 19 h) et ma façon de trader le Nasdaq ces soirs-là.</summary>
+  </entry>
   <entry>
     <title>Barchart : mon avis de trader Nasdaq (options, COT, futures)</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/barchart-avis/"/>
