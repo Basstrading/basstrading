@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-12T00:00:00Z</updated>
+  <updated>2026-12-13T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>ProRealTime avis : ce qu&#x27;il vaut pour trader les futures</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/prorealtime-avis/"/>
+    <id>https://basstrading.fr/blog/prorealtime-avis/</id>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>Mon avis sur ProRealTime en trader de Nasdaq futures : version gratuite, prix 2026, courtiers, order flow et vraies limites, testés point par point.</summary>
+  </entry>
   <entry>
     <title>FOMC : calendrier 2027 des réunions de la Fed et heure à Paris</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/calendrier-fomc/"/>
