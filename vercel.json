@@ -219,11 +219,6 @@
       "statusCode": 301
     },
     {
-      "source": "/blog/vivre-du-trading/",
-      "destination": "/blog/devenir-trader-sans-diplome/",
-      "statusCode": 301
-    },
-    {
       "source": "/blog/spoofing-iceberg-orders/",
       "destination": "/blog/carnet-ordres-dom-futures/",
       "statusCode": 301
