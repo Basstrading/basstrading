@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-15T00:00:00Z</updated>
+  <updated>2026-12-16T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>ATAS : avis, prix 2026, version gratuite et Mac</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/atas-avis/"/>
+    <id>https://basstrading.fr/blog/atas-avis/</id>
+    <published>2026-12-16T00:00:00Z</published>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>ATAS : mon avis de trader order flow, prix vérifiés le 04/12/2026, limites de la version gratuite, données Rithmic/CQG, Mac, et alternatives.</summary>
+  </entry>
   <entry>
     <title>Copy trading : comment ça marche et pourquoi ça échoue souvent</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/copy-trading/"/>
