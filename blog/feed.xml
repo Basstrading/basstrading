@@ -17,6 +17,14 @@
     <summary>Nick Leeson a coulé la Barings en 1995 : compte 88888, séisme de Kobe, 827 M£ de pertes. L&#x27;affaire racontée par un trader, et les règles à en tirer.</summary>
   </entry>
   <entry>
+    <title>Combien risquer par trade : le calcul sur Nasdaq (NQ, MNQ)</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/combien-risquer-par-trade/"/>
+    <id>https://basstrading.fr/blog/combien-risquer-par-trade/</id>
+    <published>2026-10-20T00:00:00Z</published>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>Combien risquer par trade ? 1 % du capital en règle générale, puis la taille de position depuis ton stop : tableaux, NQ, MNQ et prop firms.</summary>
+  </entry>
+  <entry>
     <title>Carnet d&#x27;ordres (DOM) : comment le lire en trading</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/carnet-ordres-dom-futures/"/>
     <id>https://basstrading.fr/blog/carnet-ordres-dom-futures/</id>
@@ -279,14 +287,6 @@
     <published>2026-10-22T00:00:00Z</published>
     <updated>2026-12-03T00:00:00Z</updated>
     <summary>La VWAP, c&#x27;est quoi ? Définition simple, formule avec exemple chiffré, bandes d&#x27;écart-type, VWAP ancrée et stratégie de trading sur le Nasdaq.</summary>
-  </entry>
-  <entry>
-    <title>Combien risquer par trade : le calcul sur Nasdaq (NQ, MNQ)</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/combien-risquer-par-trade/"/>
-    <id>https://basstrading.fr/blog/combien-risquer-par-trade/</id>
-    <published>2026-10-20T00:00:00Z</published>
-    <updated>2026-12-03T00:00:00Z</updated>
-    <summary>Combien risquer par trade ? 1 % du capital en règle générale, puis la taille de position depuis ton stop : tableaux, NQ, MNQ et prop firms.</summary>
   </entry>
   <entry>
     <title>Couper ses gains trop tôt : ce n&#x27;est pas ta discipline</title>
