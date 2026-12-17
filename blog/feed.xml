@@ -17,6 +17,14 @@
     <summary>Nick Leeson a coulé la Barings en 1995 : compte 88888, séisme de Kobe, 827 M£ de pertes. L&#x27;affaire racontée par un trader, et les règles à en tirer.</summary>
   </entry>
   <entry>
+    <title>Carnet d&#x27;ordres (DOM) : comment le lire en trading</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/carnet-ordres-dom-futures/"/>
+    <id>https://basstrading.fr/blog/carnet-ordres-dom-futures/</id>
+    <published>2026-03-28T00:00:00Z</published>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>Le carnet d&#x27;ordres (DOM) affiche les ordres limites en attente, prix par prix. Comment le lire sur les futures : murs, ordres retirés, icebergs, lien avec le footprint.</summary>
+  </entry>
+  <entry>
     <title>ATAS : avis, prix 2026, version gratuite et Mac</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/atas-avis/"/>
     <id>https://basstrading.fr/blog/atas-avis/</id>
@@ -623,14 +631,6 @@
     <published>2026-03-28T00:00:00Z</published>
     <updated>2026-10-28T00:00:00Z</updated>
     <summary>Guide complet du CVD (Cumulative Volume Delta) : calcul, divergences, interprétation. Apprends à utiliser le delta cumulatif pour mesurer la pression directionnelle réelle du marché. Par Sébastien Constant.</summary>
-  </entry>
-  <entry>
-    <title>Carnet d&#x27;Ordres DOM Futures : Guide Complet du Depth of Market</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/carnet-ordres-dom-futures/"/>
-    <id>https://basstrading.fr/blog/carnet-ordres-dom-futures/</id>
-    <published>2026-03-28T00:00:00Z</published>
-    <updated>2026-10-28T00:00:00Z</updated>
-    <summary>Maîtrise le DOM (Depth of Market) en trading futures : structure du carnet d&#x27;ordres, murs d&#x27;achat/vente, DOM dynamique, spoofing et confluence Footprint. Guide expert complet.</summary>
   </entry>
   <entry>
     <title>Auction Market Theory : Comprendre la Logique du Marché</title>
