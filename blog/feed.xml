@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-17T00:00:00Z</updated>
+  <updated>2026-12-18T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Jérôme Kerviel : l&#x27;affaire racontée par un trader, et les 3 règles de risque qui l&#x27;auraient arrêté</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/jerome-kerviel/"/>
+    <id>https://basstrading.fr/blog/jerome-kerviel/</id>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary>Jérôme Kerviel : ce qu&#x27;il a fait, les 4,9 milliards perdus par la Société Générale, la prison, la dette, et les 3 règles de risque à en tirer.</summary>
+  </entry>
   <entry>
     <title>Nick Leeson : l&#x27;affaire Barings racontée par un trader, et les règles qui l&#x27;auraient arrêté</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/nick-leeson/"/>
