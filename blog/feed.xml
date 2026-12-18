@@ -17,6 +17,14 @@
     <summary>Jérôme Kerviel : ce qu&#x27;il a fait, les 4,9 milliards perdus par la Société Générale, la prison, la dette, et les 3 règles de risque à en tirer.</summary>
   </entry>
   <entry>
+    <title>Rithmic et R Trader Pro : connexion, Mac, web et erreurs</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/rithmic-futures/"/>
+    <id>https://basstrading.fr/blog/rithmic-futures/</id>
+    <published>2026-11-11T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary>Rithmic expliqué : R Trader Pro en bureau, web et mobile, connexion à Sierra Chart, NinjaTrader ou ATAS, Mac, prop firms et erreurs de connexion.</summary>
+  </entry>
+  <entry>
     <title>Nick Leeson : l&#x27;affaire Barings racontée par un trader, et les règles qui l&#x27;auraient arrêté</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/nick-leeson/"/>
     <id>https://basstrading.fr/blog/nick-leeson/</id>
@@ -511,14 +519,6 @@
     <published>2026-11-17T00:00:00Z</published>
     <updated>2026-11-17T00:00:00Z</updated>
     <summary>RSI en trading : calcul, réglage 14, surachat 70/30, divergences, faux signaux et ce que le flux d&#x27;ordres montre avant lui. Guide pratique et exemple réel.</summary>
-  </entry>
-  <entry>
-    <title>Rithmic : c&#x27;est quoi, R Trader Pro, prop firms et Mac</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/rithmic-futures/"/>
-    <id>https://basstrading.fr/blog/rithmic-futures/</id>
-    <published>2026-11-11T00:00:00Z</published>
-    <updated>2026-11-11T00:00:00Z</updated>
-    <summary>Rithmic expliqué simplement : flux de données et routage d&#x27;ordres des futures, R Trader Pro, prop firms, Mac, démo, erreurs de connexion et réglages.</summary>
   </entry>
   <entry>
     <title>VWAP TradingView : réglages, bandes et VWAP ancrée (guide)</title>
