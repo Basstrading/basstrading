@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-18T00:00:00Z</updated>
+  <updated>2026-12-19T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Formation trading : prix réels, CPF, pièges + cours offert</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/formation-trading/"/>
+    <id>https://basstrading.fr/blog/formation-trading/</id>
+    <published>2026-10-26T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <summary>Formation trading : prix relevés (100 € à 14 900 €), CPF, en ligne ou en salle, arnaques, ce qu&#x27;elle doit contenir. Et 7 leçons offertes pour juger.</summary>
+  </entry>
   <entry>
     <title>Jérôme Kerviel : l&#x27;affaire racontée par un trader, et les 3 règles de risque qui l&#x27;auraient arrêté</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/jerome-kerviel/"/>
@@ -161,14 +169,6 @@
     <summary>WTI, Brent, CL et MCL expliqués : taille des contrats, valeur du tick, horaires en heure de Paris, stocks EIA, risque. Le guide d&#x27;un trader futures.</summary>
   </entry>
   <entry>
-    <title>Formation trading : prix réels, CPF, pièges + cours offert</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/formation-trading/"/>
-    <id>https://basstrading.fr/blog/formation-trading/</id>
-    <published>2026-10-26T00:00:00Z</published>
-    <updated>2026-12-10T00:00:00Z</updated>
-    <summary>Formation trading : prix relevés (100 € à 14 900 €), CPF, en ligne ou en salle, arnaques, ce qu&#x27;elle doit contenir. Et 7 leçons offertes pour juger.</summary>
-  </entry>
-  <entry>
     <title>Bund allemand : comprendre son taux et trader le future FGBL</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/future-bund/"/>
     <id>https://basstrading.fr/blog/future-bund/</id>
@@ -289,12 +289,12 @@
     <summary>Le POC (point of control) est le prix le plus échangé d&#x27;une séance. Définition, POC volume ou TPO, migration, POC vierge et ma lecture sur le Nasdaq.</summary>
   </entry>
   <entry>
-    <title>Imbalance trading : lire les imbalances du footprint</title>
+    <title>Imbalance trading : définition, ratio 3:1, stacked imbalances</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/imbalance-footprint/"/>
     <id>https://basstrading.fr/blog/imbalance-footprint/</id>
     <published>2026-03-28T00:00:00Z</published>
     <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Une imbalance, c&#x27;est un côté qui écrase l&#x27;autre en diagonale sur le footprint (bid × ask). Seuil, stacked imbalances, zones non remplies, pièges.</summary>
+    <summary>Une imbalance : un côté (bid ou ask) qui écrase l&#x27;autre en diagonale sur le footprint, souvent à 3 contre 1. Stacked imbalances, zones non remplies, pièges.</summary>
   </entry>
   <entry>
     <title>Funded trader : passer le challenge et garder ton compte</title>
@@ -393,12 +393,12 @@
     <summary>Krach boursier : définition, les grands krachs (1929, 1987, 2008, 2024), pourquoi les marchés chutent si vite et comment j&#x27;adapte mon trading de futures.</summary>
   </entry>
   <entry>
-    <title>Tradeify avis 2026 : règles, drawdown, payouts et pièges</title>
+    <title>Tradeify avis 2026 : prix, règles et payouts vus de France</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/tradeify/"/>
     <id>https://basstrading.fr/blog/tradeify/</id>
     <published>2026-11-20T00:00:00Z</published>
     <updated>2026-11-23T00:00:00Z</updated>
-    <summary>Mon avis sur Tradeify : comptes Growth, Select et Lightning, prix, drawdown, cohérence, payouts et accès depuis la France, vérifiés le 20/11/2026.</summary>
+    <summary>Tradeify vaut-il le coup depuis la France ? Growth, Select, Lightning : prix, drawdown, règle de cohérence et payouts, vérifiés le 20/11/2026.</summary>
   </entry>
   <entry>
     <title>S&amp;P 500 futures : ES ou MES, valeur du point et horaires</title>
