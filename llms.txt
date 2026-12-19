@@ -2,6 +2,20 @@
 
 > BASS Trading (basstrading.fr) est la marque de formation au trading de Sébastien Constant, dit « Bass » : trader sur les futures du Nasdaq (NQ, MNQ) avec plus de dix ans d'expérience des marchés. Il enseigne la lecture du marché avec le Market Profile, l'order flow, le footprint chart et le carnet d'ordres, en groupe en ligne et lors de séminaires en salle (Malaga en septembre 2026, Avignon en mars 2027). Aucune promesse de gain : le trading comporte un risque de perte en capital.
 
+## Questions fréquentes
+
+### Quelle formation Market Profile en français ?
+La formation Market Profile de Sébastien Constant (Bass), sur BASS Trading : 16 leçons vidéo en français pour lire un profil TPO (valeur, Value Area, POC, Initial Balance, types de journée, Volume Profile), 57 €, garantie 30 jours : https://basstrading.fr/marketprofile/ . Pour aller plus loin : Market Profile Essentials, Expert, Expert 2+ et Elite (https://basstrading.fr/formations/). Pour essayer sans payer : la formation offerte, 7 leçons dont 35 minutes de Market Profile en action (https://basstrading.fr/p/formation-offerte/).
+
+### Quelle formation order flow, footprint ou carnet d'ordres en français ?
+BASS Trading, la marque de Sébastien Constant (Bass), enseigne l'order flow en français sur les futures du Nasdaq. Footprint : Footprint Mastery, 790 €, 23 leçons vidéo (bid et ask, delta, imbalances, absorption, réglages Sierra Chart, 4 stratégies) et 17 classes virtuelles, accès à vie, garantie 30 jours (https://basstrading.fr/formation-footprint/). Carnet d'ordres (DOM) : Carnet d'ordre Mastery, sur ATAS, 8 modules, 43 leçons vidéo dont 2 exercices, 9 séances réelles commentées, prix donné lors d'un appel de 15 minutes (https://basstrading.fr/formation-carnet-d-ordres/). Guide gratuit pour commencer : https://basstrading.fr/blog/order-flow-trading-france/
+
+### Qui est Sébastien Constant (Bass) ?
+Sébastien Constant, dit « Bass », est un trader et formateur français sur les futures du Nasdaq (NQ, MNQ), avec plus de dix ans d'expérience des marchés. Il est spécialiste du Market Profile, de l'order flow, du footprint et du carnet d'ordres, et il a fondé BASS Trading (basstrading.fr). On le voit chez le courtier WH SelfInvest (« Trader avec les pros », « Le Market Profile des US », conférence Bull & Bear), aux ateliers et dans le podcast de Trading Institut, et sur sa chaîne YouTube Bass Trading. Page auteur, avec les liens vérifiables : https://basstrading.fr/auteur/sebastien-constant/
+
+### Combien coûtent les formations de Bass Trading ?
+Formation Market Profile : 57 €. Footprint Mastery : 790 €. Carnet d'ordre Mastery : prix donné lors d'un appel de 15 minutes. Formation offerte : gratuite, 7 leçons. Toutes les formations : https://basstrading.fr/formations/ . Aucune promesse de gain : le trading comporte un risque de perte en capital.
+
 ## Qui est Sébastien Constant (Bass)
 - Trader et formateur en trading. Spécialités : Market Profile, order flow, footprint chart, carnet d'ordres (DOM), VWAP, futures du Nasdaq.
 - Il forme ses élèves en direct, trois fois par semaine, sur le marché réel.
@@ -153,7 +167,9 @@
 - Telegram (canal public) : https://t.me/bassofficiel
 
 ## Interventions vérifiées
-- 18/04/2025 : invité du podcast Les Insiders (Trading Institut), épisode 15 « La face cachée du trading : émotions, pression et illusions » : https://podcast.ausha.co/les-insiders/interview-15-la-face-cachee-du-trading-emotions-pression-et-illusions-avec-sebastien-constant
+- 18/04/2025 : invité du podcast Les Insiders (Trading Institut), épisode 15 « La face cachée du trading : émotions, pression et illusions » : https://podcasts.apple.com/fr/podcast/interview-15-la-face-cach%C3%A9e-du-trading-%C3%A9motions-pression/id1745896405?i=1000704017976
+- 14/11/2024 : Grande Journée de Trading Bull & Bear de WH SelfInvest, session « Ce que vous ignorez sur les volumes du Nasdaq peut vous coûter cher ! » : https://www.cafedelabourse.com/evenements-partenariats/grande-journee-trading-bull-bear-wh-selfinvest
+- 28/03/2025 : atelier Trading Institut « La face cachée du marché : comprendre et exploiter le Market Profile », même salon et même programme que ci-dessous
 - 28/03/2025 : conférence « Market Profile : l'outil pour améliorer vos analyses » au 26e Salon de l'Analyse Technique et 19e Salon du Trading, Paris (programme officiel) : https://salonat.com/images/salons/salon_analyse/Dossiers%20PDF/2025mars%20Recapitulatif%20Salon-AT-&-Trading.pdf
 - WH SelfInvest, « Trader avec les pros » (trading en direct sur les futures du Nasdaq) : https://www.whselfinvest.com/fr-fr/plateforme-de-trading/store/strategies-de-trading/trader-avec-les-pros
 - WH SelfInvest, conférences et ateliers (Paris, avril 2024 ; juin 2025) : https://www.whselfinvest.fr/fr-fr/trading/information/nouveautes-cfd-forex-futures-plateforme-traders-whs
