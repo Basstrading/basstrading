@@ -23,7 +23,7 @@ GRAPPES = [
      ["carnet-ordres-dom-futures", "order-flow-vs-price-action", "tape-reading-flux-ordres", "absorption-order-flow", "cvd-cumulative-volume-delta", "scalping-nasdaq-carnet-ordres", "smc-trading"],
      ("/formation-order-flow/", "La formation order flow", "Footprint, carnet d'ordres et volume : par quelle formation commencer, programme et prix.")),
     ("Footprint", "footprint-chart-trading",
-     ["imbalance-footprint", "delta-footprint-trading", "absorption-order-flow", "footprint-tradingview", "cvd-cumulative-volume-delta", "atas-avis"],
+     ["imbalance-footprint", "absorption-order-flow", "footprint-tradingview", "cvd-cumulative-volume-delta", "atas-avis"],
      ("/formation-footprint/", "La formation Footprint", "Footprint Mastery, 23 leçons vidéo et 17 classes virtuelles, 790 €.")),
     ("Trouver sa méthode de trading", "methode-de-trading",
      ["types-trading-differences", "debuter-trading-zero-guide", "combien-temps-apprendre-trading", "devenir-trader-sans-diplome", "livre-trading",

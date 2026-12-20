@@ -327,6 +327,11 @@
       "source": "/bass-trading-vs-xeilos/",
       "destination": "/avis-bass-trading/",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/delta-footprint-trading/",
+      "destination": "/blog/cvd-cumulative-volume-delta/",
+      "statusCode": 301
     }
   ],
   "headers": [

@@ -17,12 +17,52 @@
     <summary>Revenge trading : pourquoi tu veux te refaire après une perte, la spirale en chiffres, la différence avec le tilt et mon protocole pour arrêter.</summary>
   </entry>
   <entry>
+    <title>Prop firm : c&#x27;est quoi, comment ça marche et laquelle choisir</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/prop-firm-futures/"/>
+    <id>https://basstrading.fr/blog/prop-firm-futures/</id>
+    <published>2026-11-30T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Prop firm, c&#x27;est quoi ? Définition simple, fonctionnement étape par étape (challenge, compte financé, payouts), coût réel, légalité et laquelle choisir.</summary>
+  </entry>
+  <entry>
+    <title>Scalping : définition, exemple, rentabilité et risques</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/scalping-trading/"/>
+    <id>https://basstrading.fr/blog/scalping-trading/</id>
+    <published>2026-11-14T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Le scalping, c&#x27;est quoi ? Définition, exemple sur le Nasdaq, unité de temps, frais, rentabilité selon les études, et s&#x27;il est adapté aux débutants.</summary>
+  </entry>
+  <entry>
     <title>Formation trading : prix réels, CPF, pièges + cours offert</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/formation-trading/"/>
     <id>https://basstrading.fr/blog/formation-trading/</id>
     <published>2026-10-26T00:00:00Z</published>
-    <updated>2026-12-19T00:00:00Z</updated>
+    <updated>2026-12-20T00:00:00Z</updated>
     <summary>Formation trading : prix relevés (100 € à 14 900 €), CPF, en ligne ou en salle, arnaques, ce qu&#x27;elle doit contenir. Et 7 leçons offertes pour juger.</summary>
+  </entry>
+  <entry>
+    <title>Day trading : définition, journée type et risques sur les futures</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/day-trading-futures/"/>
+    <id>https://basstrading.fr/blog/day-trading-futures/</id>
+    <published>2026-10-25T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Le day trading, c&#x27;est quoi ? Définition, journée type heure par heure (heure de Paris), marchés, capital, frais et vrais risques, sur les futures du Nasdaq.</summary>
+  </entry>
+  <entry>
+    <title>Meilleure formation trading 2026 : 13 formations comparées</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/quelle-formation-trading-choisir/"/>
+    <id>https://basstrading.fr/blog/quelle-formation-trading-choisir/</id>
+    <published>2026-03-28T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>13 formations trading françaises comparées : prix relevés le 20/12/2026, CPF, présentiel, futures, prop firm. Sans lien affilié ni note inventée.</summary>
+  </entry>
+  <entry>
+    <title>Delta et CVD en trading : lire la pression acheteurs/vendeurs</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/cvd-cumulative-volume-delta/"/>
+    <id>https://basstrading.fr/blog/cvd-cumulative-volume-delta/</id>
+    <published>2026-03-28T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Le delta (ask moins bid) d&#x27;une bougie et le CVD qui l&#x27;additionne sur la séance : calcul, delta absorbé, max delta, divergences, réglages Sierra Chart.</summary>
   </entry>
   <entry>
     <title>Jérôme Kerviel : l&#x27;affaire racontée par un trader, et les 3 règles de risque qui l&#x27;auraient arrêté</title>
@@ -273,22 +313,6 @@
     <summary>NFP : l&#x27;heure du Non Farm Payroll à Paris, le contenu du rapport et comment gérer ton risque sur le Nasdaq futures (NQ, MNQ) à 14 h 30.</summary>
   </entry>
   <entry>
-    <title>Prop firm : c&#x27;est quoi, comment ça marche et laquelle choisir</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/prop-firm-futures/"/>
-    <id>https://basstrading.fr/blog/prop-firm-futures/</id>
-    <published>2026-11-30T00:00:00Z</published>
-    <updated>2026-12-05T00:00:00Z</updated>
-    <summary>Prop firm, c&#x27;est quoi ? Définition simple, fonctionnement étape par étape (challenge, compte financé, payouts), coût réel, légalité et laquelle choisir.</summary>
-  </entry>
-  <entry>
-    <title>Scalping : définition, exemple, rentabilité et risques</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/scalping-trading/"/>
-    <id>https://basstrading.fr/blog/scalping-trading/</id>
-    <published>2026-11-14T00:00:00Z</published>
-    <updated>2026-12-05T00:00:00Z</updated>
-    <summary>Le scalping, c&#x27;est quoi ? Définition, exemple sur le Nasdaq, unité de temps, frais, rentabilité selon les études, et s&#x27;il est adapté aux débutants.</summary>
-  </entry>
-  <entry>
     <title>POC en trading : comment je lis le point of control</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/poc-trading/"/>
     <id>https://basstrading.fr/blog/poc-trading/</id>
@@ -319,14 +343,6 @@
     <published>2026-12-03T00:00:00Z</published>
     <updated>2026-12-03T00:00:00Z</updated>
     <summary>MetaTrader 5 : est-il gratuit, fiable, adapté aux futures ? Mon avis de trader futures, les vraies limites de MT5 et comment le tester sans te tromper.</summary>
-  </entry>
-  <entry>
-    <title>Day trading : définition, journée type et risques sur les futures</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/day-trading-futures/"/>
-    <id>https://basstrading.fr/blog/day-trading-futures/</id>
-    <published>2026-10-25T00:00:00Z</published>
-    <updated>2026-12-03T00:00:00Z</updated>
-    <summary>Le day trading, c&#x27;est quoi ? Définition, journée type heure par heure (heure de Paris), marchés, capital, frais et vrais risques, sur les futures du Nasdaq.</summary>
   </entry>
   <entry>
     <title>Couper ses gains trop tôt : ce n&#x27;est pas ta discipline</title>
@@ -623,30 +639,6 @@
     <published>2026-03-28T00:00:00Z</published>
     <updated>2026-10-28T00:00:00Z</updated>
     <summary>Scalping, day trading, swing trading, position trading et Order Flow : comparatif complet des 5 styles de trading. Quel type correspond à ton profil, capital et disponibilité ?</summary>
-  </entry>
-  <entry>
-    <title>Meilleure formation trading en ligne : 7 critères pour choisir</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/quelle-formation-trading-choisir/"/>
-    <id>https://basstrading.fr/blog/quelle-formation-trading-choisir/</id>
-    <published>2026-03-28T00:00:00Z</published>
-    <updated>2026-10-28T00:00:00Z</updated>
-    <summary>Comment choisir la meilleure formation trading en ligne : 7 critères (formateur, méthode, groupe, format, résultats, suivi), généraliste ou mentorat, et les signes d&#x27;une arnaque.</summary>
-  </entry>
-  <entry>
-    <title>Delta en Trading : Mesurer la Pression Directionnelle sur les Marchés</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/delta-footprint-trading/"/>
-    <id>https://basstrading.fr/blog/delta-footprint-trading/</id>
-    <published>2026-03-28T00:00:00Z</published>
-    <updated>2026-10-28T00:00:00Z</updated>
-    <summary>Guide complet du Delta en trading : delta positif/négatif, divergences, delta absorbé, naked delta. Apprends à mesurer la pression directionnelle réelle bougie par bougie sur le Footprint Chart. Par Sébastien Constant.</summary>
-  </entry>
-  <entry>
-    <title>CVD (Cumulative Volume Delta) : Détecter la Conviction des Traders</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/cvd-cumulative-volume-delta/"/>
-    <id>https://basstrading.fr/blog/cvd-cumulative-volume-delta/</id>
-    <published>2026-03-28T00:00:00Z</published>
-    <updated>2026-10-28T00:00:00Z</updated>
-    <summary>Guide complet du CVD (Cumulative Volume Delta) : calcul, divergences, interprétation. Apprends à utiliser le delta cumulatif pour mesurer la pression directionnelle réelle du marché. Par Sébastien Constant.</summary>
   </entry>
   <entry>
     <title>Auction Market Theory : Comprendre la Logique du Marché</title>

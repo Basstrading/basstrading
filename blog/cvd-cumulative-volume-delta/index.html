@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CVD (Cumulative Volume Delta) : Détecter la Conviction des Traders — BASS Trading</title>
-  <meta name="description" content="Guide complet du CVD (Cumulative Volume Delta) : calcul, divergences, interprétation. Apprends à utiliser le delta cumulatif pour mesurer la pression directionnelle réelle du marché. Par Sébastien Constant.">
-  <meta property="og:title" content="CVD : Le Détecteur de Conviction des Traders — BASS Trading">
-  <meta property="og:description" content="CVD, divergences prix/delta, absorption — utiliser le Cumulative Volume Delta pour lire la pression directionnelle réelle et anticiper les retournements.">
+  <title>Delta et CVD en trading : lire la pression acheteurs/vendeurs</title>
+  <meta name="description" content="Le delta (ask moins bid) d'une bougie et le CVD qui l'additionne sur la séance : calcul, delta absorbé, max delta, divergences, réglages Sierra Chart.">
+  <meta property="og:title" content="Delta et CVD en trading : lire la pression acheteurs/vendeurs">
+  <meta property="og:description" content="Le delta (ask moins bid) d'une bougie et le CVD qui l'additionne sur la séance : calcul, delta absorbé, max delta, divergences, réglages Sierra Chart.">
   <meta property="og:image" content="https://basstrading.fr/images/og-basstrading.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -15,13 +15,11 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://basstrading.fr/blog/cvd-cumulative-volume-delta/">
   <meta property="og:site_name" content="BASS Trading">
-  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://basstrading.fr/blog/cvd-cumulative-volume-delta/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://basstrading.fr/blog/cvd-cumulative-volume-delta/#article", "headline": "CVD (Cumulative Volume Delta) : Détecter la Conviction des Traders", "description": "Guide complet du CVD : calcul, divergences, interprétation pour mesurer la pression directionnelle réelle du marché.", "datePublished": "2026-03-28", "dateModified": "2026-10-28", "inLanguage": "fr-FR", "image": "https://basstrading.fr/images/og-basstrading.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://basstrading.fr/blog/cvd-cumulative-volume-delta/"}, "isPartOf": {"@type": "WebSite", "@id": "https://basstrading.fr/#website", "name": "BASS Trading", "url": "https://basstrading.fr/"}, "author": {"@type": "Person", "@id": "https://basstrading.fr/#sebastien-constant", "name": "Sébastien Constant", "url": "https://basstrading.fr/auteur/sebastien-constant/"}, "publisher": {"@type": "Organization", "@id": "https://basstrading.fr/#organisation", "name": "BASS Trading", "url": "https://basstrading.fr/", "logo": {"@type": "ImageObject", "url": "https://basstrading.fr/images/logo-basstrading.png", "width": 512, "height": 512}}, "keywords": ["CVD", "cumulative volume delta", "delta", "order flow", "divergence", "footprint", "trading", "sierra chart"]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://basstrading.fr"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://basstrading.fr/blog/"}, {"@type": "ListItem", "position": 3, "name": "CVD : Cumulative Volume Delta"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "C'est quoi le CVD ?", "acceptedAnswer": {"@type": "Answer", "text": "Le CVD (Cumulative Volume Delta) est l'accumulation du delta (Ask − Bid) depuis le début de la session. Il mesure la pression directionnelle cumulée des ordres agressifs — qui des acheteurs ou vendeurs a été le plus actif."}}, {"@type": "Question", "name": "C'est quoi une divergence CVD/Prix ?", "acceptedAnswer": {"@type": "Answer", "text": "Quand le prix fait un nouveau sommet mais que le CVD fait un sommet plus bas — les acheteurs agressifs s'épuisent. Quand le prix fait un nouveau creux mais que le CVD remonte — les vendeurs s'épuisent. Ces divergences signalent des retournements potentiels."}}, {"@type": "Question", "name": "Quelle différence entre delta et CVD ?", "acceptedAnswer": {"@type": "Answer", "text": "Le delta mesure la pression d'une seule bougie. Le CVD accumule tous les deltas depuis le début de la session. Delta = micro (bougie actuelle), CVD = macro (tendance de fond de la session)."}}, {"@type": "Question", "name": "Que signifie un CVD qui monte alors que le prix baisse ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est de l'absorption : des acheteurs agressifs poussent (CVD monte) mais des vendeurs institutionnels passifs absorbent ces achats. Le prix ne monte pas. C'est souvent un signal d'accumulation ou, selon le contexte, de distribution si c'est la situation inverse."}}, {"@type": "Question", "name": "Sur quel logiciel afficher le CVD ?", "acceptedAnswer": {"@type": "Answer", "text": "Sierra Chart propose le CVD natif avec \"Cumulative Delta Bars\". ATAS et Quantower l'intègrent également. Sierra Chart reste la référence en termes de précision des données de tick."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://basstrading.fr/blog/cvd-cumulative-volume-delta/#article", "headline": "Delta et CVD en trading : lire la pression acheteurs/vendeurs", "description": "Le delta (ask moins bid) d'une bougie et le CVD qui l'additionne sur la séance : calcul, delta absorbé, max delta, divergences, réglages Sierra Chart.", "datePublished": "2026-03-28", "dateModified": "2026-12-20", "inLanguage": "fr-FR", "image": "https://basstrading.fr/images/og-basstrading.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://basstrading.fr/blog/cvd-cumulative-volume-delta/"}, "isPartOf": {"@type": "WebSite", "@id": "https://basstrading.fr/#website", "name": "BASS Trading", "url": "https://basstrading.fr/"}, "author": {"@type": "Person", "@id": "https://basstrading.fr/#sebastien-constant", "name": "Sébastien Constant", "url": "https://basstrading.fr/auteur/sebastien-constant/"}, "publisher": {"@type": "Organization", "@id": "https://basstrading.fr/#organisation", "name": "BASS Trading", "url": "https://basstrading.fr/", "logo": {"@type": "ImageObject", "url": "https://basstrading.fr/images/logo-basstrading.png", "width": 512, "height": 512}}, "keywords": ["CVD", "cumulative volume delta", "delta", "order flow", "divergence", "footprint", "trading", "sierra chart"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://basstrading.fr"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://basstrading.fr/blog/"}, {"@type": "ListItem", "position": 3, "name": "Delta et CVD"}]}</script>
 
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -151,18 +149,18 @@
     <nav class="breadcrumb" aria-label="Fil d'Ariane">
       <a href="https://basstrading.fr">Accueil</a><span class="sep">/</span>
       <a href="https://basstrading.fr/blog/">Blog</a><span class="sep">/</span>
-      <span>CVD — Cumulative Volume Delta</span>
+      <span>Delta et CVD</span>
     </nav>
     <div class="blog-hero-cat">Order Flow</div>
-    <h1 class="blog-hero-title">CVD (Cumulative Volume Delta) :<br>Le Détecteur de Conviction du Marché</h1>
-    <p class="blog-hero-desc">Le CVD accumule le delta bougie par bougie pour révéler la pression directionnelle réelle de la session. Quand le prix monte mais que le CVD diverge, la tendance est sur le point de s'essouffler. Guide complet.</p>
+    <h1 class="blog-hero-title">Delta et CVD :<br>lire qui pousse le marché</h1>
+    <p class="blog-hero-desc">Le delta mesure qui a été le plus pressé sur une bougie, acheteurs ou vendeurs au marché. Le CVD l'additionne sur toute la séance. Les deux se lisent ensemble : bougie par bougie, puis sur la journée.</p>
     <div class="blog-meta">
       <div class="blog-meta-author">
         <div class="blog-meta-avatar"><img src="../../images/bass-presenting.jpg" alt="Sébastien Constant" loading="lazy"></div>
         <div><div class="blog-meta-name"><a href="/auteur/sebastien-constant/" rel="author" style="color:inherit;text-decoration:none">Sébastien Constant</a></div><div class="blog-meta-role">Trader & Formateur Order Flow</div></div>
       </div>
       <div class="blog-meta-sep"></div>
-      <div class="blog-meta-info"><span>Mars 2026</span><span>11 min de lecture</span></div>
+      <div class="blog-meta-info"><span>Mis à jour le 20 décembre 2026</span><span>15 min de lecture</span></div>
     </div>
   </div>
 </section>
@@ -172,13 +170,17 @@
     <div class="toc">
       <div class="toc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg> Sommaire</div>
       <ol>
-        <li><a href="#definition">Qu'est-ce que le CVD ?</a></li>
+        <li><a href="#definition">Delta et CVD : définitions</a></li>
         <li><a href="#calcul">Comment le CVD est calculé</a></li>
+        <li><a href="#positif-negatif">Delta positif ou négatif</a></li>
         <li><a href="#delta-vs-cvd">Delta vs CVD</a></li>
+        <li><a href="#delta-footprint">Le delta dans le footprint</a></li>
+        <li><a href="#max-delta">Max delta</a></li>
         <li><a href="#divergences">Les divergences CVD/Prix</a></li>
         <li><a href="#absorption">CVD et absorption</a></li>
         <li><a href="#tendance-range">CVD en tendance vs range</a></li>
         <li><a href="#extremes">Les extrêmes de CVD</a></li>
+        <li><a href="#seuils">Quel delta est significatif ?</a></li>
         <li><a href="#sierra">Configuration Sierra Chart</a></li>
         <li><a href="#bass">Apprendre avec BASS</a></li>
       </ol>
@@ -187,12 +189,14 @@
 
   <article class="article-body">
 
-    <!-- reponse:debut --><style>.reponse-courte strong,.reponse-courte p{color:#1D1D1F!important}</style><div class="reponse-courte" style="border-left:3px solid #0066FF;background:#F5F5F7;border-radius:0 12px 12px 0;padding:18px 20px;margin:0 0 28px;font-size:.95rem;line-height:1.65;color:#1D1D1F;max-width:100%;box-sizing:border-box"><div style="font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:6px">Réponse courte</div><p style="margin:0;color:#1D1D1F">Le CVD (<em>Cumulative Volume Delta</em>) additionne, transaction après transaction, les achats agressifs (exécutés à l'ask) moins les ventes agressives (exécutées au bid), depuis un point de départ, souvent l'ouverture de la séance. Sa courbe montre quel camp pousse. Le signal le plus lu est la <strong>divergence</strong> : le prix fait un nouveau plus haut sans que le CVD suive, ou l'inverse.</p></div><!-- reponse:fin -->
+    <!-- reponse:debut --><style>.reponse-courte strong,.reponse-courte p{color:#1D1D1F!important}</style><div class="reponse-courte" style="border-left:3px solid #0066FF;background:#F5F5F7;border-radius:0 12px 12px 0;padding:18px 20px;margin:0 0 28px;font-size:.95rem;line-height:1.65;color:#1D1D1F;max-width:100%;box-sizing:border-box"><div style="font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:6px">Réponse courte</div><p style="margin:0;color:#1D1D1F">Le delta d'une bougie, c'est le volume acheté au marché (à l'ask) moins le volume vendu au marché (au bid). Le CVD (<em>Cumulative Volume Delta</em>) additionne ce delta depuis un point de départ, souvent l'ouverture de la séance. Sa courbe montre quel camp pousse. Le signal le plus lu est la <strong>divergence</strong> : le prix fait un nouveau plus haut sans que le CVD suive, ou l'inverse. Un gros delta sans mouvement du prix signale de l'<strong>absorption</strong>.</p></div><!-- reponse:fin -->
 <p><strong>Ce guide fait partie de la série Order Flow.</strong> Pour la vue d'ensemble, commence par <a href="/blog/order-flow-trading-france/">le guide complet de l'order flow en France</a>.</p>
-    <h2 id="definition">Qu'est-ce que le CVD ?</h2>
+    <h2 id="definition">Delta et CVD : les deux définitions</h2>
+    <p>Le marché fonctionne avec deux types d'ordres : les <strong>ordres passifs</strong> (ordres limites, qui attendent d'être exécutés) et les <strong>ordres agressifs</strong> (ordres au marché, qui prennent tout de suite la meilleure contrepartie disponible). Le <strong>delta</strong> mesure l'équilibre entre ces deux camps sur une bougie : <strong>delta = volume à l'ask − volume au bid</strong>.</p>
+    <p>Volume à l'ask = les contrats achetés au marché, face à des vendeurs passifs. Volume au bid = les contrats vendus au marché, face à des acheteurs passifs. Un delta positif veut dire que les acheteurs ont été plus pressés que les vendeurs ; un delta négatif, l'inverse ; un delta nul, autant des deux côtés.</p>
     <p>Imagine une balance. D'un côté, tous les ordres d'achat agressifs de la session (les market buy orders, qui frappent l'Ask). De l'autre, tous les ordres de vente agressifs (les market sell orders, qui frappent le Bid). Le <strong>CVD</strong> (Cumulative Volume Delta) est le solde de cette balance, mis à jour en continu depuis l'ouverture.</p>
     <p>Un CVD positif et croissant dit : depuis l'ouverture, les acheteurs agressifs ont dominé. Un CVD négatif et décroissant dit : les vendeurs agressifs ont pris le dessus. Ce n'est pas le prix qui te dit ça — c'est le <strong>flux d'ordres brut</strong>, sans filtre.</p>
-    <p>La puissance du CVD ne vient pas de sa valeur absolue, mais de sa <strong>relation avec le prix</strong>. Quand les deux convergent (CVD monte, prix monte), la tendance est saine. Quand ils divergent (CVD baisse, prix monte), quelque chose cloche — et c'est là que les meilleurs trades se cachent.</p>
+    <p>La puissance du CVD ne vient pas de sa valeur absolue, mais de sa <strong>relation avec le prix</strong>. Quand les deux convergent (CVD monte, prix monte), la tendance est saine. Quand ils divergent (CVD baisse, prix monte), quelque chose cloche.</p>
 
     <div class="key-concept">
       <div class="key-concept-label">Définition précise</div>
@@ -209,7 +213,18 @@
       <li>Bougie avec 4 000 contrats Ask et 9 000 contrats Bid → Delta = −5 000 (pression vendeuse)</li>
       <li>Bougie avec 6 000 Ask et 6 000 Bid → Delta = 0 (équilibre parfait)</li>
     </ul>
-    <p>Le CVD accumule ces deltas : CVD(n) = CVD(n-1) + Delta(bougie n). Le reset du CVD dépend de ta configuration — généralement à chaque nouvelle session (00:00 UTC ou ouverture de la session principale).</p>
+    <p>Le CVD accumule ces deltas : CVD(n) = CVD(n-1) + Delta(bougie n). Le reset du CVD dépend de ta configuration — généralement à chaque nouvelle session (ouverture Globex à 17 h heure de Chicago, ou ouverture américaine à 15 h 30 heure de Paris).</p>
+
+    <h2 id="positif-negatif">Delta positif ou négatif : ce que ça veut vraiment dire</h2>
+    <p>L'erreur classique : croire qu'un delta positif fait une bougie haussière et qu'un delta négatif fait une bougie baissière. C'est faux, et cette confusion fait acheter au moment où l'offre passive en face absorbe tout.</p>
+    <h3>Delta positif + bougie haussière : confirmation</h3>
+    <p>Le prix monte et les achats au marché dominent. Le mouvement est porté par de vrais acheteurs pressés.</p>
+    <h3>Delta positif + bougie baissière : faiblesse</h3>
+    <p>Plus d'achats au marché que de ventes, et le prix recule quand même. Des vendeurs passifs (ordres limites) servent de contrepartie à chacun de ces achats, et ils sont plus nombreux. L'offre en face est plus grosse que la demande pressée : signal de faiblesse.</p>
+    <h3>Delta négatif + bougie haussière : force cachée</h3>
+    <p>Le prix monte alors que les ventes au marché dominent. Des acheteurs passifs absorbent toutes ces ventes et le prix tient, puis monte : signal de force qu'une simple bougie ne montre pas.</p>
+    <h3>Delta négatif + bougie baissière : confirmation</h3>
+    <p>Le prix baisse et les ventes au marché dominent. Le mouvement est porté par de vrais vendeurs pressés.</p>
 
     <h2 id="delta-vs-cvd">Delta par bougie vs CVD : deux lectures différentes</h2>
 
@@ -218,31 +233,50 @@
       <tbody>
         <tr><td>Delta (bougie)</td><td>Ask − Bid sur une bougie</td><td>Court terme (micro)</td><td>Force de la bougie actuelle, confirmation d'entrée</td></tr>
         <tr><td>CVD</td><td>Somme des deltas depuis le début</td><td>Session entière (macro)</td><td>Tendance de fond, divergences, épuisement</td></tr>
+        <tr><td>Delta (footprint)</td><td>Ask − Bid à chaque prix de la bougie</td><td>À l'intérieur de la bougie</td><td>Absorption précise, placement des entrées et des stops</td></tr>
       </tbody>
     </table>
 
     <p>Pense-y comme ceci : le delta par bougie est comme regarder chaque coup individuel dans une partie de boxe. Le CVD est comme regarder le score du combat en temps réel. Les deux sont nécessaires. Le delta te dit qui gagne la bougie actuelle. Le CVD te dit qui gagne le match de la journée.</p>
 
-    <h2 id="divergences">Les divergences CVD/Prix : le signal d'alerte ultime</h2>
-    <p>Les divergences entre le CVD et le prix sont les signaux les plus puissants que l'analyse de l'order flow peut produire. Elles indiquent un <strong>épuisement</strong> de la tendance — le prix avance, mais la conviction derrière ce mouvement faiblit.</p>
+    <h2 id="delta-footprint">Comment le delta s'affiche dans le footprint</h2>
+    <p>Dans le <a href="/blog/footprint-chart-trading/">footprint</a>, le delta n'est plus un seul chiffre par bougie : il est décomposé <strong>prix par prix</strong>. Chaque cellule montre le volume à l'ask et au bid à ce prix précis, et leur différence. Cela fait voir ce que le delta total de la bougie cache :</p>
+    <ul>
+      <li><strong>Delta positif en bas de bougie, négatif en haut</strong> : les acheteurs ont poussé depuis le bas, puis les vendeurs ont repris la main en haut. La résistance est dans le haut de la bougie.</li>
+      <li><strong>Delta négatif concentré sur 2 ou 3 prix</strong> : de gros vendeurs se sont regroupés à ces prix précis. Ces prix deviennent une zone à surveiller.</li>
+      <li><strong>Delta positif fort dans le bas d'une bougie baissière</strong> : des acheteurs au marché sont intervenus dans les bas. Un rebond devient possible.</li>
+    </ul>
+    <p>Les écarts entre achats et ventes à des prix voisins se lisent aussi en <a href="/blog/imbalance-footprint/">imbalances</a>.</p>
+
+    <h2 id="max-delta">Max delta : ce que la bougie a encaissé</h2>
+    <p>Le <strong>max delta</strong> est le delta le plus haut atteint pendant la formation de la bougie, pas celui de la clôture. L'écart entre les deux dit combien de la pression acheteuse a été <em>effacée</em> pendant la bougie.</p>
+    <p>Exemple : une bougie monte jusqu'à un delta de +12 000 contrats en cours de formation, puis clôture à +2 000. Après le pic, les ventes au marché ont dépassé les achats de 10 000 contrats : les vendeurs ont repris la main pendant la bougie. Elle montre un rejet, même si son delta final est positif.</p>
+
+    <h2 id="divergences">Les divergences CVD/Prix : le signal d'alerte</h2>
+    <p>Les divergences entre le CVD et le prix sont un des signaux les plus lus en order flow. Elles indiquent un <strong>épuisement</strong> de la tendance — le prix avance, mais la conviction derrière ce mouvement faiblit.</p>
 
     <h3>Divergence baissière (Bearish CVD Divergence)</h3>
-    <p>Le prix fait un nouveau sommet. Le CVD fait un sommet plus bas que le précédent. Signal : les acheteurs agressifs sont de moins en moins nombreux pour pousser le prix vers ces nouveaux niveaux. Les derniers mouvements haussiers sont portés par des ordres de moins en moins importants. La résistance vient d'acheteurs passifs (limit orders) qui absorbent sans générer de CVD positif. Résultat probable : retournement ou pause significative.</p>
+    <p>Le prix fait un nouveau sommet. Le CVD fait un sommet plus bas que le précédent. Signal : les acheteurs agressifs sont de moins en moins nombreux pour pousser le prix vers ces nouveaux niveaux. Les derniers mouvements haussiers sont portés par des ordres de moins en moins importants. La résistance vient de vendeurs passifs (ordres limites de vente) qui servent de contrepartie aux achats au marché. Résultat possible : retournement ou pause significative.</p>
 
     <h3>Divergence haussière (Bullish CVD Divergence)</h3>
-    <p>Le prix fait un nouveau creux. Le CVD fait un creux moins profond que le précédent. Signal : les vendeurs agressifs s'épuisent. Les nouvelles baisses de prix ne sont plus accompagnées de la même pression vendeuse. Des acheteurs passifs absorbent les ventes en profondeur. Résultat probable : rebond ou retournement haussier.</p>
+    <p>Le prix fait un nouveau creux. Le CVD fait un creux moins profond que le précédent. Signal : les vendeurs agressifs s'épuisent. Les nouvelles baisses de prix ne sont plus accompagnées de la même pression vendeuse. Des acheteurs passifs absorbent les ventes en profondeur. Résultat possible : rebond ou retournement haussier.</p>
+
+    <h3>La même lecture bougie par bougie</h3>
+    <p>La divergence se lit aussi sur le delta d'une seule bougie : nouveau sommet du prix avec un delta plus faible que celui du sommet précédent, ou nouveau creux avec un delta moins négatif. La confirmation vient de la bougie suivante : delta fort dans l'autre sens et clôture qui casse la bougie du sommet (ou du creux).</p>
 
     <div class="info-box">
       <div class="info-box-title">⚠️ Important : la divergence ne suffit pas seule</div>
-      <p>Une divergence CVD/Prix est un signal d'alerte, pas un signal d'entrée en soi. Elle indique que la tendance est potentiellement fragile. Combine-la avec un niveau technique significatif (<a href="/blog/volume-profile-guide/">VAH, VAL et POC du volume profile</a>, résistance), un <a href="/blog/footprint-chart-trading/">Footprint</a> montrant de l'absorption, et un <a href="/blog/carnet-ordres-dom-futures/">DOM</a> avec des murs passifs. La convergence de ces signaux transforme la divergence en trade de haute probabilité.</p>
+      <p>Une divergence CVD/Prix est un signal d'alerte, pas un signal d'entrée en soi. Elle indique que la tendance est potentiellement fragile. Combine-la avec un niveau technique significatif (<a href="/blog/volume-profile-guide/">VAH, VAL et POC du volume profile</a>, résistance), un <a href="/blog/footprint-chart-trading/">Footprint</a> montrant de l'absorption, et un <a href="/blog/carnet-ordres-dom-futures/">DOM</a> avec des murs passifs. La convergence de ces signaux donne à la divergence un vrai contexte.</p>
     </div>
 
-    <h2 id="absorption">CVD et absorption : quand les institutionnels se cachent</h2>
-    <p>L'une des configurations CVD les plus redoutables est celle de l'<strong>absorption silencieuse</strong> : le CVD monte fortement (beaucoup d'acheteurs agressifs), mais le prix ne monte pas — ou monte très peu. Ce paradoxe apparent révèle la présence de <strong>vendeurs institutionnels massifs</strong> placés en passif (limit orders) qui absorbent chaque vague d'achat sans se montrer dans le CVD.</p>
-    <p>C'est l'une des formes d'<a href="/blog/absorption-order-flow/">absorption</a> les plus difficiles à détecter sur un graphique classique — le prix semble en consolidation banale. Mais sur le CVD, la signature est claire : forte accumulation de delta positif sans progression de prix correspondante. Les professionnels appellent ça un "CVD divergence at extremes" — une des configurations les plus fiables pour anticiper un retournement.</p>
+    <h2 id="absorption">Delta, CVD et absorption : quand l'ordre passif tient</h2>
+    <p>Une configuration CVD à connaître : celle de l'<strong>absorption silencieuse</strong> : le CVD monte fortement (beaucoup d'acheteurs agressifs), mais le prix ne monte pas — ou monte très peu. Ce paradoxe apparent révèle la présence de <strong>gros vendeurs passifs</strong> (ordres limites) qui servent de contrepartie à chaque vague d'achat sans apparaître dans le CVD.</p>
+    <p>C'est l'une des formes d'<a href="/blog/absorption-order-flow/">absorption</a> les plus difficiles à détecter sur un graphique classique — le prix semble en consolidation banale. Mais sur le CVD, la signature est claire : forte accumulation de delta positif sans progression de prix correspondante. C'est une des configurations les plus utiles pour anticiper un retournement, à condition qu'elle se produise sur un niveau.</p>
 
-    <h3>Scénario inverse : distribution silencieuse</h3>
-    <p>Le CVD baisse (beaucoup de vendeurs agressifs), mais le prix ne baisse pas. Des acheteurs institutionnels en limite absorbent chaque vente. C'est de l'accumulation camouflée — les mains fortes achètent discrètement pendant que le retail vend. Ce pattern précède souvent une forte hausse une fois que l'accumulation est terminée.</p>
+    <h3>Scénario inverse : le plancher passif</h3>
+    <p>Le CVD baisse (beaucoup de vendeurs agressifs), mais le prix ne baisse pas. Des acheteurs passifs servent de contrepartie à chaque vente au marché. Tant qu'ils tiennent, le prix ne baisse pas ; quand les vendeurs pressés s'épuisent, la hausse peut partir vite.</p>
+    <h3>Le même signal sur une seule bougie</h3>
+    <p>Exemple : +8 000 de delta sur une bougie de 5 minutes, et le prix ne monte que de 2 ticks. Presque tous ces achats au marché ont trouvé des vendeurs passifs en face. Tant que ce plafond tient, il fait office de résistance. L'inverse (−6 000 de delta et un prix qui monte d'un tick) montre un plancher défendu par des acheteurs passifs.</p>
 
     <h2 id="tendance-range">CVD en tendance vs en range</h2>
 
@@ -250,30 +284,36 @@
     <p>Dans une tendance haussière convaincante, le CVD forme des sommets et des creux successivement plus hauts — exactement comme le prix. Chaque vague haussière est portée par un delta positif croissant. Les pullbacks présentent un CVD qui reste positif ou se corrige légèrement. C'est la signature d'une tendance "propre" portée par une conviction réelle.</p>
 
     <h3>CVD en range (équilibre)</h3>
-    <p>Dans un marché en range, le CVD oscille autour de zéro — parfois positif, parfois négatif, sans tendance claire. C'est le reflet d'un équilibre entre acheteurs et vendeurs agressifs. Les extremes du CVD (valeurs très positives ou négatives) dans ce contexte signalent des momentums à court terme qui ont tendance à se retourner — excellent pour le scalping des extrêmes de range.</p>
+    <p>Dans un marché en range, le CVD oscille autour de zéro — parfois positif, parfois négatif, sans tendance claire. C'est le reflet d'un équilibre entre acheteurs et vendeurs agressifs. Les extremes du CVD (valeurs très positives ou négatives) dans ce contexte signalent des momentums à court terme qui ont tendance à se retourner — à surveiller aux bords du range.</p>
 
     <h2 id="extremes">Les extrêmes de CVD : quand aller trop loin devient dangereux</h2>
-    <p>Un CVD qui atteint un extrême absolu (valeur très élevée ou très basse par rapport aux sessions récentes) est souvent suivi d'un retournement. Pourquoi ? Parce qu'un CVD extrême signifie qu'un très grand nombre d'ordres agressifs dans une direction ont été exécutés — et que ces traders ont maintenant des positions ouvertes. Si le marché ne suit pas, ils seront forcés de couvrir (stop loss), ce qui génère une pression opposée.</p>
-    <p>C'est le mécanisme de "squeeze" : un CVD trop haussier dans un contexte de résistance fort peut mener à un retournement violent quand les stops des acheteurs sautent en cascade.</p>
+    <p>Un CVD qui atteint un extrême absolu (valeur très élevée ou très basse par rapport aux sessions récentes) peut précéder un retournement. Pourquoi ? Parce qu'un CVD extrême signifie qu'un très grand nombre d'ordres agressifs dans une direction ont été exécutés — et que ces traders ont maintenant des positions ouvertes. Si le marché ne suit pas, ils seront forcés de couvrir (stop loss), ce qui génère une pression opposée.</p>
+    <p>C'est le mécanisme de liquidation en cascade : un CVD trop haussier dans un contexte de résistance fort peut mener à un retournement violent quand les stops des acheteurs sautent en cascade.</p>
 
     <blockquote>
-      <strong>Règle des professionnels :</strong> Un CVD en extrême absolu + absorption visible au Footprint + niveau de Value Area en résistance = setup de retournement prioritaire. Ces trois éléments ensemble ont une très haute fiabilité sur les marchés futures liquides (ES, NQ, CL).
+      <strong>À retenir :</strong> un CVD en extrême + de l'absorption visible au footprint + un bord de Value Area en face = un retournement à surveiller en priorité sur les futures liquides (ES, NQ, CL). Aucun des trois ne suffit seul.
     </blockquote>
+
+    <h2 id="seuils">Quel delta est significatif ?</h2>
+    <p>Un delta de +500 contrats ne veut rien dire tout seul : tout dépend du marché (ES, NQ, CL n'ont pas les mêmes volumes) et de l'heure (ouverture américaine ou séance asiatique). La règle pratique : compare le delta de la bougie aux deltas des 10 dernières bougies. Un delta 2 à 3 fois plus grand que leur moyenne mérite ton attention, quel que soit le marché.</p>
 
     <h2 id="sierra">Configuration Sierra Chart pour le CVD</h2>
     <p>Sierra Chart permet d'afficher le CVD comme sous-graphique directement sous tes chandeliers. Voici la configuration recommandée :</p>
     <ul>
-      <li><strong>Étude :</strong> "Cumulative Delta Bars" ou "Volume by Price (Cumulative Delta)" selon la version</li>
+      <li><strong>Étude :</strong> « Cumulative Delta Bars - Volume »</li>
       <li><strong>Type d'affichage :</strong> Ligne ou histogramme — la ligne est plus lisible pour les divergences</li>
       <li><strong>Reset :</strong> Par session (recommandé pour le day trading) ou par période fixe</li>
       <li><strong>Couleurs :</strong> Vert pour CVD positif, rouge pour CVD négatif — ou une seule couleur avec ligne de zéro</li>
       <li><strong>Combinaison recommandée :</strong> CVD en sous-graphique 1 + Volume delta par bougie en sous-graphique 2</li>
+      <li><strong>Max/Min delta :</strong> étude « Numbers Bars Calculated Values », à afficher sous le delta par bougie</li>
     </ul>
     <p>Pour une configuration détaillée, consulte notre guide <a href="/blog/sierra-chart-configuration/">Sierra Chart : configuration complète</a>.</p>
 
-    <h2 id="bass">Apprendre à utiliser le CVD avec BASS Trading</h2>
-    <p>Le CVD est l'un des outils les plus mal utilisés en trading. La plupart des traders qui l'emploient regardent juste si il monte ou descend — ce qui revient à regarder le prix avec un outil différent. La vraie puissance est dans les divergences, les extrêmes, et la relation avec l'absorption aux niveaux structurels.</p>
+    <h2 id="bass">Apprendre à lire le delta et le CVD avec BASS Trading</h2>
+    <p>Le CVD est l'un des outils les plus mal utilisés en trading. Beaucoup de traders regardent juste si il monte ou descend — ce qui revient à regarder le prix avec un outil différent. La vraie puissance est dans les divergences, les extrêmes, et la relation avec l'absorption aux niveaux structurels.</p>
     <p>Une bonne habitude en début de séance : regarde où en est le CVD et s'il y a déjà une divergence en cours, avant de chercher une entrée. Une divergence ne suffit jamais seule : elle se confirme sur un niveau (profil, VWAP) et dans le footprint.</p>
+    <p>Avant une entrée, trois questions : le delta confirme-t-il le mouvement ? Y a-t-il de l'absorption ? La divergence est-elle sur un niveau ?</p>
+    <p><strong>Pour aller plus loin :</strong> le delta bougie par bougie, le delta filtré et les divergences de delta sont au programme de <a href="/formation-footprint/">la formation Footprint</a>.</p>
 
     <div class="cta-card cta-aimant">
       <div class="cta-card-label">Gratuit</div>
@@ -287,29 +327,31 @@
 <section class="faq-sec">
   <div class="sec-center"><div class="sec-label">FAQ</div><h2 class="sec-title">Questions fréquentes</h2></div>
   <div class="faq-list">
-    <div class="fi"><button class="fq" onclick="tf(this)">C'est quoi le CVD ? <span class="fq-icon">+</span></button><div class="fa"><p>Le CVD (Cumulative Volume Delta) est l'accumulation du delta (Ask − Bid) depuis le début de la session. Il mesure la pression directionnelle cumulée des ordres agressifs — qui des acheteurs ou vendeurs a été le plus actif.</p></div></div>
-    <div class="fi"><button class="fq" onclick="tf(this)">C'est quoi une divergence CVD/Prix ? <span class="fq-icon">+</span></button><div class="fa"><p>Quand le prix fait un nouveau sommet mais que le CVD fait un sommet plus bas — les acheteurs agressifs s'épuisent. Quand le prix fait un nouveau creux mais que le CVD remonte — les vendeurs s'épuisent. Ces divergences signalent des retournements potentiels.</p></div></div>
-    <div class="fi"><button class="fq" onclick="tf(this)">Quelle différence entre delta et CVD ? <span class="fq-icon">+</span></button><div class="fa"><p>Le delta mesure la pression d'une seule bougie. Le CVD accumule tous les deltas depuis le début de la session. Delta = micro (bougie actuelle), CVD = macro (tendance de fond de la session).</p></div></div>
-    <div class="fi"><button class="fq" onclick="tf(this)">Que signifie un CVD qui monte alors que le prix baisse ? <span class="fq-icon">+</span></button><div class="fa"><p>C'est de l'absorption : des acheteurs agressifs poussent (CVD monte) mais des vendeurs institutionnels passifs absorbent ces achats. Le prix ne monte pas. C'est souvent un signal d'accumulation ou, selon le contexte, de distribution si c'est la situation inverse.</p></div></div>
-    <div class="fi"><button class="fq" onclick="tf(this)">Sur quel logiciel afficher le CVD ? <span class="fq-icon">+</span></button><div class="fa"><p>Sierra Chart propose le CVD natif avec "Cumulative Delta Bars". ATAS et Quantower l'intègrent également. Sierra Chart reste la référence en termes de précision des données de tick.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">C'est quoi le delta en trading ? <span class="fq-icon">+</span></button><div class="fa"><p>Delta = volume à l'ask − volume au bid sur une bougie. Positif : les acheteurs au marché ont dominé. Négatif : les vendeurs au marché ont dominé. Il mesure qui a été le plus pressé, pas forcément la direction du prix.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">C'est quoi le CVD ? <span class="fq-icon">+</span></button><div class="fa"><p>Le CVD (Cumulative Volume Delta) est l'accumulation du delta (Ask − Bid) depuis le début de la session. Il mesure la pression cumulée des ordres au marché : qui des acheteurs ou des vendeurs a été le plus actif sur la journée.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quelle différence entre delta et CVD ? <span class="fq-icon">+</span></button><div class="fa"><p>Le delta mesure la pression d'une seule bougie. Le CVD accumule tous les deltas depuis le début de la session. Delta pour qualifier une entrée, CVD pour le biais de la journée.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">C'est quoi une divergence CVD/Prix ? <span class="fq-icon">+</span></button><div class="fa"><p>Quand le prix fait un nouveau sommet mais que le CVD fait un sommet plus bas, les acheteurs au marché s'épuisent. Quand le prix fait un nouveau creux mais que le CVD remonte, les vendeurs s'épuisent. Ces divergences signalent des retournements possibles, à confirmer sur un niveau.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Bougie verte avec delta négatif : qu'est-ce que ça veut dire ? <span class="fq-icon">+</span></button><div class="fa"><p>Le prix a monté alors que les ventes au marché dominaient : des acheteurs passifs ont absorbé ces ventes. C'est plutôt un signe de force, à confirmer par la bougie suivante.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Que signifie un CVD qui monte alors que le prix ne monte pas ? <span class="fq-icon">+</span></button><div class="fa"><p>C'est de l'absorption : les achats au marché poussent le CVD, mais des vendeurs passifs servent de contrepartie à tous ces achats et le prix ne suit pas. C'est un signe de faiblesse tant que ce plafond tient.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Sur quel logiciel afficher le delta et le CVD ? <span class="fq-icon">+</span></button><div class="fa"><p>Sierra Chart propose le CVD natif (« Cumulative Delta Bars »), le delta par prix dans le footprint et le max delta. ATAS et Quantower les affichent également.</p></div></div>
   </div>
 </section>
 
 <section class="related-sec">
   <div class="sec-center"><div class="sec-label">Continuer la lecture</div><h2 class="sec-title">Articles connexes</h2></div>
   <div class="related-grid">
-    <a href="/blog/delta-footprint-trading/" class="related-card"><div class="related-cat">Order Flow</div><h3>Delta : mesurer la pression directionnelle</h3><p>Le delta par bougie expliqué — de la bougie au Footprint.</p><span class="related-link">Lire &rarr;</span></a>
-    <a href="/blog/absorption-order-flow/" class="related-card"><div class="related-cat">Analyse</div><h3>Absorption : quand les institutionnels mangent les ordres</h3><p>Identifier l'absorption sur le Footprint et le CVD.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/imbalance-footprint/" class="related-card"><div class="related-cat">Footprint</div><h3>Imbalance : ratio 3:1 et stacked imbalances</h3><p>Lire les déséquilibres entre achats et ventes dans le footprint.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/absorption-order-flow/" class="related-card"><div class="related-cat">Analyse</div><h3>Absorption : quand l'ordre passif tient</h3><p>Identifier l'absorption sur le Footprint et le CVD.</p><span class="related-link">Lire &rarr;</span></a>
     <a href="/blog/footprint-chart-trading/" class="related-card"><div class="related-cat">Guide</div><h3>Footprint Chart : guide complet</h3><p>Le CVD s'intègre naturellement dans la lecture du Footprint.</p><span class="related-link">Lire &rarr;</span></a>
   </div>
 </section>
 
 </main>
-<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Order flow et carnet d'ordres</h2><ul><li class="pil"><a href="/blog/order-flow-trading-france/">Order flow trading : le guide en français (DOM, footprint)</a></li><li class=""><a href="/blog/carnet-ordres-dom-futures/">Carnet d'ordres (DOM) : comment le lire en trading</a></li><li class=""><a href="/blog/tape-reading-flux-ordres/">Tape reading : lire le tape (Time &amp; Sales) en trading</a></li><li class=""><a href="/blog/absorption-order-flow/">Absorption en order flow : c'est quoi, comment la repérer</a></li><li class=""><a href="/blog/smc-trading/">SMC trading : ce qui tient vraiment, vu du carnet d'ordres</a></li><li class=""><a href="/blog/scalping-trading/">Scalping : définition, exemple, rentabilité et risques</a></li></ul><div class="serie-o"><a href="/formation-order-flow/">La formation order flow</a> : Footprint, carnet d'ordres et volume : par quelle formation commencer, programme et prix. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-cvd-cumulative-volume-delta">la formation offerte</a> (7 leçons vidéo).</div></aside><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Footprint</h2><ul><li class="pil"><a href="/blog/footprint-chart-trading/">Footprint trading : apprendre à analyser un footprint chart</a></li><li class=""><a href="/blog/imbalance-footprint/">Imbalance trading : définition, ratio 3:1, stacked imbalances</a></li><li class=""><a href="/blog/delta-footprint-trading/">Delta en Trading : Mesurer la Pression Directionnelle sur les Marchés</a></li><li class=""><a href="/blog/absorption-order-flow/">Absorption en order flow : c'est quoi, comment la repérer</a></li><li class=""><a href="/blog/footprint-tradingview/">Footprint TradingView : vrai bid/ask ou estimation ? Le test</a></li><li class=""><a href="/blog/atas-avis/">ATAS : avis, prix 2027, version gratuite et Mac</a></li></ul><div class="serie-o"><a href="/formation-footprint/">La formation Footprint</a> : Footprint Mastery, 23 leçons vidéo et 17 classes virtuelles, 790 €. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-cvd-cumulative-volume-delta">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
+<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Order flow et carnet d'ordres</h2><ul><li class="pil"><a href="/blog/order-flow-trading-france/">Order flow trading : le guide en français (DOM, footprint)</a></li><li class=""><a href="/blog/carnet-ordres-dom-futures/">Carnet d'ordres (DOM) : comment le lire en trading</a></li><li class=""><a href="/blog/tape-reading-flux-ordres/">Tape reading : lire le tape (Time &amp; Sales) en trading</a></li><li class=""><a href="/blog/absorption-order-flow/">Absorption en order flow : c'est quoi, comment la repérer</a></li><li class=""><a href="/blog/smc-trading/">SMC trading : ce qui tient vraiment, vu du carnet d'ordres</a></li><li class=""><a href="/blog/scalping-trading/">Scalping : définition, exemple, rentabilité et risques</a></li></ul><div class="serie-o"><a href="/formation-order-flow/">La formation order flow</a> : Footprint, carnet d'ordres et volume : par quelle formation commencer, programme et prix. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-cvd-cumulative-volume-delta">la formation offerte</a> (7 leçons vidéo).</div></aside><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Footprint</h2><ul><li class="pil"><a href="/blog/footprint-chart-trading/">Footprint trading : apprendre à analyser un footprint chart</a></li><li class=""><a href="/blog/imbalance-footprint/">Imbalance trading : définition, ratio 3:1, stacked imbalances</a></li><li class=""><a href="/blog/absorption-order-flow/">Absorption en order flow : c'est quoi, comment la repérer</a></li><li class=""><a href="/blog/footprint-tradingview/">Footprint TradingView : vrai bid/ask ou estimation ? Le test</a></li><li class=""><a href="/blog/atas-avis/">ATAS : avis, prix 2027, version gratuite et Mac</a></li></ul><div class="serie-o"><a href="/formation-footprint/">La formation Footprint</a> : Footprint Mastery, 23 leçons vidéo et 17 classes virtuelles, 790 €. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-cvd-cumulative-volume-delta">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
 <footer class="footer">
   <div class="ft-top"><div class="ft-logo">BASS</div><div class="ft-cols">
     <div class="ft-col"><div class="ft-col-title">Programme</div><a href="/formations/">Toutes les formations</a><a href="https://basstrading.fr/#methode">Méthode</a><a href="https://basstrading.fr/#programme">Programme</a><a href="https://basstrading.fr/p/formation-offerte/?src=blog-cvd-cumulative-volume-delta-pied">Formation offerte</a></div>
-    <div class="ft-col"><div class="ft-col-title">Ressources</div><a href="/blog/footprint-chart-trading/">Footprint Chart</a><a href="/blog/cvd-cumulative-volume-delta/">CVD</a><a href="/blog/delta-footprint-trading/">Delta</a><a href="/blog/absorption-order-flow/">Absorption</a></div>
+    <div class="ft-col"><div class="ft-col-title">Ressources</div><a href="/blog/footprint-chart-trading/">Footprint Chart</a><a href="/blog/cvd-cumulative-volume-delta/">Delta et CVD</a><a href="/blog/imbalance-footprint/">Imbalance</a><a href="/blog/absorption-order-flow/">Absorption</a></div>
   </div></div>
   <div class="ft-bottom"><span>&copy; 2026 BASS — Sébastien Constant</span><div><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/cgv/">CGV</a><a href="mailto:contact@basstrading.fr">Contact</a></div></div>
 </footer>
