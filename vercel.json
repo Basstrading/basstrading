@@ -154,6 +154,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/psychologie-trading/",
+      "destination": "/blog/revenge-trading/",
+      "statusCode": 301
+    },
+    {
       "source": "/blog/poor-high-low-market-profile/",
       "destination": "/blog/market-profile-guide-complet/",
       "statusCode": 301
@@ -185,6 +190,11 @@
     },
     {
       "source": "/volume-profile/",
+      "destination": "/blog/volume-profile-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/support-resistance-trading/",
       "destination": "/blog/volume-profile-guide/",
       "statusCode": 301
     },

@@ -4,6 +4,7 @@ Exclus : pages privées (studio, espace, paiement), pages « merci » et de paie
 
 Usage : python gen_sitemap.py   (depuis la racine du site)
 """
+import json
 import pathlib
 import re
 import subprocess
@@ -39,6 +40,18 @@ for article in sorted((RACINE / "blog").glob("*/index.html")):
     if "noindex" in article.read_text(encoding="utf-8", errors="ignore"):
         continue
     entrees.append((f"/blog/{article.parent.name}/", derniere_modif(article), "0.8"))
+
+# Une page publiée ne reste jamais redirigée : une 301 posée sur une adresse « en attente d'article » masquait l'article
+# neuf (vivre-du-trading, 14/12/2026 : Google l'a vu redirigé). On retire de vercel.json toute 301 dont la source est publiée.
+vercel = RACINE / "vercel.json"
+if vercel.exists():
+    conf = json.loads(vercel.read_text(encoding="utf-8"))
+    publiees = {chemin for chemin, _, _ in entrees}
+    gardees = [r for r in conf.get("redirects", []) if r.get("source") not in publiees]
+    if len(gardees) != len(conf.get("redirects", [])):
+        print("301 retirées (page publiée) :", sorted({r["source"] for r in conf["redirects"]} & publiees))
+        conf["redirects"] = gardees
+        vercel.write_text(json.dumps(conf, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
 
 xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for chemin, modif, prio in entrees:
