@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revenge trading : comment arrêter de vouloir se refaire</title>
+  <meta name="description" content="Revenge trading : pourquoi tu veux te refaire après une perte, la spirale en chiffres, la différence avec le tilt et mon protocole pour arrêter.">
+  <meta property="og:title" content="Revenge trading : comment arrêter de vouloir se refaire">
+  <meta property="og:description" content="Revenge trading : pourquoi tu veux te refaire après une perte, la spirale en chiffres, la différence avec le tilt et mon protocole pour arrêter.">
+  <meta property="og:image" content="https://basstrading.fr/blog/revenge-trading/blog-revenge-trading-1.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basstrading.fr/blog/revenge-trading/blog-revenge-trading-1.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://basstrading.fr/blog/revenge-trading/">
+  <meta property="og:site_name" content="BASS Trading">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Revenge trading : comment arrêter de vouloir se refaire">
+  <meta name="twitter:description" content="Revenge trading : pourquoi tu veux te refaire après une perte, la spirale en chiffres, la différence avec le tilt et mon protocole pour arrêter.">
+  <link rel="canonical" href="https://basstrading.fr/blog/revenge-trading/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","@id":"https://basstrading.fr/blog/revenge-trading/#article","headline":"Revenge trading : comment arrêter de vouloir se refaire","description":"Revenge trading : pourquoi tu veux te refaire après une perte, la spirale en chiffres, la différence avec le tilt et mon protocole pour arrêter.","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"fr-FR","image":"https://basstrading.fr/blog/revenge-trading/blog-revenge-trading-1.webp","mainEntityOfPage":"https://basstrading.fr/blog/revenge-trading/","isPartOf":{"@type":"WebSite","@id":"https://basstrading.fr/#website","name":"BASS Trading","url":"https://basstrading.fr/"},"author":{"@type":"Person","@id":"https://basstrading.fr/#sebastien-constant","name":"Sébastien Constant","url":"https://basstrading.fr/auteur/sebastien-constant/"},"publisher":{"@type":"Organization","@id":"https://basstrading.fr/#organisation","name":"BASS Trading","url":"https://basstrading.fr/","logo":{"@type":"ImageObject","url":"https://basstrading.fr/images/logo-basstrading.png","width":512,"height":512}}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://basstrading.fr"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://basstrading.fr/blog/"},{"@type":"ListItem","position":3,"name":"Revenge trading","item":"https://basstrading.fr/blog/revenge-trading/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Combien de temps attendre avant de reprendre un trade après une perte ?","acceptedAnswer":{"@type":"Answer","text":"Il n'existe pas de durée magique. Je te conseille au moins un quart d'heure loin de l'écran après chaque stop, et la fin de la séance si ta perte maximale du jour est atteinte. Le vrai critère n'est pas l'horloge : tu reprends seulement si le prochain trade est dans ton plan écrit, sur un niveau préparé avant la séance. S'il ne l'est pas, tu ne le prends pas, même une heure plus tard."}},{"@type":"Question","name":"Quels sont les signes avant-coureurs du tilt en trading ?","acceptedAnswer":{"@type":"Answer","text":"Les premiers signes du tilt sont de petits écarts de règle : un stop déplacé « juste cette fois », un trade pris hors de tes niveaux, une taille arrondie au-dessus, un marché que tu ne trades pas d'habitude. Viennent ensuite la colère contre le marché et l'envie de tout récupérer d'un coup. Dès le premier écart, fais une pause ; au deuxième, arrête la séance."}},{"@type":"Question","name":"Le revenge trading, est-ce une martingale ?","acceptedAnswer":{"@type":"Answer","text":"Ça y ressemble beaucoup. La martingale consiste à doubler la mise après chaque perte pour tout récupérer au premier gain. Elle suppose un capital illimité et aucune série de pertes trop longue. Sur les futures, avec l'effet de levier, quelques doublements suffisent pour consommer plusieurs jours de risque, comme dans l'exemple de cet article : 1, puis 2, puis 4 contrats, et −9R en dix minutes."}},{"@type":"Question","name":"Pourquoi je fais du revenge trading en réel mais pas en démo ?","acceptedAnswer":{"@type":"Answer","text":"Parce qu'en démo, une perte ne te coûte rien : elle ne crée pas ce point zéro qui brûle et qu'on veut effacer à tout prix. Le réel ajoute l'aversion à la perte, et c'est elle qui déclenche la revanche. Pour faire la transition, passe en réel avec la plus petite taille possible, par exemple un contrat micro, et mets en place ta perte maximale du jour dès la première séance."}},{"@type":"Question","name":"Une limite de perte automatique sur la plateforme suffit-elle ?","acceptedAnswer":{"@type":"Answer","text":"Non, elle aide mais ne suffit pas. D'abord, certaines plateformes permettent de la relever ou de la désactiver en pleine séance, ce qui la rend fragile au moment où tu en as besoin. Ensuite, elle ne t'empêche pas de doubler ta taille avant de l'atteindre, ni de racheter un compte le lendemain. Elle doit s'ajouter à une taille fixe, à un nombre maximum de trades et à une pause après chaque stop."}},{"@type":"Question","name":"Sur quoi me concentrer dans mon journal quand j'ai atteint ma limite de trades du jour ?","acceptedAnswer":{"@type":"Answer","text":"Sur les trades de la journée, pas sur le marché que tu ne trades plus. Pour chacun : la raison d'entrer, s'il était dans ton plan, si tu as respecté ta taille et ton stop. Ajoute une ligne sur le moment où tu as eu envie d'en prendre un de plus : l'heure, ce que faisait le marché, ce que tu ressentais. C'est cette ligne qui te montrera tes déclencheurs."}},{"@type":"Question","name":"Les traders professionnels font-ils aussi du revenge trading ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Une étude de Coval et Shumway publiée en 2005 dans le Journal of Finance a analysé 1 082 traders de futures du CBOT en 1998. Ceux qui avaient perdu le matin avaient 31,2 % de chances de prendre un risque supérieur à la moyenne l'après-midi, contre 27 % pour ceux qui avaient gagné. La différence avec un particulier, c'est qu'un professionnel travaille avec des limites imposées par sa firme."}},{"@type":"Question","name":"Comment reprendre le trading après avoir cramé un compte ?","acceptedAnswer":{"@type":"Answer","text":"Commence par t'arrêter quelques jours, sans chercher à te refaire. Relis ton journal pour trouver le moment où la séance a basculé. Écris ensuite trois règles : perte maximale du jour, taille fixe, nombre de trades maximum. Reprends à la plus petite taille possible. Et si tu as remis de l'argent pour couvrir des pertes, ou si tu n'arrives pas à t'arrêter, appelle Joueurs Info Service au 09 74 75 13 13."}}]}
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bk:#1D1D1F;--bk2:#111;--bk3:#0A0A0A;--g1:#6E6E73;--g2:#86868B;--g3:#D2D2D7;--g4:#F5F5F7;--wh:#FBFBFD;--pure:#FFF;--green:#00B67A;--blue:#0066FF}
+    html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+    body{font-family:'DM Sans',sans-serif;color:var(--bk);background:var(--pure);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+    .preloader{position:fixed;inset:0;background:var(--bk3);z-index:10001;display:flex;align-items:center;justify-content:center}
+    .pre-word{font-family:'Outfit',sans-serif;font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:16px;text-transform:uppercase;color:var(--pure);overflow:hidden}
+    .pre-word span{display:inline-block;transform:translateY(110%);opacity:0}
+    .pre-line{width:0;height:1px;background:rgba(255,255,255,.3);margin-top:20px}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,245,247,.85);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid rgba(0,0,0,.04);transition:background .4s}
+    .nav-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase;color:var(--bk)}
+    .nav-links{display:flex;gap:28px;list-style:none}.nav-links a{font-size:.74rem;font-weight:500;letter-spacing:.3px;color:var(--g1);transition:color .3s}.nav-links a:hover{color:var(--bk)}
+    .nav-cta{padding:8px 20px;background:var(--bk);color:var(--pure);border:none;border-radius:980px;font-size:.72rem;font-weight:600;transition:all .3s;cursor:pointer;text-decoration:none;display:inline-block}.nav-cta:hover{background:var(--bk2)}
+    .blog-hero{padding:160px 48px 80px;background:var(--g4);position:relative;overflow:hidden}
+    .blog-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,var(--g4));pointer-events:none}
+    .blog-hero-inner{max-width:720px;margin:0 auto}
+    .breadcrumb{display:flex;gap:8px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+    .breadcrumb a,.breadcrumb span{font-size:.68rem;font-weight:500;letter-spacing:.3px;color:var(--g2);transition:color .3s}.breadcrumb a:hover{color:var(--bk)}.breadcrumb .sep{color:var(--g3)}
+    .blog-hero-cat{display:inline-block;padding:5px 14px;border:1px solid rgba(0,102,255,.15);border-radius:980px;font-size:.6rem;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+    .blog-hero-title{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--bk);margin-bottom:20px}
+    .blog-hero-desc{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-bottom:28px}
+    .blog-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .blog-meta-author{display:flex;align-items:center;gap:10px}
+    .blog-meta-avatar{width:36px;height:36px;border-radius:50%;background:var(--bk3);overflow:hidden;flex-shrink:0}.blog-meta-avatar img{width:100%;height:100%;object-fit:cover}
+    .blog-meta-name{font-size:.78rem;font-weight:600;color:var(--bk)}.blog-meta-role{font-size:.65rem;color:var(--g2)}
+    .blog-meta-sep{width:1px;height:24px;background:var(--g3)}
+    .blog-meta-info{font-size:.7rem;color:var(--g2)}.blog-meta-info span{margin-right:16px}
+    .toc{position:sticky;top:90px;background:var(--pure);border:1px solid rgba(0,0,0,.04);border-radius:14px;padding:24px;margin-bottom:32px}
+    .toc-title{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.5px;color:var(--bk);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .toc ol{list-style:none;counter-reset:toc}.toc li{counter-increment:toc}
+    .toc li a{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:.76rem;color:var(--g1);transition:color .3s;border-bottom:1px solid rgba(0,0,0,.03)}.toc li a:hover{color:var(--blue)}
+    .toc li a::before{content:counter(toc,decimal-leading-zero);font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:700;color:var(--g3);min-width:18px}
+    .toc li:last-child a{border-bottom:none}.toc li a.active{color:var(--blue);font-weight:600}.toc li a.active::before{color:var(--blue)}
+    .article-wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;max-width:1020px;margin:0 auto;padding:60px 48px 120px}
+    .article-sidebar{position:relative}.article-body{max-width:700px}
+    .article-body h2{font-family:'Outfit',sans-serif;font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:800;line-height:1.1;letter-spacing:-1px;color:var(--bk);margin:56px 0 16px;padding-top:20px}.article-body h2:first-of-type{margin-top:0}
+    .article-body h3{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.25;letter-spacing:-.3px;color:var(--bk);margin:36px 0 10px}
+    .article-body p{font-size:.9rem;color:var(--g1);line-height:1.85;margin-bottom:18px}
+    .article-body strong{color:var(--bk);font-weight:600}
+    .article-body ul,.article-body ol{margin:0 0 20px 0;padding-left:20px}
+    .article-body li{font-size:.88rem;color:var(--g1);line-height:1.8;margin-bottom:6px}.article-body li strong{color:var(--bk)}
+    .article-body blockquote{margin:28px 0;padding:20px 24px;background:var(--g4);border-left:3px solid var(--bk);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--g1);line-height:1.8;font-style:italic}
+    .article-body blockquote strong{color:var(--bk);font-style:normal}
+    .article-body hr{border:none;border-top:1px solid var(--g4);margin:48px 0}
+    .info-box{margin:28px 0;padding:24px;background:rgba(0,102,255,.03);border:1px solid rgba(0,102,255,.08);border-radius:14px}
+    .info-box-title{font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .info-box p{font-size:.82rem;color:var(--g1);line-height:1.7;margin-bottom:0}
+    .key-concept{margin:32px 0;padding:28px;background:var(--bk3);border-radius:16px;color:var(--pure)}
+    .key-concept-label{font-size:.55rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:10px}
+    .key-concept h4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}
+    .key-concept p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:0}
+    .compare-table{width:100%;margin:24px 0 28px;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+    .compare-table th{background:var(--bk3);color:var(--pure);font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:14px 16px;text-align:left}
+    .compare-table td{padding:12px 16px;font-size:.82rem;color:var(--g1);line-height:1.6;border-bottom:1px solid rgba(0,0,0,.04);background:var(--pure)}
+    .compare-table tr:last-child td{border-bottom:none}.compare-table td:first-child{font-weight:600;color:var(--bk)}
+    .cta-card{margin:48px 0;padding:40px;background:var(--bk3);border-radius:20px;text-align:center;position:relative;overflow:hidden}
+    .cta-card::before{content:'';position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,102,255,.08) 0%,transparent 70%);pointer-events:none}
+    .cta-card-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px}
+    .cta-card h3{font-family:'Outfit',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;color:var(--pure);letter-spacing:-.5px;margin-bottom:8px}
+    .cta-card p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:380px;margin:0 auto 24px}
+    .cta-card .btn-p{background:var(--pure);color:var(--bk)}.cta-card .btn-p:hover{box-shadow:0 8px 30px rgba(255,255,255,.15)}
+    .faq-sec{padding:80px 48px 100px;background:var(--g4)}
+    .faq-list{max-width:680px;margin:40px auto 0}.fi{border-bottom:1px solid rgba(0,0,0,.06)}
+    .fq{width:100%;text-align:left;padding:18px 0;background:none;border:none;font-size:.85rem;font-weight:600;font-family:'DM Sans',sans-serif;color:var(--bk);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px;transition:color .3s}.fq:hover{color:var(--g1)}
+    .fq-icon{width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.04);display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:all .4s;flex-shrink:0;color:var(--g2)}
+    .fa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}.fa.open{max-height:280px;padding-bottom:14px}
+    .fa p{font-size:.8rem;color:var(--g1);line-height:1.7;margin-bottom:0}.fi.active .fq-icon{background:var(--bk);color:var(--pure);transform:rotate(45deg)}
+    .related-sec{padding:80px 48px;background:var(--pure);border-top:1px solid var(--g4)}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1060px;margin:40px auto 0}
+    .related-card{display:block;padding:28px;background:var(--g4);border-radius:16px;transition:all .4s;text-decoration:none;color:var(--bk)}
+    .related-card:hover{background:var(--pure);box-shadow:0 8px 30px rgba(0,0,0,.06);transform:translateY(-2px)}
+    .related-cat{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+    .related-card h3{font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;line-height:1.3;letter-spacing:-.3px;margin-bottom:8px}
+    .related-card p{font-size:.78rem;color:var(--g1);line-height:1.6;margin-bottom:14px}
+    .related-link{font-size:.72rem;font-weight:600;color:var(--blue);letter-spacing:.3px}
+    .footer{background:var(--bk3);color:var(--pure);padding:56px 48px 28px}
+    .ft-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:48px;flex-wrap:wrap;gap:32px}
+    .ft-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase}
+    .ft-cols{display:flex;gap:80px}
+    .ft-col-title{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:12px}
+    .ft-col a{display:block;font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .3s}.ft-col a:hover{color:var(--pure)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:.6rem;color:rgba(255,255,255,.2)}
+    .ft-bottom a{color:rgba(255,255,255,.2);transition:color .3s;margin-left:20px}.ft-bottom a:hover{color:rgba(255,255,255,.5)}
+    .disclaimer{padding:12px 48px;background:var(--bk3);font-size:.58rem;color:rgba(255,255,255,.12);text-align:center;line-height:1.6;border-top:1px solid rgba(255,255,255,.03)}
+    .sec-center{text-align:center;max-width:680px;margin:0 auto}
+    .sec-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--g2);margin-bottom:10px}
+    .sec-title{font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px;color:var(--bk);margin-bottom:16px}
+    .btn-p{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--bk);color:var(--pure);border-radius:980px;font-size:.85rem;font-weight:600;transition:all .3s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;text-decoration:none}
+    .btn-p:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+    .btn-p svg{width:13px;height:13px;transition:transform .3s}.btn-p:hover svg{transform:translateX(3px)}
+    .reading-progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9999;width:0;transition:width .1s linear}
+    @media(max-width:900px){.nav{padding:14px 20px}.nav-links{display:none}.blog-hero{padding:120px 20px 60px}.article-wrap{grid-template-columns:1fr;padding:40px 20px 80px}.article-sidebar{display:none}.related-grid{grid-template-columns:1fr}.related-sec,.faq-sec{padding:60px 20px}.ft-cols{flex-direction:column;gap:28px}.footer{padding:40px 20px 20px}.disclaimer{padding:10px 16px}.cta-card{padding:28px 20px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .article-body a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500}.article-body a:hover{text-decoration-thickness:2px}
+</style>
+<style>/* 28/10/2026 : débordement mobile (colonne de grille sans min-width) */.article-wrap>*,.article-layout>*{min-width:0}.article-body table,.compare-table{display:block;overflow-x:auto;max-width:100%}.article-body pre{overflow-x:auto}.article-body img{max-width:100%;height:auto}</style>
+<style>/* 25/11/2026 : h4 passés en h3 (niveaux de titres sans saut), même rendu */.article-body h3.hh4{font-family:inherit;font-size:1em;font-weight:700;color:inherit;margin:0;line-height:inherit}.key-concept h3.hh4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader"><div style="text-align:center"><div class="pre-word"><span>B</span><span>A</span><span>S</span><span>S</span></div><div class="pre-line" id="preLine"></div></div></div>
+<div class="reading-progress" id="readingProgress"></div>
+
+<nav class="nav" id="nav">
+  <a href="https://basstrading.fr" class="nav-logo">BASS</a>
+  <ul class="nav-links">
+    <li><a href="https://basstrading.fr/#methode">Méthode</a></li>
+    <li><a href="https://basstrading.fr#resultats">Résultats</a></li>
+    <li><a href="https://basstrading.fr#avis">Avis</a></li>
+    <li><a href="https://basstrading.fr#faq">FAQ</a></li>
+    <li><a href="/formations/">Formations</a></li>
+    <li><a href="https://basstrading.fr/blog/">Blog</a></li>
+  </ul>
+  <a href="https://basstrading.fr/p/formation-offerte/?src=blog-revenge-trading-menu" class="nav-cta">Formation offerte</a>
+</nav>
+<main id="contenu">
+
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="https://basstrading.fr">Accueil</a><span class="sep">/</span>
+      <a href="https://basstrading.fr/blog/">Blog</a><span class="sep">/</span>
+      <span>Revenge trading</span>
+    </nav>
+    <div class="blog-hero-cat">Psychologie</div>
+    <h1 class="blog-hero-title">Revenge trading : comment arrêter de vouloir se refaire</h1>
+    <p class="blog-hero-desc">Le revenge trading, c&#39;est reprendre un trade juste après une perte pour te refaire, souvent plus gros et hors de ton plan. Il ne s&#39;arrête pas avec de la volonté, mais avec des règles décidées à froid : une perte maximale du jour, une taille fixe, une pause obligatoire et un coupe-circuit. Voici ce qui se passe dans ta tête, la spirale en chiffres et mon protocole.</p>
+    <div class="blog-meta">
+      <div class="blog-meta-author">
+        <div class="blog-meta-avatar"><img src="../../images/bass-presenting.jpg" alt="Sébastien Constant" loading="lazy"></div>
+        <div><div class="blog-meta-name"><a href="/auteur/sebastien-constant/" rel="author" style="color:inherit;text-decoration:none">Sébastien Constant</a></div><div class="blog-meta-role">Trader & Formateur Order Flow</div></div>
+      </div>
+      <div class="blog-meta-sep"></div>
+      <div class="blog-meta-info"><span>Décembre 2026</span><span>24 min de lecture</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="article-wrap">
+  <aside class="article-sidebar">
+    <div class="toc">
+      <div class="toc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg> Sommaire</div>
+      <ol>
+        <li><a href="#revenge-trading-c-est-quoi-exactement">Revenge trading : c&#39;est quoi exactement ?</a></li>
+        <li><a href="#pourquoi-je-veux-toujours-me-refaire-apr">Pourquoi je veux toujours me refaire après une perte ?</a></li>
+        <li><a href="#a-quoi-ressemble-une-spirale-de-revenge-">À quoi ressemble une spirale de revenge trading, en chiffres ?</a></li>
+        <li><a href="#revenge-trading-overtrading-tilt-quelle-">Revenge trading, overtrading, tilt : quelle différence ?</a></li>
+        <li><a href="#comment-savoir-que-je-suis-en-train-de-p">Comment savoir que je suis en train de partir en revanche ?</a></li>
+        <li><a href="#comment-arreter-le-revenge-trading-mon-p">Comment arrêter le revenge trading ? Mon protocole en 7 règles</a></li>
+        <li><a href="#peut-on-vraiment-se-refaire-en-trading">Peut-on vraiment se refaire en trading ?</a></li>
+        <li><a href="#revenge-trading-en-prop-firm-pourquoi-ra">Revenge trading en prop firm : pourquoi racheter un compte ne règle rien ?</a></li>
+        <li><a href="#quand-le-revenge-trading-devient-il-de-l">Quand le revenge trading devient-il de l&#39;addiction ?</a></li>
+        <li><a href="#revenge-trading-ce-qu-il-faut-retenir-et">Revenge trading : ce qu&#39;il faut retenir et quoi faire ce soir</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <article class="article-body">
+    <h2 id="revenge-trading-c-est-quoi-exactement">Revenge trading : c&#39;est quoi exactement ?</h2>
+    <p>Tu prends un stop. Deux minutes plus tard, tu es de nouveau en position, dans l&#39;autre sens, avec deux contrats au lieu d&#39;un. Tu ne l&#39;avais pas prévu. Tu veux juste « récupérer ». Ce réflexe a un nom, et la plupart des traders qui le vivent ne le connaissent pas.</p>
+<p>Le revenge trading (trading de revanche) consiste à reprendre une position juste après une perte, sans raison écrite dans son plan, pour récupérer l&#39;argent perdu au plus vite, souvent avec une taille plus grosse que d&#39;habitude.</p>
+<p>Le mot vient de l&#39;anglais revenge, la vengeance. On se venge du marché, comme s&#39;il nous avait pris quelque chose. Sauf que le marché ne sait pas que tu existes. Il ne te doit rien.</p>
+<h3>Les gens le vivent sans le nommer</h3>
+<p>Sur les forums, personne n&#39;écrit « je fais du revenge trading ». On lit plutôt des phrases qui reviennent sans cesse chez les traders débutants, du type : je veux toujours me refaire, du coup j&#39;augmente les lots et je perds encore plus. Ou encore : à chaque nouvelle tentative de rattraper le coup, c&#39;était une nouvelle chute.</p>
+<p>D&#39;autres racontent avoir remis de l&#39;argent sur leur compte pour ne pas perdre plus, avant de tout perdre. Et la conclusion revient presque toujours, du type : c&#39;est un cercle vicieux.</p>
+<p>Des personnes différentes, le même mécanisme. Se refaire, rattraper, récupérer : dès que l&#39;un de ces mots arrive dans ta tête pendant une séance, tu ne trades plus. Tu rembourses une dette imaginaire.</p>
+<h3>Je l&#39;ai vécu, longtemps</h3>
+<p>J&#39;ai perdu plus de 50 000 euros en trading avant de comprendre ce que je t&#39;explique ici. Je le raconte dans <a href="https://www.youtube.com/watch?v=c1jlHToSq6c">ma vidéo du 15 avril 2026</a> : il m&#39;a fallu à peu près cinq ans. Je connaissais pourtant les marchés. Je savais faire un plan, voir qui tenait entre les acheteurs et les vendeurs. Le problème était ailleurs. Comme je le dis <a href="https://www.youtube.com/watch?v=c1jlHToSq6c&amp;t=260s">vers la 4e minute</a> : « on a tendance à se laisser aspirer par notre propre inconscient ».</p>
+<p>Dans <a href="https://www.youtube.com/watch?v=1L9C6F2ghlQ&amp;t=725s">une vidéo de septembre 2025</a>, je décris ce mode tel que je l&#39;ai connu : « je veux absolument me refaire parce que je suis comme dans un jeu vidéo et ma vie en dépend. C&#39;est aujourd&#39;hui que tout se joue et sinon demain c&#39;est trop tard. » Voilà le revenge trading vu de l&#39;intérieur : une urgence qui n&#39;existe pas.</p>
+<p>On ne se débarrasse pas d&#39;un réflexe qu&#39;on ne comprend pas. Alors regardons ce qui se passe dans ta tête au moment où le stop saute.</p>
+
+    <hr>
+
+    <h2 id="pourquoi-je-veux-toujours-me-refaire-apr">Pourquoi je veux toujours me refaire après une perte ?</h2>
+    <p>Parce que ton cerveau prend le solde du début de séance comme point zéro, et qu&#39;en dessous de ce zéro, toute chance de revenir à l&#39;équilibre devient irrésistible. Ce n&#39;est ni un défaut de caractère ni un simple dérapage émotionnel. C&#39;est un biais mesuré depuis plus de trente ans, chez les particuliers comme chez les professionnels.</p>
+<p>Le revenge trading est d&#39;ailleurs une des grandes causes de pertes chez les traders qui débutent, à côté du stop absent et de la taille mal calculée. Ici, je descends dans le détail de ce biais-là.</p>
+<h3>Le point zéro de ta journée</h3>
+<p>Quand tu ouvres ta plateforme, ton cerveau mémorise un chiffre : ton solde. Tout se mesure ensuite par rapport à lui. Au-dessus, tu es « en gain ». En dessous, tu es « dans le rouge », et ce rouge te brûle.</p>
+<p>Le marché, lui, n&#39;a pas de point zéro. Le trade suivant a exactement les mêmes chances que si tu n&#39;avais rien perdu avant. Mais tu ne le vis pas comme ça. Tu ne cherches plus le meilleur trade, tu cherches celui qui te ramène à zéro.</p>
+<h3>L&#39;effet « break-even » : ce que la recherche a mesuré</h3>
+<p>En 1990, les économistes Richard Thaler et Eric Johnson ont publié dans la revue Management Science (vol. 36, n° 6, p. 643-660, doi 10.1287/mnsc.36.6.643) une étude devenue classique : « <a href="https://ideas.repec.org/a/inm/ormnsc/v36y1990i6p643-660.html">Gambling with the House Money and Trying to Break Even</a> ». Leurs expériences, menées avec de l&#39;argent réel, montrent deux effets. Après un gain, on prend plus de risques avec « l&#39;argent de la maison ». Après une perte, les choix qui offrent une chance de revenir à l&#39;équilibre deviennent particulièrement attirants : c&#39;est l&#39;effet break-even.</p>
+<p>Traduit en trading : lorsque ton stop vient de sauter, le trade qui pourrait tout effacer d&#39;un coup te paraît plus beau qu&#39;il ne l&#39;est. Tu acceptes un stop plus large, une taille plus grosse, un niveau moins propre. Pas parce que ton analyse le justifie, mais parce que « revenir à zéro » est devenu un but en soi.</p>
+<h3>L&#39;aversion à la perte, le carburant</h3>
+<p>Derrière cet effet, il y a ce que Daniel Kahneman et Amos Tversky ont appelé l&#39;aversion à la perte : une perte fait plus mal qu&#39;un gain du même montant ne fait plaisir. Une perte non effacée reste ouverte dans ta tête comme une plaie. Le revenge trade est une tentative de la refermer tout de suite, quoi qu&#39;il en coûte. C&#39;est le même biais, à l&#39;envers, qui pousse à <a href="https://basstrading.fr/blog/couper-ses-gains-trop-tot/">couper ses gains trop tôt</a>.</p>
+<h3>Le sophisme du joueur : « après trois pertes, ça va tourner »</h3>
+<p>Un deuxième piège s&#39;ajoute au premier. Après plusieurs pertes, tu finis par croire que le prochain trade « doit » gagner, comme le joueur de roulette qui mise sur le rouge après cinq noirs. C&#39;est le sophisme du joueur.</p>
+<p>Ton avantage, si tu en as un, ne change pas parce que tu viens de perdre. Le trade suivant mérite la même analyse que le premier de la journée, pas une mise plus grosse parce qu&#39;il « serait dû ».</p>
+<h3>Même les professionnels des futures le font</h3>
+<p>Tu penses que c&#39;est un problème de débutant ? Joshua Coval et Tyler Shumway ont analysé plus de 5 millions de transactions réalisées en 1998 par 1 082 traders du parquet de Chicago (CBOT) sur les futures d&#39;obligations du Trésor américain. Leur étude, publiée en 2005 dans le Journal of Finance et <a href="https://rpc.cfainstitute.org/research/cfa-digest/2005/11/do-behavioral-biases-affect-prices-digest-summary">résumée par le CFA Institute</a>, donne ce résultat : les traders qui avaient perdu le matin avaient 31,2 % de chances de prendre un risque supérieur à la moyenne l&#39;après-midi, contre 27 % pour ceux qui avaient gagné le matin.</p>
+<p>Des professionnels, sur un marché qu&#39;ils connaissent par cœur, prennent plus de risque l&#39;après-midi parce qu&#39;ils ont perdu le matin. Et l&#39;étude ajoute un détail : les prix qu&#39;ils poussent alors se corrigent plus vite que les autres. Le reste du marché les traite comme du bruit.</p>
+<p>L&#39;histoire la plus célèbre d&#39;un trader qui a voulu se refaire reste celle de <a href="https://basstrading.fr/blog/nick-leeson/">Nick Leeson</a> : il a caché ses pertes puis augmenté ses positions pour les effacer, jusqu&#39;à faire tomber la banque Barings en 1995.</p>
+<h3>Pourquoi c&#39;est pire seul devant l&#39;écran</h3>
+<p>Les traders de Chicago avaient au moins un cadre : une firme, des limites, des collègues. Toi, tu es souvent seul, le soir, après ta journée de travail, avec le bouton « acheter » à un clic. Comme je le dis dans <a href="https://www.youtube.com/watch?v=c1jlHToSq6c&amp;t=240s">ma vidéo d&#39;avril 2026</a>, le marché, c&#39;est « un casino à ciel ouvert » : tu peux trader du matin au soir, et rien ne t&#39;arrête sauf toi.</p>
+<h3>À retenir</h3>
+<ul><li>Ton cerveau mesure tout depuis le solde du début de séance.</li><li>Sous ce zéro, revenir à l&#39;équilibre devient un objectif en soi (effet break-even, Thaler et Johnson, 1990).</li><li>Après plusieurs pertes, aucun trade n&#39;est « dû » : ton avantage ne change pas.</li><li>Des traders professionnels de futures prennent eux aussi plus de risque après une matinée perdante.</li></ul>
+<p>Comprendre le mécanisme, c&#39;est une chose. Le voir en chiffres, c&#39;en est une autre. Voici à quoi ressemble une spirale ordinaire.</p>
+
+    <hr>
+
+    <h2 id="a-quoi-ressemble-une-spirale-de-revenge-">À quoi ressemble une spirale de revenge trading, en chiffres ?</h2>
+    <p>Une spirale de revenge trading transforme une perte normale en trois jours de pertes autorisées, en quelques minutes. L&#39;exemple ci-dessous est construit pour l&#39;illustration, mais chaque étape est celle que décrivent les traders qui l&#39;ont vécue, moi compris.</p>
+<p>Pour ne pas parler d&#39;argent, je compte en R : 1R, c&#39;est le risque prévu sur un trade. Ici, 1R = un stop de 20 points sur 1 contrat micro Nasdaq (MNQ). Pour fixer ton propre R, lis mon article sur <a href="https://basstrading.fr/blog/combien-risquer-par-trade/">combien risquer par trade</a>.</p>
+<p>Le plan de trading de l&#39;exemple : 1 contrat, stop de 20 points, 3 trades maximum, perte maximale du jour de 3R.</p>
+<h3>15 h 42 : la perte normale</h3>
+<p>Le Nasdaq vient d&#39;ouvrir. Le prix arrive sur un niveau préparé la veille. Achat, 1 contrat, stop 20 points sous le niveau. Le niveau ne tient pas, le stop part : −1R. Rien de grave. C&#39;est une perte prévue, le coût normal du métier.</p>
+<h3>15 h 45 : la revanche</h3>
+<p>Trois minutes plus tard, le marché continue de baisser. « J&#39;aurais dû vendre. » Vente, 2 contrats « pour récupérer plus vite », au milieu de nulle part, stop 20 points. Le marché rebondit : −2R. Cumul : −3R.</p>
+<p>La perte maximale du jour est atteinte. Un trader discipliné éteint ici.</p>
+<h3>15 h 52 : « le dernier, pour me refaire »</h3>
+<p>Il en reste un dans la tête. 4 contrats cette fois, et le stop élargi à 30 points « pour laisser respirer ». Le stop est touché. 4 × 30 = 120 points, soit −6R. Cumul : −9R.</p>
+<h3>Le bilan en un tableau</h3>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Étape</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Contrats</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Stop</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Perte</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Cumul</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Trade 1 (plan)</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">1</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">20 pts</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−1R</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−1R</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Trade 2 (revanche)</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">2</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">20 pts</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−2R</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−3R</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Trade 3 (« le dernier »)</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">4</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">30 pts</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−6R</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−9R</td></tr></tbody></table></div>
+<p>Trois stops en dix minutes, et trois jours de limite consommés. Le premier trade était une erreur de lecture acceptable. Les deux suivants n&#39;étaient plus du trading.</p>
+<p>Regarde le détail qui tue : la taille double et le stop s&#39;élargit au moment précis où tu es le moins lucide. Le risque monte quand la qualité de décision baisse. C&#39;est l&#39;inverse exact de ce qu&#39;il faut faire. Un <a href="https://basstrading.fr/blog/stop-loss-trading/">stop loss</a> se pose avant l&#39;entrée, sur un niveau, et ne s&#39;éloigne jamais.</p>
+<h3>Pourquoi la rotation rapide détruit un compte</h3>
+<p>Pour revenir à zéro à sa taille normale, avec 2R visés par trade gagnant, ce trader a besoin d&#39;environ cinq gagnants d&#39;affilée. Ou alors d&#39;un seul trade de +9R à 1 contrat, soit 180 points dans son sens. Tu vois où ça mène : vers un trade numéro 4, encore plus gros. Avec l&#39;<a href="https://basstrading.fr/blog/effet-de-levier-trading/">effet de levier</a> des futures, chaque doublement de taille double aussi la vitesse à laquelle le compte fond.</p>
+<p>L&#39;AMF a mesuré ce que donne cette fuite en avant à grande échelle. Dans son <a href="https://www.amf-france.org/sites/institutionnel/files/contenu_simple/lettre_ou_cahier/lettre_observatoire/La%20lettre%20de%20l%27Observatoire%20de%20l%27epargne%20de%20l%27AMF%20-%20ndeg%2010%20-%20Octobre%202014.pdf">étude d&#39;octobre 2014</a> sur 14 799 particuliers en Forex et CFD entre 2009 et 2012, un paragraphe s&#39;intitule « Trader plus pour perdre plus ». Ceux qui avaient passé 1 000 ordres ou plus en quatre ans ont perdu en moyenne 31 349 euros (lettre de l&#39;Observatoire de l&#39;AMF n° 10). Ce ne sont pas les futures que je trade, mais le message vaut partout : plus de clics n&#39;a jamais réparé une mauvaise journée.</p>
+<p>Le trading de contrats à terme comporte un risque élevé de perte, pouvant dépasser la mise initiale. Contenu éducatif, pas un conseil en investissement.</p>
+<p>Alors, ce trader est-il en revenge trading, en overtrading ou en tilt ? Les trois mots se mélangent souvent. Ils ne veulent pas dire la même chose, et ne se soignent pas pareil.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/revenge-trading/blog-revenge-trading-1.webp" alt="Schéma d&#39;une spirale de revenge trading sur le MNQ : de −1R à −9R en trois trades et dix minutes" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">La taille double et le stop s&#39;élargit au moment où tu es le moins lucide : trois jours de limite partis en dix minutes.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="revenge-trading-overtrading-tilt-quelle-">Revenge trading, overtrading, tilt : quelle différence ?</h2>
+    <p>Le revenge trading est une réaction à une perte précise. L&#39;overtrading est un excès de trades qui peut arriver sans aucune perte. Le tilt est un état où tu ne suis plus aucune règle. Les trois s&#39;enchaînent souvent, dans cet ordre, mais chacun a son garde-fou.</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600"></th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Revenge trading</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Overtrading</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Tilt</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Déclencheur</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Une perte précise</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">L&#39;ennui, l&#39;envie d&#39;agir, parfois une série de gains</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Pertes et frustration accumulées</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Ce que tu cherches</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Effacer la perte, revenir à zéro</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Être dans le marché, ne rien rater</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Plus rien : tu réagis</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Signe typique</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Trade repris juste après le stop, taille plus grosse</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Beaucoup de petits trades hors plan</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Stop retiré ou déplacé, règles abandonnées</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Durée</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Quelques minutes</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Une séance, parfois des semaines</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Une séance qui déraille</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Garde-fou</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Pause obligatoire et taille fixe</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Nombre maximum de trades par jour</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Perte maximale du jour et coupe-circuit</td></tr></tbody></table></div>
+<h3>L&#39;overtrading : trop de trades, même sans perte</h3>
+<p>L&#39;overtrading n&#39;a pas besoin d&#39;une perte pour démarrer. Il naît souvent de l&#39;ennui : le marché ne fait rien, tu as réservé ta soirée, alors tu cliques. Il peut aussi suivre une série de gains, quand tu te sens intouchable. C&#39;est l&#39;autre moitié de l&#39;étude de Thaler et Johnson : l&#39;argent qu&#39;on vient de gagner se rejoue plus facilement.</p>
+<p>C&#39;est pour ça que je demande à tout le monde, même aux <a href="https://basstrading.fr/blog/scalping-trading/">scalpers</a>, d&#39;arrêter d&#39;overtrader. Dans <a href="https://www.youtube.com/watch?v=c1jlHToSq6c&amp;t=393s">ma vidéo d&#39;avril 2026</a>, c&#39;est le premier point concret : « Tu dois faire un nombre de trades maximum par jour. » Sans limite, je le dis juste après, « c&#39;est la porte ouverte à tout ». Ce n&#39;est pas une question de discipline au sens moral : c&#39;est l&#39;absence d&#39;un chiffre.</p>
+<h3>Le tilt : quand plus rien ne tient</h3>
+<p>Le mot vient du poker, qui l&#39;a lui-même emprunté au flipper : quand on secoue la machine pour sauver sa bille, elle affiche TILT et bloque les flippers. En trading, le tilt, c&#39;est le moment où tu ne joues plus ton plan de trading. Tu retires ton stop, tu changes de marché, tu trades une annonce que tu n&#39;avais pas prévue.</p>
+<p>Le revenge trading est souvent la porte d&#39;entrée du tilt. Un revenge trade perdant ajoute de la colère à la perte, et la colère pousse au suivant. C&#39;est la spirale de l&#39;exemple : trade 2 en revanche, trade 3 déjà en tilt.</p>
+<h3>Et toi, tu tombes dans lequel ?</h3>
+<p>Tout le monde n&#39;est pas exposé de la même façon. Selon ton besoin d&#39;action et ta façon de vivre une perte, tu ne tomberas pas dans le même piège. Ce sont justement les deux traits que mesure mon test <a href="https://basstrading.fr/p/quel-trader/">« Quel trader es-tu ? »</a> : en quelques minutes, il te place dans l&#39;un des quatre profils (Sniper, Marchand, Guetteur, Horloger). Ça t&#39;aide à savoir quel garde-fou serrer en premier.</p>
+<h3>À retenir</h3>
+<ul><li>Revenge trading = réaction à une perte ; overtrading = trop de trades ; tilt = plus aucune règle.</li><li>Les trois s&#39;enchaînent souvent dans la même séance.</li><li>Chacun a son garde-fou : pause et taille fixe, nombre de trades maximum, perte maximale du jour.</li></ul>
+<p>Reste à reconnaître le moment où ça bascule. Avant le clic, pas après.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/revenge-trading/blog-revenge-trading-2.webp" alt="Tableau comparatif revenge trading, overtrading et tilt : déclencheur, objectif, signe et garde-fou" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Trois pièges qui s&#39;enchaînent souvent dans la même séance, mais qui n&#39;ont pas le même garde-fou.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="comment-savoir-que-je-suis-en-train-de-p">Comment savoir que je suis en train de partir en revanche ?</h2>
+    <p>Tu pars en revanche quand ton prochain trade est décidé par ta dernière perte, et non par ton plan. Une dizaine de signes trahissent le basculement, et la plupart se voient avant même de cliquer.</p>
+<h3>Les signes avant-coureurs dans tes gestes</h3>
+<ul><li>Tu reprends position dans les cinq minutes qui suivent un stop, sans que le prix soit revenu sur un de tes niveaux.</li><li>Tu trades dans le sens inverse du trade perdant, « parce que j&#39;aurais dû ».</li><li>Ta taille dépasse celle du plan.</li><li>Ton stop s&#39;élargit, se déplace ou disparaît.</li><li>Tu regardes ton résultat du jour plus souvent que ton graphique.</li></ul>
+<h3>Les signes dans ta tête</h3>
+<ul><li>Une phrase revient : « juste un dernier », « foutu pour foutu », « il faut que je récupère ».</li><li>Tu te fixes un objectif en argent (« j&#39;arrête quand je suis revenu à zéro ») au lieu d&#39;un objectif de qualité.</li></ul>
+<p>Ce dernier signe est le plus traître. « Revenir à zéro » n&#39;a aucun rapport avec le marché. C&#39;est le point zéro de ta journée, devenu un ordre.</p>
+<h3>Les signes physiques à surveiller dans ton corps</h3>
+<p>Ton corps prévient souvent avant ta tête. Le cœur qui accélère, la mâchoire serrée, la chaleur au visage, le clic plus sec sur la souris. Et ce réflexe qu&#39;on retrouve sans cesse sur les forums de traders débutants, du type : je n&#39;arrive pas à quitter l&#39;écran.</p>
+<p>Quand tu remarques l&#39;un de ces signes juste après un stop, prends-le comme une alarme : ta prochaine décision sera émotionnelle, pas le fruit d&#39;une analyse.</p>
+<h3>Mon garde-fou pour ce moment-là</h3>
+<p>Dans <a href="https://www.youtube.com/watch?v=c1jlHToSq6c&amp;t=731s">ma vidéo d&#39;avril 2026</a>, je raconte ce que j&#39;ai découvert en relisant mon journal : quand le marché descend très vite, j&#39;ai peur de rater le mouvement, et je rentre mal. Une fois l&#39;erreur connue, la règle est simple : « je m&#39;interdis de mettre les mains sur la souris ». J&#39;attends un retour sur un niveau, ou je ne trade pas.</p>
+<p>C&#39;est tout le principe. Tu ne combats pas l&#39;émotion à mains nues au moment où elle arrive. Tu repères à froid les situations où tu dérapes, et tu décides d&#39;avance ce que tu feras quand elles reviendront.</p>
+<p>Je ne te promets pas que l&#39;émotion disparaîtra. Dans <a href="https://www.youtube.com/watch?v=1L9C6F2ghlQ&amp;t=776s">ma vidéo de septembre 2025</a>, je le dis franchement : « les émotions, vous pouvez les gommer, vous ne pourrez pas complètement les éteindre, mais vous pouvez un peu les gommer grâce au fait que vous comprenez beaucoup mieux ce que vous faites ». Comprendre où tu entres, c&#39;est ce qui baisse le volume.</p>
+<h3>En plein tilt : le reset d&#39;urgence</h3>
+<p>Si tu lis ces lignes alors que tu es déjà en train de déraper, fais ceci, dans l&#39;ordre :</p>
+<ul><li>Sors immédiatement de toute position qui n&#39;était pas dans ton plan de trading.</li><li>Annule tes ordres en attente.</li><li>Lève-toi et quitte la pièce. Pas cinq minutes devant le graphique : dehors.</li><li>Écris trois lignes : ce que tu as fait, à quelle heure, ce que tu ressentais.</li><li>Aucun nouveau trade avant le lendemain.</li></ul>
+<p>Ce n&#39;est pas glorieux. C&#39;est la seule façon d&#39;empêcher une mauvaise séance de devenir un mauvais mois.</p>
+<h3>Pourquoi la démo ne te prépare pas à ça</h3>
+<p>Beaucoup découvrent le revenge trading en passant en réel. En démo, une perte ne crée pas de point zéro qui brûle : ce n&#39;est pas ton argent. Sur les forums, des phrases reviennent sans cesse, du type : je suis passé de la démo au réel, même expérience, et j&#39;ai tout perdu. La démo t&#39;apprend une méthode. Elle n&#39;entraîne pas ta réaction à une vraie perte.</p>
+<p>C&#39;est pour ça que les règles qui suivent doivent être en place avant ton premier trade réel, pas après ta première mauvaise séance.</p>
+
+    <hr>
+
+    <h2 id="comment-arreter-le-revenge-trading-mon-p">Comment arrêter le revenge trading ? Mon protocole en 7 règles</h2>
+    <p>On arrête le revenge trading en retirant la décision à celui qui la prend mal : toi, juste après une perte. Tout ce qui peut être décidé avant la séance doit l&#39;être. Ce qui ne peut pas l&#39;être doit être bloqué par une pause ou par la plateforme. Voici les sept règles, dans l&#39;ordre où elles interviennent dans ta journée.</p>
+<h3>Avant la séance</h3>
+<p><b>Règle 1 : écris ta perte maximale du jour.</b> C&#39;est le garde-fou numéro un. Elle se fixe en R ou en euros, la veille, et elle ne se discute pas en séance. Dans <a href="https://www.youtube.com/watch?v=5-lEcgNfFps&amp;t=278s">ma vidéo sur les 5 règles d&#39;or</a>, je le dis sans détour : « Tu dois avoir une limite de perte journalière, ça en va de la survie de ton capital. » Je détaille comment la calculer dans mon article sur la <a href="https://basstrading.fr/blog/perte-maximale-journaliere-trading/">perte maximale journalière</a>.</p>
+<p><b>Règle 2 : fixe ta taille pour la semaine.</b> Un nombre de contrats, décidé le week-end, à partir de ton journal. Ni plus après une perte, ni plus après un gain. Pendant la séance, la taille n&#39;est pas un réglage : c&#39;est une constante. Et tu n&#39;ajoutes jamais à une position perdante. Si tu veux grossir, c&#39;est sur un trade qui te donne raison, comme je l&#39;explique pour <a href="https://basstrading.fr/blog/pyramider-position-trading/">pyramider une position</a>.</p>
+<p><b>Règle 3 : fixe un nombre maximum de trades.</b> Trois, cinq ou dix selon ton style, mais un chiffre. Il coupe à la fois l&#39;overtrading et la série de revanches. Quand tu l&#39;atteins, la séance est finie : le temps qui reste sert à remplir ton journal, pas à regarder le graphique.</p>
+<p><b>Règle 4 : règle le coupe-circuit de ta plateforme.</b> Des plateformes de futures proposent une limite de perte journalière automatique. Chez Tradovate, par exemple, la <a href="https://www.tradovate.com/daily-loss-limit/">page officielle</a> indique qu&#39;une fois la limite atteinte, le compte est liquidé et verrouillé automatiquement jusqu&#39;à la fin de la session.</p>
+<p>Lis quand même la suite de la même page : on peut déverrouiller le compte à tout moment, en relevant la limite ou en la désactivant. Un coupe-circuit que tu peux désactiver en deux clics ne te protège pas de toi en pleine revanche. Règle-le la veille, au même niveau que ta limite écrite, et engage-toi à ne jamais y toucher pendant la séance.</p>
+<h3>Pendant la séance</h3>
+<p><b>Règle 5 : après chaque stop, une pause obligatoire.</b> Je te conseille au moins un quart d&#39;heure loin de l&#39;écran. Pas devant le graphique à « surveiller » : loin. Dans <a href="https://www.youtube.com/watch?v=5-lEcgNfFps&amp;t=232s">la même vidéo</a>, je décris cette pause : « Tu te prends un petit café, tu respires, tu réfléchis, tu te remémores ta stratégie, tu te remémores ton plan ». Ensuite, tu ne reprends un trade que s&#39;il figure dans ton plan écrit, sur un niveau préparé. Sinon, il n&#39;existe pas. Deux stops d&#39;affilée ne justifient jamais un trade de plus.</p>
+<p><b>Règle 6 : limite touchée, écrans coupés.</b> Pas « je regarde juste ». Toujours dans <a href="https://www.youtube.com/watch?v=5-lEcgNfFps&amp;t=351s">cette vidéo</a> : « Tu coupes direct, tu coupes les écrans, tu coupes tout et tu reviens le lendemain la tête fraîche. »</p>
+<p>Je sais ce que tu vas te dire, parce que tout le monde se le dit : le trade d&#39;après correspond au plan, il est bon. Il est peut-être bon. Mais tu n&#39;es plus en état de le prendre, et chaque entorse apprend à ton cerveau que la règle se négocie.</p>
+<h3>Après la séance</h3>
+<p><b>Règle 7 : le journal, en quatre questions.</b> Pas un roman sur tes émotions. Dans <a href="https://www.youtube.com/watch?v=c1jlHToSq6c&amp;t=519s">ma vidéo d&#39;avril 2026</a>, je donne les questions à se poser : « Est-ce que j&#39;ai respecté mon plan ? Est-ce que j&#39;ai déplacé mon stop loss ? Est-ce que j&#39;ai respecté la taille de mes positions ? Est-ce que j&#39;ai respecté mon nombre de trades que j&#39;avais prévu ? »</p>
+<p>Quatre oui ou non, chaque soir. Au bout de deux semaines, tu vois noir sur blanc à quelle heure et dans quelle situation tu pars en revanche.</p>
+<h3>Ce que je fais, moi, après une perte</h3>
+<p>Quand un niveau ne tient pas, je sors, j&#39;encaisse, et je passe à autre chose. Comme je le dis dans <a href="https://www.youtube.com/watch?v=1L9C6F2ghlQ&amp;t=435s">ma vidéo de septembre 2025</a> : « Il casse, je sors de mon trade, j&#39;encaisse ma perte. Et en fait, je ne suis pas impacté moralement avec cette perte. »</p>
+<p>Ce n&#39;est pas que je sois devenu insensible. C&#39;est que la perte était prévue : je savais avant d&#39;entrer combien elle coûterait, et elle rentre dans ma limite du jour. Je le dis <a href="https://www.youtube.com/watch?v=1L9C6F2ghlQ&amp;t=386s">un peu plus tôt dans la même vidéo</a> : « si vous avez un plan que vous ne tradez pas aux doigts mouillés, bien en fait, vous avez déjà programmé votre perte ».</p>
+<p>Quand j&#39;atteins cette limite, j&#39;arrête, aussi simplement que ça, et je reviens le lendemain. Avant la séance suivante, je relis mon journal.</p>
+<h3>À retenir</h3>
+<ul><li>Avant : perte maximale écrite, taille fixe, nombre de trades maximum, coupe-circuit réglé.</li><li>Pendant : pause obligatoire après chaque stop, écrans coupés à la limite.</li><li>Après : quatre questions dans le journal, chaque soir.</li><li>Une règle qu&#39;on peut négocier en séance n&#39;est pas une règle.</li></ul>
+<p>Ces sept règles forment le cadre. Ce qui les rend tenables, c&#39;est de savoir où tu entres et pourquoi : moins tu doutes de tes niveaux, moins tu as besoin de te venger du marché. C&#39;est aussi pour ça qu&#39;il faut une <a href="https://basstrading.fr/blog/methode-de-trading/">méthode de trading</a> qui colle à ton caractère, et un plafond de perte calculé une fois pour toutes, comme je le montre pas à pas dans mon guide pour <a href="https://basstrading.fr/blog/perte-maximale-journaliere-trading/">calculer ta perte maximale journalière</a>.</p>
+<p>Une question reste en suspens, celle que tout le monde se pose après une grosse perte : peut-on vraiment se refaire ?</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/revenge-trading/blog-revenge-trading-3.webp" alt="Protocole anti revenge trading en cinq étapes : avant, pendant et après la séance de trading" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Tout ce qui peut être décidé avant la séance doit l&#39;être : c&#39;est ce qui retire la décision au toi d&#39;après la perte.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="peut-on-vraiment-se-refaire-en-trading">Peut-on vraiment se refaire en trading ?</h2>
+    <p>Pas dans la séance où tu as perdu, et jamais en augmentant ta taille. Une perte se rattrape seulement avec la même méthode, à la même taille, sur des semaines. La bonne nouvelle : tu n&#39;as pas besoin de te refaire aujourd&#39;hui. Tu as besoin de ne pas creuser.</p>
+<h3>La pente de la remontée</h3>
+<p>Les mathématiques du trou sont cruelles. Une perte de 10 % de ton compte demande +11 % pour revenir à zéro. Une perte de 25 % demande +33 %. Une perte de 50 % demande +100 %. Plus tu creuses en voulant te refaire, plus la remontée devient raide.</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Perte sur le compte</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Hausse nécessaire pour revenir à zéro</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−10 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">+11 %</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−20 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">+25 %</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−25 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">+33 %</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−50 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">+100 %</td></tr></tbody></table></div>
+<p>C&#39;est pour ça que la perte maximale du jour compte plus que n&#39;importe quel setup : elle t&#39;empêche de passer de la première ligne du tableau à la dernière en une soirée.</p>
+<h3>Le trade suivant ne te doit rien</h3>
+<p>Le trade qui t&#39;a fait perdre est terminé. Le suivant ne sait rien de lui. Vouloir te refaire, c&#39;est demander au trade suivant de payer pour le précédent. Le marché ne fonctionne pas comme ça.</p>
+<p>Dans <a href="https://www.youtube.com/watch?v=0vXuaEarBBQ&amp;t=520s">ma vidéo « Comment devenir un trader rentable »</a>, je compare ça au casino. Le joueur qui vient de reperdre 200 euros sur ses gains de la soirée ne s&#39;arrête pas : la plupart « continueront de jouer dans l&#39;espoir de reprendre les 200 euros qu&#39;ils ont perdu ». Puis : « ils vont continuer dans l&#39;idée de se refaire jusqu&#39;à ne plus avoir d&#39;argent ». La différence avec le trading, c&#39;est que toi, tu peux décider d&#39;avance où tu t&#39;arrêtes.</p>
+<h3>Regarder la semaine, pas la journée</h3>
+<p>Le vrai remède au point zéro, c&#39;est de changer d&#39;échelle. Dans <a href="https://www.youtube.com/watch?v=1L9C6F2ghlQ&amp;t=734s">ma vidéo de septembre 2025</a>, je le formule ainsi : « tu ne dois pas arrêter ton trading à l&#39;échelle du jour, mais voir ton trading sur le long terme ».</p>
+<p>Une mauvaise journée dans une semaine correcte, c&#39;est un détail. Une mauvaise journée qu&#39;on veut absolument effacer, c&#39;est le début d&#39;un mauvais mois. C&#39;est d&#39;ailleurs ce que je réponds à ceux qui me demandent s&#39;il est possible de <a href="https://basstrading.fr/blog/vivre-du-trading/">vivre du trading</a> : un résultat se lit sur des mois, jamais sur une soirée, et sans promesse de revenu.</p>
+<p>Ça vaut encore plus sur un compte de prop firm, où la revanche prend une forme particulière.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/revenge-trading/blog-revenge-trading-4.webp" alt="Hausse nécessaire pour revenir à zéro après une perte en trading : +11 % après −10 %, +33 % après −25 %, +100 % après −50 %" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Plus le trou est profond, plus la remontée est raide : la limite du jour t&#39;empêche de creuser.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="revenge-trading-en-prop-firm-pourquoi-ra">Revenge trading en prop firm : pourquoi racheter un compte ne règle rien ?</h2>
+    <p>Sur un compte de prop firm, le revenge trading se termine souvent par un drawdown touché, puis par l&#39;achat d&#39;un nouveau compte pour « se refaire ». C&#39;est la même spirale, avec une étape de plus : la carte bancaire.</p>
+<h3>Le compte qui meurt, le compte qu&#39;on rachète</h3>
+<p>Une prop firm te donne une règle de perte : un <a href="https://basstrading.fr/blog/drawdown-prop-firm-futures/">drawdown maximum</a>, parfois une limite journalière. Pour beaucoup de traders, c&#39;est la seule règle de risque qu&#39;ils ont. Dans <a href="https://www.youtube.com/watch?v=c1jlHToSq6c&amp;t=925s">ma vidéo d&#39;avril 2026</a>, je décris ce modèle sans filtre : « votre modèle de risque, j&#39;ai envie de dire, c&#39;est quand le compte, il est mort ». Et j&#39;ajoute : « Comme un peu un alcoolique qui va au bar et, finalement, il ressort quand il n&#39;y a plus rien à boire. »</p>
+<p>Le lendemain, on rachète un compte. La phrase que je cite <a href="https://www.youtube.com/watch?v=c1jlHToSq6c&amp;t=925s">dans la même vidéo</a>, tout le monde la connaît : « quand le compte, il est out, ça y est, c&#39;est fini, je vais en racheter un ». Chaque rachat est un revenge trade à plus grande échelle : tu paies pour avoir une nouvelle chance de te refaire, avec les mêmes réflexes.</p>
+<h3>Ta règle doit être plus serrée que celle de la prop firm</h3>
+<p>La limite de la prop firm, c&#39;est le mur. Ta perte maximale du jour doit se trouver bien avant le mur, pour que tu t&#39;arrêtes pendant que le compte est encore vivant. Si ta limite personnelle est égale à celle de la firme, ta limite, c&#39;est la mort du compte.</p>
+<p>Avant de racheter un compte, pose-toi une seule question : qu&#39;est-ce que j&#39;ai changé depuis le dernier ? Si la réponse est « rien », tu n&#39;achètes pas une chance. Tu achètes la même fin.</p>
+<p>Le trading de contrats à terme comporte un risque élevé de perte, pouvant dépasser la mise initiale. Contenu éducatif, pas un conseil en investissement.</p>
+<p>Quand la spirale ne s&#39;arrête plus, ni dans la séance ni dans ton budget, on n&#39;est plus dans une question de méthode.</p>
+
+    <hr>
+
+    <h2 id="quand-le-revenge-trading-devient-il-de-l">Quand le revenge trading devient-il de l&#39;addiction ?</h2>
+    <p>Le revenge trading devient un problème de santé quand tu n&#39;arrives plus à t&#39;arrêter malgré des pertes qui touchent ta vie : ton argent du quotidien, ton sommeil, ton couple, ton travail. À ce stade, aucune règle de trading ne suffit. Il faut en parler à quelqu&#39;un dont c&#39;est le métier.</p>
+<h3>Les signaux qui doivent t&#39;alerter</h3>
+<ul><li>Tu remets de l&#39;argent sur ton compte pour couvrir des pertes, en te disant que c&#39;est pour ne pas perdre plus.</li><li>Tu utilises de l&#39;argent prévu pour autre chose : loyer, épargne, crédit.</li><li>Tu caches tes pertes à tes proches.</li><li>Tu as essayé d&#39;arrêter ou de réduire, sans y arriver.</li><li>Tu penses au marché la nuit, et tu ne ressens plus que le besoin de te refaire.</li></ul>
+<p>Je ne suis pas médecin, et cet article n&#39;est pas un diagnostic. J&#39;explique plus largement la frontière entre trader et joueur dans mon article <a href="https://basstrading.fr/blog/trading-jeu-d-argent/">le trading est-il un jeu d&#39;argent ?</a>.</p>
+<h3>Vers qui te tourner</h3>
+<p><a href="https://www.joueurs-info-service.fr/">Joueurs Info Service</a> est le service national d&#39;aide à distance en matière de jeu, rattaché à Santé publique France. Il répond 7 jours sur 7 au 09 74 75 13 13, par téléphone ou par chat, dans l&#39;anonymat et la confidentialité. Tu peux appeler pour toi ou pour un proche.</p>
+<p>Si tu traverses un moment très sombre, si des idées de suicide te viennent, appelle le <a href="https://3114.fr/">3114</a>, le numéro national de prévention du suicide : gratuit, 24 h sur 24, 7 jours sur 7.</p>
+<h3>Les premières mesures concrètes</h3>
+<p>Arrête de trader. Retire tes fonds du compte de courtage, ou ferme-le. Supprime la plateforme de ton téléphone. Dis-le à quelqu&#39;un de confiance.</p>
+<p>Et surtout, ne cherche pas à te refaire. Les pertes passées sont perdues, et vouloir les récupérer est exactement le réflexe qui t&#39;a mené là. À la fin de <a href="https://www.youtube.com/watch?v=c1jlHToSq6c&amp;t=1317s">ma vidéo d&#39;avril 2026</a>, je préviens ceux qui restent dans les mêmes boucles : « tu vas t&#39;épuiser mentalement, tu vas épuiser ton compte en banque et ce n&#39;est pas bon ».</p>
+
+    <hr>
+
+    <h2 id="revenge-trading-ce-qu-il-faut-retenir-et">Revenge trading : ce qu&#39;il faut retenir et quoi faire ce soir</h2>
+    <p>Le revenge trading n&#39;est pas un manque de volonté. C&#39;est un biais humain, mesuré chez les particuliers comme chez les professionnels, qui se déclenche sous ton point zéro. On ne le bat pas en serrant les dents. On le bat avec des décisions prises avant.</p>
+<h3>À retenir</h3>
+<ul><li>Le revenge trading, c&#39;est reprendre un trade pour te refaire, pas parce que ton plan le dit.</li><li>Il double ta taille et élargit ton stop au moment où tu décides le plus mal.</li><li>Il se distingue de l&#39;overtrading (trop de trades) et du tilt (plus aucune règle), mais les trois s&#39;enchaînent.</li><li>Perte maximale du jour, taille fixe, trades maximum, pause après chaque stop, coupe-circuit réglé la veille.</li><li>Quand tu n&#39;arrives plus à t&#39;arrêter, ce n&#39;est plus du trading : appelle le 09 74 75 13 13.</li></ul>
+<h3>Ce soir, avant ta prochaine séance</h3>
+<p>Prends une feuille. Écris trois chiffres : ta perte maximale du jour, ta taille fixe, ton nombre maximum de trades. En dessous, écris ce que tu feras après un stop : la pause, puis la question « ce trade est-il dans mon plan ? ».</p>
+<p>Règle ensuite la limite de perte de ta plateforme au même niveau. Puis relis tes cinq dernières séances et cherche le moment exact où tu as voulu te refaire. Ce moment-là, c&#39;est ta première règle personnelle.</p>
+<p>Si tu veux aller plus loin sur le cadre, mon guide pour <a href="https://basstrading.fr/blog/perte-maximale-journaliere-trading/">fixer ta perte maximale journalière</a> est la suite logique de cet article. Et pour apprendre à préparer des niveaux dont tu ne doutes plus, la <a href="https://basstrading.fr/l/FAUz7Q">formation offerte</a> reste ouverte.</p>
+
+    <p><a href="https://www.youtube.com/watch?v=1L9C6F2ghlQ" target="_blank" rel="noopener">▶ Voir la vidéo de Sébastien sur ce sujet</a></p>
+
+    <div class="cta-card cta-aimant">
+      <div class="cta-card-label">Gratuit</div>
+      <h3>Tu viens de lire la théorie. Regarde-⁠la en vrai.</h3>
+      <p>Je trade une séance complète sur le Nasdaq et je dis à voix haute ce que je regarde. 35 minutes, gratuit.</p>
+      <a href="https://basstrading.fr/p/formation-offerte/?src=blog-revenge-trading" class="btn-p">Je regarde la séance →</a>
+    </div>
+    
+  </article>
+</div>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="sec-center"><div class="sec-label">FAQ</div><h2 class="sec-title">Questions fréquentes</h2></div>
+  <div class="faq-list">
+    <div class="fi"><button class="fq" onclick="tf(this)">Combien de temps attendre avant de reprendre un trade après une perte ? <span class="fq-icon">+</span></button><div class="fa"><p>Il n&#39;existe pas de durée magique. Je te conseille au moins un quart d&#39;heure loin de l&#39;écran après chaque stop, et la fin de la séance si ta perte maximale du jour est atteinte. Le vrai critère n&#39;est pas l&#39;horloge : tu reprends seulement si le prochain trade est dans ton plan écrit, sur un niveau préparé avant la séance. S&#39;il ne l&#39;est pas, tu ne le prends pas, même une heure plus tard.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quels sont les signes avant-coureurs du tilt en trading ? <span class="fq-icon">+</span></button><div class="fa"><p>Les premiers signes du tilt sont de petits écarts de règle : un stop déplacé « juste cette fois », un trade pris hors de tes niveaux, une taille arrondie au-dessus, un marché que tu ne trades pas d&#39;habitude. Viennent ensuite la colère contre le marché et l&#39;envie de tout récupérer d&#39;un coup. Dès le premier écart, fais une pause ; au deuxième, arrête la séance.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Le revenge trading, est-ce une martingale ? <span class="fq-icon">+</span></button><div class="fa"><p>Ça y ressemble beaucoup. La martingale consiste à doubler la mise après chaque perte pour tout récupérer au premier gain. Elle suppose un capital illimité et aucune série de pertes trop longue. Sur les futures, avec l&#39;effet de levier, quelques doublements suffisent pour consommer plusieurs jours de risque, comme dans l&#39;exemple de cet article : 1, puis 2, puis 4 contrats, et −9R en dix minutes.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Pourquoi je fais du revenge trading en réel mais pas en démo ? <span class="fq-icon">+</span></button><div class="fa"><p>Parce qu&#39;en démo, une perte ne te coûte rien : elle ne crée pas ce point zéro qui brûle et qu&#39;on veut effacer à tout prix. Le réel ajoute l&#39;aversion à la perte, et c&#39;est elle qui déclenche la revanche. Pour faire la transition, passe en réel avec la plus petite taille possible, par exemple un contrat micro, et mets en place ta perte maximale du jour dès la première séance.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Une limite de perte automatique sur la plateforme suffit-elle ? <span class="fq-icon">+</span></button><div class="fa"><p>Non, elle aide mais ne suffit pas. D&#39;abord, certaines plateformes permettent de la relever ou de la désactiver en pleine séance, ce qui la rend fragile au moment où tu en as besoin. Ensuite, elle ne t&#39;empêche pas de doubler ta taille avant de l&#39;atteindre, ni de racheter un compte le lendemain. Elle doit s&#39;ajouter à une taille fixe, à un nombre maximum de trades et à une pause après chaque stop.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Sur quoi me concentrer dans mon journal quand j&#39;ai atteint ma limite de trades du jour ? <span class="fq-icon">+</span></button><div class="fa"><p>Sur les trades de la journée, pas sur le marché que tu ne trades plus. Pour chacun : la raison d&#39;entrer, s&#39;il était dans ton plan, si tu as respecté ta taille et ton stop. Ajoute une ligne sur le moment où tu as eu envie d&#39;en prendre un de plus : l&#39;heure, ce que faisait le marché, ce que tu ressentais. C&#39;est cette ligne qui te montrera tes déclencheurs.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Les traders professionnels font-ils aussi du revenge trading ? <span class="fq-icon">+</span></button><div class="fa"><p>Oui. Une étude de Coval et Shumway publiée en 2005 dans le Journal of Finance a analysé 1 082 traders de futures du CBOT en 1998. Ceux qui avaient perdu le matin avaient 31,2 % de chances de prendre un risque supérieur à la moyenne l&#39;après-midi, contre 27 % pour ceux qui avaient gagné. La différence avec un particulier, c&#39;est qu&#39;un professionnel travaille avec des limites imposées par sa firme.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Comment reprendre le trading après avoir cramé un compte ? <span class="fq-icon">+</span></button><div class="fa"><p>Commence par t&#39;arrêter quelques jours, sans chercher à te refaire. Relis ton journal pour trouver le moment où la séance a basculé. Écris ensuite trois règles : perte maximale du jour, taille fixe, nombre de trades maximum. Reprends à la plus petite taille possible. Et si tu as remis de l&#39;argent pour couvrir des pertes, ou si tu n&#39;arrives pas à t&#39;arrêter, appelle Joueurs Info Service au 09 74 75 13 13.</p></div></div>
+  </div>
+</section>
+
+<!-- Related -->
+<section class="related-sec">
+  <div class="sec-center"><div class="sec-label">Continuer la lecture</div><h2 class="sec-title">Articles connexes</h2></div>
+  <div class="related-grid">
+    <a href="/blog/market-profile-guide-complet/" class="related-card"><div class="related-cat">Guide</div><h3>Market Profile : le guide complet pour débutants</h3><p>Value Area, POC, types de journées — tout pour commencer.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/order-flow-trading-france/" class="related-card"><div class="related-cat">Méthode</div><h3>Order Flow Trading : pourquoi personne ne l'enseigne en France</h3><p>Le carnet d'ordres et le flux institutionnel décryptés.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/sierra-chart-configuration/" class="related-card"><div class="related-cat">Tutoriel</div><h3>Sierra Chart : configuration complète</h3><p>Le setup pas à pas pour le Market Profile et le Footprint.</p><span class="related-link">Lire &rarr;</span></a>
+  </div>
+</section>
+
+</main>
+<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Trouver sa méthode de trading</h2><ul><li class="pil"><a href="/blog/methode-de-trading/">Méthode de trading : 4 profils pour trouver celle qui te va</a></li><li class=""><a href="/blog/types-trading-differences/">Les Types de Trading : Lequel Choisir Selon Ton Profil ? (2026)</a></li><li class=""><a href="/blog/debuter-trading-zero-guide/">Débuter le trading de zéro : par où commencer (guide 2026)</a></li><li class=""><a href="/blog/devenir-trader-sans-diplome/">Devenir trader sans formation ni diplôme : est-ce possible ?</a></li><li class=""><a href="/blog/livre-trading/">Livre trading : les meilleurs pour apprendre (et l'ordre)</a></li><li class=""><a href="/blog/formation-trading/">Formation trading : prix réels, CPF, pièges + cours offert</a></li><li class=""><a href="/blog/formation-trading-gratuite/">Formation trading gratuite : ce qu'on apprend sans payer</a></li><li class=""><a href="/blog/quelle-formation-trading-choisir/">Meilleure formation trading en ligne : 7 critères pour choisir</a></li><li class=""><a href="/blog/arnaque-trading/">Arnaque au trading : 7 pièges et que faire si tu es victime</a></li><li class=""><a href="/blog/apex-trader-funding/">Apex Trader Funding avis : règles 4.0, drawdown et payouts (2027)</a></li><li class=""><a href="/blog/barchart-avis/">Barchart : mon avis de trader Nasdaq (options, COT, futures)</a></li><li class=""><a href="/blog/bookmap-heatmap/">Bookmap : lire la heatmap, prix réels et avis de trader</a></li><li class=""><a href="/blog/calendrier-fomc/">FOMC : calendrier 2027 des réunions de la Fed et heure à Paris</a></li><li class=""><a href="/blog/cfd-trading/">CFD : c'est quoi, comment ça marche, et CFD ou futures ?</a></li><li class=""><a href="/blog/copy-trading/">Copy trading : comment ça marche et pourquoi ça échoue souvent</a></li><li class=""><a href="/blog/couper-ses-gains-trop-tot/">Couper ses gains trop tôt : ce n'est pas ta discipline</a></li><li class=""><a href="/blog/deepcharts-avis/">DeepCharts avis : prix, Mac, MBO et limites (2026)</a></li><li class=""><a href="/blog/effet-de-levier-trading/">Effet de levier en trading : calcul, risques, quel levier ?</a></li><li class=""><a href="/blog/fibonacci-trading/">Fibonacci trading : niveaux, tracé et ce qui tient vraiment</a></li><li class=""><a href="/blog/flux-ordres-tradingview/">Order flow sur TradingView : ce qu'on voit et ses limites</a></li><li class=""><a href="/blog/ftmo/">FTMO avis : règles futures, drawdown et payouts (2027)</a></li><li class=""><a href="/blog/future-bund/">Bund allemand : comprendre son taux et trader le future FGBL</a></li><li class=""><a href="/blog/gocharting-avis/">GoCharting : mon avis sur l'order flow dans le navigateur</a></li><li class=""><a href="/blog/ichimoku-trading/">Ichimoku : comment lire le nuage, ses signaux et ses limites</a></li><li class=""><a href="/blog/indicateurs-techniques-trading/">Indicateurs techniques : les meilleurs pour débuter (guide)</a></li><li class=""><a href="/blog/interactive-brokers/">Interactive Brokers : mon avis pour trader les futures</a></li><li class=""><a href="/blog/jerome-kerviel/">Jérôme Kerviel : l'affaire racontée par un trader, et les 3 règles de risque qui l'auraient arrêté</a></li><li class=""><a href="/blog/krach-boursier/">Krach boursier : comment ça se passe et que faire en trading</a></li><li class=""><a href="/blog/lucid-trading/">Lucid Trading avis : règles, drawdown et payout (2026)</a></li><li class=""><a href="/blog/metatrader-5/">MetaTrader 5 : mon avis de trader futures, ses limites et pour qui il est fait</a></li><li class=""><a href="/blog/methode-wyckoff/">Méthode Wyckoff : accumulation, distribution et spring</a></li><li class=""><a href="/blog/motivewave-avis/">MotiveWave avis : prix, version gratuite, Mac et order flow</a></li><li class=""><a href="/blog/nfp-trading/">NFP trading : trader le Non Farm Payroll sur le Nasdaq futures</a></li><li class=""><a href="/blog/nick-leeson/">Nick Leeson : l'affaire Barings racontée par un trader, et les règles qui l'auraient arrêté</a></li><li class=""><a href="/blog/price-action-trading/">Price action : ce que c'est, ce que la bougie ne montre pas</a></li><li class=""><a href="/blog/prorealtime-avis/">ProRealTime avis : ce qu'il vaut pour trader les futures</a></li><li class=""><a href="/blog/quantower-avis/">Quantower avis 2026 : version gratuite, footprint, Mac, prix</a></li><li class=""><a href="/blog/rsi-trading/">RSI trading : réglages, divergences et limites (guide)</a></li><li class=""><a href="/blog/stochastique-trading/">Stochastique : calcul, réglages, divergences et limites</a></li><li class=""><a href="/blog/take-profit-trading/">Take profit : où placer ton objectif (exemples sur MNQ)</a></li><li class=""><a href="/blog/topstep/">Topstep avis : règles, drawdown et payout expliqués (2026)</a></li><li class=""><a href="/blog/tqqq-etf-levier/">TQQQ : l'ETF x3 sur le Nasdaq-100 expliqué simplement</a></li><li class=""><a href="/blog/tradeify/">Tradeify avis 2026 : prix, règles et payouts vus de France</a></li><li class=""><a href="/blog/trading-jeu-d-argent/">Le trading est-il un jeu d'argent ? Les 4 signes du trading casino</a></li><li class=""><a href="/blog/tradingview/">TradingView : gratuit ou payant pour trader les futures ?</a></li><li class=""><a href="/blog/vivre-du-trading/">Vivre du trading : vrais chiffres, capital et méthode</a></li></ul><div class="serie-o"><a href="/formations/">Toutes les formations de Bass</a> : plus de 250 leçons vidéo, du débutant au Market Profile avancé. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-revenge-trading">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
+<footer class="footer">
+  <div class="ft-top"><div class="ft-logo">BASS</div><div class="ft-cols">
+    <div class="ft-col"><div class="ft-col-title">Programme</div><a href="/formations/">Toutes les formations</a><a href="https://basstrading.fr/#methode">Méthode</a><a href="https://basstrading.fr/#programme">Programme</a><a href="https://basstrading.fr/p/formation-offerte/?src=blog-revenge-trading-pied">Formation offerte</a></div>
+    <div class="ft-col"><div class="ft-col-title">Ressources</div><a href="/blog/market-profile-guide-complet/">Market Profile</a><a href="/blog/footprint-chart-trading/">Footprint Chart</a><a href="/blog/order-flow-trading-france/">Order Flow</a></div>
+  </div></div>
+  <div class="ft-bottom"><span>&copy; 2026 BASS — Sébastien Constant</span><div><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/cgv/">CGV</a><a href="mailto:contact@basstrading.fr">Contact</a></div></div>
+</footer>
+<div class="disclaimer">Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Ce site ne constitue pas un conseil en investissement.</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+const tl=gsap.timeline();
+tl.to('.pre-word span',{y:0,opacity:1,duration:.5,stagger:.1,ease:'power3.out',delay:.3}).to('#preLine',{width:'80px',duration:.7,ease:'power2.inOut'},'<+.2').to('.preloader',{yPercent:-100,duration:.8,ease:'power3.inOut',delay:.4}).set('.preloader',{display:'none'}).to('#nav',{opacity:1,y:0,duration:.5},'<+.1');
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('readingProgress').style.width=(window.scrollY/h*100)+'%'});
+const tocLinks=document.querySelectorAll('.toc a');const sections=Array.from(tocLinks).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});tocLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+function tf(b){const i=b.closest('.fi'),a=b.nextElementSibling,o=i.classList.contains('active');document.querySelectorAll('.fi').forEach(x=>{x.classList.remove('active');x.querySelector('.fa').classList.remove('open')});if(!o){i.classList.add('active');a.classList.add('open')}}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})});
+</script>
+<script src="/v.js" defer></script>
+</body>
+</html>
