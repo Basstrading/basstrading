@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-20T00:00:00Z</updated>
+  <updated>2026-12-21T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Psychologie du trader : biais, émotions et discipline</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/psychologie-trading/"/>
+    <id>https://basstrading.fr/blog/psychologie-trading/</id>
+    <published>2026-12-21T00:00:00Z</published>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>Psychologie du trader : peur, cupidité, FOMO, revanche, biais prouvés par la recherche et garde-fous concrets pour tenir ta discipline.</summary>
+  </entry>
   <entry>
     <title>Revenge trading : comment arrêter de vouloir se refaire</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/revenge-trading/"/>
@@ -369,12 +377,12 @@
     <summary>Market Profile ou Volume Profile ? Temps contre volume, deux POC, les divergences et quand utiliser lequel, avec un exemple réel sur le Nasdaq futures.</summary>
   </entry>
   <entry>
-    <title>Horaires futures Nasdaq (NQ, MNQ) en heure de Paris + fériés</title>
+    <title>Horaires futures Nasdaq (NQ, MNQ) : Noël, 1er janvier, heure de Paris</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/horaires-futures-nasdaq-heure-paris/"/>
     <id>https://basstrading.fr/blog/horaires-futures-nasdaq-heure-paris/</id>
     <published>2026-10-20T00:00:00Z</published>
     <updated>2026-12-01T00:00:00Z</updated>
-    <summary>Reprise à 0 h, Wall Street à 15 h 30 (14 h 30 du 15 au 26/03/2027), pause de 23 h à 0 h, Noël et jour de l&#x27;an : les horaires NQ et MNQ en heure de Paris.</summary>
+    <summary>Veille de Noël, Noël, 1er janvier : ce qui ferme et à quelle heure. Sinon reprise à 0 h, Wall Street à 15 h 30, pause de 23 h à 0 h (heure de Paris).</summary>
   </entry>
   <entry>
     <title>TradingView : gratuit ou payant pour trader les futures ?</title>
@@ -425,12 +433,12 @@
     <summary>Tradeify vaut-il le coup depuis la France ? Growth, Select, Lightning : prix, drawdown, règle de cohérence et payouts, vérifiés le 20/11/2026.</summary>
   </entry>
   <entry>
-    <title>S&amp;P 500 futures : ES ou MES, valeur du point et horaires</title>
+    <title>S&amp;P 500 futures (ES, MES) : 50 $ ou 5 $ le point, horaires</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/sp-500-futures-es-mes/"/>
     <id>https://basstrading.fr/blog/sp-500-futures-es-mes/</id>
     <published>2026-11-16T00:00:00Z</published>
     <updated>2026-11-23T00:00:00Z</updated>
-    <summary>S&amp;P 500 futures : ES ou MES, valeur du point et du tick, horaires en heure de Paris, marge, échéances et choix face au Nasdaq. Exemples chiffrés.</summary>
+    <summary>L&#x27;ES vaut 50 $ le point, le MES 5 $ (CME). Valeur du tick, horaires en heure de Paris, marge et échéances : lequel choisir avec un petit compte.</summary>
   </entry>
   <entry>
     <title>Lucid Trading avis : règles, drawdown et payout (2026)</title>
@@ -561,12 +569,12 @@
     <summary>Price action en trading : définition claire, ma méthode sans indicateur du weekly au 15 minutes, ses vraies limites et ce que le footprint ajoute.</summary>
   </entry>
   <entry>
-    <title>Quantower avis 2026 : version gratuite, footprint, Mac, prix</title>
+    <title>Quantower avis : Mac, version gratuite, footprint, 70 $/mois</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/quantower-avis/"/>
     <id>https://basstrading.fr/blog/quantower-avis/</id>
     <published>2026-11-08T00:00:00Z</published>
     <updated>2026-11-08T00:00:00Z</updated>
-    <summary>Quantower avis 2026 : ce que permet la version gratuite, le prix de l&#x27;All-in-One, le footprint, le Mac et les prop firms. Mon protocole de test en 7 jours.</summary>
+    <summary>Quantower sur Mac ? Non, Windows 10 ou 11 seulement. La version gratuite n&#x27;a ni footprint ni Volume Profile ; l&#x27;All-in-One coûte 70 $/mois.</summary>
   </entry>
   <entry>
     <title>Méthode Wyckoff : accumulation, distribution et spring</title>

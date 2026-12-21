@@ -154,11 +154,6 @@
       "statusCode": 301
     },
     {
-      "source": "/blog/psychologie-trading/",
-      "destination": "/blog/revenge-trading/",
-      "statusCode": 301
-    },
-    {
       "source": "/blog/poor-high-low-market-profile/",
       "destination": "/blog/market-profile-guide-complet/",
       "statusCode": 301
