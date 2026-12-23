@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-22T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Pourquoi je perds en trading : 7 causes et comment arrêter</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/pourquoi-je-perds-en-trading/"/>
+    <id>https://basstrading.fr/blog/pourquoi-je-perds-en-trading/</id>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Tu perds, ou tu reperds tout ce que tu gagnes ? Les vraies causes, chiffrées par l&#x27;AMF et l&#x27;ESMA, et la méthode concrète pour arrêter de perdre en trading.</summary>
+  </entry>
   <entry>
     <title>Perdre plus que son capital en trading : est-ce possible ?</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/perdre-plus-que-son-capital-trading/"/>
@@ -281,12 +289,12 @@
     <summary>Plateformes de trading futures : Sierra Chart, NinjaTrader, Quantower, TradingView… Mes critères de trader order flow, les prix 2026, les pièges.</summary>
   </entry>
   <entry>
-    <title>NQ (Nasdaq futures) : c&#x27;est quoi ? 20 $ le point, MNQ 2 $</title>
+    <title>NQ et MNQ (NQH7, MNQH7) : future Nasdaq, point, échéances</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/nasdaq-futures-nq-mnq/"/>
     <id>https://basstrading.fr/blog/nasdaq-futures-nq-mnq/</id>
     <published>2026-10-24T00:00:00Z</published>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Le NQ, c&#x27;est le future du Nasdaq-100 au CME : 20 $ le point, 2 $ sur le MNQ. Tu sauras lire NQZ6 ou MNQZ6, quand changer d&#x27;échéance et quels pièges éviter.</summary>
+    <summary>NQH7 = NQ mars 2027, MNQH7 = sa version micro. Le NQ vaut 20 $ le point, le MNQ 2 $ (CME). Roll le 15 mars 2027, lecture des codes et pièges.</summary>
   </entry>
   <entry>
     <title>Volume Profile : comment l&#x27;utiliser (POC, VAH, VAL, HVN)</title>
