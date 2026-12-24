@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-23T00:00:00Z</updated>
+  <updated>2026-12-24T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Trader rentable : la vraie définition, et combien de temps</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/trader-rentable/"/>
+    <id>https://basstrading.fr/blog/trader-rentable/</id>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Trader rentable : ce que « rentable » veut dire (espérance, frais, risque fixe), les vrais chiffres AMF et études, et les jalons à franchir, sans promesse.</summary>
+  </entry>
   <entry>
     <title>Pourquoi je perds en trading : 7 causes et comment arrêter</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/pourquoi-je-perds-en-trading/"/>
