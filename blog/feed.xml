@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-24T00:00:00Z</updated>
+  <updated>2026-12-25T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Formation trading arnaque ? 10 signaux pour faire le tri</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/formation-trading-arnaque/"/>
+    <id>https://basstrading.fr/blog/formation-trading-arnaque/</id>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Formation trading arnaque ? Ma grille en 10 signaux vérifiables (prix, affiliation, track record, garantie) et pourquoi un trader peut enseigner sans mentir.</summary>
+  </entry>
   <entry>
     <title>Trader rentable : la vraie définition, et combien de temps</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/trader-rentable/"/>
@@ -15,6 +23,30 @@
     <published>2026-12-24T00:00:00Z</published>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>Trader rentable : ce que « rentable » veut dire (espérance, frais, risque fixe), les vrais chiffres AMF et études, et les jalons à franchir, sans promesse.</summary>
+  </entry>
+  <entry>
+    <title>TradingView : gratuit ou payant pour trader les futures ?</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/tradingview/"/>
+    <id>https://basstrading.fr/blog/tradingview/</id>
+    <published>2026-11-29T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>TradingView gratuit ou payant ? Plans, prix 2026, données CME à 7 €, courtiers futures et limites pour lire le volume : mon avis de trader Nasdaq.</summary>
+  </entry>
+  <entry>
+    <title>Ichimoku : comment lire le nuage, ses signaux et ses limites</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/ichimoku-trading/"/>
+    <id>https://basstrading.fr/blog/ichimoku-trading/</id>
+    <published>2026-11-21T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Ichimoku expliqué simplement : les 5 lignes, le nuage, les signaux, le réglage TradingView, ce que disent les études et ses limites en day trading.</summary>
+  </entry>
+  <entry>
+    <title>GoCharting : mon avis sur l&#x27;order flow dans le navigateur</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/gocharting-avis/"/>
+    <id>https://basstrading.fr/blog/gocharting-avis/</id>
+    <published>2026-11-01T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>GoCharting en 2026 : gratuit ou Premium, données CME, footprint et DOM sur le Nasdaq. Mon avis honnête et la comparaison avec TradingView.</summary>
   </entry>
   <entry>
     <title>Pourquoi je perds en trading : 7 causes et comment arrêter</title>
@@ -417,14 +449,6 @@
     <summary>Veille de Noël, Noël, 1er janvier : ce qui ferme et à quelle heure. Sinon reprise à 0 h, Wall Street à 15 h 30, pause de 23 h à 0 h (heure de Paris).</summary>
   </entry>
   <entry>
-    <title>TradingView : gratuit ou payant pour trader les futures ?</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/tradingview/"/>
-    <id>https://basstrading.fr/blog/tradingview/</id>
-    <published>2026-11-29T00:00:00Z</published>
-    <updated>2026-11-29T00:00:00Z</updated>
-    <summary>TradingView gratuit ou payant ? Plans, prix 2026, données CME à 7 €, courtiers futures et limites pour lire le volume : mon avis de trader Nasdaq.</summary>
-  </entry>
-  <entry>
     <title>Stochastique : calcul, réglages, divergences et limites</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/stochastique-trading/"/>
     <id>https://basstrading.fr/blog/stochastique-trading/</id>
@@ -527,14 +551,6 @@
     <published>2026-10-29T00:00:00Z</published>
     <updated>2026-11-22T00:00:00Z</updated>
     <summary>Méthode de trading : pourquoi celle d&#x27;un autre échoue sur toi. Sniper, Marchand, Guetteur ou Horloger ? Trouve ton profil et teste ta méthode sans te mentir.</summary>
-  </entry>
-  <entry>
-    <title>Ichimoku : comment lire le nuage, ses signaux et ses limites</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/ichimoku-trading/"/>
-    <id>https://basstrading.fr/blog/ichimoku-trading/</id>
-    <published>2026-11-21T00:00:00Z</published>
-    <updated>2026-11-21T00:00:00Z</updated>
-    <summary>Ichimoku expliqué simplement : les 5 lignes, le nuage, les signaux, le réglage TradingView, ce que disent les études et ses limites en day trading.</summary>
   </entry>
   <entry>
     <title>SMC trading : ce qui tient vraiment, vu du carnet d&#x27;ordres</title>
@@ -647,14 +663,6 @@
     <published>2026-11-03T00:00:00Z</published>
     <updated>2026-11-03T00:00:00Z</updated>
     <summary>MotiveWave avis 2026 : prix réels, version gratuite Community, footprint, Mac et Linux, comparatif avec Quantower et protocole de test en 14 jours.</summary>
-  </entry>
-  <entry>
-    <title>GoCharting : mon avis sur l&#x27;order flow dans le navigateur</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/gocharting-avis/"/>
-    <id>https://basstrading.fr/blog/gocharting-avis/</id>
-    <published>2026-11-01T00:00:00Z</published>
-    <updated>2026-11-01T00:00:00Z</updated>
-    <summary>GoCharting en 2026 : gratuit ou Premium, données CME, footprint et DOM sur le Nasdaq. Mon avis honnête et la comparaison avec TradingView.</summary>
   </entry>
   <entry>
     <title>Bookmap : lire la heatmap, prix réels et avis de trader</title>
