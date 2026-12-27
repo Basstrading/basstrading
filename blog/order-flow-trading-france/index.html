@@ -669,6 +669,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
 document.querySelectorAll('.yt').forEach((el) => el.addEventListener('click', () => {
   el.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1" title="${el.dataset.titre || 'Vidéo'}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
 }, { once: true }));
+document.querySelectorAll('.yt').forEach((el) => el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } }));
 </script>
 <script src="/v.js" defer></script>
 </body>
