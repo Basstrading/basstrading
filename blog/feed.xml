@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-26T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Psychologie des grands traders : ce qu&#x27;ils ont en commun</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/psychologie-des-grands-traders/"/>
+    <id>https://basstrading.fr/blog/psychologie-des-grands-traders/</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Psychologie des grands traders : leurs règles de risque, leur rapport à la perte, ce que dit la recherche sur le stress et ce que tu peux copier.</summary>
+  </entry>
   <entry>
     <title>Faut-il arrêter le trading ? Les vrais signaux pour décider</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/arreter-le-trading/"/>
@@ -361,12 +369,12 @@
     <summary>Comment utiliser le Volume Profile en trading : repère le POC, la Value Area (VAH, VAL), les HVN et LVN, puis attends la réaction du prix sur ces niveaux.</summary>
   </entry>
   <entry>
-    <title>Tape reading : lire le tape (Time &amp; Sales) en trading</title>
+    <title>Tape reading : repérer icebergs, gros ordres et spoofing</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/tape-reading-flux-ordres/"/>
     <id>https://basstrading.fr/blog/tape-reading-flux-ordres/</id>
     <published>2026-03-28T00:00:00Z</published>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Le tape, c&#x27;est le Time &amp; Sales : chaque transaction, son prix, sa taille, son côté. Tu y repères les gros ordres, l&#x27;accélération du flux et les pièges.</summary>
+    <summary>Sur le NQ ou l&#x27;ES, un print de 100 contrats et plus trahit un gros joueur. Lis le Time &amp; Sales : icebergs, épuisement, spoofing, avec exemples.</summary>
   </entry>
   <entry>
     <title>Absorption en order flow : c&#x27;est quoi, comment la repérer</title>
