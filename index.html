@@ -801,7 +801,7 @@
   </div>
   <div class="method-grid grid4">
     <div class="method-card"><div class="method-num">01</div><h3>Tu sais qui tu es</h3><p>Le profil d'abord : ce que tu fais, pas ce que tu dis. C'est une piste, pas une vérité révélée.</p></div>
-    <div class="method-card"><div class="method-num">02</div><h3>Tu apprends dans l'ordre</h3><p>Plus de 250 leçons vidéo, rangées pour avancer pas à pas. Tu les gardes à vie.</p></div>
+    <div class="method-card"><div class="method-num">02</div><h3>Tu apprends dans l'ordre</h3><p>Plus de 250 leçons vidéo, classées par modules. Tu les gardes à vie.</p></div>
     <div class="method-card"><div class="method-num">03</div><h3>On se voit deux fois par semaine</h3><p>En live, pour apprendre : tes questions, mes réponses, des séances décortiquées ensemble.</p></div>
     <div class="method-card"><div class="method-num">04</div><h3>Tu trades seul</h3><p>C'est le but. Le jour où tu n'as plus besoin de moi pour lire une séance, on a réussi.</p></div>
   </div>
@@ -812,7 +812,7 @@
   <div class="dark-center" style="position:relative;z-index:2">
     <div class="dark-pill">Session en salle</div>
     <a href="/avignon/" style="text-decoration:none;color:inherit"><h2 class="dark-title">Avignon<br>2027.</h2></a>
-    <p class="dark-desc">Cinq jours en direct sur le marché, avec Bass. Vingt places.</p>
+    <p class="dark-desc">Cinq jours en direct sur le marché, avec Bass. Vingt places, 1 890 €.</p>
     <a href="/avignon/" style="text-decoration:none;color:inherit"><div style="font-family:'Outfit',sans-serif;font-size:2.4rem;font-weight:900;margin:28px 0 6px;letter-spacing:-1px">29 mars — 2 avril 2027</div></a>
     <div style="font-size:.92rem;color:rgba(255,255,255,.72);margin-bottom:24px">Avignon, en salle, en petit groupe. Du lundi au vendredi. Inscriptions ouvertes. Sinon en ligne, toute l'année.</div>
     <a href="/avignon/" class="btn-p" style="background:var(--pure);color:var(--bk)">Découvrir le séminaire <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -1314,7 +1314,8 @@ async function sendChat(){
 
 <style>
 /* ==================== CHAT WIDGET ==================== */
-.chat-widget{position:fixed;bottom:24px;right:24px;z-index:9998;font-family:'DM Sans',sans-serif}
+/* Assistant masqué le 28/12/2026 : son modèle n'existe plus (erreur à chaque question). Retirer display:none après avoir redéployé cloudflare-worker/worker.js */
+.chat-widget{display:none;position:fixed;bottom:24px;right:24px;z-index:9998;font-family:'DM Sans',sans-serif}
 .chat-toggle{width:56px;height:56px;border-radius:50%;background:var(--bk);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.25);transition:all .3s;position:absolute;bottom:0;right:0}
 .chat-toggle:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(0,0,0,.35)}
 .chat-icon-close{display:none}
