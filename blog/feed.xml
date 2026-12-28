@@ -6,8 +6,32 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-27T00:00:00Z</updated>
+  <updated>2026-12-28T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Order flow trading : le guide en français (DOM, footprint)</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/order-flow-trading-france/"/>
+    <id>https://basstrading.fr/blog/order-flow-trading-france/</id>
+    <published>2026-03-27T00:00:00Z</published>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>L&#x27;order flow (orderflow), c&#x27;est lire qui achète et qui vend, prix par prix : carnet d&#x27;ordres, Time &amp; Sales, footprint, delta. Guide gratuit sur le Nasdaq.</summary>
+  </entry>
+  <entry>
+    <title>Market Profile et TPO : le guide complet en français</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/market-profile-guide-complet/"/>
+    <id>https://basstrading.fr/blog/market-profile-guide-complet/</id>
+    <published>2026-03-27T00:00:00Z</published>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Lis un Market Profile : TPO, POC, Value Area, Initial Balance, formes de profil et types de journée. Des exemples sur le Nasdaq, en français.</summary>
+  </entry>
+  <entry>
+    <title>Footprint trading : apprendre à analyser un footprint chart</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/footprint-chart-trading/"/>
+    <id>https://basstrading.fr/blog/footprint-chart-trading/</id>
+    <published>2026-03-27T00:00:00Z</published>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Apprendre à lire un footprint chart : bid × ask, delta, imbalances, absorption. Outils footprint comparés (Sierra, ATAS, TradingView) et 3 lectures Nasdaq.</summary>
+  </entry>
   <entry>
     <title>Psychologie des grands traders : ce qu&#x27;ils ont en commun</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/psychologie-des-grands-traders/"/>
@@ -231,30 +255,6 @@
     <published>2026-03-28T00:00:00Z</published>
     <updated>2026-12-17T00:00:00Z</updated>
     <summary>Le carnet d&#x27;ordres (DOM) affiche les ordres limites en attente, prix par prix. Comment le lire sur les futures : murs, ordres retirés, icebergs, lien avec le footprint.</summary>
-  </entry>
-  <entry>
-    <title>Order flow trading : le guide en français (DOM, footprint)</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/order-flow-trading-france/"/>
-    <id>https://basstrading.fr/blog/order-flow-trading-france/</id>
-    <published>2026-03-27T00:00:00Z</published>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <summary>L&#x27;order flow (orderflow), c&#x27;est lire qui achète et qui vend, prix par prix : carnet d&#x27;ordres, Time &amp; Sales, footprint, delta. Guide gratuit sur le Nasdaq.</summary>
-  </entry>
-  <entry>
-    <title>Market Profile et TPO : le guide complet en français</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/market-profile-guide-complet/"/>
-    <id>https://basstrading.fr/blog/market-profile-guide-complet/</id>
-    <published>2026-03-27T00:00:00Z</published>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <summary>Lis un Market Profile : TPO, POC, Value Area, Initial Balance, formes de profil et types de journée. Des exemples sur le Nasdaq, en français.</summary>
-  </entry>
-  <entry>
-    <title>Footprint trading : apprendre à analyser un footprint chart</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/footprint-chart-trading/"/>
-    <id>https://basstrading.fr/blog/footprint-chart-trading/</id>
-    <published>2026-03-27T00:00:00Z</published>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <summary>Apprendre à lire un footprint chart : bid × ask, delta, imbalances, absorption. Outils footprint comparés (Sierra, ATAS, TradingView) et 3 lectures Nasdaq.</summary>
   </entry>
   <entry>
     <title>Copy trading : comment ça marche et pourquoi ça échoue souvent</title>
