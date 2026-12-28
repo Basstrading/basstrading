@@ -15,3 +15,5 @@ images/profils-reseaux
 gen_sitemap.py
 gen_feed.py
 gen_grappes.py
+# Sources de la 3D de l'accueil : seul js/accueil-3d.js est servi
+_sources

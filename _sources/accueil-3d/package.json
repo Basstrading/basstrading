@@ -1,0 +1,1 @@
+{ "private": true, "type": "module", "scripts": { "assembler": "node profil.test.mjs && esbuild index.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=../../js/accueil-3d.js" }, "dependencies": { "three": "0.188.0" }, "devDependencies": { "esbuild": "*" } }
