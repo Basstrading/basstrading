@@ -9,6 +9,14 @@
   <updated>2026-12-28T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
   <entry>
+    <title>Drawdown en trading : le calculer, le limiter et en sortir</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/drawdown-trading/"/>
+    <id>https://basstrading.fr/blog/drawdown-trading/</id>
+    <published>2026-12-28T00:00:00Z</published>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Drawdown en trading : définition, calcul du drawdown maximum, tableau des pertes à rattraper et plan concret pour traverser une série perdante.</summary>
+  </entry>
+  <entry>
     <title>Order flow trading : le guide en français (DOM, footprint)</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/order-flow-trading-france/"/>
     <id>https://basstrading.fr/blog/order-flow-trading-france/</id>
@@ -513,12 +521,12 @@
     <summary>L&#x27;ES vaut 50 $ le point, le MES 5 $ (CME). Valeur du tick, horaires en heure de Paris, marge et échéances : lequel choisir avec un petit compte.</summary>
   </entry>
   <entry>
-    <title>Lucid Trading avis : règles, drawdown et payout (2026)</title>
+    <title>Lucid Trading avis : Flex, Pro, payout 90/10 et pièges</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/lucid-trading/"/>
     <id>https://basstrading.fr/blog/lucid-trading/</id>
     <published>2026-11-15T00:00:00Z</published>
     <updated>2026-11-23T00:00:00Z</updated>
-    <summary>Lucid Trading : mon avis sur cette prop firm futures. Plans Flex, Pro, Direct et Daily, drawdown de fin de journée, cohérence, payouts, pays exclus.</summary>
+    <summary>Lucid Trading : plans Flex, Pro, Direct et Daily, drawdown de fin de journée, règle de cohérence, payouts 90/10 et pays exclus. Mon avis règle par règle.</summary>
   </entry>
   <entry>
     <title>Order flow sur TradingView : ce qu&#x27;on voit et ses limites</title>
@@ -609,12 +617,12 @@
     <summary>RSI en trading : calcul, réglage 14, surachat 70/30, divergences, faux signaux et ce que le flux d&#x27;ordres montre avant lui. Guide pratique et exemple réel.</summary>
   </entry>
   <entry>
-    <title>VWAP TradingView : réglages, bandes et VWAP ancrée (guide)</title>
+    <title>VWAP TradingView : le bon réglage et la VWAP ancrée</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/vwap-tradingview/"/>
     <id>https://basstrading.fr/blog/vwap-tradingview/</id>
     <published>2026-11-10T00:00:00Z</published>
     <updated>2026-11-10T00:00:00Z</updated>
-    <summary>VWAP sur TradingView : l&#x27;ajouter, chaque réglage, les bandes d&#x27;écart-type, la VWAP ancrée, le bug « no volume data » et mon réglage pour le Nasdaq.</summary>
+    <summary>Indicateur VWAP sur TradingView : ancrage Séance, source hlc3, bandes à 1, 2 et 3 écarts-types, VWAP ancrée et le bug « no volume data ». Mon réglage NQ.</summary>
   </entry>
   <entry>
     <title>Price action : ce que c&#x27;est, ce que la bougie ne montre pas</title>
@@ -705,12 +713,12 @@
     <summary>L&#x27;Auction Market Theory (AMT) explique pourquoi le marché se comporte comme il le fait. Acceptation, rejet, équilibre, déséquilibre — la logique profonde derrière chaque mouvement de prix. Par Sébastien Constant.</summary>
   </entry>
   <entry>
-    <title>Tradovate avis : prix, démo, France et limites (2026)</title>
+    <title>Tradovate avis : gratuit, 99 $/mois ou 1 499 $, démo 14 j</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/tradovate-avis/"/>
     <id>https://basstrading.fr/blog/tradovate-avis/</id>
     <published>2026-10-26T00:00:00Z</published>
     <updated>2026-10-26T00:00:00Z</updated>
-    <summary>Tradovate avis : prix des formules, frais cachés, démo de 14 jours, accès depuis la France, lien avec NinjaTrader et TradingView, et vraies limites.</summary>
+    <summary>Tradovate : formule gratuite, 99 $/mois ou 1 499 $ à vie, démo de 14 jours, frais cachés, accès depuis la France. Mon avis de formateur, limites comprises.</summary>
   </entry>
   <entry>
     <title>Pyramider une position : ajouter au gagnant, pas au perdant</title>
