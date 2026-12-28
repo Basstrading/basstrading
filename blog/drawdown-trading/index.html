@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drawdown en trading : le calculer, le limiter et en sortir</title>
+  <meta name="description" content="Drawdown en trading : définition, calcul du drawdown maximum, tableau des pertes à rattraper et plan concret pour traverser une série perdante.">
+  <meta property="og:title" content="Drawdown en trading : le calculer, le limiter et en sortir">
+  <meta property="og:description" content="Drawdown en trading : définition, calcul du drawdown maximum, tableau des pertes à rattraper et plan concret pour traverser une série perdante.">
+  <meta property="og:image" content="https://basstrading.fr/blog/drawdown-trading/blog-drawdown-trading-1.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basstrading.fr/blog/drawdown-trading/blog-drawdown-trading-1.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://basstrading.fr/blog/drawdown-trading/">
+  <meta property="og:site_name" content="BASS Trading">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Drawdown en trading : le calculer, le limiter et en sortir">
+  <meta name="twitter:description" content="Drawdown en trading : définition, calcul du drawdown maximum, tableau des pertes à rattraper et plan concret pour traverser une série perdante.">
+  <link rel="canonical" href="https://basstrading.fr/blog/drawdown-trading/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","@id":"https://basstrading.fr/blog/drawdown-trading/#article","headline":"Drawdown en trading : le calculer, le limiter et en sortir","description":"Drawdown en trading : définition, calcul du drawdown maximum, tableau des pertes à rattraper et plan concret pour traverser une série perdante.","datePublished":"2026-12-28","dateModified":"2026-12-28","inLanguage":"fr-FR","image":"https://basstrading.fr/blog/drawdown-trading/blog-drawdown-trading-1.webp","mainEntityOfPage":"https://basstrading.fr/blog/drawdown-trading/","isPartOf":{"@type":"WebSite","@id":"https://basstrading.fr/#website","name":"BASS Trading","url":"https://basstrading.fr/"},"author":{"@type":"Person","@id":"https://basstrading.fr/#sebastien-constant","name":"Sébastien Constant","url":"https://basstrading.fr/auteur/sebastien-constant/"},"publisher":{"@type":"Organization","@id":"https://basstrading.fr/#organisation","name":"BASS Trading","url":"https://basstrading.fr/","logo":{"@type":"ImageObject","url":"https://basstrading.fr/images/logo-basstrading.png","width":512,"height":512}}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://basstrading.fr"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://basstrading.fr/blog/"},{"@type":"ListItem","position":3,"name":"Drawdown en trading","item":"https://basstrading.fr/blog/drawdown-trading/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qu'est-ce que le drawdown en trading ?","acceptedAnswer":{"@type":"Answer","text":"C'est la baisse de ton capital entre son dernier plus haut et le point le plus bas qui suit, exprimée en pourcentage ou en dollars. Tant que ton compte n'a pas refait un nouveau sommet, tu es en drawdown. Il mesure la chute de ta courbe de capital dans le temps, pas la perte d'un seul trade."}},{"@type":"Question","name":"Comment calculer le drawdown maximum ?","acceptedAnswer":{"@type":"Answer","text":"Prends le plus haut de ta courbe de capital et le plus bas atteint avant de dépasser ce plus haut : drawdown = (plus haut − plus bas) ÷ plus haut × 100. Si ton compte passe de 12 000 $ à 9 000 $, ton drawdown est de 25 %. Le drawdown maximum est le plus grand de ces écarts sur toute la période étudiée."}},{"@type":"Question","name":"Quel est un bon drawdown en trading ?","acceptedAnswer":{"@type":"Answer","text":"Il n'y a pas de chiffre universel, mais un drawdown maximum sous 20 %, idéalement autour de 10 %, reste rattrapable avec un trading normal. Au-delà, l'effort de retour devient disproportionné : −30 % demande +43 %. Ce plafond découle surtout de ton risque par trade, souvent fixé entre 0,5 % et 1 % du capital réel."}},{"@type":"Question","name":"Combien de pertes d'affilée sont normales en trading ?","acceptedAnswer":{"@type":"Answer","text":"Avec une méthode qui gagne 40 % du temps, une série de 7 pertes d'affilée sur 100 trades est courante, et la probabilité de 5 pertes consécutives à un moment donné est d'environ 7,8 %. Au-delà de 12 à 15 pertes, regarde ton journal : la série cache souvent des trades pris hors de ton plan."}},{"@type":"Question","name":"Faut-il arrêter de trader pendant un drawdown ?","acceptedAnswer":{"@type":"Answer","text":"Pas forcément, mais il faut réduire. Je recommande des paliers écrits à l'avance : taille divisée par deux à −5 %, taille minimale à −10 %, pause et relecture du journal à −15 %. Ajoute une perte maximale journalière qui coupe la séance. Ce qu'il ne faut jamais faire : augmenter la taille pour se refaire."}},{"@type":"Question","name":"Peut-on éviter complètement le drawdown ?","acceptedAnswer":{"@type":"Answer","text":"Non. Toute stratégie qui prend du risque traverse des phases de baisse, et une courbe parfaitement lisse cache souvent un risque non coupé. Tu peux en revanche le minimiser : risque par trade faible, pas de positions corrélées, moins de trades pendant les phases de forte volatilité, et une sortie partielle quand ton objectif est atteint."}},{"@type":"Question","name":"Quelle différence entre drawdown et perte ?","acceptedAnswer":{"@type":"Answer","text":"La perte concerne un trade : ton stop est touché, tu perds un montant précis. Le drawdown concerne ton compte entier : c'est l'accumulation des pertes et des gains depuis ton dernier plus haut. Tu peux avoir des trades gagnants pendant un drawdown, tant que ton solde reste sous son sommet précédent."}}]}
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bk:#1D1D1F;--bk2:#111;--bk3:#0A0A0A;--g1:#6E6E73;--g2:#86868B;--g3:#D2D2D7;--g4:#F5F5F7;--wh:#FBFBFD;--pure:#FFF;--green:#00B67A;--blue:#0066FF}
+    html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+    body{font-family:'DM Sans',sans-serif;color:var(--bk);background:var(--pure);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+    .preloader{position:fixed;inset:0;background:var(--bk3);z-index:10001;display:flex;align-items:center;justify-content:center}
+    .pre-word{font-family:'Outfit',sans-serif;font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:16px;text-transform:uppercase;color:var(--pure);overflow:hidden}
+    .pre-word span{display:inline-block;transform:translateY(110%);opacity:0}
+    .pre-line{width:0;height:1px;background:rgba(255,255,255,.3);margin-top:20px}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,245,247,.85);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid rgba(0,0,0,.04);transition:background .4s}
+    .nav-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase;color:var(--bk)}
+    .nav-links{display:flex;gap:28px;list-style:none}.nav-links a{font-size:.74rem;font-weight:500;letter-spacing:.3px;color:var(--g1);transition:color .3s}.nav-links a:hover{color:var(--bk)}
+    .nav-cta{padding:8px 20px;background:var(--bk);color:var(--pure);border:none;border-radius:980px;font-size:.72rem;font-weight:600;transition:all .3s;cursor:pointer;text-decoration:none;display:inline-block}.nav-cta:hover{background:var(--bk2)}
+    .blog-hero{padding:160px 48px 80px;background:var(--g4);position:relative;overflow:hidden}
+    .blog-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,var(--g4));pointer-events:none}
+    .blog-hero-inner{max-width:720px;margin:0 auto}
+    .breadcrumb{display:flex;gap:8px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+    .breadcrumb a,.breadcrumb span{font-size:.68rem;font-weight:500;letter-spacing:.3px;color:var(--g2);transition:color .3s}.breadcrumb a:hover{color:var(--bk)}.breadcrumb .sep{color:var(--g3)}
+    .blog-hero-cat{display:inline-block;padding:5px 14px;border:1px solid rgba(0,102,255,.15);border-radius:980px;font-size:.6rem;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+    .blog-hero-title{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--bk);margin-bottom:20px}
+    .blog-hero-desc{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-bottom:28px}
+    .blog-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .blog-meta-author{display:flex;align-items:center;gap:10px}
+    .blog-meta-avatar{width:36px;height:36px;border-radius:50%;background:var(--bk3);overflow:hidden;flex-shrink:0}.blog-meta-avatar img{width:100%;height:100%;object-fit:cover}
+    .blog-meta-name{font-size:.78rem;font-weight:600;color:var(--bk)}.blog-meta-role{font-size:.65rem;color:var(--g2)}
+    .blog-meta-sep{width:1px;height:24px;background:var(--g3)}
+    .blog-meta-info{font-size:.7rem;color:var(--g2)}.blog-meta-info span{margin-right:16px}
+    .toc{position:sticky;top:90px;background:var(--pure);border:1px solid rgba(0,0,0,.04);border-radius:14px;padding:24px;margin-bottom:32px}
+    .toc-title{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.5px;color:var(--bk);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .toc ol{list-style:none;counter-reset:toc}.toc li{counter-increment:toc}
+    .toc li a{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:.76rem;color:var(--g1);transition:color .3s;border-bottom:1px solid rgba(0,0,0,.03)}.toc li a:hover{color:var(--blue)}
+    .toc li a::before{content:counter(toc,decimal-leading-zero);font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:700;color:var(--g3);min-width:18px}
+    .toc li:last-child a{border-bottom:none}.toc li a.active{color:var(--blue);font-weight:600}.toc li a.active::before{color:var(--blue)}
+    .article-wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;max-width:1020px;margin:0 auto;padding:60px 48px 120px}
+    .article-sidebar{position:relative}.article-body{max-width:700px}
+    .article-body h2{font-family:'Outfit',sans-serif;font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:800;line-height:1.1;letter-spacing:-1px;color:var(--bk);margin:56px 0 16px;padding-top:20px}.article-body h2:first-of-type{margin-top:0}
+    .article-body h3{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.25;letter-spacing:-.3px;color:var(--bk);margin:36px 0 10px}
+    .article-body p{font-size:.9rem;color:var(--g1);line-height:1.85;margin-bottom:18px}
+    .article-body strong{color:var(--bk);font-weight:600}
+    .article-body ul,.article-body ol{margin:0 0 20px 0;padding-left:20px}
+    .article-body li{font-size:.88rem;color:var(--g1);line-height:1.8;margin-bottom:6px}.article-body li strong{color:var(--bk)}
+    .article-body blockquote{margin:28px 0;padding:20px 24px;background:var(--g4);border-left:3px solid var(--bk);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--g1);line-height:1.8;font-style:italic}
+    .article-body blockquote strong{color:var(--bk);font-style:normal}
+    .article-body hr{border:none;border-top:1px solid var(--g4);margin:48px 0}
+    .info-box{margin:28px 0;padding:24px;background:rgba(0,102,255,.03);border:1px solid rgba(0,102,255,.08);border-radius:14px}
+    .info-box-title{font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .info-box p{font-size:.82rem;color:var(--g1);line-height:1.7;margin-bottom:0}
+    .key-concept{margin:32px 0;padding:28px;background:var(--bk3);border-radius:16px;color:var(--pure)}
+    .key-concept-label{font-size:.55rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:10px}
+    .key-concept h4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}
+    .key-concept p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:0}
+    .compare-table{width:100%;margin:24px 0 28px;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+    .compare-table th{background:var(--bk3);color:var(--pure);font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:14px 16px;text-align:left}
+    .compare-table td{padding:12px 16px;font-size:.82rem;color:var(--g1);line-height:1.6;border-bottom:1px solid rgba(0,0,0,.04);background:var(--pure)}
+    .compare-table tr:last-child td{border-bottom:none}.compare-table td:first-child{font-weight:600;color:var(--bk)}
+    .cta-card{margin:48px 0;padding:40px;background:var(--bk3);border-radius:20px;text-align:center;position:relative;overflow:hidden}
+    .cta-card::before{content:'';position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,102,255,.08) 0%,transparent 70%);pointer-events:none}
+    .cta-card-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px}
+    .cta-card h3{font-family:'Outfit',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;color:var(--pure);letter-spacing:-.5px;margin-bottom:8px}
+    .cta-card p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:380px;margin:0 auto 24px}
+    .cta-card .btn-p{background:var(--pure);color:var(--bk)}.cta-card .btn-p:hover{box-shadow:0 8px 30px rgba(255,255,255,.15)}
+    .faq-sec{padding:80px 48px 100px;background:var(--g4)}
+    .faq-list{max-width:680px;margin:40px auto 0}.fi{border-bottom:1px solid rgba(0,0,0,.06)}
+    .fq{width:100%;text-align:left;padding:18px 0;background:none;border:none;font-size:.85rem;font-weight:600;font-family:'DM Sans',sans-serif;color:var(--bk);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px;transition:color .3s}.fq:hover{color:var(--g1)}
+    .fq-icon{width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.04);display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:all .4s;flex-shrink:0;color:var(--g2)}
+    .fa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}.fa.open{max-height:280px;padding-bottom:14px}
+    .fa p{font-size:.8rem;color:var(--g1);line-height:1.7;margin-bottom:0}.fi.active .fq-icon{background:var(--bk);color:var(--pure);transform:rotate(45deg)}
+    .related-sec{padding:80px 48px;background:var(--pure);border-top:1px solid var(--g4)}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1060px;margin:40px auto 0}
+    .related-card{display:block;padding:28px;background:var(--g4);border-radius:16px;transition:all .4s;text-decoration:none;color:var(--bk)}
+    .related-card:hover{background:var(--pure);box-shadow:0 8px 30px rgba(0,0,0,.06);transform:translateY(-2px)}
+    .related-cat{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+    .related-card h3{font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;line-height:1.3;letter-spacing:-.3px;margin-bottom:8px}
+    .related-card p{font-size:.78rem;color:var(--g1);line-height:1.6;margin-bottom:14px}
+    .related-link{font-size:.72rem;font-weight:600;color:var(--blue);letter-spacing:.3px}
+    .footer{background:var(--bk3);color:var(--pure);padding:56px 48px 28px}
+    .ft-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:48px;flex-wrap:wrap;gap:32px}
+    .ft-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase}
+    .ft-cols{display:flex;gap:80px}
+    .ft-col-title{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:12px}
+    .ft-col a{display:block;font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .3s}.ft-col a:hover{color:var(--pure)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:.6rem;color:rgba(255,255,255,.2)}
+    .ft-bottom a{color:rgba(255,255,255,.2);transition:color .3s;margin-left:20px}.ft-bottom a:hover{color:rgba(255,255,255,.5)}
+    .disclaimer{padding:12px 48px;background:var(--bk3);font-size:.58rem;color:rgba(255,255,255,.12);text-align:center;line-height:1.6;border-top:1px solid rgba(255,255,255,.03)}
+    .sec-center{text-align:center;max-width:680px;margin:0 auto}
+    .sec-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--g2);margin-bottom:10px}
+    .sec-title{font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px;color:var(--bk);margin-bottom:16px}
+    .btn-p{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--bk);color:var(--pure);border-radius:980px;font-size:.85rem;font-weight:600;transition:all .3s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;text-decoration:none}
+    .btn-p:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+    .btn-p svg{width:13px;height:13px;transition:transform .3s}.btn-p:hover svg{transform:translateX(3px)}
+    .reading-progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9999;width:0;transition:width .1s linear}
+    @media(max-width:900px){.nav{padding:14px 20px}.nav-links{display:none}.blog-hero{padding:120px 20px 60px}.article-wrap{grid-template-columns:1fr;padding:40px 20px 80px}.article-sidebar{display:none}.related-grid{grid-template-columns:1fr}.related-sec,.faq-sec{padding:60px 20px}.ft-cols{flex-direction:column;gap:28px}.footer{padding:40px 20px 20px}.disclaimer{padding:10px 16px}.cta-card{padding:28px 20px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .article-body a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500}.article-body a:hover{text-decoration-thickness:2px}
+</style>
+<style>/* 28/10/2026 : débordement mobile (colonne de grille sans min-width) */.article-wrap>*,.article-layout>*{min-width:0}.article-body table,.compare-table{display:block;overflow-x:auto;max-width:100%}.article-body pre{overflow-x:auto}.article-body img{max-width:100%;height:auto}</style>
+<style>/* 25/11/2026 : h4 passés en h3 (niveaux de titres sans saut), même rendu */.article-body h3.hh4{font-family:inherit;font-size:1em;font-weight:700;color:inherit;margin:0;line-height:inherit}.key-concept h3.hh4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}</style>
+<style>
+.yt{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;cursor:pointer}
+.yt::after{content:"";position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/30px no-repeat}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt:has(iframe)::after{display:none}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "@id": "https://basstrading.fr/blog/footprint-chart-trading/#video", "name": "La formation Footprint", "description": "Bass explique le footprint sur sa chaîne YouTube : la différence avec le carnet d'ordres, la lecture en diagonale, le delta, les stacked imbalances et la checklist.", "thumbnailUrl": "https://i.ytimg.com/vi/FLBONXJWCoM/hqdefault.jpg", "uploadDate": "2026-07-05T16:00:11Z", "duration": "PT1H19M30S", "embedUrl": "https://www.youtube-nocookie.com/embed/FLBONXJWCoM", "contentUrl": "https://www.youtube.com/watch?v=FLBONXJWCoM", "inLanguage": "fr", "author": {"@id": "https://basstrading.fr/#sebastien-constant"}, "hasPart": [{"@type": "Clip", "name": "Quelle différence entre le carnet d'ordres et le footprint ?", "startOffset": 189, "endOffset": 210, "url": "https://www.youtube.com/watch?v=FLBONXJWCoM&t=189s"}, {"@type": "Clip", "name": "Pourquoi un footprint se lit-il en diagonale ?", "startOffset": 832, "endOffset": 873, "url": "https://www.youtube.com/watch?v=FLBONXJWCoM&t=832s"}, {"@type": "Clip", "name": "C'est quoi le delta d'une bougie ?", "startOffset": 1117, "endOffset": 1223, "url": "https://www.youtube.com/watch?v=FLBONXJWCoM&t=1117s"}, {"@type": "Clip", "name": "C'est quoi une stacked imbalance ?", "startOffset": 3059, "endOffset": 3184, "url": "https://www.youtube.com/watch?v=FLBONXJWCoM&t=3059s"}, {"@type": "Clip", "name": "Faut-il regarder le footprint en permanence ?", "startOffset": 4554, "endOffset": 4615, "url": "https://www.youtube.com/watch?v=FLBONXJWCoM&t=4554s"}]}</script>
+</head>
+<body>
+
+<div class="preloader" id="preloader"><div style="text-align:center"><div class="pre-word"><span>B</span><span>A</span><span>S</span><span>S</span></div><div class="pre-line" id="preLine"></div></div></div>
+<div class="reading-progress" id="readingProgress"></div>
+
+<nav class="nav" id="nav">
+  <a href="https://basstrading.fr" class="nav-logo">BASS</a>
+  <ul class="nav-links">
+    <li><a href="https://basstrading.fr/#methode">Méthode</a></li>
+    <li><a href="https://basstrading.fr#resultats">Résultats</a></li>
+    <li><a href="https://basstrading.fr#avis">Avis</a></li>
+    <li><a href="https://basstrading.fr#faq">FAQ</a></li>
+    <li><a href="/formations/">Formations</a></li>
+    <li><a href="https://basstrading.fr/blog/">Blog</a></li>
+  </ul>
+  <a href="https://basstrading.fr/p/formation-offerte/?src=blog-drawdown-trading-menu" class="nav-cta">Formation offerte</a>
+</nav>
+<main id="contenu">
+
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="https://basstrading.fr">Accueil</a><span class="sep">/</span>
+      <a href="https://basstrading.fr/blog/">Blog</a><span class="sep">/</span>
+      <span>Drawdown en trading</span>
+    </nav>
+    <div class="blog-hero-cat">Gestion du risque</div>
+    <h1 class="blog-hero-title">Drawdown en trading : le calculer, le limiter et en sortir</h1>
+    <p class="blog-hero-desc">Le drawdown, c&#39;est la baisse de ton compte depuis son plus haut. Ce n&#39;est pas le chiffre qui te tue : c&#39;est ce que tu fais quand il apparaît. Voici comment le calculer, quel niveau accepter, pourquoi −50 % demande +100 %, et le plan que j&#39;applique pendant une série de pertes.</p>
+    <div class="blog-meta">
+      <div class="blog-meta-author">
+        <div class="blog-meta-avatar"><img src="../../images/bass-presenting.jpg" alt="Sébastien Constant" loading="lazy"></div>
+        <div><div class="blog-meta-name"><a href="/auteur/sebastien-constant/" rel="author" style="color:inherit;text-decoration:none">Sébastien Constant</a></div><div class="blog-meta-role">Trader & Formateur Order Flow</div></div>
+      </div>
+      <div class="blog-meta-sep"></div>
+      <div class="blog-meta-info"><span>Décembre 2026</span><span>15 min de lecture</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="article-wrap">
+  <aside class="article-sidebar">
+    <div class="toc">
+      <div class="toc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg> Sommaire</div>
+      <ol>
+        <li><a href="#le-drawdown-en-trading-c-est-quoi-exacte">Le drawdown en trading, c&#39;est quoi exactement ?</a></li>
+        <li><a href="#comment-calculer-ton-drawdown-et-ton-dra">Comment calculer ton drawdown et ton drawdown maximum ?</a></li>
+        <li><a href="#pourquoi-une-perte-de-50-demande-100-pou">Pourquoi une perte de 50 % demande +100 % pour revenir ?</a></li>
+        <li><a href="#combien-de-temps-faut-il-pour-sortir-d-u">Combien de temps faut-il pour sortir d&#39;un drawdown ?</a></li>
+        <li><a href="#une-serie-de-pertes-c-est-normal-ou-c-es">Une série de pertes, c&#39;est normal ou c&#39;est ta méthode ?</a></li>
+        <li><a href="#quel-drawdown-maximum-est-acceptable-en-">Quel drawdown maximum est acceptable en trading ?</a></li>
+        <li><a href="#drawdown-en-prop-firm-pourquoi-ton-compt">Drawdown en prop firm : pourquoi ton compte de 50 000 en fait 2 000</a></li>
+        <li><a href="#que-faire-pendant-une-serie-perdante-mon">Que faire pendant une série perdante ? Mon plan en 5 étapes</a></li>
+        <li><a href="#les-4-erreurs-qui-transforment-un-drawdo">Les 4 erreurs qui transforment un drawdown en compte vidé</a></li>
+        <li><a href="#pourquoi-tu-ne-vis-pas-un-drawdown-comme">Pourquoi tu ne vis pas un drawdown comme ton voisin</a></li>
+        <li><a href="#ce-que-le-drawdown-ne-te-dit-pas-ses-lim">Ce que le drawdown ne te dit pas (ses limites)</a></li>
+        <li><a href="#peut-on-eliminer-le-drawdown-et-comment-">Peut-on éliminer le drawdown, et comment le minimiser ?</a></li>
+        <li><a href="#le-drawdown-en-resume-et-ton-action-pour">Le drawdown en résumé, et ton action pour ce soir</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <article class="article-body">
+    <h2 id="le-drawdown-en-trading-c-est-quoi-exacte">Le drawdown en trading, c&#39;est quoi exactement ?</h2>
+    <p>Tu as gagné pendant trois semaines, ton compte a atteint un nouveau sommet, puis cinq trades perdants l&#39;ont fait redescendre. Tu te demandes si c&#39;est normal, à partir de quand il faut s&#39;inquiéter, et surtout quoi faire maintenant. C&#39;est exactement la question de cet article.</p>
+<p><b>Le drawdown est la baisse de ton capital entre son dernier plus haut et le point le plus bas qui suit, exprimée en pourcentage ou en dollars, tant que ce plus haut n&#39;a pas été dépassé.</b></p>
+<p>Dit autrement : c&#39;est la distance entre le sommet de ta courbe de capital et le creux où tu te trouves. Tant que tu n&#39;as pas refait un nouveau plus haut, tu es « en drawdown ». Ce n&#39;est pas une perte sur un trade, c&#39;est une mesure de la chute de ton compte dans le temps.</p>
+<p>Le mot vient de l&#39;anglais <em>to draw down</em>, « tirer vers le bas ». Dans les métiers financiers, il désigne la même chose pour un compte de trading, un portefeuille ou un seul actif : la perte de valeur entre un sommet et un creux sur une période donnée. C&#39;est l&#39;un des premiers chiffres qu&#39;on regarde pour évaluer une performance, parce qu&#39;il correspond à ce que tu as vraiment vécu, pas à une moyenne.</p>
+<h3>Trois mots à ne pas confondre</h3>
+<ul><li><b>La perte</b> : ce que tu perds sur un trade précis (ton stop touché).</li><li><b>Le drawdown courant</b> : où tu en es aujourd&#39;hui par rapport à ton dernier sommet.</li><li><b>Le drawdown maximum</b> : la pire chute sommet-creux qu&#39;a connue ton compte (ou ta stratégie) sur toute la période observée.</li></ul>
+<p>Je n&#39;ai jamais vu un trader sans drawdown. Ceux qui disent le contraire te montrent une partie de leur courbe. La vraie question n&#39;est pas « comment l&#39;éviter », mais <b>comment le garder assez petit pour qu&#39;il reste un incident et pas une fin de carrière</b>.</p>
+<p>Pour ça, il faut d&#39;abord savoir le mesurer correctement. C&#39;est ce qu&#39;on fait juste après.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/drawdown-trading/blog-drawdown-trading-1.webp" alt="Bandeau de cotations lumineux en rouge et vert dans la salle d&#39;une bourse, symbole des baisses de capital" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Les chiffres rouges font partie du métier : ce qui compte, c&#39;est la profondeur et la durée de la baisse.<br><span style="font-size:.85em">Photo : <a href="https://commons.wikimedia.org/wiki/File:Market_centre_in_Tokyo_stock_exchange.jpg" rel="noopener" target="_blank">ehnmark</a>, <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener license" target="_blank">CC BY 2.0</a></span></figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="comment-calculer-ton-drawdown-et-ton-dra">Comment calculer ton drawdown et ton drawdown maximum ?</h2>
+    <p>Le calcul tient en une ligne : <b>drawdown = (plus haut − plus bas) ÷ plus haut × 100</b>. Le plus haut, c&#39;est le sommet de ta courbe de capital ; le plus bas, le point le plus bas atteint avant que tu ne dépasses ce sommet.</p>
+<h3>Un exemple de compte, pas à pas</h3>
+<p>Prends un compte qui évolue ainsi sur quelques mois : 10 000 $ → 12 000 $ → 9 000 $ → 11 000 $ → 13 000 $.</p>
+<ul><li>Le sommet de référence est 12 000 $.</li><li>Le creux qui suit est 9 000 $.</li><li>Le drawdown maximum vaut donc (12 000 − 9 000) ÷ 12 000 = <b>25 %</b>, soit 3 000 $.</li><li>Le passage à 11 000 $ ne termine pas le drawdown : tu es encore sous 12 000 $. Il ne se termine qu&#39;au moment où le compte repasse au-dessus de 12 000 $, en route vers 13 000 $.</li></ul>
+<p>Note un piège classique : le compte est passé de 10 000 à 9 000, soit −10 % par rapport au capital initial. Mais ton vrai drawdown est de 25 %, <b>parce qu&#39;il se mesure depuis le plus haut, pas depuis le capital de départ</b>. C&#39;est ce chiffre-là qui dit ce que ta méthode t&#39;a fait vivre.</p>
+<h3>Drawdown absolu, relatif, courant : les différences</h3>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Mesure</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Ce qu&#39;elle compare</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Dans l&#39;exemple</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Drawdown absolu</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Capital initial vs plus bas</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">10 000 → 9 000 = −10 %</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Drawdown maximum (relatif)</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Plus haut vs plus bas qui suit</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">12 000 → 9 000 = −25 %</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Drawdown courant</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Dernier plus haut vs aujourd&#39;hui</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">0 % une fois à 13 000</td></tr></tbody></table></div>
+<p>Le Wikipédia anglais résume bien les deux notions qui comptent : le drawdown maximum est la pire perte « du sommet au creux », et sa durée est le temps qui sépare deux nouveaux plus hauts de capital (<a href="https://en.wikipedia.org/wiki/Drawdown_%28economics%29">fiche Drawdown en économie</a>).</p>
+<h3>Drawdown et volatilité : pas la même chose</h3>
+<p>La volatilité mesure l&#39;amplitude des variations, à la hausse comme à la baisse. Le drawdown ne regarde que la baisse que tu as vraiment subie. Une stratégie très volatile mais qui refait vite ses plus hauts peut avoir un drawdown plus supportable qu&#39;une stratégie calme qui glisse lentement pendant six mois.</p>
+<p>Mon conseil pratique : <b>tiens ta courbe de capital à la main dans ton journal</b>, une ligne par jour. Colonne « plus haut atteint », colonne « solde du jour », colonne « drawdown en % ». Trente secondes par soir, et tu ne te mens plus.</p>
+<p>Reste un point que la plupart des traders découvrent trop tard : les pourcentages ne se rattrapent pas à l&#39;identique.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/drawdown-trading/blog-drawdown-trading-2.webp" alt="Formule du calcul du drawdown en trading : plus haut moins plus bas, divisé par le plus haut" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Le drawdown se mesure toujours depuis le plus haut de ta courbe de capital.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="pourquoi-une-perte-de-50-demande-100-pou">Pourquoi une perte de 50 % demande +100 % pour revenir ?</h2>
+    <p>Parce que le gain se calcule sur un capital plus petit. Si tu perds 50 % de 10 000 $, il te reste 5 000 $ ; pour revenir à 10 000 $, il faut gagner 5 000 $ sur 5 000 $, soit +100 %. La formule : <b>gain nécessaire = perte ÷ (1 − perte)</b>.</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Drawdown</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Gain nécessaire pour revenir</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−5 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">+5,3 %</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−10 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">+11,1 %</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−20 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">+25 %</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−30 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">+42,9 %</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−40 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">+66,7 %</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−50 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">+100 %</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−75 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">+300 %</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−90 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">+900 %</td></tr></tbody></table></div>
+<p>Jusqu&#39;à −10 %, l&#39;effort de retour est presque symétrique. Au-delà de −20 %, il devient disproportionné. C&#39;est toute la logique de la gestion du risque : <b>on ne cherche pas à éviter les pertes, on cherche à rester dans la zone où elles se rattrapent avec un trading normal</b>.</p>
+<h3>Ce que ce tableau change dans ta tête</h3>
+<p>Quand tu es à −10 %, tu as besoin de quelques bons trades. Quand tu es à −40 %, tu as besoin d&#39;un exploit. Et un trader qui a besoin d&#39;un exploit prend des trades d&#39;exploit : taille augmentée, stop élargi, entrée forcée. C&#39;est là que la courbe plonge.</p>
+<p>C&#39;est pour ça que je le répète : <b>pense aux pertes avant de penser aux gains</b>. Ta première mission n&#39;est pas de faire +30 % de rendement cette année, c&#39;est de ne jamais descendre dans la partie basse de ce tableau.</p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p><b>À retenir</b></p>
+<ul><li>Le drawdown se mesure depuis le plus haut, jamais depuis ton capital de départ.</li><li>−10 % demande +11 % ; −50 % demande +100 %.</li><li>Au-delà de −20 %, le retour demande des performances que peu de méthodes produisent sans prise de risque excessive.</li></ul></aside>
+<p>Mais il n&#39;y a pas que la profondeur qui fait mal. Il y a aussi le temps.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/drawdown-trading/blog-drawdown-trading-3.webp" alt="Gain nécessaire pour rattraper un drawdown : moins 10, 20, 50 et 75 pour cent" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Plus le creux est profond, plus le gain nécessaire pour revenir explose.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="combien-de-temps-faut-il-pour-sortir-d-u">Combien de temps faut-il pour sortir d&#39;un drawdown ?</h2>
+    <p>Ça dépend de deux choses : la profondeur du creux et le rythme normal de ta méthode. Un drawdown de 5 % sur une méthode qui fait en moyenne 3 % par mois peut se refermer en quelques semaines. Un drawdown de 30 % sur la même méthode peut prendre plus d&#39;un an, si tu ne changes rien entre-temps.</p>
+<h3>La durée pèse autant que la profondeur</h3>
+<p>En 1987, Peter Martin et Byron McCann ont créé l&#39;Ulcer Index, un indicateur qui mesure justement la profondeur et la durée des baisses en pourcentage depuis les plus hauts précédents (<a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/ulcer-index">présentation sur ChartSchool de StockCharts</a>). Le nom n&#39;est pas un hasard : <b>ce qui use un investisseur, ce n&#39;est pas seulement de perdre, c&#39;est de rester longtemps sous son sommet</b>.</p>
+<p>Une baisse de 8 % sur trois jours, on l&#39;encaisse. Une baisse de 8 % qui traîne pendant deux mois, avec des petits rebonds qui ne refont jamais le plus haut, c&#39;est là qu&#39;on commence à douter de tout : de la méthode, du marché, de soi.</p>
+<h3>Comment raccourcir un drawdown sans prendre plus de risque</h3>
+<ul><li><b>Ne pas augmenter la taille pour « aller plus vite ».</b> C&#39;est l&#39;erreur qui transforme un drawdown de 3 semaines en drawdown de 6 mois.</li><li>Réduire la taille tant que tu es sous un seuil fixé à l&#39;avance (je te donne mes repères plus bas).</li><li>Ne garder que tes meilleurs setups, ceux que tu connais par cœur.</li><li>Mesurer la durée dans ton journal : nombre de jours depuis le dernier plus haut. Un chiffre qui monte tranquillement, c&#39;est une information, pas un drame.</li></ul>
+<p>Un drawdown long n&#39;est donc pas forcément le signe d&#39;une méthode cassée. Mais alors, comment savoir si une série de pertes est normale ?</p>
+
+    <hr>
+
+    <h2 id="une-serie-de-pertes-c-est-normal-ou-c-es">Une série de pertes, c&#39;est normal ou c&#39;est ta méthode ?</h2>
+    <p>Une série de pertes est mathématiquement normale, même avec une bonne méthode. Si ta stratégie gagne 40 % du temps, elle perd 60 % du temps. La probabilité d&#39;enchaîner 5 pertes d&#39;affilée sur un moment donné est alors de 0,6 × 0,6 × 0,6 × 0,6 × 0,6 = <b>7,8 %</b>. Sur une année de trading, ça arrivera, et plusieurs fois.</p>
+<h3>Ce que dit une simulation simple</h3>
+<p>J&#39;ai fait tourner une simulation : 20 000 séries de 100 trades, avec une méthode qui gagne 40 % du temps et rapporte 2 fois le risque quand elle gagne (2R). C&#39;est une méthode gagnante sur la durée. Pourtant :</p>
+<ul><li>la plus longue série de pertes la plus fréquente sur 100 trades est de <b>7 pertes d&#39;affilée</b> ;</li><li>le creux médian atteint environ <b>10 fois le risque par trade</b> (10R) ;</li><li>dans 10 % des cas, le creux dépasse <b>17R</b>.</li></ul>
+<p>C&#39;est une simulation, pas une promesse ni une statistique de marché. Mais elle permet de comprendre une chose essentielle : <b>même une méthode correcte te fera vivre des creux de 10 à 17 fois ton risque par trade</b>. Si tu n&#39;as pas prévu ça, tu vas abandonner une bonne méthode au pire moment.</p>
+<h3>Quand ce n&#39;est plus du money management</h3>
+<p>Dans ma vidéo sur le risque par trade, je le dis franchement : « si tu perds 100 dollars sur un trade, tu sais que tu peux perdre 20 fois d&#39;affilé avant de cramer le compte ». Et j&#39;ajoute : « si tu perds 20 fois d&#39;affilée, c&#39;est que tu as un problème qui n&#39;est plus de l&#39;ordre du money management, mais qui est un problème de trading » (<a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=2225s">le passage, à 37 min 05</a>).</p>
+<p>C&#39;est la ligne de partage. Jusqu&#39;à 7 ou 8 pertes, tu es dans la variance normale. Au-delà de 12 ou 15, <b>regarde ton journal</b> : est-ce que tu as vraiment pris tes setups, ou est-ce que tu as forcé ? Dans la grande majorité des cas, la série longue cache des trades hors plan.</p>
+<p>Reste à savoir quelle profondeur tu peux accepter. Tout part d&#39;un seul chiffre : ton risque par trade.</p>
+
+    <hr>
+
+    <h2 id="quel-drawdown-maximum-est-acceptable-en-">Quel drawdown maximum est acceptable en trading ?</h2>
+    <p>Il n&#39;y a pas de chiffre universel, mais il y a un ordre de grandeur sain : <b>un drawdown maximum qui reste sous 20 % du capital, et idéalement autour de 10 %, se rattrape avec un trading normal</b>. Au-delà, tu entres dans la partie du tableau où le retour devient un exploit. Et ce plafond, tu ne le choisis pas en direct : il découle de ton risque par trade.</p>
+<h3>Le risque par trade décide de tout</h3>
+<p>Voici ce que donnent les séries de pertes de la simulation selon le pourcentage risqué à chaque trade (calcul composé, chaque perte est prise sur le capital restant) :</p>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Risque par trade</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">10 pertes de suite</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">17 pertes de suite</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">1 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−9,6 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−15,7 %</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">2 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−18,3 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−29,1 %</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">5 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−40,1 %</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">−58 %</td></tr></tbody></table></div>
+<p>Avec 1 % par trade, la pire série plausible te laisse dans la zone rattrapable. Avec 5 %, une série que la simulation juge banale t&#39;envoie à −40 %, là où il faut +67 % pour revenir. <b>Même méthode, même trader, autre issue.</b></p>
+<p>Je détaille comment fixer ce pourcentage, contrat par contrat, dans mon guide sur <a href="https://basstrading.fr/blog/combien-risquer-par-trade/">combien risquer par trade</a>. Et si tu trades le Nasdaq, la différence entre le contrat standard et le micro change complètement ton drawdown : je la compare dans <a href="https://basstrading.fr/blog/nq-ou-mnq/">NQ ou MNQ</a>.</p>
+<h3>Mon repère concret</h3>
+<p>Sur mes propres entrées, je pars souvent avec 2 micros MNQ et un stop de 20 points, soit 80 $ de risque (le micro vaut 2 $ par point). J&#39;ajoute seulement si le trade va dans mon sens, jamais l&#39;inverse. Ce qui compte, ce n&#39;est pas le montant : <b>c&#39;est que 20 pertes de suite à ce niveau ne m&#39;empêchent pas de trader le lendemain</b>.</p>
+<aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p><b>À retenir</b></p>
+<ul><li>Fixe d&#39;abord le drawdown maximum que tu acceptes (10 à 20 %).</li><li>Déduis-en ton risque par trade (souvent 0,5 à 1 % du capital réel).</li><li>Vérifie que 17 pertes de suite ne te sortent pas de la zone rattrapable.</li></ul></aside>
+<p>Il y a un cas où ce raisonnement change complètement : quand on te prête un compte.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/drawdown-trading/blog-drawdown-trading-4.webp" alt="Tableau du drawdown selon le risque par trade de 1, 2 et 5 pour cent après 10 et 17 pertes" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Même méthode, même série de pertes : seul le risque par trade change l&#39;issue.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="drawdown-en-prop-firm-pourquoi-ton-compt">Drawdown en prop firm : pourquoi ton compte de 50 000 en fait 2 000</h2>
+    <p>En prop firm, le drawdown n&#39;est plus une mesure : <b>c&#39;est la règle qui fait sauter le compte</b>. Si tu touches la limite, tu perds le compte, quel que soit ton historique. Et cette limite est souvent bien plus petite que le capital affiché.</p>
+<p>Je le dis cash dans ma vidéo : « J&#39;ai un drawdown à 2 000, j&#39;ai un compte à 50 000, donc la vraie réalité, c&#39;est que tu as un compte à 2 000. Les 50 000, c&#39;est du vent, c&#39;est du marketing. » (<a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=1273s">le passage, à 21 min 13</a>)</p>
+<h3>Ce que ça change dans ton calcul</h3>
+<p>Si ta marge réelle est de 2 000 $, ton 1 % de risque, c&#39;est 20 $, pas 500 $. Un trader qui risque 1 % de 50 000 $ sur un compte qui saute à 2 000 $ de perte peut perdre son compte en 4 trades. Le même trader qui calcule sur 2 000 $ en a des dizaines devant lui.</p>
+<p>C&#39;est pour ça que je dis qu&#39;à 2 000 $ de marge, tu es « 100 % fragile », qu&#39;à 5 000 tu l&#39;es un peu moins, et qu&#39;à 20 000 tu commences à être confortable. <b>Le chiffre qui compte, c&#39;est la distance entre ton solde et la ligne qui coupe tout.</b> C&#39;est aussi pour ça que je conseille de construire un coussin avant de penser au retrait : je l&#39;explique dans mon article sur le <a href="https://basstrading.fr/blog/premier-payout-prop-firm/">premier payout en prop firm</a>.</p>
+<h3>Statique, suiveur, de fin de journée</h3>
+<p>Les prop firms futures utilisent plusieurs types de drawdown (fixe, suiveur en temps réel, suiveur en fin de journée), et ils ne se gèrent pas du tout pareil : un drawdown suiveur monte avec tes gains latents et peut te coincer sur un trade gagnant qui se retourne. J&#39;ai écrit un article entier sur ce sujet : <a href="https://basstrading.fr/blog/drawdown-prop-firm-futures/">le drawdown en prop firm futures, type par type</a>. Je n&#39;en recommande aucune : c&#39;est une voie parmi d&#39;autres, et elle ne convient pas à tout le monde (mon point de vue complet est dans <a href="https://basstrading.fr/blog/prop-firm-futures/">prop firm futures</a>).</p>
+<p>Que tu trades ton argent ou celui d&#39;une firme, la question devient la même au troisième trade perdant : qu&#39;est-ce que je fais maintenant ?</p>
+
+    <hr>
+
+    <h2 id="que-faire-pendant-une-serie-perdante-mon">Que faire pendant une série perdante ? Mon plan en 5 étapes</h2>
+    <p>La réponse courte : <b>tu réduis, tu t&#39;arrêtes à temps, et tu regardes ton journal avant de toucher à ta méthode</b>. Le plan doit être écrit avant la série, parce que pendant, ton cerveau ne raisonne plus.</p>
+<p>Je l&#39;explique dans ma vidéo avec une scène que beaucoup de traders connaissent : une journée où tu perds mille dollars, ça ampute la moitié de ton capital, et « dans ton cerveau il se passe quelque chose d&#39;irrationnel ». Tu te dis « foutu pour foutu, on va rentrer un peu plus lourd pour essayer de regagner cette fameuse perte ». Et comme je le dis dans <a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=1703s">ma vidéo, à 28 min 23</a> : « c&#39;est souvent là qu&#39;on meurt ».</p>
+<h3>Étape 1 : la perte maximale du jour</h3>
+<p>Tu fixes un montant au-delà duquel tu coupes la plateforme pour la journée. Pas de discussion, pas de « dernier trade ». J&#39;explique comment la calculer dans mon article sur la <a href="https://basstrading.fr/blog/perte-maximale-journaliere-trading/">perte maximale journalière</a>.</p>
+<h3>Étape 2 : les paliers de réduction</h3>
+<p>Exemple de paliers que je recommande d&#39;écrire dans ton plan :</p>
+<ul><li>drawdown de 5 % : taille divisée par deux ;</li><li>drawdown de 10 % : taille minimale (1 micro), seulement tes setups A ;</li><li>drawdown de 15 % : pause d&#39;une semaine, relecture complète du journal.</li></ul>
+<p>Tu ne remontes la taille qu&#39;après avoir regagné une partie du creux, par exemple la moitié.</p>
+<h3>Étape 3 : le journal avant la méthode</h3>
+<p>Avant de conclure que ta méthode est morte, reprends les 20 derniers trades. Combien respectaient ton plan ? <b>Si la moitié étaient hors plan, le problème n&#39;est pas la méthode.</b></p>
+<h3>Étape 4 : le stop, jamais déplacé</h3>
+<p>Un stop élargi « pour laisser respirer » pendant une série perdante, c&#39;est un risque doublé sans le dire. Je détaille les bons placements dans mon guide du <a href="https://basstrading.fr/blog/stop-loss-trading/">stop loss en trading</a>.</p>
+<h3>Étape 5 : le coussin de survie</h3>
+<p>Il y a une somme que tu ne touches jamais, même pour « te refaire ». Je l&#39;appelle le coussin de survie. Tant qu&#39;il est intact, tu peux reprendre demain.</p>
+<p>La méthode complète pour construire ce plan, avec mes séances commentées sur le Nasdaq, est dans ma <a href="https://basstrading.fr/l/X9DQhQ">formation offerte</a>. Elle commence par le risque, justement, parce que c&#39;est là que tout se joue.</p>
+<p>Ce plan protège ton compte. Mais il ne sert à rien si tu tombes dans les erreurs qui suivent.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/drawdown-trading/blog-drawdown-trading-5.webp" alt="Plan en étapes pour traverser un drawdown en trading : réduire, s&#39;arrêter, relire son journal" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Le plan s&#39;écrit avant la série perdante, jamais pendant.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="les-4-erreurs-qui-transforment-un-drawdo">Les 4 erreurs qui transforment un drawdown en compte vidé</h2>
+    <p>Un drawdown modéré devient catastrophique presque toujours de la même façon : <b>le trader essaie de réparer vite au lieu de réparer bien</b>.</p>
+<h3>Erreur 1 : doubler pour se refaire</h3>
+<p>C&#39;est la règle que je martèle : ne jamais surtailler une entrée pour te refaire. « Si à chaque fois tu te dis : je double pour regagner ce que je viens de perdre, tu augmentes de deux fois ton risque, et c&#39;est comme ça que tu rentres dans la spirale infernale où tu te fais éclater » (<a href="https://www.youtube.com/watch?v=3YvoeD-_BEc&amp;t=2281s">le passage, à 38 min 01</a>). Après 3 doublements, tu risques 8 fois ta taille normale sur un seul trade, au moment où tu es le moins lucide.</p>
+<h3>Erreur 2 : moyenner à la baisse</h3>
+<p>Ajouter à une position perdante pour « améliorer ton prix moyen », c&#39;est transformer une petite perte prévue en grosse perte imprévue. Si tu veux ajouter à une position, fais-le dans le sens du trade, sur une position déjà gagnante : c&#39;est ce que j&#39;explique dans <a href="https://basstrading.fr/blog/pyramider-position-trading/">pyramider une position</a>.</p>
+<h3>Erreur 3 : changer de méthode tous les quinze jours</h3>
+<p>Chaque méthode a ses séries perdantes. Si tu en changes à chaque creux, tu ne gardes que les débuts de drawdown de toutes les méthodes, sans jamais connaître leurs remontées. Choisir une <a href="https://basstrading.fr/blog/methode-de-trading/">méthode de trading</a> adaptée à ton caractère, et la garder assez longtemps pour la juger, c&#39;est déjà la moitié du travail.</p>
+<h3>Erreur 4 : trader le compte, pas le marché</h3>
+<p>Quand tu regardes ton solde toutes les deux minutes, tu ne lis plus le carnet ni le footprint, tu lis ta peur. <b>Dès que ton drawdown te fait regarder ton P&amp;L plutôt que le graphique, c&#39;est le signal de couper.</b> Ce glissement, du raisonnement vers le pari, je le décris dans <a href="https://basstrading.fr/blog/trading-jeu-d-argent/">le trading est-il un jeu d&#39;argent</a>.</p>
+<h3>Pourquoi le levier rend tout ça plus violent</h3>
+<p>Sur les futures, le levier est intégré au contrat : un petit mouvement contre toi pèse lourd sur ton compte. Le régulateur européen l&#39;a mesuré sur les produits à effet de levier proposés aux particuliers : entre 74 % et 89 % des comptes de détail perdent de l&#39;argent, selon le <a href="https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors">communiqué de l&#39;ESMA du 27 mars 2018</a>. Ce chiffre concerne les CFD, pas les futures, mais la mécanique de destruction est la même : un drawdown que le levier rend irrattrapable. Je détaille ce mécanisme dans mon article sur l&#39;<a href="https://basstrading.fr/blog/effet-de-levier-trading/">effet de levier</a>.</p>
+<p>Ces erreurs ont un point commun : elles ne viennent pas de la méthode, mais de la façon dont ton caractère réagit à la douleur.</p>
+
+    <hr>
+
+    <h2 id="pourquoi-tu-ne-vis-pas-un-drawdown-comme">Pourquoi tu ne vis pas un drawdown comme ton voisin</h2>
+    <p>Parce que ton caractère décide de l&#39;erreur que tu feras sous pression. Dans ma façon d&#39;enseigner, on part d&#39;un constat : <b>il n&#39;y a pas une méthode pour tout le monde, il y a la méthode qui te ressemble</b>. Le drawdown est le moment où ça se voit le plus.</p>
+<h3>Quatre réactions typiques</h3>
+<ul><li><b>Le Sniper</b> (aime l&#39;action, coupe vite) : il risque de multiplier les petites pertes en voulant reprendre la main tout de suite.</li><li><b>Le Marchand</b> (aime l&#39;action, tient ses positions) : il risque de tenir un trade perdant trop longtemps en espérant le retournement.</li><li><b>Le Guetteur</b> (sait attendre, coupe vite) : il risque de se figer et de rater les bons setups qui l&#39;auraient sorti du creux.</li><li><b>L&#39;Horloger</b> (sait attendre, tient ses positions) : il risque de laisser filer un drawdown lent sans réagir, parce que « ça va revenir ».</li></ul>
+<p>Aucun profil n&#39;est meilleur qu&#39;un autre. Mais si tu sais lequel est le tien, tu sais quelle règle écrire en gras dans ton plan. Le Sniper a besoin d&#39;une perte maximale journalière stricte ; l&#39;Horloger, d&#39;un palier de réduction qui se déclenche tout seul.</p>
+<p>Une fois tout ça en place, il reste à garder un œil lucide sur ce que le drawdown ne te dira jamais.</p>
+
+    <hr>
+
+    <h2 id="ce-que-le-drawdown-ne-te-dit-pas-ses-lim">Ce que le drawdown ne te dit pas (ses limites)</h2>
+    <p>Le drawdown est un excellent thermomètre, mais il a des angles morts.</p>
+<h3>Il regarde le passé</h3>
+<p>Le drawdown maximum d&#39;un backtest ou de tes six derniers mois n&#39;est pas un plafond pour l&#39;avenir. <b>Ton pire drawdown est toujours devant toi.</b> Prévois une marge : si ton historique montre 12 %, organise ton risque pour encaisser 20 % sans mourir.</p>
+<h3>Il ne dit rien de la qualité de tes trades</h3>
+<p>Un petit drawdown peut cacher une méthode qui ne gagne rien (tu trades si peu que rien ne bouge). Un drawdown moyen peut accompagner une méthode solide en phase difficile. Regarde-le avec ton espérance de gain, ton taux de réussite et ton respect du plan.</p>
+<h3>Il dépend de l&#39;échantillon</h3>
+<p>Sur 20 trades, ton drawdown ne veut presque rien dire. Sur 200, il commence à parler. C&#39;est pour ça que je conseille de juger une méthode sur un vrai volume de trades, pas sur une mauvaise semaine.</p>
+<h3>Il ne mesure pas ta fatigue</h3>
+<p>Deux traders avec le même drawdown de 10 % ne le vivent pas pareil. L&#39;un dort bien, l&#39;autre ne dort plus. <b>Si un drawdown, même petit, te fait perdre le sommeil, ta taille est trop grande pour toi</b>, quoi qu&#39;en disent les chiffres. Si tu envisages d&#39;en faire ton métier, cette résistance compte autant que la méthode : j&#39;en parle dans <a href="https://basstrading.fr/blog/vivre-du-trading/">vivre du trading</a>.</p>
+<p>Reste une question qui revient souvent : peut-on s&#39;en débarrasser complètement ?</p>
+
+    <hr>
+
+    <h2 id="peut-on-eliminer-le-drawdown-et-comment-">Peut-on éliminer le drawdown, et comment le minimiser ?</h2>
+    <p>Éliminer le drawdown est un mythe : toute stratégie qui prend du risque connaît des phases de baisse. Une courbe de capital parfaitement lisse doit d&#39;ailleurs te mettre en alerte : soit l&#39;historique est trop court, soit le risque est caché quelque part (une position perdante jamais coupée, par exemple). <b>En revanche, tu peux le minimiser de façon très concrète.</b></p>
+<h3>Le drawdown est-il vraiment utilisé en salle de marchés ?</h3>
+<p>Oui, et c&#39;est même l&#39;un des chiffres les plus regardés en gestion d&#39;actifs. Mais il n&#39;y est jamais lu seul : on le compare au rendement. Le ratio de Calmar, par exemple, divise le rendement annuel par le drawdown maximum. Une stratégie qui fait +20 % avec un creux de −40 % est moins intéressante qu&#39;une stratégie qui fait +12 % avec un creux de −8 %. Ce rapport permet d&#39;évaluer une méthode, y compris la tienne : combien elle rapporte pour chaque point de douleur qu&#39;elle t&#39;impose.</p>
+<h3>Cinq leviers pour minimiser ton drawdown</h3>
+<ul><li><b>Le risque par trade</b> : c&#39;est le levier numéro un, et de loin (voir le tableau plus haut).</li><li><b>Les phases de marché</b> : réduis ou coupe pendant les périodes de forte volatilité que tu ne maîtrises pas, comme les minutes autour d&#39;une annonce économique majeure.</li><li><b>Les positions corrélées</b> : deux trades sur le Nasdaq et le S&amp;P 500 dans le même sens, ce n&#39;est pas deux risques, c&#39;est presque un seul risque doublé.</li><li><b>La sortie</b> : sécuriser une partie quand le marché te donne ton objectif limite les trades gagnants qui redeviennent perdants. Je montre comment placer cet objectif dans mon article sur le <a href="https://basstrading.fr/blog/take-profit-trading/">take profit</a>.</li><li><b>La fréquence</b> : moins de trades, mais seulement tes meilleurs setups. Un trade médiocre de moins, c&#39;est souvent une perte de moins dans la série.</li></ul>
+<h3>Ce qui ne marche pas</h3>
+<p>Élargir le stop pour « perdre moins souvent », supprimer le stop, ou multiplier les petites positions pour « diluer » : ces stratégies réduisent la fréquence des pertes mais augmentent leur taille. Le drawdown semble plus calme pendant des semaines, puis un seul jour efface tout.</p>
+<p>Place au résumé, et à ce que tu peux faire dès ce soir.</p>
+
+    <hr>
+
+    <h2 id="le-drawdown-en-resume-et-ton-action-pour">Le drawdown en résumé, et ton action pour ce soir</h2>
+    <aside class="encadre" style="border-left:4px solid #ffd600;background:rgba(255,214,0,.07);padding:14px 18px;margin:22px 0;border-radius:8px"><p><b>À retenir</b></p>
+<ul><li>Le drawdown est la baisse de ton compte depuis son plus haut, pas depuis ton capital de départ.</li><li>−10 % demande +11 % pour revenir ; −50 % demande +100 %. Reste dans la zone rattrapable.</li><li>Une série de 7 pertes est normale même pour une bonne méthode ; 20 pertes de suite signalent un problème de trading, plus de money management.</li><li>Ton risque par trade fixe ton drawdown futur : calcule-le sur ton capital réel (en prop firm, la marge avant la ligne de coupure).</li><li>Pendant une série perdante : tu réduis, tu t&#39;arrêtes à ta perte maximale du jour, tu relis ton journal. Tu ne doubles jamais.</li></ul></aside>
+<h3>Ce soir, sur ton journal</h3>
+<p>Ouvre ton historique et calcule trois chiffres : ton plus haut de capital, ton drawdown actuel en %, et ton drawdown maximum depuis que tu trades. Puis écris, noir sur blanc, tes paliers : « à −5 %, je divise ma taille par deux ; à −10 %, je passe en taille minimale ; à −15 %, je fais une pause ». <b>Ce sont dix minutes qui peuvent sauver ton compte.</b></p>
+<p><em>Le trading de contrats à terme comporte un risque élevé de perte, pouvant dépasser la mise initiale. Contenu éducatif, pas un conseil en investissement.</em></p>
+<p>Pour aller plus loin, la suite logique est mon guide pour <a href="https://basstrading.fr/blog/formation-trading/">choisir une formation de trading</a> sans te faire avoir : la gestion du risque est le premier critère que je regarde.</p>
+
+    <p><a href="https://www.youtube.com/watch?v=3YvoeD-_BEc" target="_blank" rel="noopener">▶ Voir la vidéo de Sébastien sur ce sujet</a></p>
+
+    <div class="cta-card cta-aimant">
+      <div class="cta-card-label">Gratuit</div>
+      <h3>Tu viens de lire la théorie. Regarde-⁠la en vrai.</h3>
+      <p>Je trade une séance complète sur le Nasdaq et je dis à voix haute ce que je regarde, mon stop compris. 35 minutes, gratuit.</p>
+      <a href="https://basstrading.fr/p/formation-offerte/?src=blog-drawdown-trading" class="btn-p">Je regarde la séance →</a>
+    </div>
+    
+  </article>
+</div>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="sec-center"><div class="sec-label">FAQ</div><h2 class="sec-title">Questions fréquentes</h2></div>
+  <div class="faq-list">
+    <div class="fi"><button class="fq" onclick="tf(this)">Qu&#39;est-ce que le drawdown en trading ? <span class="fq-icon">+</span></button><div class="fa"><p>C&#39;est la baisse de ton capital entre son dernier plus haut et le point le plus bas qui suit, exprimée en pourcentage ou en dollars. Tant que ton compte n&#39;a pas refait un nouveau sommet, tu es en drawdown. Il mesure la chute de ta courbe de capital dans le temps, pas la perte d&#39;un seul trade.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Comment calculer le drawdown maximum ? <span class="fq-icon">+</span></button><div class="fa"><p>Prends le plus haut de ta courbe de capital et le plus bas atteint avant de dépasser ce plus haut : drawdown = (plus haut − plus bas) ÷ plus haut × 100. Si ton compte passe de 12 000 $ à 9 000 $, ton drawdown est de 25 %. Le drawdown maximum est le plus grand de ces écarts sur toute la période étudiée.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quel est un bon drawdown en trading ? <span class="fq-icon">+</span></button><div class="fa"><p>Il n&#39;y a pas de chiffre universel, mais un drawdown maximum sous 20 %, idéalement autour de 10 %, reste rattrapable avec un trading normal. Au-delà, l&#39;effort de retour devient disproportionné : −30 % demande +43 %. Ce plafond découle surtout de ton risque par trade, souvent fixé entre 0,5 % et 1 % du capital réel.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Combien de pertes d&#39;affilée sont normales en trading ? <span class="fq-icon">+</span></button><div class="fa"><p>Avec une méthode qui gagne 40 % du temps, une série de 7 pertes d&#39;affilée sur 100 trades est courante, et la probabilité de 5 pertes consécutives à un moment donné est d&#39;environ 7,8 %. Au-delà de 12 à 15 pertes, regarde ton journal : la série cache souvent des trades pris hors de ton plan.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Faut-il arrêter de trader pendant un drawdown ? <span class="fq-icon">+</span></button><div class="fa"><p>Pas forcément, mais il faut réduire. Je recommande des paliers écrits à l&#39;avance : taille divisée par deux à −5 %, taille minimale à −10 %, pause et relecture du journal à −15 %. Ajoute une perte maximale journalière qui coupe la séance. Ce qu&#39;il ne faut jamais faire : augmenter la taille pour se refaire.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Peut-on éviter complètement le drawdown ? <span class="fq-icon">+</span></button><div class="fa"><p>Non. Toute stratégie qui prend du risque traverse des phases de baisse, et une courbe parfaitement lisse cache souvent un risque non coupé. Tu peux en revanche le minimiser : risque par trade faible, pas de positions corrélées, moins de trades pendant les phases de forte volatilité, et une sortie partielle quand ton objectif est atteint.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quelle différence entre drawdown et perte ? <span class="fq-icon">+</span></button><div class="fa"><p>La perte concerne un trade : ton stop est touché, tu perds un montant précis. Le drawdown concerne ton compte entier : c&#39;est l&#39;accumulation des pertes et des gains depuis ton dernier plus haut. Tu peux avoir des trades gagnants pendant un drawdown, tant que ton solde reste sous son sommet précédent.</p></div></div>
+  </div>
+</section>
+
+<!-- Related -->
+<section class="related-sec">
+  <div class="sec-center"><div class="sec-label">Continuer la lecture</div><h2 class="sec-title">Articles connexes</h2></div>
+  <div class="related-grid">
+    <a href="/blog/market-profile-guide-complet/" class="related-card"><div class="related-cat">Guide</div><h3>Market Profile : le guide complet pour débutants</h3><p>Value Area, POC, types de journées — tout pour commencer.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/order-flow-trading-france/" class="related-card"><div class="related-cat">Méthode</div><h3>Order Flow Trading : pourquoi personne ne l'enseigne en France</h3><p>Le carnet d'ordres et le flux institutionnel décryptés.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/sierra-chart-configuration/" class="related-card"><div class="related-cat">Tutoriel</div><h3>Sierra Chart : configuration complète</h3><p>Le setup pas à pas pour le Market Profile et le Footprint.</p><span class="related-link">Lire &rarr;</span></a>
+  </div>
+</section>
+
+</main>
+<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Gestion du risque et prop firms</h2><ul><li class="pil"><a href="/blog/combien-risquer-par-trade/">Combien risquer par trade : le calcul sur Nasdaq (NQ, MNQ)</a></li><li class=""><a href="/blog/perte-maximale-journaliere-trading/">Perte maximale journalière : la règle des salles de marché</a></li><li class=""><a href="/blog/chasse-aux-stops-trading/">Chasse aux stops : pourquoi ton stop saute, comment la lire</a></li><li class=""><a href="/blog/pyramider-position-trading/">Pyramider une position : ajouter au gagnant, pas au perdant</a></li><li class=""><a href="/blog/drawdown-prop-firm-futures/">Drawdown prop firm : statique, trailing ou fin de journée ?</a></li><li class=""><a href="/blog/premier-payout-prop-firm/">Premier payout en prop firm : coussin, cohérence et retrait</a></li><li class=""><a href="/blog/prop-firm-funded-trader/">Funded trader : passer le challenge et garder ton compte</a></li><li class=""><a href="/blog/stop-loss-trading/">Stop loss : où le placer en trading (exemples sur futures)</a></li></ul><div class="serie-o"><a href="/formations/">Toutes les formations de Bass</a> : plus de 250 leçons vidéo, du débutant au Market Profile avancé. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-drawdown-trading">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
+<footer class="footer">
+  <div class="ft-top"><div class="ft-logo">BASS</div><div class="ft-cols">
+    <div class="ft-col"><div class="ft-col-title">Programme</div><a href="/formations/">Toutes les formations</a><a href="https://basstrading.fr/#methode">Méthode</a><a href="https://basstrading.fr/#programme">Programme</a><a href="https://basstrading.fr/p/formation-offerte/?src=blog-drawdown-trading-pied">Formation offerte</a></div>
+    <div class="ft-col"><div class="ft-col-title">Ressources</div><a href="/blog/market-profile-guide-complet/">Market Profile</a><a href="/blog/footprint-chart-trading/">Footprint Chart</a><a href="/blog/order-flow-trading-france/">Order Flow</a></div>
+  </div></div>
+  <div class="ft-bottom"><span>&copy; 2026 BASS — Sébastien Constant</span><div><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/cgv/">CGV</a><a href="mailto:contact@basstrading.fr">Contact</a></div></div>
+</footer>
+<div class="disclaimer">Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Ce site ne constitue pas un conseil en investissement.</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+const tl=gsap.timeline();
+tl.to('.pre-word span',{y:0,opacity:1,duration:.5,stagger:.1,ease:'power3.out',delay:.3}).to('#preLine',{width:'80px',duration:.7,ease:'power2.inOut'},'<+.2').to('.preloader',{yPercent:-100,duration:.8,ease:'power3.inOut',delay:.4}).set('.preloader',{display:'none'}).to('#nav',{opacity:1,y:0,duration:.5},'<+.1');
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('readingProgress').style.width=(window.scrollY/h*100)+'%'});
+const tocLinks=document.querySelectorAll('.toc a');const sections=Array.from(tocLinks).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});tocLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+function tf(b){const i=b.closest('.fi'),a=b.nextElementSibling,o=i.classList.contains('active');document.querySelectorAll('.fi').forEach(x=>{x.classList.remove('active');x.querySelector('.fa').classList.remove('open')});if(!o){i.classList.add('active');a.classList.add('open')}}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})});
+</script>
+<script>
+// Vidéos YouTube : chargées au clic seulement (page légère sur mobile).
+document.querySelectorAll('.yt').forEach((el) => el.addEventListener('click', () => {
+  el.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1" title="${el.dataset.titre || 'Vidéo'}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+}, { once: true }));
+document.querySelectorAll('.yt').forEach((el) => el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } }));
+</script>
+<script src="/v.js" defer></script>
+</body>
+</html>
