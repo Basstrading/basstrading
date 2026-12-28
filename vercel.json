@@ -3,6 +3,46 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/glossaire/tpo/",
+      "destination": "/blog/market-profile-guide-complet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/glossaire/poc/",
+      "destination": "/blog/poc-trading/",
+      "statusCode": 301
+    },
+    {
+      "source": "/prop-firm/bulenox/",
+      "destination": "/blog/prop-firm-futures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/prop-firm/",
+      "destination": "/blog/prop-firm-futures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cours/lecture-carnet-ordres-pro/",
+      "destination": "/blog/carnet-ordres-dom-futures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/vwap-institutionnel/",
+      "destination": "/blog/vwap-trading/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookmap/",
+      "destination": "/blog/bookmap-heatmap/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sierra-chart/",
+      "destination": "/blog/sierra-chart-configuration/",
+      "statusCode": 301
+    },
+    {
       "source": "/:path*",
       "has": [
         {
