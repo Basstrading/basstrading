@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<!-- Page de vente v2 (Bass 25/10/2026 : « on part là-dessus »). Plus de faux prix barré ; vidéo faite en code sur données réelles NQ.
+<!-- Page de vente v3 (29/12/2026, structure Sabri Suby), avant : v2 (Bass 25/10/2026 : « on part là-dessus »). Plus de faux prix barré ; vidéo faite en code sur données réelles NQ.
      26/10/2026 : devenue la page « Formation Market Profile » (requête Google « formation market profile ») : H1, réponse directe,
      programme réel (formation 3 de la base, 16 leçons), vidéo YouTube, FAQ. Le JSON-LD (Course + Offer 57 €, FAQPage, fil d'Ariane,
      vidéo) doit rester identique à ce qui est affiché. -->
@@ -23,213 +23,129 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--bk:#1D1D1F;--bk3:#0A0A0A;--g1:#6E6E73;--g2:#86868B;--g3:#D2D2D7;--g4:#F5F5F7;--wh:#FBFBFD;--green:#00B67A;--blue:#0066FF}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--wh);color:var(--bk);font:18px/1.65 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.btn,.prix,.chiffre{font-family:'Outfit',system-ui,sans-serif}
-.w{max-width:720px;margin:0 auto;padding:0 20px}
-section{padding:64px 0}
-h2{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 20px;letter-spacing:-.02em}
-h3{font-size:22px;margin:0 0 8px}
-p{margin:0 0 18px}
-b,strong{font-weight:700}
-.noir{background:var(--bk3);color:var(--wh)}
-.noir .doux{color:var(--g2)}
-.gris{background:var(--g4)}
-.doux{color:var(--g1)}
-.sur{display:inline-block;font:600 14px 'Outfit',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
-.grand{font-size:clamp(34px,7vw,58px);line-height:1.05;letter-spacing:-.03em;margin:0 0 22px}
-.grand em{font-style:normal;color:var(--green)}
-.chapo{font-size:21px;color:var(--g3)}
-.reponse{font-size:19px;line-height:1.55;color:var(--wh);margin:0 0 18px}
-.fil{font-size:14px;color:var(--g2);margin:0 0 26px}
-.fil a{color:var(--g2);text-decoration:none}
-.fil a:hover{text-decoration:underline}
-.enbref{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px 22px 6px;margin:26px 0;font-size:17px}
-.enbref h2{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g2);margin:0 0 10px}
-.enbref a,.noir .lien{color:#7cb1ff}
-.btn2{display:block;text-align:center;margin:14px 0 0;font:600 17px 'Outfit',sans-serif;color:var(--wh);text-decoration:underline;text-underline-offset:4px}
-.lecons{font-size:16px;margin:8px 0 8px;padding-left:22px}
-.lecons li{margin:4px 0}
-.lire{list-style:none;padding:0;margin:20px 0}
-.lire li{padding:12px 0;border-bottom:1px solid var(--g3)}
-.lire a{font:600 18px 'Outfit',sans-serif;text-decoration:none;color:var(--blue)}
-.lire span{display:block;font-size:15px;color:var(--g1)}
-.video{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;margin:30px 0 14px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.video video{width:100%;height:100%;display:block}
-.legende{font-size:14px;color:var(--g2);text-align:center}
-.btn{display:block;width:100%;text-align:center;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:20px 24px;border-radius:14px;box-shadow:0 10px 30px rgba(0,182,122,.35);transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn small{display:block;font:500 14px 'DM Sans',sans-serif;opacity:.9;margin-top:2px}
-.option{font-size:15px;background:var(--g4);border-radius:12px;padding:12px 14px;margin:18px 0 0;text-align:center}
-.rassure{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--g2);margin-top:12px}
-.preuves{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:34px 0 0}
-.preuves div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 10px;text-align:center}
-.chiffre{display:block;font-size:30px;font-weight:800;color:var(--wh)}
-.preuves span:last-child{font-size:13px;color:var(--g2);line-height:1.3;display:block}
-.cote{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
-.cote>div{border-radius:16px;padding:20px}
-.cote .avant{background:#fff;border:1px solid var(--g3)}
-.cote .apres{background:var(--bk3);color:var(--wh)}
-.cote h3{font-size:18px}
-.cote ul{margin:0;padding-left:18px;font-size:16px}
-.cote li{margin:6px 0}
-.cite{border-left:4px solid var(--green);padding:6px 0 6px 18px;margin:26px 0;font-size:21px;font-family:'Outfit',sans-serif;font-weight:600;line-height:1.35}
-.cite span{display:block;font:500 15px 'DM Sans',sans-serif;color:var(--g1);margin-top:8px}
-.temos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:26px 0}
-.temo{background:#fff;border:1px solid var(--g3);border-radius:16px;overflow:hidden}
-.yt{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;cursor:pointer}
-.yt::after{content:"";position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/30px no-repeat}
-.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.temo p{font-size:16px;padding:14px 16px 2px;margin:0}
-.temo .qui{font-size:14px;color:var(--g1);padding:4px 16px 16px}
-.modules{counter-reset:m;margin:26px 0;padding:0;list-style:none}
-.modules>li{background:#fff;border:1px solid var(--g3);border-radius:16px;padding:20px 20px 14px;margin:0 0 12px}
-.modules .tag{font:700 13px 'Outfit',sans-serif;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
-.modules p{font-size:16px;margin:6px 0}
-.modules .tu{color:var(--green);font-weight:700}
-.boite{background:#fff;border:2px solid var(--bk);border-radius:22px;padding:30px 24px;margin:20px 0}
-.boite ul{list-style:none;padding:0;margin:0 0 22px}
-.boite li{padding:10px 0 10px 34px;border-bottom:1px solid var(--g4);position:relative;font-size:17px}
-.boite li::before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
-.prix{text-align:center;font-size:64px;font-weight:800;letter-spacing:-.03em;margin:4px 0 0;line-height:1}
-.prix small{display:block;font:500 16px 'DM Sans',sans-serif;color:var(--g1);letter-spacing:0;margin-top:8px}
-.garantie{display:flex;gap:18px;align-items:flex-start;background:var(--g4);border-radius:18px;padding:24px;margin:26px 0}
-.sceau{flex:none;width:84px;height:84px;border-radius:50%;background:var(--bk3);color:var(--wh);display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 26px/1 'Outfit',sans-serif}
-.sceau span{font-size:11px;font-weight:600;letter-spacing:.08em;margin-top:4px}
-details{border-bottom:1px solid var(--g3);padding:16px 0}
-summary{cursor:pointer;font:600 18px 'Outfit',sans-serif;list-style:none}
-summary::after{content:"+";float:right;color:var(--g1)}
-details[open] summary::after{content:"–"}
-details p{margin:12px 0 0;font-size:17px}
-.bass{display:flex;gap:18px;align-items:center;margin:0 0 20px}
-.bass .rond{flex:none;width:76px;height:76px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font:800 32px 'Outfit',sans-serif}
-.ps{font-size:17px}
-.pied{font-size:13px;color:var(--g2);text-align:center;padding:30px 20px 60px}
-.pied a{color:inherit}
-.flottant{position:fixed;left:0;right:0;bottom:0;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;z-index:9}
-.flottant a{display:block;max-width:520px;margin:0 auto;text-align:center;background:var(--green);color:#fff;text-decoration:none;font:700 17px 'Outfit',sans-serif;padding:14px;border-radius:12px}
-.flottant.on{display:block}
-@media (max-width:600px){body{font-size:17px}section{padding:48px 0}.cote,.temos{grid-template-columns:1fr}.preuves .chiffre{font-size:24px}.garantie{flex-direction:column}}
+:root{--n:#0B0D0E;--t:#17191B;--g:#5A6067;--l:#DFE3E6;--f:#F3F5F6;--v:#00C281;--vf:#007A52;--r:#C8372D}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--t);font:18px/1.62 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.btn,.prix,.sur{font-family:'Outfit',system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0 0 17px}img,video{max-width:100%;display:block}img{height:auto}a{color:#0A58CA}
+.w{max-width:700px;margin:0 auto;padding:0 20px}section{padding:60px 0}
+h2{font-size:clamp(29px,5.4vw,42px);line-height:1.12;font-weight:800;margin:0 0 20px}h3{font-size:21px;line-height:1.25;margin:0 0 8px}
+.noir{background:var(--n);color:#F4F6F7}.noir a{color:#8FC2FF}.gris{background:var(--f)}.doux{color:var(--g);font-size:16px}.noir .doux{color:#A3ABB2}
+.merci{background:#DDF7EC;color:#06382A;padding:16px 20px;text-align:center;font-size:17px;line-height:1.45}.merci b{display:block;font:800 21px 'Outfit',sans-serif}
+.haut{padding:26px 0 52px}.haut .w{max-width:860px}
+.appel{font-size:17px;color:#C9D0D5;margin:0 0 14px}
+h1{font-size:clamp(35px,7.6vw,62px);line-height:1.04;font-weight:800;margin:0 0 18px}h1 small{display:block;font:600 15px/1.3 'DM Sans',sans-serif;letter-spacing:0;color:var(--v);margin-bottom:12px}
+.chapo{font-size:20px;line-height:1.5;color:#DCE1E4;max-width:680px}
+.video{border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;margin:26px 0 10px;border:1px solid #2A2F33}.video video{width:100%;height:100%}
+.btn{display:block;width:100%;max-width:560px;text-align:center;background:var(--v);color:#04160E!important;text-decoration:none;font-weight:800;font-size:21px;line-height:1.2;padding:20px 22px;border-radius:10px;margin:24px auto 0;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}.btn small{display:block;font:500 15px/1.3 'DM Sans',sans-serif;letter-spacing:0;margin-top:5px}
+.sous{text-align:center;font-size:15px;color:var(--g);margin:12px 0 0}.noir .sous{color:#A3ABB2}
+.et{color:#FFB400;letter-spacing:2px}
+.faux{list-style:none;margin:26px 0;padding:0}.faux li{border-top:1px solid var(--l);padding:18px 0 18px 40px;position:relative}.faux li:last-child{border-bottom:1px solid var(--l)}
+.faux li::before{content:"✕";position:absolute;left:4px;color:var(--r);font-weight:800}.faux b{display:block;font:700 20px 'Outfit',sans-serif}
+.tpo{margin:28px 0;border:1px solid var(--l);border-radius:12px;background:#fff;padding:20px 16px;font:700 clamp(14px,3.9vw,19px)/1.5 ui-monospace,Consolas,monospace}
+.tpo div{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;border-radius:5px;padding:0 6px}.tpo span:first-child{color:var(--g);font-weight:400;text-align:right}
+.tpo .l{letter-spacing:.14em}.tpo .oui{background:#DDF7EC}.tpo .non .l{color:var(--r)}.tpo em{font:600 14px/1.2 'DM Sans',sans-serif;color:var(--vf)}.tpo .non em{color:var(--r)}
+.tpo+p{font-size:15px;color:var(--g)}
+.photo{border-radius:12px;width:100%;margin:0 0 8px}.leg{font-size:14px;color:var(--g);margin:0 0 26px}.noir .leg{color:#A3ABB2}
+.puces{list-style:none;padding:0;margin:26px 0 0}.puces li{padding:15px 0 15px 38px;position:relative;border-bottom:1px solid var(--l)}
+.puces li::before{content:"✓";position:absolute;left:4px;color:var(--vf);font-weight:800}.puces i{font-style:normal;color:var(--g);font-size:15px;white-space:nowrap}
+.temos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0}.temo{border:1px solid var(--l);border-radius:12px;overflow:hidden;background:#fff}
+.yt{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;cursor:pointer}.yt::after{content:"▶";position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:rgba(0,0,0,.72);color:#fff;display:grid;place-items:center;font-size:22px;padding-left:4px}
+.yt:has(iframe)::after{display:none}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.temo p{font-weight:600;padding:14px 16px 4px;margin:0;line-height:1.45}.temo .qui{font-size:15px;color:var(--g);padding:0 16px 16px}
+.cite{font:600 clamp(22px,4.4vw,28px)/1.35 'Outfit',sans-serif;margin:34px 0 0}.cite span{display:block;font:500 16px 'DM Sans',sans-serif;color:var(--g);margin-top:8px}
+.offre{border:3px solid var(--t);border-radius:14px;background:#fff;padding:28px 24px;margin:28px 0 0}.offre ul{list-style:none;padding:0;margin:0}.offre li{padding:12px 0 12px 34px;border-bottom:1px solid var(--l);position:relative}
+.offre li::before{content:"✓";position:absolute;left:3px;color:var(--vf);font-weight:800}
+.prix{text-align:center;font-size:78px;font-weight:800;line-height:1;margin:24px 0 0}.prix small{display:block;font:500 16px 'DM Sans',sans-serif;letter-spacing:0;color:var(--g);margin-top:8px}
+.echelle{width:100%;border-collapse:collapse;margin:22px 0}.echelle td{padding:13px 4px;border-bottom:1px solid var(--l)}.echelle td:last-child{text-align:right;font-weight:700;white-space:nowrap}.echelle tr:last-child td{font-weight:800;font-size:21px;border:0}
+.gar{border:2px dashed #3C454B;border-radius:14px;padding:28px 24px}.gar h2{margin-bottom:14px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:16px}.deux>div{border:1px solid var(--l);border-radius:12px;padding:22px;background:#fff}.deux ul{margin:0;padding-left:20px}.deux li{margin:9px 0}
+.etapes{padding-left:22px}.etapes li{margin:10px 0;padding-left:6px}
+.modules{list-style:none;padding:0;margin:20px 0}.modules>li{border-top:1px solid var(--l);padding:20px 0}.modules .tag{font:700 20px 'Outfit',sans-serif}.modules p{margin:6px 0}.lecons{padding-left:24px;margin:8px 0}.lecons li{margin:4px 0}.modules .tu{color:var(--vf);font-weight:700}
+details{border-bottom:1px solid var(--l);padding:17px 0}summary{cursor:pointer;font:600 19px/1.35 'Outfit',sans-serif;list-style:none;display:flex;justify-content:space-between;gap:14px}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--g)}details[open]>summary::after{content:"–"}details p{margin:12px 0 0}
+.enbref,.reponse{font-size:16px}.enbref h2{font-size:20px;margin:26px 0 10px}.lire{list-style:none;padding:0;margin:0;font-size:16px}.lire li{padding:10px 0;border-bottom:1px solid var(--l)}.lire span{display:block;color:var(--g)}
+.pied{font-size:14px;color:var(--g);text-align:center;padding:30px 20px 110px}.pied a{color:inherit}
+.flottant{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--l);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;z-index:9}.flottant.on{display:block}.flottant a{display:block;max-width:520px;margin:0 auto;text-align:center;background:var(--v);color:#04160E;text-decoration:none;font:800 18px 'Outfit',sans-serif;padding:15px;border-radius:10px}
+a:focus-visible,summary:focus-visible,.yt:focus-visible{outline:3px solid #0A58CA;outline-offset:3px}
+@media(max-width:620px){body{font-size:17.5px}section{padding:48px 0}.haut{padding:20px 0 44px}.temos,.deux{grid-template-columns:1fr}.chapo{font-size:18.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoObject", "@id": "https://basstrading.fr/marketprofile/#video", "name": "Le Market Profile expliqué simplement", "description": "Le Market Profile expliqué simplement : 32 minutes gratuites de Bass sur sa chaîne YouTube Bass Trading.", "thumbnailUrl": "https://i.ytimg.com/vi/sphmmI7eykQ/hqdefault.jpg", "uploadDate": "2026-04-05T13:03:17-07:00", "duration": "PT31M50S", "embedUrl": "https://www.youtube-nocookie.com/embed/sphmmI7eykQ", "contentUrl": "https://www.youtube.com/watch?v=sphmmI7eykQ", "inLanguage": "fr", "author": {"@id": "https://basstrading.fr/#sebastien-constant"}}, {"@type": "Course", "@id": "https://basstrading.fr/marketprofile/#formation", "name": "Formation Market Profile", "description": "La formation Market Profile de Bass Trading : un cours vidéo en français de 16 leçons (quatre modules : les fondations, lire la séance, le Volume Profile, un outil de confirmation ; puis trois séances de trading commentées) pour lire un profil TPO, la valeur, la Value Area, le POC, l'Initial Balance, les types de journée et le Volume Profile. 57 €, accès illimité, garantie 30 jours.", "url": "https://basstrading.fr/marketprofile/", "inLanguage": "fr-FR", "dateModified": "2026-12-19", "isAccessibleForFree": false, "educationalLevel": "Débutant", "teaches": ["Lire un profil TPO (Market Profile)", "La valeur, la Value Area et le POC", "L'acceptation et le rejet d'un prix", "L'Initial Balance", "Les types de journée", "Initiateurs et réactifs", "POC vierges et single prints", "Le Volume Profile"], "provider": {"@id": "https://basstrading.fr/#organisation", "@type": "Organization", "name": "BASS Trading", "url": "https://basstrading.fr/"}, "creator": {"@id": "https://basstrading.fr/#sebastien-constant", "@type": "Person", "name": "Sébastien Constant", "url": "https://basstrading.fr/auteur/sebastien-constant/"}, "offers": {"@type": "Offer", "category": "Paid", "price": "57", "priceCurrency": "EUR", "url": "https://basstrading.fr/marketprofile/", "availability": "https://schema.org/InStock"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "instructor": {"@id": "https://basstrading.fr/#sebastien-constant", "@type": "Person", "name": "Sébastien Constant", "url": "https://basstrading.fr/auteur/sebastien-constant/"}}, "video": {"@id": "https://basstrading.fr/marketprofile/#video"}, "syllabusSections": [{"@type": "Syllabus", "name": "Module 1 : Les fondations", "description": "6 leçons : le fonctionnement de la bourse, le Market Profile, la valeur, les horizons de temps, l'acceptation et le rejet, l'Initial Balance."}, {"@type": "Syllabus", "name": "Module 2 : Lire la séance", "description": "5 leçons : les types de journée, B-shape et P-shape, les ouvertures, initiateurs et réactifs, les POC vierges et les single prints."}, {"@type": "Syllabus", "name": "Module 3 : Le Volume Profile", "description": "1 leçon : le profil de volume."}, {"@type": "Syllabus", "name": "Module 4 : Un outil de confirmation", "description": "1 leçon : un indicateur à mettre à côté du profil."}, {"@type": "Syllabus", "name": "Bonus : 3 séances commentées", "description": "3 leçons : trois de mes lives, avec le trade expliqué de bout en bout."}]}, {"@type": "FAQPage", "@id": "https://basstrading.fr/marketprofile/#faq", "mainEntity": [{"@type": "Question", "name": "Qu'est-ce que le Market Profile ?", "acceptedAnswer": {"@type": "Answer", "text": "Une façon d'afficher le marché qui range le prix et le temps : à chaque prix, le profil montre combien de temps le marché y est resté. Chaque lettre du profil est un TPO (Time Price Opportunity) : un prix touché pendant une période de 30 minutes. Là où il passe le plus de temps, il y a la valeur : la Value Area et son POC, le prix le plus échangé. L'outil vient du Chicago Board of Trade, dans les années 80."}}, {"@type": "Question", "name": "Combien coûte la formation Market Profile ?", "acceptedAnswer": {"@type": "Answer", "text": "57 €, en une fois. Pas d'abonnement. Tu as accès aux 16 leçons sans limite de temps, et 30 jours pour te faire rembourser si elle ne change pas ta lecture du marché."}}, {"@type": "Question", "name": "Market Profile ou Volume Profile : quelle différence ?", "acceptedAnswer": {"@type": "Answer", "text": "Le Market Profile mesure le temps passé à chaque prix. Le Volume Profile mesure les contrats échangés à chaque prix. Les deux dessinent la valeur, de deux façons. La formation commence par le Market Profile, puis le module 3 montre ce que le Volume Profile y ajoute."}}, {"@type": "Question", "name": "Je suis débutant. C'est pour moi ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le module 1 repart de zéro : comment fonctionne la bourse, puis ce qu'est un profil. Tu n'as besoin d'aucune connaissance du Market Profile, c'est justement ce que tu viens apprendre."}}, {"@type": "Question", "name": "J'utilise déjà d'autres méthodes (order blocks, liquidité…), est-ce que le Market Profile va m'embrouiller ?", "acceptedAnswer": {"@type": "Answer", "text": "Ces approches te donnent un scénario. Le profil te dit si le marché le valide : s'il accepte le prix ou s'il le rejette. Ce n'est pas un remplacement. C'est ce qui permet de trier tes scénarios avant d'entrer."}}, {"@type": "Question", "name": "J'ai déjà acheté des formations qui n'ont rien changé.", "acceptedAnswer": {"@type": "Answer", "text": "Je sais. Beaucoup de mes élèves sont arrivés comme ça. C'est pour ça qu'il y a la garantie : tu as 30 jours pour juger. Si ça ne change pas ta lecture, tu es remboursé."}}, {"@type": "Question", "name": "Ça marche sur quel marché ?", "acceptedAnswer": {"@type": "Answer", "text": "Partout où il y a des échanges et des volumes : indices, futures, matières premières, crypto. Je l'enseigne sur le Nasdaq parce que c'est là que je trade."}}, {"@type": "Question", "name": "Il me faut un logiciel spécial ?", "acceptedAnswer": {"@type": "Answer", "text": "Il te faut une plateforme qui affiche le Market Profile ou le Volume Profile. Beaucoup de plateformes en ont un."}}, {"@type": "Question", "name": "Combien de temps j'y ai accès ?", "acceptedAnswer": {"@type": "Answer", "text": "Sans limite. Tu reviens sur un module quand tu en as besoin."}}, {"@type": "Question", "name": "57 €, c'est un prix « barré » ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. C'est le prix, depuis 2025. Pas de faux prix d'origine, pas de faux compte à rebours."}}, {"@type": "Question", "name": "Market Profile, footprint ou carnet d'ordres : quelle formation choisir ?", "acceptedAnswer": {"@type": "Answer", "text": "Commence par le Market Profile : il te dit où se trouve la valeur de la séance, et donc à quels prix regarder. Le footprint (Footprint Mastery, 790 €) montre ensuite ce qui s'exécute dans chaque bougie à ces prix. Le carnet d'ordres (Carnet d'ordre Mastery, prix donné lors d'un appel de 15 minutes) montre les ordres en attente, pour exécuter au tick. Les trois se complètent."}}, {"@type": "Question", "name": "Qui donne la formation ?", "acceptedAnswer": {"@type": "Answer", "text": "Moi, Sébastien Constant, dit Bass. Je trade les futures du Nasdaq et j'ai plus de dix ans d'expérience des marchés. J'enseigne le Market Profile et l'order flow en ligne, et en salle à Avignon."}}]}, {"@type": "BreadcrumbList", "@id": "https://basstrading.fr/marketprofile/#fil", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://basstrading.fr/"}, {"@type": "ListItem", "position": 2, "name": "Formations", "item": "https://basstrading.fr/formations/"}, {"@type": "ListItem", "position": 3, "name": "Formation Market Profile", "item": "https://basstrading.fr/marketprofile/"}]}]}</script>
 </head>
 <body>
-
-<!-- 1. ACCROCHE + VIDÉO : la démonstration avant tout argument -->
 <main id="contenu">
-<section class="noir" style="padding-top:48px">
-  <div class="w">
-    <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> / <a href="/formations/">Formations</a> / <span>Formation Market Profile</span></nav>
-    <span class="sur">Formation Market Profile · Bass Trading</span>
-    <h1 class="grand">Formation Market Profile : apprends à lire <em>ce que les bougies ne montrent pas</em>.</h1>
-    <p class="reponse">La formation Market Profile de Bass Trading est un cours vidéo en français de 16 leçons (quatre modules et trois séances de trading commentées) pour apprendre à lire un profil TPO : la valeur, la Value Area, le POC, l'Initial Balance, les types de journée et le Volume Profile. Elle s'adresse aux traders, débutants compris, et coûte 57 € en une fois, avec un accès illimité et une garantie de 30 jours. Je la donne moi-même : Sébastien « Bass » Constant, trader sur les futures du Nasdaq, plus de dix ans d'expérience des marchés.</p>
-    <p class="chapo">Tu regardes les bougies. Le marché, lui, te montre autre chose. Regarde cette minute et demie : une vraie séance du Nasdaq, d'abord comme tu la vois aujourd'hui, puis comme je la lis chaque matin.</p>
-    <div class="video">
-      <video src="/marketprofile/demo-market-profile.mp4" controls playsinline preload="metadata" poster="/marketprofile/poster-demo.jpg"></video>
-    </div>
-    <p class="legende">Données réelles du Nasdaq 100 (NQ), 2 et 3 septembre 2026. Un exemple choisi pour expliquer : ça ne se passe pas comme ça à chaque fois.</p>
-    <div class="enbref">
-      <h2>En bref</h2>
-      <p><b>Ce que c'est :</b> ma formation Market Profile en vidéo. 16 leçons pour lire un profil TPO (Time Price Opportunity) : la valeur, la Value Area et le POC, l'Initial Balance, les types de journée, les gros opérateurs, puis le Volume Profile. Avec trois de mes séances de trading commentées.</p>
-      <p><b>Pour qui :</b> les traders, débutants compris, qui veulent savoir si le marché accepte un prix ou le rejette, au lieu de deviner sur des bougies. Je l'enseigne sur les futures du Nasdaq ; la lecture vaut pour tous les marchés qui publient leurs volumes.</p>
-      <p><b>Prix :</b> 57 €, en une fois, accès illimité, garantie 30 jours.</p>
-      <p><b>Par qui :</b> <a href="/auteur/sebastien-constant/">Sébastien « Bass » Constant</a>, trader sur les futures du Nasdaq, plus de dix ans d'expérience des marchés.</p>
-    </div>
-    <a class="btn" data-offre="market-profile" href="/paiement/?offre=market-profile">J'apprends à lire le marché<small>57 €, accès immédiat</small></a>
-    <a class="btn2" href="#programme">Voir le programme complet (16 leçons)</a>
-    <div class="preuves">
-      <div><span class="chiffre">1 400+</span><span>traders ont acheté cette formation</span></div>
-      <div><span class="chiffre">4,8/5</span><span><a class="lien" href="/avis-bass-trading/">131 avis Trustpilot</a> (relevé du 26/10/2026)</span></div>
-      <div><span class="chiffre">16</span><span>leçons vidéo, dont 3 séances commentées</span></div>
-    </div>
-  </div>
-</section>
+<div class="merci" id="merci" hidden><b>C’est parti, tes 7 leçons arrivent par mail.</b>Regarde tes spams si tu ne vois rien d’ici quelques minutes. En attendant, lis ça :</div>
+<section class="noir haut"><div class="w">
+<p class="appel">Pour toi si tu as déjà essayé les indicateurs, les vidéos et les signaux, et que tu arrives toujours après le mouvement.</p>
+<h1><small>Formation Market Profile</small>Tu n’entres pas au mauvais moment. Tu regardes la mauvaise chose.</h1>
+<p class="chapo">16 leçons, 3 h 28 de vidéo, pour apprendre à voir où le marché <b>accepte</b> un prix et où il ne fait que passer. Même si tu pars de zéro. Même si une autre formation t’a déjà déçu.</p>
+<div class="video"><video src="/marketprofile/demo-market-profile.mp4" controls playsinline preload="metadata" poster="/marketprofile/poster-demo.jpg"></video></div>
+<a class="btn" data-offre="market-profile" href="/paiement/?offre=market-profile">Je veux voir ce que mes bougies cachent<small>57 € en une fois, accès immédiat</small></a>
+<p class="sous"><span class="et">★★★★★</span> 4,8/5 sur 131 avis Trustpilot (relevé du 26/10/2026)<br>Remboursé sur un simple mail pendant 30 jours</p>
+<p class="doux" style="margin-top:22px;font-size:15px">Dans la vidéo : 1 min 30 du Nasdaq, comme tu le vois puis comme je le lis. Données réelles des 2 et 3 septembre 2026, un exemple choisi pour expliquer.</p>
+</div></section>
 
-<!-- 2. LE PROBLÈME : ce n'est pas toi, c'est ce que tu regardes -->
-<section>
-  <div class="w">
-    <h2>Tu connais ce moment.</h2>
-    <p>Tu as tout bien fait. Ta zone était tracée. Ton entrée était propre.</p>
-    <p>Et le prix est parti dans l'autre sens. Pas un peu. Franchement.</p>
-    <p>Alors tu cherches ce qui a cloché. Une nouvelle vidéo. Un nouvel indicateur. Une nouvelle règle. Ça marche trois jours, puis ça recasse.</p>
-    <p>Et tu finis par te dire que le problème, c'est toi. Ta discipline. Ta psychologie.</p>
-    <p><b>Je vais te dire ce que je dis à tous mes élèves le premier jour : ce n'est pas toi.</b></p>
-    <p>C'est ce que tu regardes.</p>
-    <p>Une bougie te dit d'où le prix est parti, et où il est arrivé. C'est tout. Elle ne te dit pas <b>si le marché a accepté ce prix</b>, ou s'il était juste de passage.</p>
-    <p>Et c'est exactement ça qui décide de la suite.</p>
-    <div class="cite">« Je sentais qu'il y avait quelque chose de caché derrière les bougies. »<span>Frédérique, élève de Bass</span></div>
-    <p>Elle avait raison. Et ce qui est caché derrière les bougies a un nom.</p>
-  </div>
-</section>
+<section><div class="w">
+<h2>Dis-moi si tu connais cette scène.</h2>
+<p>Le prix part. Tu le regardes partir. Tu te dis « cette fois, je ne la rate pas ».</p>
+<p>Tu cliques.</p>
+<p>Et il s’arrête. Pile là.</p>
+<p>Il redescend, il prend ton stop, il attend deux minutes par politesse… et il repart sans toi, dans le sens que tu avais prévu.</p>
+<p>Tu avais raison, et tu as perdu quand même.</p>
+<p>Alors le soir, tu cherches ce qui cloche. Une nouvelle vidéo. Un nouvel indicateur. Un nouveau réglage. Ça tient trois jours, et ça recasse.</p>
+<p>Quand ça gagne, tu coupes trop vite. Quand ça perd, tu attends que ça revienne. Et au bout d’un moment, tu finis par penser : « je ne suis pas fait pour ça ».</p>
+<p><b>Avant de croire ça, regarde à qui tu as fait confiance jusqu’ici.</b></p>
+<ul class="faux">
+<li><b>Les indicateurs</b>Ils font un calcul avec des prix déjà passés. Ils le font bien. Mais quand la flèche devient verte, le mouvement est déjà parti.</li>
+<li><b>Les signaux</b>Quelqu’un décide à ta place. Le jour où il se trompe, tu perds. Le jour où il s’arrête, tu ne sais toujours rien faire.</li>
+<li><b>« Travaille ta discipline »</b>Tu peux être le trader le plus discipliné du monde. Si tu lis la mauvaise information, tu te trompes avec beaucoup de discipline.</li>
+</ul>
+<p>Les trois ont le même défaut : ils te parlent de l’endroit où le prix est <b>allé</b>. Aucun ne te dit si le marché avait envie d’y <b>rester</b>.</p>
+</div></section>
 
-<!-- 3. LA GRANDE IDÉE : le prix vs la valeur -->
-<section class="gris">
-  <div class="w">
-    <span class="sur">La pièce qui manque</span>
-    <h2>Le prix bouge tout le temps.<br>La valeur, beaucoup moins.</h2>
-    <p>Chaque jour, le marché cherche un endroit où acheteurs et vendeurs sont d'accord pour échanger. Il y passe du temps. Beaucoup de temps.</p>
-    <p>Cet endroit, c'est la <b>valeur</b>. Et le Market Profile est l'outil qui la dessine, période après période, sous tes yeux.</p>
-    <p>Quand tu la vois, tu ne te demandes plus « ça monte ou ça descend ? ». Tu te demandes « le prix est-il accepté ici, ou rejeté ? ». Et ça, ça se lit.</p>
-    <div class="cote">
-      <div class="avant">
-        <h3>Avec des bougies seules</h3>
-        <ul>
-          <li>Des zones tracées à l'œil</li>
-          <li>Tu découvres le type de journée à 16 h</li>
-          <li>Tu entres sur une impression</li>
-          <li>Tu ne sais pas qui est en face</li>
-        </ul>
-      </div>
-      <div class="apres">
-        <h3>Avec le Market Profile</h3>
-        <ul>
-          <li>Des zones issues des échanges réels</li>
-          <li>Tu reconnais la journée dès la première heure</li>
-          <li>Tu sais si le prix est accepté ou rejeté</li>
-          <li>Tu reconnais les gros opérateurs</li>
-        </ul>
-      </div>
-    </div>
-    <p>Le Market Profile est né au Chicago Board of Trade, dans les années 80. Les professionnels s'en servent depuis. Il n'a rien de magique : <b>il te montre ce qui s'est vraiment passé</b>, pas ce qui aurait dû se passer.</p>
-    <p class="doux" style="font-size:16px">Ce n'est pas un signal d'achat. Ce n'est pas une promesse de gain. C'est une façon de lire. Et une lecture, ça s'apprend.</p>
-    <h3 id="video" style="margin-top:34px">En vidéo : le Market Profile expliqué simplement</h3>
-    <p style="font-size:17px">Avant d'acheter quoi que ce soit, regarde comment j'explique. 32 minutes, gratuites, sur ma chaîne YouTube.</p>
-    <div class="yt" data-id="sphmmI7eykQ" data-titre="Le Market Profile expliqué simplement" role="button" tabindex="0" aria-label="Lire la vidéo : Le Market Profile expliqué simplement" style="border-radius:16px;overflow:hidden;background-image:url(https://i.ytimg.com/vi/sphmmI7eykQ/hqdefault.jpg)"></div>
-    <p class="legende" style="margin-top:10px">« Le Market Profile expliqué simplement », chaîne YouTube Bass Trading, 5 avril 2026, 31 min 50.</p>
-  </div>
-</section>
+<section class="gris"><div class="w">
+<h2>La lampe de ta tante explique mieux le marché que tes bougies.</h2>
+<p>Un dimanche matin, tu vends une vieille lampe dans un vide-grenier.</p>
+<p>À 40 €, les gens la prennent, retournent l’étiquette et la reposent. À 5 €, un type l’attrape et s’en va en courant. Autour de 15 €, ça s’arrête, ça discute, ça négocie toute la matinée.</p>
+<p>Personne ne t’a donné le vrai prix. Tu l’as <b>lu</b>, dans le temps que les gens ont passé à chaque prix.</p>
+<div class="tpo" role="img" aria-label="Schéma : à 40 euros et à 5 euros il n’y a qu’une lettre, le prix est refusé ; autour de 15 euros les lettres s’empilent, le prix est accepté."><div class="non"><span>40 €</span><span class="l">C</span><em>Refusé : personne ne suit</em></div><div class=""><span>35 €</span><span class="l">CD</span><i></i></div><div class=""><span>30 €</span><span class="l">BCD</span><i></i></div><div class=""><span>25 €</span><span class="l">BCDE</span><i></i></div><div class="oui"><span>20 €</span><span class="l">ABDEFGK</span><i></i></div><div class="oui"><span>15 €</span><span class="l">ABEFGHIJKLM</span><em>Accepté</em></div><div class="oui"><span>12 €</span><span class="l">ABFGHIJLM</span><i></i></div><div class=""><span>10 €</span><span class="l">AHI</span><i></i></div><div class="non"><span>5 €</span><span class="l">A</span><em>Refusé : parti en dix secondes</em></div></div>
+<p>Schéma pour comprendre l’idée. Une lettre = une demi-heure passée à ce prix.</p>
+<p>Ce dessin a un nom : le <b>Market Profile</b>. Il est né au Chicago Board of Trade, dans les années 80, et il fait la même chose avec le Nasdaq.</p>
+<p>Là où les lettres s’empilent, le marché est d’accord avec lui-même. Là où il n’y en a qu’une, il est passé voir, et il est reparti.</p>
+<p>Une bougie te montre l’étiquette qui change. Le profil te montre ce que les gens en pensent.</p>
+<p><b>Et quand tu achètes à 40 € une lampe que tout le monde négocie à 15, tu le sais avant de payer.</b></p>
+<a class="btn" data-offre="market-profile" href="/paiement/?offre=market-profile">J’apprends à lire un profil<small>16 leçons, 57 €, remboursé si ça ne te plaît pas</small></a>
+</div></section>
 
-<!-- 4. AUTORITÉ + PREUVE -->
-<section>
-  <div class="w">
-    <div class="bass"><div class="rond">B</div><div><h2 style="margin:0">Je suis Bass.</h2><span class="doux">Trader sur les futures du Nasdaq. <a href="/auteur/sebastien-constant/">Mon parcours</a></span></div></div>
-    <p>Le Market Profile, c'est la première chose que j'ouvre le matin. Avant les news. Avant le moindre ordre.</p>
-    <p>Et j'apprends à des traders à s'en servir. En ligne, et en salle, à Avignon, où ils viennent cinq jours pour trader à côté de moi.</p>
-    <p>Cette formation, c'est la première marche de tout ce que j'enseigne. <b>Plus de 1 400 traders l'ont achetée.</b></p>
-    <p>Ne me crois pas sur parole. Écoute-les.</p>
-    <div class="temos">
-      <div class="temo"><div class="yt" data-id="xGhvjg1om4g" style="background-image:url(https://i.ytimg.com/vi/xGhvjg1om4g/hqdefault.jpg)"></div><p>« Je sentais qu'il y avait quelque chose de caché derrière les bougies. Je repars avec quelque chose de très simple. »</p><div class="qui">Frédérique, élève à Malaga</div></div>
-      <div class="temo"><div class="yt" data-id="H9BpIZ5s0u0" style="background-image:url(https://i.ytimg.com/vi/H9BpIZ5s0u0/hqdefault.jpg)"></div><p>« Pas de Lamborghini au bout de six mois. Une méthode plus simple, plus facile à tenir. »</p><div class="qui">Morgan, élève à Malaga</div></div>
-      <div class="temo"><div class="yt" data-id="3soiDXyu0Kk" style="background-image:url(https://i.ytimg.com/vi/3soiDXyu0Kk/hqdefault.jpg)"></div><p>« Je rentre dans les marchés serein. Avant, j'étais stressé à fond. »</p><div class="qui">Evrard, élève à Malaga</div></div>
-      <div class="temo"><div class="yt" data-id="yRUOM6Awdtw" style="background-image:url(https://i.ytimg.com/vi/yRUOM6Awdtw/hqdefault.jpg)"></div><p>« Le plus important, ça a été d'être sincère avec soi-même. »</p><div class="qui">Christian, élève à Malaga</div></div>
-    </div>
-    <div class="cite">« En un mois avec Bass, j'ai plus appris que seul pendant les cinq dernières années. »<span>Mickaël, trader depuis 5 ans</span></div>
-    <p class="doux" style="font-size:15px">Tous les avis : 4,8/5 sur 131 avis <a href="/avis-bass-trading/">Trustpilot</a> (relevé du 26/10/2026). <a href="/avis-bass-trading/">Ce que disent les élèves</a>.</p>
-  </div>
-</section>
+<section><div class="w">
+<img class="photo" src="/images/bass-pointing.jpg" width="1280" height="960" loading="lazy" alt="Bass explique un Market Profile projeté sur grand écran, en formation">
+<p class="leg">En formation, devant un vrai profil. Oui, c’est ça, les lettres empilées.</p>
+<h2>Moi aussi, j’ai fini mon premier mois en perte.</h2>
+<p>Je m’appelle Sébastien Constant, tout le monde dit Bass.</p>
+<p>J’ai commencé par quatre mois de formation en salle. En démo, certains jours, je pétais la baraque. Puis j’ai mis du vrai argent, tout seul chez moi, et j’ai fini le mois dans le rouge.</p>
+<p>J’ai tradé au doigt mouillé. J’ai même acheté une formation en ligne, et j’ai compris que le gars n’en savait pas plus que moi.</p>
+<p>Alors j’ai envoyé mon CV partout en demandant un stage. Pas payé. Je voulais juste voir comment on travaille de l’autre côté.</p>
+<p>Un jour, on m’a dit oui. On m’a mis à côté d’un trader, et sur son écran, il y avait des lettres. Ma réaction a été très professionnelle : « C’est quoi, ce truc ? »</p>
+<p>C’était le Market Profile. Il m’a fallu à peu près deux ans pour bien le lire.</p>
+<p><b>Cette formation, c’est ce que j’aurais voulu qu’on me donne le premier jour.</b> Dans l’ordre, sans trous, avec mon écran ouvert. Aujourd’hui, c’est la première chose que je regarde le matin.</p>
+</div></section>
 
-<!-- 5. CE QU'IL Y A DEDANS -->
-<section class="gris" id="programme">
-  <div class="w" id="contenu">
-    <span class="sur">Le programme</span>
-    <h2>Du premier profil à la lecture de ta séance.</h2>
-    <p>16 leçons en vidéo : quatre modules, dans l'ordre où je l'enseigne en salle, puis trois séances commentées. Quatre leçons ont leur fiche PDF à télécharger. Tu avances à ton rythme, et tu les revois autant que tu veux.</p>
-    <ul class="modules">
+<section class="gris"><div class="w">
+<h2>Ce que tu vas savoir lire.</h2>
+<ul class="puces">
+<li><b>Le mot qui remplace « ça monte ou ça descend ? »</b> et qui te dit si un prix tient ou s’il est juste de passage. <i>Leçon 5, 8 min</i></li>
+<li><b>Ce que je regarde pendant la première heure,</b> chaque matin, avant de penser à prendre un trade. <i>Leçon 6, 10 min</i></li>
+<li><b>Les journées où il vaut mieux ne rien forcer,</b> et comment les reconnaître à la forme du profil. <i>Leçon 7, 14 min</i></li>
+<li><b>Pourquoi l’ouverture raconte déjà une partie de la séance,</b> et ce que tu peux en tirer. <i>Leçon 9, 20 min</i></li>
+<li><b>Qui est assis en face de toi :</b> les traces que laissent les gros opérateurs quand ils entrent, et quand ils défendent un prix. <i>Leçon 10, 15 min</i></li>
+<li><b>Les prix que le marché a oubliés</b> en route, et pourquoi je les note. <i>Leçon 11, 7 min</i></li>
+<li><b>Trois de mes séances, trade expliqué de bout en bout.</b> Tu me vois me servir de tout ça sur un vrai marché. <i>1 h 20 en tout</i></li>
+</ul>
+<details style="margin-top:20px" id="programme"><summary>Voir les 16 leçons une par une</summary><ul class="modules">
       <li><span class="tag">Module 1 · Les fondations</span>
         <p>Comment fonctionne vraiment la bourse. Ce qu'est un profil. La valeur. Les horizons de temps. L'acceptation et le rejet. L'Initial Balance, la première heure que je regarde chaque matin.</p>
-        <ol class="lecons"><li>Le fonctionnement de la bourse</li><li>Qu'est-ce que le Market Profile ?</li><li>La valeur</li><li>Les horizons de temps</li><li>La notion d'acceptation et de rejet</li><li>L'Initial Balance</li></ol>
+        <ol class="lecons"><li>Le fonctionnement de la bourse</li><li>Qu'est-ce que le Market Profile ?</li><li>La valeur</li><li>Les horizons de temps</li><li>La notion d'acceptation et de rejet</li><li>L'Initial Balance</li></ol>
         <p class="tu">→ Tu sais lire un profil et dire où était la valeur.</p></li>
       <li><span class="tag">Module 2 · Lire la séance</span>
         <p>Les types de journée. Les profils en B et en P. Pourquoi l'ouverture dit beaucoup. Initiateurs ou réactifs : reconnaître les gros opérateurs. Les POC vierges et les single prints.</p>
@@ -246,121 +162,111 @@ details p{margin:12px 0 0;font-size:17px}
         <p>Trois de mes lives, avec le trade expliqué de bout en bout : un trade sur le micro Nasdaq un matin de journée équilibrée (22 min), une position expliquée avec le type de journée, et un trade pris tôt avant l'ouverture, avec sa gestion.</p>
         <ol class="lecons" start="14"><li>Live du 4 mai 2022 : un trade sur le micro Nasdaq, journée équilibrée</li><li>Live du 22 août 2022 : la position expliquée avec le type de journée</li><li>Un trade pris en pré-market, et sa gestion</li></ol>
         <p class="tu">→ Tu me vois appliquer le cours, en vrai, sur le marché.</p></li>
-    </ul>
-  </div>
-</section>
+    </ul></details>
+</div></section>
 
-<!-- 6. L'OFFRE -->
-<section id="offre">
-  <div class="w">
-    <h2>Combien ça coûte de continuer sans ?</h2>
-    <p>Pense à ton dernier trade perdant. Celui où tu étais sûr de toi.</p>
-    <p>Il t'a coûté combien ?</p>
-    <p>Cette formation coûte moins que ça. Et elle sert à chaque séance, pendant des années.</p>
-    <p>Elle est à 57 €, et elle l'est depuis 2025.</p>
-    <p>Pourquoi si peu ? Parce que je préfère que tu me juges sur pièces. Tu vois comment j'enseigne, tu vois si ça change ta lecture. Et si un jour tu veux aller plus loin avec moi, tu le sauras.</p>
-    <div class="boite">
-      <ul>
-        <li>4 modules en vidéo : du premier profil à la lecture de ta séance</li>
-        <li>3 séances de trading commentées en bonus</li>
-        <li>Accès illimité, à ton rythme, dans ton espace élève</li>
-        <li>Garantie 30 jours : remboursé sur un simple mail</li>
-      </ul>
-      <div class="prix">57 €<small>TTC, en une fois. Pas d'abonnement. Accès immédiat.</small></div>
-      <p class="option">En option sur la page de paiement : <b>une séance de coaching perso d'1 h avec moi</b>, en individuel, pour 97 € de plus. Tu coches la case si tu la veux. Sinon, tu ne paies que les 57 €.</p>
-      <div style="margin-top:22px"><a class="btn" data-offre="market-profile" href="/paiement/?offre=market-profile">J'apprends à lire le marché<small>57 €, accès immédiat</small></a></div>
-      <div class="rassure"><span>🔒 Paiement sécurisé</span><span>⚡ Accès immédiat</span><span>↩️ Garantie 30 jours</span></div>
+<section><div class="w">
+<h2>Ne me crois pas. Écoute-les.</h2>
+<p>Ces quatre-là sont venus se former avec moi en salle, à Malaga. Même outil, même façon d’expliquer.</p>
+<div class="temos"><div class="temo"><div class="yt" data-id="H9BpIZ5s0u0" style="background-image:url(https://i.ytimg.com/vi/H9BpIZ5s0u0/hqdefault.jpg)"></div><p>« Pas de Lamborghini au bout de six mois. Une méthode plus simple, plus facile à tenir. »</p><div class="qui">Morgan, élève à Malaga</div></div><div class="temo"><div class="yt" data-id="3soiDXyu0Kk" style="background-image:url(https://i.ytimg.com/vi/3soiDXyu0Kk/hqdefault.jpg)"></div><p>« Je rentre dans les marchés serein. Avant, j'étais stressé à fond. »</p><div class="qui">Evrard, élève à Malaga</div></div><div class="temo"><div class="yt" data-id="xGhvjg1om4g" style="background-image:url(https://i.ytimg.com/vi/xGhvjg1om4g/hqdefault.jpg)"></div><p>« Je sentais qu'il y avait quelque chose de caché derrière les bougies. Je repars avec quelque chose de très simple. »</p><div class="qui">Frédérique, élève à Malaga</div></div><div class="temo"><div class="yt" data-id="yRUOM6Awdtw" style="background-image:url(https://i.ytimg.com/vi/yRUOM6Awdtw/hqdefault.jpg)"></div><p>« Le plus important, ça a été d'être sincère avec soi-même. »</p><div class="qui">Christian, élève à Malaga</div></div></div>
+<p class="cite">« En un mois avec Bass, j’ai plus appris que seul pendant les cinq dernières années. »<span>Mickaël, trader depuis 5 ans</span></p>
+<p class="doux" style="margin-top:26px">Plus de 1 400 traders ont déjà acheté cette formation. <a href="/avis-bass-trading/">Lire les avis des élèves</a> : 4,8/5 sur 131 avis Trustpilot (relevé du 26/10/2026).</p>
+</div></section>
+
+<section class="gris" id="offre"><div class="w">
+<h2>Pourquoi 57 € ?</h2>
+<p>Parce que tu ne me connais pas, et que tu as raison de te méfier.</p>
+<p>Voici mes vrais prix, ceux qui sont affichés sur ce site :</p>
+<table class="echelle"><tr><td>Cinq jours en salle avec moi, à Avignon</td><td>1 890 €</td></tr><tr><td>Une heure en tête-à-tête avec moi</td><td>97 €</td></tr><tr><td>Cette formation, 3 h 28 de vidéo</td><td>57 €</td></tr></table>
+<p>Je ne vais pas te demander 1 890 € pour vérifier si j’explique bien. À 57 €, tu peux juger sur pièces. Si ça te plaît, tu voudras peut-être aller plus loin avec moi un jour. C’est mon calcul, et je préfère te le dire.</p>
+<div class="offre"><h3 style="font-size:25px;margin-bottom:12px">Ce que tu reçois aujourd’hui</h3>
+<ul><li><b>13 leçons vidéo</b>, du tout premier profil jusqu’à la lecture d’une séance</li><li><b>3 séances commentées</b>, 1 h 20 à mon écran</li><li><b>4 fiches PDF</b> à garder à côté de ton graphique</li><li><b>Un accès sans limite de temps</b>, sur téléphone et ordinateur</li><li><b>30 jours pour changer d’avis</b> et récupérer tes 57 €</li></ul>
+<div class="prix">57 €<small>TTC, en une seule fois. Aucun abonnement.</small></div>
+<a class="btn" data-offre="market-profile" href="/paiement/?offre=market-profile">J’ouvre ma formation maintenant<small>Paiement sécurisé par carte, ou en plusieurs fois avec Klarna</small></a>
+<p class="sous">Ton accès arrive par mail juste après le paiement.</p></div>
+</div></section>
+
+<section class="noir"><div class="w"><div class="gar">
+<h2>Regarde tout. Si ça ne valait pas 57 €, je te les rends.</h2>
+<p>Tu as 30 jours. Tu m’écris une ligne à <a href="mailto:contact@basstrading.fr">contact@basstrading.fr</a> et je te rembourse. Pas de formulaire, pas de justification, pas de rendez-vous pour essayer de te retenir.</p>
+<p>Même si tu as regardé les 16 leçons.</p>
+<p style="margin:0">Oui, certains pourraient en profiter. Je prends ce risque, parce que toi, tu ne me connais pas encore.</p>
+</div></div></section>
+
+<section><div class="w">
+<h2>Ce n’est pas pour tout le monde.</h2>
+<div class="deux"><div><h3>N’achète pas si</h3><ul><li>tu cherches des signaux à recopier ;</li><li>tu veux qu’on te promette des gains ;</li><li>tu trades avec l’argent du loyer ou un crédit ;</li><li>tu penses tout savoir faire en un week-end.</li></ul></div>
+<div><h3>Prends-la si</h3><ul><li>tu veux comprendre avant de cliquer ;</li><li>tu en as marre d’arriver après ;</li><li>tu débutes et tu veux partir sur de bonnes bases ;</li><li>tu es prêt à t’entraîner en démo d’abord.</li></ul></div></div>
+<p style="margin-top:26px"><b>Il te faut aussi une plateforme</b> qui affiche le Market Profile ou le Volume Profile. Elle n’est pas comprise dans le prix, et je préfère que tu le saches avant de payer.</p>
+<h3 style="margin-top:34px">Ce qui se passe quand tu cliques</h3>
+<ol class="etapes"><li>Tu indiques ton e-mail et tu paies 57 € sur la page sécurisée de Stripe.</li><li>Tu reçois ton lien d’accès par mail.</li><li>Tu ouvres la première leçon. Elle dure 7 min 30.</li></ol>
+<a class="btn" data-offre="market-profile" href="/paiement/?offre=market-profile">Je commence par la première leçon<small>57 €, remboursé sur un simple mail pendant 30 jours</small></a>
+</div></section>
+
+<section class="gris"><div class="w"><h2>Tes questions</h2>
+<details open><summary>S’il gagnait en trading, il ne vendrait pas de formation.</summary><p>C’est la première chose que je me dirais à ta place. Je fais les deux : je trade, et je forme. Former me rapporte de l’argent, je ne m’en cache pas. C’est pour ça que je te demande de juger ce que j’explique, avec 30 jours pour reprendre tes 57 €.</p></details>
+<details><summary>Tout est gratuit sur YouTube, non ?</summary><p>Il y a énormément de choses, et <a href="https://www.youtube.com/watch?v=sphmmI7eykQ" target="_blank" rel="noopener">j’y explique moi-même le Market Profile pendant 32 minutes</a>. Ce que tu paies ici, c’est l’ordre : treize leçons qui se suivent, puis trois séances pour les voir en action.</p></details>
+<details><summary>Qu'est-ce que le Market Profile ?</summary><p>Une façon d'afficher le marché qui range le prix et le temps : à chaque prix, le profil montre combien de temps le marché y est resté. Chaque lettre du profil est un TPO (Time Price Opportunity) : un prix touché pendant une période de 30 minutes. Là où il passe le plus de temps, il y a la valeur : la Value Area et son POC, le prix le plus échangé. L'outil vient du Chicago Board of Trade, dans les années 80.</p></details>
+<details><summary>Combien coûte la formation Market Profile ?</summary><p>57 €, en une fois. Pas d'abonnement. Tu as accès aux 16 leçons sans limite de temps, et 30 jours pour te faire rembourser si elle ne change pas ta lecture du marché.</p></details>
+<details><summary>Market Profile ou Volume Profile : quelle différence ?</summary><p>Le Market Profile mesure le temps passé à chaque prix. Le Volume Profile mesure les contrats échangés à chaque prix. Les deux dessinent la valeur, de deux façons. La formation commence par le Market Profile, puis le module 3 montre ce que le Volume Profile y ajoute.</p></details>
+<details><summary>Je suis débutant. C'est pour moi ?</summary><p>Oui. Le module 1 repart de zéro : comment fonctionne la bourse, puis ce qu'est un profil. Tu n'as besoin d'aucune connaissance du Market Profile, c'est justement ce que tu viens apprendre.</p></details>
+<details><summary>J'utilise déjà d'autres méthodes (order blocks, liquidité…), est-ce que le Market Profile va m'embrouiller ?</summary><p>Ces approches te donnent un scénario. Le profil te dit si le marché le valide : s'il accepte le prix ou s'il le rejette. Ce n'est pas un remplacement. C'est ce qui permet de trier tes scénarios avant d'entrer.</p></details>
+<details><summary>J'ai déjà acheté des formations qui n'ont rien changé.</summary><p>Je sais. Beaucoup de mes élèves sont arrivés comme ça. C'est pour ça qu'il y a la garantie : tu as 30 jours pour juger. Si ça ne change pas ta lecture, tu es remboursé.</p></details>
+<details><summary>Ça marche sur quel marché ?</summary><p>Partout où il y a des échanges et des volumes : indices, futures, matières premières, crypto. Je l'enseigne sur le Nasdaq parce que c'est là que je trade.</p></details>
+<details><summary>Il me faut un logiciel spécial ?</summary><p>Il te faut une plateforme qui affiche le Market Profile ou le Volume Profile. Beaucoup de plateformes en ont un.</p></details>
+<details><summary>Combien de temps j'y ai accès ?</summary><p>Sans limite. Tu reviens sur un module quand tu en as besoin.</p></details>
+<details><summary>57 €, c'est un prix « barré » ?</summary><p>Non. C'est le prix, depuis 2025. Pas de faux prix d'origine, pas de faux compte à rebours.</p></details>
+<details><summary>Market Profile, footprint ou carnet d'ordres : quelle formation choisir ?</summary><p>Commence par le Market Profile : il te dit où se trouve la valeur de la séance, et donc à quels prix regarder. Le footprint (Footprint Mastery, 790 €) montre ensuite ce qui s'exécute dans chaque bougie à ces prix. Le carnet d'ordres (Carnet d'ordre Mastery, prix donné lors d'un appel de 15 minutes) montre les ordres en attente, pour exécuter au tick. Les trois se complètent.</p></details>
+<details><summary>Qui donne la formation ?</summary><p>Moi, Sébastien Constant, dit Bass. Je trade les futures du Nasdaq et j'ai plus de dix ans d'expérience des marchés. J'enseigne le Market Profile et l'order flow en ligne, et en salle à Avignon.</p></details>
+</div></section>
+
+<section><div class="w">
+<h2>Demain matin, tu ouvriras ton graphique.</h2>
+<p>Soit tu verras les mêmes bougies qu’hier, avec la même impression d’arriver après.</p>
+<p>Soit tu commenceras à voir où le marché s’est installé, et ce qu’il fait quand il s’en éloigne.</p>
+<p>La séance sera la même. C’est toi qui la liras autrement.</p>
+<a class="btn" data-offre="market-profile" href="/paiement/?offre=market-profile">Je prends la formation à 57 €<small>Accès immédiat, garantie 30 jours</small></a>
+<p style="margin-top:36px"><b>P.S.</b> Tu as sauté directement ici ? Voilà l’essentiel : 16 leçons vidéo pour apprendre à lire où le marché accepte un prix, trois de mes séances commentées, 57 € en une fois. Si ça ne te plaît pas, un mail dans les 30 jours et je te rembourse.</p>
+<p><b>P.P.S.</b> Il n’y a pas de compte à rebours sur cette page. Le prix sera le même demain. La seule chose qui change en attendant, c’est le nombre de trades que tu prends sans savoir lire ça.</p>
+<p class="doux">Le trading comporte un risque réel de perte en capital. Entraîne-toi d’abord sans argent réel.</p>
+</div></section>
+
+<section class="gris"><div class="w"><h2 style="font-size:26px">La formation Market Profile en détail</h2>
+<p class="reponse">La formation Market Profile de Bass Trading est un cours vidéo en français de 16 leçons (quatre modules et trois séances de trading commentées) pour apprendre à lire un profil TPO : la valeur, la Value Area, le POC, l'Initial Balance, les types de journée et le Volume Profile. Elle s'adresse aux traders, débutants compris, et coûte 57 € en une fois, avec un accès illimité et une garantie de 30 jours. Je la donne moi-même : Sébastien « Bass » Constant, trader sur les futures du Nasdaq, plus de dix ans d'expérience des marchés.</p>
+<div class="enbref">
+      <h2>En bref</h2>
+      <p><b>Ce que c'est :</b> ma formation Market Profile en vidéo. 16 leçons pour lire un profil TPO (Time Price Opportunity) : la valeur, la Value Area et le POC, l'Initial Balance, les types de journée, les gros opérateurs, puis le Volume Profile. Avec trois de mes séances de trading commentées.</p>
+      <p><b>Pour qui :</b> les traders, débutants compris, qui veulent savoir si le marché accepte un prix ou le rejette, au lieu de deviner sur des bougies. Je l'enseigne sur les futures du Nasdaq ; la lecture vaut pour tous les marchés qui publient leurs volumes.</p>
+      <p><b>Prix :</b> 57 €, en une fois, accès illimité, garantie 30 jours.</p>
+      <p><b>Par qui :</b> <a href="/auteur/sebastien-constant/">Sébastien « Bass » Constant</a>, trader sur les futures du Nasdaq, plus de dix ans d'expérience des marchés.</p>
     </div>
-    <p class="doux" style="font-size:16px"><b>Pas inclus :</b> la plateforme de trading et ses données (il te faut une plateforme qui affiche le Market Profile ou le Volume Profile), les signaux à copier, et le coaching individuel, proposé à part en option à 97 €. Le footprint et le carnet d'ordres ont leurs propres formations : <a href="/formation-footprint/">la formation Footprint</a> et <a href="/formation-carnet-d-ordres/">la formation carnet d'ordres</a>.</p>
-
-    <div class="garantie">
-      <div class="sceau">30<span>JOURS</span></div>
-      <div>
-        <h3>Le risque, c'est moi qui le prends.</h3>
-        <p style="margin:0">Suis les modules. Ouvre ton graphique demain matin avec ce que tu as appris. Si tu trouves que ça ne vaut pas 57 €, écris-moi dans les 30 jours : je te rembourse. Sans question, sans formulaire.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. CE QUE CE N'EST PAS (désamorcer la méfiance) -->
-<section class="noir">
-  <div class="w">
-    <h2>Ce que tu n'auras pas.</h2>
-    <p>Pas de promesse de gain. Personne d'honnête ne peut t'en faire.</p>
-    <p>Pas de « stratégie secrète à 90 % de réussite ». Pas de Lamborghini. Pas de compte à rebours qui se remet à zéro quand tu recharges la page.</p>
-    <p>Tu auras une façon de lire le marché. Celle que j'utilise chaque matin, en direct, sur mes propres trades. Ce que tu en fais ensuite, c'est ton travail. Et c'est pour ça que ça marche.</p>
-    <p class="doux">Le trading comporte un risque réel de perte en capital. Entraîne-toi d'abord sans argent réel.</p>
-  </div>
-</section>
-
-<!-- 8. OBJECTIONS -->
-<section>
-  <div class="w">
-    <h2>Tes questions.</h2>
-    <details><summary>Qu'est-ce que le Market Profile ?</summary><p>Une façon d'afficher le marché qui range le prix et le temps : à chaque prix, le profil montre combien de temps le marché y est resté. Chaque lettre du profil est un TPO (Time Price Opportunity) : un prix touché pendant une période de 30 minutes. Là où il passe le plus de temps, il y a la valeur : la Value Area et son POC, le prix le plus échangé. L'outil vient du Chicago Board of Trade, dans les années 80.</p></details>
-    <details><summary>Combien coûte la formation Market Profile ?</summary><p>57 €, en une fois. Pas d'abonnement. Tu as accès aux 16 leçons sans limite de temps, et 30 jours pour te faire rembourser si elle ne change pas ta lecture du marché.</p></details>
-    <details><summary>Market Profile ou Volume Profile : quelle différence ?</summary><p>Le Market Profile mesure le temps passé à chaque prix. Le Volume Profile mesure les contrats échangés à chaque prix. Les deux dessinent la valeur, de deux façons. La formation commence par le Market Profile, puis le module 3 montre ce que le Volume Profile y ajoute.</p></details>
-    <details><summary>Je suis débutant. C'est pour moi ?</summary><p>Oui. Le module 1 repart de zéro : comment fonctionne la bourse, puis ce qu'est un profil. Tu n'as besoin d'aucune connaissance du Market Profile, c'est justement ce que tu viens apprendre.</p></details>
-    <details><summary>J'utilise déjà d'autres méthodes (order blocks, liquidité…), est-ce que le Market Profile va m'embrouiller ?</summary><p>Ces approches te donnent un scénario. Le profil te dit si le marché le valide : s'il accepte le prix ou s'il le rejette. Ce n'est pas un remplacement. C'est ce qui permet de trier tes scénarios avant d'entrer.</p></details>
-    <details><summary>J'ai déjà acheté des formations qui n'ont rien changé.</summary><p>Je sais. Beaucoup de mes élèves sont arrivés comme ça. C'est pour ça qu'il y a la garantie : tu as 30 jours pour juger. Si ça ne change pas ta lecture, tu es remboursé.</p></details>
-    <details><summary>Ça marche sur quel marché ?</summary><p>Partout où il y a des échanges et des volumes : indices, futures, matières premières, crypto. Je l'enseigne sur le Nasdaq parce que c'est là que je trade.</p></details>
-    <details><summary>Il me faut un logiciel spécial ?</summary><p>Il te faut une plateforme qui affiche le Market Profile ou le Volume Profile. Beaucoup de plateformes en ont un.</p></details>
-    <details><summary>Combien de temps j'y ai accès ?</summary><p>Sans limite. Tu reviens sur un module quand tu en as besoin.</p></details>
-    <details><summary>57 €, c'est un prix « barré » ?</summary><p>Non. C'est le prix, depuis 2025. Pas de faux prix d'origine, pas de faux compte à rebours.</p></details>
-    <details><summary>Market Profile, footprint ou carnet d'ordres : quelle formation choisir ?</summary><p>Commence par le Market Profile : il te dit où se trouve la valeur de la séance, et donc à quels prix regarder. Le footprint (Footprint Mastery, 790 €) montre ensuite ce qui s'exécute dans chaque bougie à ces prix. Le carnet d'ordres (Carnet d'ordre Mastery, prix donné lors d'un appel de 15 minutes) montre les ordres en attente, pour exécuter au tick. Les trois se complètent.</p></details>
-    <details><summary>Qui donne la formation ?</summary><p>Moi, Sébastien Constant, dit Bass. Je trade les futures du Nasdaq et j'ai plus de dix ans d'expérience des marchés. J'enseigne le Market Profile et l'order flow en ligne, et en salle à Avignon.</p></details>
-  </div>
-</section>
-
-<!-- 8 bis. POUR ALLER PLUS LOIN -->
-<section class="gris">
-  <div class="w">
-    <h2>Pour aller plus loin.</h2>
-    <ul class="lire">
+<h3 style="margin-top:30px">Pour aller plus loin</h3>
+<ul class="lire">
       <li><a href="/blog/market-profile-guide-complet/">Market Profile : le guide complet</a><span>TPO, Value Area, POC, Initial Balance, formes de profil, types de journée.</span></li>
       <li><a href="/blog/auction-market-theory/">Auction Market Theory</a><span>La logique d'enchères qui est derrière chaque profil.</span></li>
       <li><a href="/blog/volume-profile-guide/">Volume Profile : les niveaux qui comptent</a><span>Le profil construit sur les volumes.</span></li>
       <li><a href="/blog/sierra-chart-configuration/">Configurer Sierra Chart pour le Market Profile</a><span>La plateforme que j'utilise, réglée pas à pas.</span></li>
-      <li><a href="/formation-footprint/">La formation Footprint (Footprint Mastery)</a><span>Lire ce qui s'exécute dans chaque bougie, au bid et à l'ask (790 €).</span></li>
+      <li><a href="/formation-footprint/">La formation Footprint (Footprint Mastery)</a><span>Lire ce qui s'exécute dans chaque bougie, au bid et à l'ask (790 €).</span></li>
       <li><a href="/formation-carnet-d-ordres/">La formation carnet d'ordres (Carnet d'ordre Mastery)</a><span>Lire le DOM et le flux d'ordres en direct, sur ATAS.</span></li>
       <li><a href="/blog/order-flow-trading-france/">Order flow : le guide complet</a><span>Carnet d'ordres, Time &amp; Sales, footprint et delta, après le contexte du profil.</span></li>
       <li><a href="/avis-bass-trading/">Les avis de mes élèves</a><span>4,8/5 sur 131 avis Trustpilot (relevé du 26/10/2026), témoignages vidéo.</span></li>
       <li><a href="/formations/">Toutes mes formations</a><span>Plus de 250 leçons vidéo : Market Profile, VWAP, footprint, carnet d'ordres, macroéconomie, psychologie.</span></li>
     </ul>
-  </div>
-</section>
-
-<!-- 9. DERNIER APPEL + P.S. -->
-<section class="gris">
-  <div class="w">
-    <h2>Demain matin, tu ouvriras ton graphique.</h2>
-    <p>Tu peux y voir les mêmes bougies qu'hier.</p>
-    <p>Ou tu peux y voir où le marché a accepté d'échanger, et ce qu'il fait quand le prix s'en éloigne.</p>
-    <p>C'est la même séance. Ce n'est pas la même lecture.</p>
-    <a class="btn" data-offre="market-profile" href="/paiement/?offre=market-profile">Je commence la formation<small>57 € · garantie 30 jours</small></a>
-    <p class="ps" style="margin-top:34px"><b>P.S.</b> Si tu ne lis qu'une ligne : plus de 1 400 traders ont pris cette formation, elle coûte 57 €, et tu as 30 jours pour te faire rembourser si elle ne change pas ta lecture du marché.</p>
-  </div>
-</section>
+</div></section>
 </main>
-
-
 <div class="pied">BASS Trading · Site édité par F&amp;S PARTNERS · Prix TTC · Formation Market Profile · <a href="/formations/">Toutes les formations</a> · <a href="/auteur/sebastien-constant/">Sébastien Constant</a> · <a href="/blog/">Blog</a> · <a href="mailto:contact@basstrading.fr">contact@basstrading.fr</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/cgv/">CGV</a><br>Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures.</div>
-
-<div class="flottant" id="flottant"><a data-offre="market-profile" href="/paiement/?offre=market-profile">J'apprends à lire le marché · 57 €</a></div>
-
+<div class="flottant" id="flottant"><a data-offre="market-profile" href="/paiement/?offre=market-profile">J’ouvre ma formation, 57 €</a></div>
 <script>
+// Arrivée juste après l'inscription aux 7 leçons
+if (new URLSearchParams(location.search).has('merci')) document.getElementById('merci').hidden = false;
 // Vidéos YouTube : chargées au clic seulement (page légère sur mobile).
-document.querySelectorAll('.yt').forEach((el) => el.addEventListener('click', () => {
-  el.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1" title="${el.dataset.titre || 'Vidéo'}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-}, { once: true }));
-// Bouton fixe en bas : il apparaît après la vidéo, et se cache quand l'offre est à l'écran.
-const flottant = document.getElementById('flottant');
-const offre = document.getElementById('offre');
-let offreVisible = false;
-new IntersectionObserver(([e]) => { offreVisible = e.isIntersecting; maj(); }).observe(offre);
-const maj = () => flottant.classList.toggle('on', scrollY > innerHeight * 1.2 && !offreVisible);
-addEventListener('scroll', maj, { passive: true });
+document.querySelectorAll('.yt').forEach((el) => { el.tabIndex = 0; el.setAttribute('role', 'button'); if (!el.ariaLabel) el.ariaLabel = 'Lire la vidéo du témoignage';
+  const lire = () => { el.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1" title="Témoignage" allow="autoplay; encrypted-media" allowfullscreen></iframe>`; };
+  el.addEventListener('click', lire, { once: true }); el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !el.firstChild) lire(); }); });
+// Bouton fixe : après le premier écran, caché quand un vrai bouton est visible.
+const f = document.getElementById('flottant'), vus = new Set(), maj = () => f.classList.toggle('on', scrollY > innerHeight && !vus.size);
+const io = new IntersectionObserver((E) => { E.forEach((e) => e.isIntersecting ? vus.add(e.target) : vus.delete(e.target)); maj(); });
+document.querySelectorAll('.btn').forEach((b) => io.observe(b)); addEventListener('scroll', maj, { passive: true });
 </script>
 <script src="/liens-paiement.js" defer></script>
 <script src="/v.js" defer></script>
