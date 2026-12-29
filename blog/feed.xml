@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-28T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Erreurs de trading à éviter : les 11 qui coûtent le plus cher</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/erreurs-trading-debutant/"/>
+    <id>https://basstrading.fr/blog/erreurs-trading-debutant/</id>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Les 11 erreurs de trading à éviter quand on débute, classées de la plus coûteuse à la moins grave, avec pour chacune le geste concret qui l&#x27;empêche.</summary>
+  </entry>
   <entry>
     <title>Drawdown en trading : le calculer, le limiter et en sortir</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/drawdown-trading/"/>
