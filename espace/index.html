@@ -539,7 +539,7 @@ const VITESSES = [0.75, 1, 1.25, 1.5, 1.75, 2];
 let quitterLecon = null;
 // 30/11 (oui de Bass) : fin de la formation offerte (leçon 7, la démo de 35 min) → la suite, Market Profile à 57 €,
 // seulement pour qui n'a pas déjà cette formation. Même paiement que /marketprofile/ (Checkout F&S, accès automatique).
-const LIEN_57 = "/paiement/?offre=market-profile&option=coaching-1-to-1-avec-bass-97&suite=https://basstrading.fr/commande/sierra-chart/";
+const LIEN_57 = "/paiement/?offre=market-profile&bump=coaching-1-to-1-avec-bass-97&suite=https://basstrading.fr/commande/sierra-chart/";
 async function encart57(l) {
   if (l.formation.slug !== "formation-offerte" || l.suivante) return;
   let moi; try { moi = await api("/moi"); } catch { return; }
