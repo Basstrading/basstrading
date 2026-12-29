@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paiement sécurisé | Bass Trading</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://basstrading.fr/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--t:#17191B;--g:#5A6067;--l:#DFE3E6;--v:#00C281;--vf:#007A52}
+body{font:17px/1.55 'Inter',system-ui,sans-serif;color:var(--t);background:#F3F5F6}
+header{background:#0B0D0E;color:#fff;padding:14px 20px}header div{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}header b{letter-spacing:.22em;font-weight:800}
+.g{max-width:1000px;margin:0 auto;padding:26px 16px 70px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.titre{font-size:clamp(25px,5vw,36px);line-height:1.15;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.card,.recap,.bloc{background:#fff;border:1px solid var(--l);border-radius:12px;padding:22px}.card{border:2px solid var(--t)}
+h1{font-size:21px;font-weight:800;line-height:1.25}h2{font-size:19px;line-height:1.3;margin-bottom:10px}
+.prix{font-size:34px;font-weight:800;margin:4px 0}
+.sub{color:var(--g);font-size:15px;margin-bottom:12px}
+label{display:block;font-size:16px;font-weight:600;margin:14px 0 6px}
+input{width:100%;padding:14px;border-radius:8px;border:1px solid #8C949B;background:#fff;color:var(--t);font:inherit}input:focus{outline:3px solid #9EC5FE;border-color:#0A58CA}
+#pp{margin-top:18px}
+.payer{width:100%;padding:18px 14px;border:0;border-radius:10px;background:var(--v);color:#04160E;font:800 19px/1.25 'Inter',sans-serif;cursor:pointer}.payer:disabled{opacity:.6}
+.msg{margin-top:10px;font-size:15px;color:var(--g)}.msg.err{color:#B3261E;font-weight:600}
+.garanties{font-size:15px;color:var(--g);margin-top:12px;text-align:center}
+.essai{background:#FFF4D6;border:1px solid #E0B94B;color:#5C4300;border-radius:8px;padding:10px 12px;font-size:15px;margin-bottom:16px}
+.bump{display:flex;gap:12px;align-items:flex-start;border:2px dashed #C98A00;border-radius:10px;padding:16px;margin:18px 0 4px;cursor:pointer;background:#FFF9E8;font-weight:400}.bump input{width:24px;height:24px;margin-top:1px;flex:none;accent-color:var(--vf)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:20px;border-top:1px solid var(--l);margin-top:18px;padding-top:14px}
+.ok{list-style:none}.ok li{padding:7px 0 7px 28px;position:relative;font-size:16px}.ok li::before{content:"✓";position:absolute;left:2px;color:var(--vf);font-weight:800}
+.bloc blockquote{font-weight:600}.bloc cite{display:block;font-style:normal;color:var(--g);font-size:15px;margin:3px 0 14px}.bloc cite:last-child{margin-bottom:0}
+.gar{border:2px solid var(--vf)}details{border-top:1px solid var(--l);padding:12px 0}summary{cursor:pointer;font-weight:600}details p{margin-top:8px}
+footer{font-size:14px;color:var(--g);text-align:center;padding:0 16px 40px}footer a{color:inherit}
+@media(min-width:900px){.g{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;column-gap:28px;padding-top:36px}.titre{grid-column:1/-1}.card{grid-column:1;grid-row:2/span 3}.recap,.bloc{grid-column:2}}
+</style>
+</head>
+<body>
+<header><div><b>BASS</b><span>🔒 Commande sécurisée</span></div></header>
+<main class="g">
+  <p class="titre" id="titre" hidden></p>
+  <div class="recap" id="recap" hidden></div>
+  <div class="card" id="c"><p class="sub">Chargement de l'offre…</p></div>
+  <div class="bloc gar"><h2>Remboursé sur un simple mail pendant 30 jours</h2><p>Si ça ne te convient pas, écris une ligne à contact@basstrading.fr. Tu récupères ton argent, sans te justifier.</p></div>
+  <div class="bloc" id="avis" hidden></div>
+</main>
+<footer>Vendu par F&amp;S PARTNERS. Prix TTC. <a href="https://basstrading.fr/cgv/">CGV</a> · <a href="https://basstrading.fr/confidentialite/">Confidentialité</a> · <a href="https://basstrading.fr/mentions-legales/">Mentions légales</a><br>Le trading comporte un risque réel de perte en capital.</footer>
+<script>const vrai = fetch; window.fetch = async (u, o) => String(u).includes('/offres/') ? new Response(JSON.stringify({slug:'market-profile',titre:'Formation Market Profile',prix_cents:5700,devise:'eur',echeances:1,stripe:true,mode:'live',bump:{slug:'coaching-1-to-1-avec-bass-97',titre:'Coaching 1 to 1 avec Bass',prix_cents:9700}})) : new Response(JSON.stringify({detail:'Démonstration : le paiement est désactivé ici.'}),{status:400});</script><script>
+const API = "https://api.basstrading.fr";
+const slug = new URLSearchParams(location.search).get("offre") || "market-profile";
+const option = (s => /^[a-z0-9-]{1,80}$/.test(s || "") ? s : "")(new URLSearchParams(location.search).get("option")); // case à cocher sur la page Stripe
+// Venu d'un tunnel : après paiement, on enchaîne sur l'étape suivante du tunnel (remerciement, offre complémentaire).
+const suite = (s => s && /^https:\/\/basstrading\.fr\/(t|commande)\/[a-z0-9_-]+\/?$/i.test(s) ? s : "")(new URLSearchParams(location.search).get("suite"));
+const c = document.getElementById("c");
+// Ce que l'acheteur revoit avant de payer, par offre. Une offre absente d'ici garde le bon de commande simple.
+const FICHES = {"market-profile": {
+  titre: "Plus qu'une étape, et tu ouvres ta première leçon.",
+  recap: `<h2>Ta commande : la formation Market Profile</h2><ul class="ok"><li>13 leçons vidéo, en partant de zéro</li><li>3 séances commentées, 1 h 20 à mon écran</li><li>4 fiches PDF à garder près de ton graphique</li><li>Accès sans limite de temps, sans abonnement</li></ul>`,
+  bump: ["Oui, j'ajoute 1 h en tête-à-tête avec Bass", "Tu viens avec tes questions, on regarde ça ensemble, rien que toi et moi. Une seule fois, et on fixe la date qui t'arrange dans les 12 mois."],
+  avis: `<h2>Plus de 1 400 traders l'ont prise</h2><blockquote>« Pas de Lamborghini au bout de six mois. Une méthode plus simple, plus facile à tenir. »</blockquote><cite>Morgan, élève à Malaga</cite><blockquote>« Je rentre dans les marchés serein. Avant, j'étais stressé à fond. »</blockquote><cite>Evrard, élève à Malaga</cite><p style="font-size:15px">4,8/5 sur 131 avis Trustpilot (relevé du 26/10/2026)</p>
+  <details style="margin-top:14px"><summary>Quand est-ce que je reçois mon accès ?</summary><p>Par mail, juste après le paiement.</p></details><details><summary>Est-ce qu'on va me prélever tous les mois ?</summary><p>Non. Tu paies une fois, il n'y a pas d'abonnement.</p></details><details><summary>Je débute, je vais suivre ?</summary><p>Oui. La première leçon explique comment fonctionne la Bourse, puis on avance pas à pas.</p></details>`}};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, x => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const prix = cents => (cents / 100).toLocaleString("fr-FR", {minimumFractionDigits: cents % 100 ? 2 : 0}) + " €";
+
+(async () => {
+  let o;
+  const u0 = new URLSearchParams(location.search);
+  try { const r = await fetch(API + "/offres/" + encodeURIComponent(slug) + (u0.get("bump") ? "?bump=" + encodeURIComponent(u0.get("bump")) : "")); if (!r.ok) throw 0; o = await r.json(); }
+  catch { c.innerHTML = `<h1>Offre introuvable</h1><p class="sub">Ce lien de paiement n'est plus valable. Écris-nous à contact@basstrading.fr.</p>`; return; }
+  const F = FICHES[o.slug];
+  if (F) for (const [id, x] of [["titre", F.titre], ["recap", F.recap], ["avis", F.avis]]) { const e = document.getElementById(id); e.innerHTML = x; e.hidden = false; }
+  c.innerHTML = `${o.mode !== "live" ? `<div class="essai">Mode essai : aucun vrai paiement n'est effectué.</div>` : ""}
+    <h1>${F ? "Où est-ce que je t'envoie ton accès ?" : esc(o.titre)}</h1>${F ? "" : `<div class="prix">${prix(o.prix_cents)}${o.echeances !== 1 ? `<span style="font-size:18px"> / mois</span>` : ""}</div>`}
+    <p class="sub" ${F ? "hidden" : ""}>${o.echeances > 1 ? `${o.echeances} mensualités de ${prix(o.prix_cents)}, soit ${prix(o.prix_cents * o.echeances)} au total. Le prélèvement s'arrête tout seul après la dernière.`
+      : o.echeances === 0 ? (o.stripe ? "Prélèvement mensuel, résiliable à tout moment sur simple e-mail à contact@basstrading.fr." : "Prélèvement mensuel, résiliable à tout moment depuis ton compte PayPal.")
+      : o.stripe ? "Paiement par carte bancaire, ou en plusieurs fois avec Klarna." : "Paiement en une fois, ou en 4 fois sans frais avec PayPal."}</p>
+    ${o.stripe && option.startsWith("coaching") ? `<p class="sub">Sur la page suivante, tu pourras ajouter la séance de coaching d'1 h avec Bass.</p>` : ""}
+    <label for="e">Ton adresse e-mail</label><input id="e" type="email" autocomplete="email" placeholder="ton@email.com">
+    <label for="p">Ton prénom</label><input id="p" autocomplete="given-name" maxlength="60" placeholder="Prénom">
+    ${o.paypal_plan_id || o.stripe ? "" : `<div data-pp-message data-pp-amount="${(o.prix_cents/100).toFixed(2)}" data-pp-style-text-color="black" style="margin-top:16px"></div>`}
+    ${o.bump ? `<label class="bump"><input type="checkbox" id="bump" ${u0.get("ajout") === "1" ? "checked" : ""}>
+      <span><b>${F?.bump ? F.bump[0] : `Oui, j'ajoute « ${esc(o.bump.titre)} »`} (+ ${prix(o.bump.prix_cents)})</b>${F?.bump ? `<br>${F.bump[1]}` : ""}</span></label>` : ""}
+    ${o.echeances === 1 ? `<div class="total"><span>Total</span><span id="total">${prix(o.prix_cents)}</span></div>` : ""}
+    <div id="pp"></div><div class="msg" id="m"></div>`;
+  if (o.stripe) return afficherStripe(o);
+  const s = document.createElement("script");
+  s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(o.paypal_client_id)}&currency=EUR&locale=fr_FR` +
+    (o.paypal_plan_id ? "&vault=true&intent=subscription&components=buttons" : "&components=buttons,messages&enable-funding=paylater");
+  s.onload = () => afficherBoutons(o);
+  document.head.appendChild(s);
+})();
+
+// Paiement par carte sur la page sécurisée de Stripe (compte F&S PARTNERS) ; l'accès s'ouvre par le webhook.
+function afficherStripe(o) {
+  const m = document.getElementById("m"), u = new URLSearchParams(location.search);
+  // Étapes suivantes du tunnel : adresse et prénom gardés sur cet appareil (jamais dans l'URL) pour ne pas les retaper.
+  let memo = {}; try { memo = JSON.parse(localStorage.getItem("bt_acheteur") || "{}"); } catch {}
+  document.getElementById("e").value = u.get("email") || memo.email || "";
+  document.getElementById("p").value = u.get("prenom") || memo.prenom || "";
+  const bump = () => !!(o.bump && document.getElementById("bump").checked);
+  if (o.bump) { const maj = () => document.getElementById("total").textContent = prix(o.prix_cents + (bump() ? o.bump.prix_cents : 0));
+    document.getElementById("bump").addEventListener("change", maj); maj(); }
+  const btn = document.createElement("button");
+  const nom = () => { btn.textContent = o.echeances !== 1 ? "Valider mon paiement mensuel par carte" : FICHES[o.slug] ? `Payer ${prix(o.prix_cents + (bump() ? o.bump.prix_cents : 0))} et ouvrir ma formation` : `Payer ${prix(o.prix_cents + (bump() ? o.bump.prix_cents : 0))} par carte`; };
+  nom(); if (o.bump) document.getElementById("bump").addEventListener("change", nom);
+  btn.className = "payer";
+  btn.onclick = async () => {
+    const email = document.getElementById("e").value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { m.className = "msg err"; m.textContent = "Indique ton adresse email avant de payer."; return; }
+    btn.disabled = true; m.className = "msg"; m.textContent = "Ouverture du paiement sécurisé…";
+    try { localStorage.setItem("bt_acheteur", JSON.stringify({email, prenom: document.getElementById("p").value.trim()})); } catch {}
+    try {
+      const r = await fetch(API + "/paiement/stripe", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({offre: o.slug, email, prenom: document.getElementById("p").value.trim(), bump: bump() ? o.bump.slug : "", suite, option})});
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.url) throw new Error(d.detail || "");
+      location.href = d.url;
+    } catch (err) { btn.disabled = false; m.className = "msg err"; m.textContent = err.message || "Le paiement n'a pas pu s'ouvrir. Aucun montant n'a été prélevé, réessaie."; }
+  };
+  document.getElementById("pp").appendChild(btn);
+  document.getElementById("pp").insertAdjacentHTML("beforeend", `<p class="garanties">Tu paies sur la page sécurisée de Stripe${o.echeances === 1 ? ", par carte ou en plusieurs fois avec Klarna" : ""}.<br>Ton accès arrive par mail juste après.</p>`);
+}
+
+function afficherBoutons(o) {
+  const m = document.getElementById("m");
+  const email = () => document.getElementById("e").value.trim();
+  { const u = new URLSearchParams(location.search); // pré-rempli depuis le bon de commande du tunnel
+    if (u.get("email")) document.getElementById("e").value = u.get("email");
+    if (u.get("prenom")) document.getElementById("p").value = u.get("prenom"); }
+  const bump = () => !!(o.bump && document.getElementById("bump") && document.getElementById("bump").checked);
+  const majTotal = () => { const t = o.prix_cents + (bump() ? o.bump.prix_cents : 0); document.getElementById("total").textContent = prix(t);
+    const msg = document.querySelector("[data-pp-message]"); if (msg) msg.setAttribute("data-pp-amount", (t / 100).toFixed(2)); };
+  if (o.bump) { document.getElementById("bump").onchange = majTotal; majTotal(); }
+  const onClick = (data, actions) => {
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email())) { m.className = "msg err"; m.textContent = "Indique ton adresse email avant de payer."; return actions.reject(); }
+    m.className = "msg"; m.textContent = ""; return actions.resolve();
+  };
+  const onError = () => { m.className = "msg err"; m.textContent = "PayPal a rencontré un problème. Aucun montant n'a été prélevé, réessaie."; };
+  if (o.paypal_plan_id) {
+    // Paiement en plusieurs fois : abonnement PayPal à durée limitée, créé depuis le Studio.
+    paypal.Buttons({
+      style: {layout: "vertical", color: "gold", shape: "rect", label: "subscribe"}, onClick, onError,
+      createSubscription: (data, actions) => actions.subscription.create({plan_id: o.paypal_plan_id, custom_id: email().toLowerCase(),
+        application_context: {brand_name: "Bass Trading", shipping_preference: "NO_SHIPPING", user_action: "SUBSCRIBE_NOW"}}),
+      onApprove: async (data) => {
+        m.className = "msg"; m.textContent = "Validation du paiement…";
+        const r = await fetch(API + "/paiement/abonnement", {method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({id: data.subscriptionID, offre: o.slug, email: email(), prenom: document.getElementById("p").value.trim()})});
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) { m.className = "msg err"; m.textContent = d.detail || "Le paiement n'a pas abouti."; return; }
+        location.href = suite || "/paiement/merci/?offre=" + encodeURIComponent(o.slug);
+      },
+    }).render("#pp");
+    return;
+  }
+  paypal.Buttons({
+    style: {layout: "vertical", color: "gold", shape: "rect", label: "pay"}, onClick,
+    createOrder: async () => {
+      const r = await fetch(API + "/paiement/commande", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({offre: o.slug, email: email(), prenom: document.getElementById("p").value.trim(), bump: bump() ? o.bump.slug : ""})});
+      const d = await r.json(); if (!r.ok) throw new Error(d.detail || "commande");
+      return d.id;
+    },
+    onApprove: async (data) => {
+      m.className = "msg"; m.textContent = "Validation du paiement…";
+      const r = await fetch(API + "/paiement/capture", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({id: data.orderID})});
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) { m.className = "msg err"; m.textContent = d.detail || "Le paiement n'a pas abouti."; return; }
+      location.href = suite || "/paiement/merci/?offre=" + encodeURIComponent(o.slug);
+    },
+    onError,
+  }).render("#pp");
+}
+</script>
+
+</body>
+</html>
