@@ -258,7 +258,11 @@ a:focus-visible,summary:focus-visible,.yt:focus-visible{outline:3px solid #0A58C
 <div class="flottant" id="flottant"><a data-offre="market-profile" href="/paiement/?offre=market-profile">J’ouvre ma formation, 57 €</a></div>
 <script>
 // Arrivée juste après l'inscription aux 7 leçons
-if (new URLSearchParams(location.search).has('merci')) document.getElementById('merci').hidden = false;
+if (new URLSearchParams(location.search).has('merci')) {
+  document.getElementById('merci').hidden = false;
+  history.replaceState(null, '', location.pathname); // recharger la page ne compte pas une 2e inscription
+  let n = 0; const t = setInterval(() => { if (window.suivi) { window.suivi('inscription-confirmee', { formulaire: 'formation-offerte' }); clearInterval(t); } else if (++n > 40) clearInterval(t); }, 250);
+}
 // Vidéos YouTube : chargées au clic seulement (page légère sur mobile).
 document.querySelectorAll('.yt').forEach((el) => { el.tabIndex = 0; el.setAttribute('role', 'button'); if (!el.ariaLabel) el.ariaLabel = 'Lire la vidéo du témoignage';
   const lire = () => { el.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1" title="Témoignage" allow="autoplay; encrypted-media" allowfullscreen></iframe>`; };
