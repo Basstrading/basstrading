@@ -10,6 +10,7 @@
 window.LIENS_PAIEMENT = {
   'market-profile': '/paiement/?offre=market-profile&bump=coaching-1-to-1-avec-bass-97&suite=https://basstrading.fr/commande/sierra-chart/',
   'sierra-chart': '/paiement/?offre=sierra-chart&suite=https://basstrading.fr/commande/market-profile-expert/',
+  'market-profile-expert-apres-sierra-800': '/paiement/?offre=market-profile-expert-apres-sierra-800&suite=https://basstrading.fr/commande/bienvenue/', // Sierra déduit, réservé aux acheteurs de Sierra
   'market-profile-expert-sans-les-live-997': '/paiement/?offre=market-profile-expert-sans-les-live-997&suite=https://basstrading.fr/commande/bienvenue/',
 };
 document.querySelectorAll('a[data-offre]').forEach((a) => {
