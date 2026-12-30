@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-29T00:00:00Z</updated>
+  <updated>2026-12-30T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Règle 3-5-7 en trading : ce qu&#x27;elle vaut sur les futures</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/regle-3-5-7-trading/"/>
+    <id>https://basstrading.fr/blog/regle-3-5-7-trading/</id>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>La règle 3-5-7 en trading expliquée : 3 % par trade, 5 % d&#x27;exposition, 7 % d&#x27;écart gains/pertes. Calculs, limites et adaptation aux futures Nasdaq.</summary>
+  </entry>
   <entry>
     <title>Erreurs de trading à éviter : les 11 qui coûtent le plus cher</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/erreurs-trading-debutant/"/>
