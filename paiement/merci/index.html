@@ -20,9 +20,9 @@ p{font-size:17px;color:#b8bcc8;margin-bottom:14px}
 </head>
 <body>
 <div class="container">
-  <h1>🎉 Merci, ta commande est validée !</h1>
-  <p>Ton accès est ouvert. Un email vient de partir avec ton lien de connexion à ton espace de formation, sans mot de passe.</p>
-  <p>Pas d'email d'ici quelques minutes ? Regarde dans tes spams, ou demande un nouveau lien sur <a class="lien" href="/espace/">basstrading.fr/espace</a> avec la même adresse email.</p>
+  <h1 id="t">🎉 Merci, ta commande est validée !</h1>
+  <div id="acces"><p>Ton accès est ouvert. Un email vient de partir avec ton lien de connexion à ton espace de formation, sans mot de passe.</p>
+  <p>Pas d'email d'ici quelques minutes ? Regarde dans tes spams, ou demande un nouveau lien sur <a class="lien" href="/espace/">basstrading.fr/espace</a> avec la même adresse email.</p></div>
   <div class="card" id="suite" hidden></div>
 </div>
 <script>
@@ -33,6 +33,10 @@ const SUITE = {
     bouton: "Découvrir Sierra Chart + mes templates", lien: "/paiement/?offre=sierra-chart"},
 };
 const o = new URLSearchParams(location.search).get("offre");
+if (o === "seminaire-avignon-2027") {   // en salle : rien à ouvrir en ligne
+  document.getElementById("t").textContent = "🎉 Merci, ta place à Avignon est réservée !";
+  document.getElementById("acces").innerHTML = `<p>Rendez-vous du lundi 29 mars au vendredi 2 avril 2027, de 9 h à 18 h 30.</p><p>On t'écrit à l'adresse de ta commande pour la suite : l'adresse de la salle et tout ce qu'il faut savoir avant de venir.</p><p>Une question d'ici là ? <a class="lien" href="mailto:contact@basstrading.fr">contact@basstrading.fr</a></p>`;
+}
 const s = SUITE[o];
 if (s) {
   const el = document.getElementById("suite");

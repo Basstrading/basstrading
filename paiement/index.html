@@ -40,13 +40,15 @@ footer{font-size:14px;color:var(--g);text-align:center;padding:0 16px 40px}foote
   <p class="titre" id="titre" hidden></p>
   <div class="recap" id="recap" hidden></div>
   <div class="card" id="c"><p class="sub">Chargement de l'offre…</p></div>
-  <div class="bloc gar"><h2>Remboursé sur un simple mail pendant 30 jours</h2><p>Si ça ne te convient pas, écris une ligne à contact@basstrading.fr. Tu récupères ton argent, sans te justifier.</p></div>
+  <div class="bloc gar" id="gar"><h2>Remboursé sur un simple mail pendant 30 jours</h2><p>Si ça ne te convient pas, écris une ligne à contact@basstrading.fr. Tu récupères ton argent, sans te justifier.</p></div>
   <div class="bloc" id="avis" hidden></div>
 </main>
 <footer>Vendu par F&amp;S PARTNERS. Prix TTC. <a href="/cgv/">CGV</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="/mentions-legales/">Mentions légales</a><br>Le trading comporte un risque réel de perte en capital.</footer>
 <script>
 const API = "https://api.basstrading.fr";
 const slug = new URLSearchParams(location.search).get("offre") || "";
+const salle = slug.startsWith("seminaire-");   // en salle : pas d'accès en ligne à recevoir, et sa propre garantie
+if (salle) document.getElementById("gar").innerHTML = `<h2>Satisfait ou remboursé après la première journée</h2><p>Si à la fin de la première journée le séminaire ne correspond pas à tes attentes, dis-le-nous : tu es remboursé intégralement.</p>`;
 const option = (s => /^[a-z0-9-]{1,80}$/.test(s || "") ? s : "")(new URLSearchParams(location.search).get("option")); // case à cocher sur la page Stripe
 // Venu d'un tunnel : après paiement, on enchaîne sur l'étape suivante du tunnel (remerciement, offre complémentaire).
 const suite = (s => s && /^https:\/\/basstrading\.fr\/(t|commande)\/[a-z0-9_-]+\/?$/i.test(s) ? s : "")(new URLSearchParams(location.search).get("suite"));
@@ -117,7 +119,7 @@ function afficherStripe(o) {
     } catch (err) { btn.disabled = false; m.className = "msg err"; m.textContent = err.message || "Le paiement n'a pas pu s'ouvrir. Aucun montant n'a été prélevé, réessaie."; }
   };
   document.getElementById("pp").appendChild(btn);
-  document.getElementById("pp").insertAdjacentHTML("beforeend", `<p class="garanties">Tu paies sur la page sécurisée de Stripe${o.echeances === 1 ? ", par carte ou en plusieurs fois avec Klarna" : ""}.<br>Ton accès arrive par mail juste après.</p>`);
+  document.getElementById("pp").insertAdjacentHTML("beforeend", `<p class="garanties">Tu paies sur la page sécurisée de Stripe${o.echeances === 1 ? ", par carte ou en plusieurs fois avec Klarna" : ""}.<br>${salle ? "Ta place est réservée dès que le paiement est validé." : "Ton accès arrive par mail juste après."}</p>`);
 }
 
 function afficherBoutons(o) {
