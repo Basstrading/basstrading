@@ -9,12 +9,44 @@
   <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
   <entry>
+    <title>Trader après le travail : quel créneau sur le Nasdaq ?</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/trader-apres-le-travail/"/>
+    <id>https://basstrading.fr/blog/trader-apres-le-travail/</id>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Trader après le travail : ce que valent les soirées 18 h-22 h sur le Nasdaq (environ 36 % du volume), comment t&#x27;y préparer et quels soirs éviter.</summary>
+  </entry>
+  <entry>
     <title>Tradeify avis 2027 : prix, règles et payouts vus de France</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/tradeify/"/>
     <id>https://basstrading.fr/blog/tradeify/</id>
     <published>2026-11-20T00:00:00Z</published>
     <updated>2026-12-31T00:00:00Z</updated>
     <summary>Mon avis sur Tradeify en 2027 : Growth Gauntlet, Select et Lightning, prix, drawdown, cohérence, payouts et accès depuis la France, vérifiés le 31/12/2026.</summary>
+  </entry>
+  <entry>
+    <title>VWAP : définition, calcul et stratégie de trading sur le Nasdaq</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/vwap-trading/"/>
+    <id>https://basstrading.fr/blog/vwap-trading/</id>
+    <published>2026-10-22T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>La VWAP, c&#x27;est quoi ? Définition simple, formule avec exemple chiffré, bandes d&#x27;écart-type, VWAP ancrée et stratégie de trading sur le Nasdaq.</summary>
+  </entry>
+  <entry>
+    <title>Carnet d&#x27;ordres (DOM) : comment le lire en trading</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/carnet-ordres-dom-futures/"/>
+    <id>https://basstrading.fr/blog/carnet-ordres-dom-futures/</id>
+    <published>2026-03-28T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Le carnet d&#x27;ordres (DOM) affiche les ordres limites en attente, prix par prix. Comment le lire sur les futures : murs, ordres retirés, icebergs, lien avec le footprint.</summary>
+  </entry>
+  <entry>
+    <title>Market Profile et TPO : le guide complet en français</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/market-profile-guide-complet/"/>
+    <id>https://basstrading.fr/blog/market-profile-guide-complet/</id>
+    <published>2026-03-27T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Lis un Market Profile : TPO, POC, Value Area, Initial Balance, formes de profil et types de journée. Des exemples sur le Nasdaq, en français.</summary>
   </entry>
   <entry>
     <title>Règle 3-5-7 en trading : ce qu&#x27;elle vaut sur les futures</title>
@@ -47,14 +79,6 @@
     <published>2026-03-27T00:00:00Z</published>
     <updated>2026-12-28T00:00:00Z</updated>
     <summary>L&#x27;order flow (orderflow), c&#x27;est lire qui achète et qui vend, prix par prix : carnet d&#x27;ordres, Time &amp; Sales, footprint, delta. Guide gratuit sur le Nasdaq.</summary>
-  </entry>
-  <entry>
-    <title>Market Profile et TPO : le guide complet en français</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/market-profile-guide-complet/"/>
-    <id>https://basstrading.fr/blog/market-profile-guide-complet/</id>
-    <published>2026-03-27T00:00:00Z</published>
-    <updated>2026-12-28T00:00:00Z</updated>
-    <summary>Lis un Market Profile : TPO, POC, Value Area, Initial Balance, formes de profil et types de journée. Des exemples sur le Nasdaq, en français.</summary>
   </entry>
   <entry>
     <title>Footprint trading : apprendre à analyser un footprint chart</title>
@@ -153,12 +177,12 @@
     <summary>Psychologie du trader : peur, cupidité, FOMO, revanche, biais prouvés par la recherche et garde-fous concrets pour tenir ta discipline.</summary>
   </entry>
   <entry>
-    <title>Formation trading gratuite : ce qu&#x27;on apprend sans payer</title>
+    <title>Formation trading gratuite : le parcours en 8 semaines</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/formation-trading-gratuite/"/>
     <id>https://basstrading.fr/blog/formation-trading-gratuite/</id>
     <published>2026-10-26T00:00:00Z</published>
     <updated>2026-12-21T00:00:00Z</updated>
-    <summary>Formation trading gratuite : où apprendre sans payer (AMF, CME, démo, YouTube), comment trier le gratuit et où il s&#x27;arrête. Mon parcours en 8 semaines.</summary>
+    <summary>Formation trading gratuite : où apprendre sans payer (AMF, CME, démo, YouTube), le parcours de 8 semaines et les pièges du « gratuit » à éviter.</summary>
   </entry>
   <entry>
     <title>Revenge trading : comment arrêter de vouloir se refaire</title>
@@ -265,28 +289,12 @@
     <summary>Apex Trader Funding en 2027 : règles 4.0 en vigueur au 17/12/2026, drawdown EOD ou intraday, cohérence 50 %, payouts, France et ma méthode.</summary>
   </entry>
   <entry>
-    <title>VWAP : définition, calcul et stratégie de trading sur le Nasdaq</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/vwap-trading/"/>
-    <id>https://basstrading.fr/blog/vwap-trading/</id>
-    <published>2026-10-22T00:00:00Z</published>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <summary>La VWAP, c&#x27;est quoi ? Définition simple, formule avec exemple chiffré, bandes d&#x27;écart-type, VWAP ancrée et stratégie de trading sur le Nasdaq.</summary>
-  </entry>
-  <entry>
     <title>Combien risquer par trade : le calcul sur Nasdaq (NQ, MNQ)</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/combien-risquer-par-trade/"/>
     <id>https://basstrading.fr/blog/combien-risquer-par-trade/</id>
     <published>2026-10-20T00:00:00Z</published>
     <updated>2026-12-17T00:00:00Z</updated>
     <summary>Combien risquer par trade ? 1 % du capital en règle générale, puis la taille de position depuis ton stop : tableaux, NQ, MNQ et prop firms.</summary>
-  </entry>
-  <entry>
-    <title>Carnet d&#x27;ordres (DOM) : comment le lire en trading</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/carnet-ordres-dom-futures/"/>
-    <id>https://basstrading.fr/blog/carnet-ordres-dom-futures/</id>
-    <published>2026-03-28T00:00:00Z</published>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <summary>Le carnet d&#x27;ordres (DOM) affiche les ordres limites en attente, prix par prix. Comment le lire sur les futures : murs, ordres retirés, icebergs, lien avec le footprint.</summary>
   </entry>
   <entry>
     <title>Copy trading : comment ça marche et pourquoi ça échoue souvent</title>
