@@ -6,8 +6,16 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/"/>
   <id>https://basstrading.fr/blog/</id>
-  <updated>2026-12-31T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
+  <entry>
+    <title>Lucid Trading avis : règles, drawdown et payout (2027)</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/lucid-trading/"/>
+    <id>https://basstrading.fr/blog/lucid-trading/</id>
+    <published>2026-11-15T00:00:00Z</published>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Lucid Trading : mon avis sur cette prop firm futures. Plans Flex, Pro, Direct et Daily, drawdown, cohérence, payouts sans crypto, pays exclus.</summary>
+  </entry>
   <entry>
     <title>Trader après le travail : quel créneau sur le Nasdaq ?</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/trader-apres-le-travail/"/>
@@ -543,14 +551,6 @@
     <published>2026-11-16T00:00:00Z</published>
     <updated>2026-11-23T00:00:00Z</updated>
     <summary>L&#x27;ES vaut 50 $ le point, le MES 5 $ (CME). Valeur du tick, horaires en heure de Paris, marge et échéances : lequel choisir avec un petit compte.</summary>
-  </entry>
-  <entry>
-    <title>Lucid Trading avis : Flex, Pro, payout 90/10 et pièges</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/lucid-trading/"/>
-    <id>https://basstrading.fr/blog/lucid-trading/</id>
-    <published>2026-11-15T00:00:00Z</published>
-    <updated>2026-11-23T00:00:00Z</updated>
-    <summary>Lucid Trading : plans Flex, Pro, Direct et Daily, drawdown de fin de journée, règle de cohérence, payouts 90/10 et pays exclus. Mon avis règle par règle.</summary>
   </entry>
   <entry>
     <title>Order flow sur TradingView : ce qu&#x27;on voit et ses limites</title>
