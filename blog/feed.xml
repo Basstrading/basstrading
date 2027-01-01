@@ -9,6 +9,14 @@
   <updated>2027-01-01T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
   <entry>
+    <title>S&amp;P 500 futures (ES, MES) : 50 $ ou 5 $ le point, horaires</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/sp-500-futures-es-mes/"/>
+    <id>https://basstrading.fr/blog/sp-500-futures-es-mes/</id>
+    <published>2026-11-16T00:00:00Z</published>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>L&#x27;ES vaut 50 $ le point, le MES 5 $ (CME). Valeur du tick, horaires en heure de Paris, marge et échéances : lequel choisir avec un petit compte.</summary>
+  </entry>
+  <entry>
     <title>Lucid Trading avis : règles, drawdown et payout (2027)</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/lucid-trading/"/>
     <id>https://basstrading.fr/blog/lucid-trading/</id>
@@ -545,14 +553,6 @@
     <summary>Krach boursier : définition, les grands krachs (1929, 1987, 2008, 2024), pourquoi les marchés chutent si vite et comment j&#x27;adapte mon trading de futures.</summary>
   </entry>
   <entry>
-    <title>S&amp;P 500 futures (ES, MES) : 50 $ ou 5 $ le point, horaires</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/sp-500-futures-es-mes/"/>
-    <id>https://basstrading.fr/blog/sp-500-futures-es-mes/</id>
-    <published>2026-11-16T00:00:00Z</published>
-    <updated>2026-11-23T00:00:00Z</updated>
-    <summary>L&#x27;ES vaut 50 $ le point, le MES 5 $ (CME). Valeur du tick, horaires en heure de Paris, marge et échéances : lequel choisir avec un petit compte.</summary>
-  </entry>
-  <entry>
     <title>Order flow sur TradingView : ce qu&#x27;on voit et ses limites</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/flux-ordres-tradingview/"/>
     <id>https://basstrading.fr/blog/flux-ordres-tradingview/</id>
@@ -585,12 +585,12 @@
     <summary>Drawdown prop firm : statique, trailing intraday, fin de journée ou verrouillé ? La mécanique chiffrée de chaque type et comment adapter ton trading.</summary>
   </entry>
   <entry>
-    <title>Effet de levier en trading : calcul, risques, quel levier ?</title>
+    <title>Effet de levier en trading : quel levier pour un débutant ?</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/effet-de-levier-trading/"/>
     <id>https://basstrading.fr/blog/effet-de-levier-trading/</id>
     <published>2026-11-22T00:00:00Z</published>
     <updated>2026-11-22T00:00:00Z</updated>
-    <summary>Effet de levier en trading : la formule, des exemples chiffrés sur le Nasdaq futures, les plafonds AMF et ESMA, et comment je dose mon levier.</summary>
+    <summary>Quel effet de levier pour un débutant ? La formule, des exemples chiffrés sur le Nasdaq futures, les plafonds AMF et ESMA, et comment je dose le mien.</summary>
   </entry>
   <entry>
     <title>Méthode de trading : 4 profils pour trouver celle qui te va</title>
