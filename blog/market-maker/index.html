@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market maker : définition, rôle et ce qu&#39;il fait au carnet</title>
+  <meta name="description" content="Market maker (teneur de marché) : définition légale, rôle, comment il gagne sa vie, futures du CME, CFD, crypto, et ce qu&#39;un trader en voit au carnet.">
+  <meta property="og:title" content="Market maker : définition, rôle et ce qu&#39;il fait au carnet">
+  <meta property="og:description" content="Market maker (teneur de marché) : définition légale, rôle, comment il gagne sa vie, futures du CME, CFD, crypto, et ce qu&#39;un trader en voit au carnet.">
+  <meta property="og:image" content="https://basstrading.fr/blog/market-maker/blog-market-maker-1.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basstrading.fr/blog/market-maker/blog-market-maker-1.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://basstrading.fr/blog/market-maker/">
+  <meta property="og:site_name" content="BASS Trading">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Market maker : définition, rôle et ce qu&#39;il fait au carnet">
+  <meta name="twitter:description" content="Market maker (teneur de marché) : définition légale, rôle, comment il gagne sa vie, futures du CME, CFD, crypto, et ce qu&#39;un trader en voit au carnet.">
+  <link rel="canonical" href="https://basstrading.fr/blog/market-maker/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","@id":"https://basstrading.fr/blog/market-maker/#article","headline":"Market maker : définition, rôle et ce qu'il fait au carnet","description":"Market maker (teneur de marché) : définition légale, rôle, comment il gagne sa vie, futures du CME, CFD, crypto, et ce qu'un trader en voit au carnet.","datePublished":"2027-01-02","dateModified":"2027-01-02","inLanguage":"fr-FR","image":"https://basstrading.fr/blog/market-maker/blog-market-maker-1.webp","mainEntityOfPage":"https://basstrading.fr/blog/market-maker/","isPartOf":{"@type":"WebSite","@id":"https://basstrading.fr/#website","name":"BASS Trading","url":"https://basstrading.fr/"},"author":{"@type":"Person","@id":"https://basstrading.fr/#sebastien-constant","name":"Sébastien Constant","url":"https://basstrading.fr/auteur/sebastien-constant/"},"publisher":{"@type":"Organization","@id":"https://basstrading.fr/#organisation","name":"BASS Trading","url":"https://basstrading.fr/","logo":{"@type":"ImageObject","url":"https://basstrading.fr/images/logo-basstrading.png","width":512,"height":512}}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://basstrading.fr"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://basstrading.fr/blog/"},{"@type":"ListItem","position":3,"name":"Market maker","item":"https://basstrading.fr/blog/market-maker/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qui sont les teneurs de marché et quel est leur rôle ?","acceptedAnswer":{"@type":"Answer","text":"Les teneurs de marché sont surtout des sociétés de trading pour compte propre et des banques, qui cotent avec des algorithmes et sont souvent liées à la bourse par un accord écrit. Leur rôle est d'afficher en permanence un prix d'achat et un prix de vente, ce qui rend le marché plus liquide et le spread plus serré. En Europe, MiFID II les définit comme des personnes prêtes, en continu, à acheter et vendre pour leur propre compte, avec leur capital, aux prix qu'elles fixent."}},{"@type":"Question","name":"Quel est le rôle d'un market maker ?","acceptedAnswer":{"@type":"Answer","text":"Permettre l'échange à tout moment. Il laisse des ordres limites des deux côtés du prix, ce qui permet à un acheteur ou un vendeur pressé d'être servi tout de suite. Il resserre ainsi l'écart entre achat et vente, apporte de la liquidité et assure la continuité des cotations. Il ne fixe pas le prix du marché : il propose des prix que les autres acceptent ou non."}},{"@type":"Question","name":"Comment un market maker gagne-t-il de l'argent ?","acceptedAnswer":{"@type":"Answer","text":"Il achète au prix acheteur et revend au prix vendeur : il encaisse le spread, minuscule par transaction mais répété des milliers de fois. Il peut aussi recevoir des incitations de la bourse s'il respecte des obligations de cotation (écart maximum, taille minimum, temps de présence). Son risque est de garder un stock de positions quand le prix part dans un sens : il ajuste donc ses prix et sa taille en permanence."}},{"@type":"Question","name":"Le market maker est-il contre moi quand je trade des futures ?","acceptedAnswer":{"@type":"Answer","text":"Non. Sur un marché à carnet central comme le CME, le teneur de marché est une contrepartie parmi des milliers d'autres ; il ne voit pas ton nom et gagne sa vie sur le spread et la rotation de son stock, pas sur ta perte. Le cas est différent chez un courtier CFD qui est lui-même ta contrepartie : l'ESMA y décrit un conflit d'intérêts possible si la firme ne se couvre pas."}},{"@type":"Question","name":"Un particulier peut-il devenir market maker ?","acceptedAnswer":{"@type":"Answer","text":"Pas au sens des programmes officiels : il faut en général être membre de la bourse, candidater et tenir des obligations chiffrées de cotation. En revanche, chaque ordre limite que tu poses et qui attend dans le carnet fournit de la liquidité : tu es alors maker. La différence avec un professionnel tient à l'échelle, à la vitesse et à l'obligation d'être présent en continu."}},{"@type":"Question","name":"Quelle différence entre market maker et market taker ?","acceptedAnswer":{"@type":"Answer","text":"Le maker ajoute un ordre au carnet qui n'est pas exécuté tout de suite : il fournit de la liquidité. Le taker prend un ordre déjà présent, par exemple avec un ordre au marché : il consomme de la liquidité et paie le spread. Sur beaucoup de plateformes, notamment en crypto, les deux n'ont pas le même barème de frais."}},{"@type":"Question","name":"Qu'est-ce qu'un market maker en crypto ?","acceptedAnswer":{"@type":"Answer","text":"Le même métier que sur les autres marchés : coter des deux côtés d'un carnet et vivre du spread, parfois dans le cadre d'accords avec la plateforme ou avec le projet qui émet le jeton. Le cadre est en revanche moins homogène que sur une bourse de futures régulée comme le CME : vérifie toujours le statut de la plateforme et la profondeur réelle de son carnet avant d'y trader."}}]}
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bk:#1D1D1F;--bk2:#111;--bk3:#0A0A0A;--g1:#6E6E73;--g2:#86868B;--g3:#D2D2D7;--g4:#F5F5F7;--wh:#FBFBFD;--pure:#FFF;--green:#00B67A;--blue:#0066FF}
+    html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+    body{font-family:'DM Sans',sans-serif;color:var(--bk);background:var(--pure);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+    .preloader{position:fixed;inset:0;background:var(--bk3);z-index:10001;display:flex;align-items:center;justify-content:center}
+    .pre-word{font-family:'Outfit',sans-serif;font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:16px;text-transform:uppercase;color:var(--pure);overflow:hidden}
+    .pre-word span{display:inline-block;transform:translateY(110%);opacity:0}
+    .pre-line{width:0;height:1px;background:rgba(255,255,255,.3);margin-top:20px}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,245,247,.85);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid rgba(0,0,0,.04);transition:background .4s}
+    .nav-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase;color:var(--bk)}
+    .nav-links{display:flex;gap:28px;list-style:none}.nav-links a{font-size:.74rem;font-weight:500;letter-spacing:.3px;color:var(--g1);transition:color .3s}.nav-links a:hover{color:var(--bk)}
+    .nav-cta{padding:8px 20px;background:var(--bk);color:var(--pure);border:none;border-radius:980px;font-size:.72rem;font-weight:600;transition:all .3s;cursor:pointer;text-decoration:none;display:inline-block}.nav-cta:hover{background:var(--bk2)}
+    .blog-hero{padding:160px 48px 80px;background:var(--g4);position:relative;overflow:hidden}
+    .blog-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,var(--g4));pointer-events:none}
+    .blog-hero-inner{max-width:720px;margin:0 auto}
+    .breadcrumb{display:flex;gap:8px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+    .breadcrumb a,.breadcrumb span{font-size:.68rem;font-weight:500;letter-spacing:.3px;color:var(--g2);transition:color .3s}.breadcrumb a:hover{color:var(--bk)}.breadcrumb .sep{color:var(--g3)}
+    .blog-hero-cat{display:inline-block;padding:5px 14px;border:1px solid rgba(0,102,255,.15);border-radius:980px;font-size:.6rem;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+    .blog-hero-title{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--bk);margin-bottom:20px}
+    .blog-hero-desc{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-bottom:28px}
+    .blog-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .blog-meta-author{display:flex;align-items:center;gap:10px}
+    .blog-meta-avatar{width:36px;height:36px;border-radius:50%;background:var(--bk3);overflow:hidden;flex-shrink:0}.blog-meta-avatar img{width:100%;height:100%;object-fit:cover}
+    .blog-meta-name{font-size:.78rem;font-weight:600;color:var(--bk)}.blog-meta-role{font-size:.65rem;color:var(--g2)}
+    .blog-meta-sep{width:1px;height:24px;background:var(--g3)}
+    .blog-meta-info{font-size:.7rem;color:var(--g2)}.blog-meta-info span{margin-right:16px}
+    .toc{position:sticky;top:90px;background:var(--pure);border:1px solid rgba(0,0,0,.04);border-radius:14px;padding:24px;margin-bottom:32px}
+    .toc-title{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.5px;color:var(--bk);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .toc ol{list-style:none;counter-reset:toc}.toc li{counter-increment:toc}
+    .toc li a{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:.76rem;color:var(--g1);transition:color .3s;border-bottom:1px solid rgba(0,0,0,.03)}.toc li a:hover{color:var(--blue)}
+    .toc li a::before{content:counter(toc,decimal-leading-zero);font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:700;color:var(--g3);min-width:18px}
+    .toc li:last-child a{border-bottom:none}.toc li a.active{color:var(--blue);font-weight:600}.toc li a.active::before{color:var(--blue)}
+    .article-wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;max-width:1020px;margin:0 auto;padding:60px 48px 120px}
+    .article-sidebar{position:relative}.article-body{max-width:700px}
+    .article-body h2{font-family:'Outfit',sans-serif;font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:800;line-height:1.1;letter-spacing:-1px;color:var(--bk);margin:56px 0 16px;padding-top:20px}.article-body h2:first-of-type{margin-top:0}
+    .article-body h3{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.25;letter-spacing:-.3px;color:var(--bk);margin:36px 0 10px}
+    .article-body p{font-size:.9rem;color:var(--g1);line-height:1.85;margin-bottom:18px}
+    .article-body strong{color:var(--bk);font-weight:600}
+    .article-body ul,.article-body ol{margin:0 0 20px 0;padding-left:20px}
+    .article-body li{font-size:.88rem;color:var(--g1);line-height:1.8;margin-bottom:6px}.article-body li strong{color:var(--bk)}
+    .article-body blockquote{margin:28px 0;padding:20px 24px;background:var(--g4);border-left:3px solid var(--bk);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--g1);line-height:1.8;font-style:italic}
+    .article-body blockquote strong{color:var(--bk);font-style:normal}
+    .article-body hr{border:none;border-top:1px solid var(--g4);margin:48px 0}
+    .info-box{margin:28px 0;padding:24px;background:rgba(0,102,255,.03);border:1px solid rgba(0,102,255,.08);border-radius:14px}
+    .info-box-title{font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .info-box p{font-size:.82rem;color:var(--g1);line-height:1.7;margin-bottom:0}
+    .key-concept{margin:32px 0;padding:28px;background:var(--bk3);border-radius:16px;color:var(--pure)}
+    .key-concept-label{font-size:.55rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:10px}
+    .key-concept h4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}
+    .key-concept p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:0}
+    .compare-table{width:100%;margin:24px 0 28px;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+    .compare-table th{background:var(--bk3);color:var(--pure);font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:14px 16px;text-align:left}
+    .compare-table td{padding:12px 16px;font-size:.82rem;color:var(--g1);line-height:1.6;border-bottom:1px solid rgba(0,0,0,.04);background:var(--pure)}
+    .compare-table tr:last-child td{border-bottom:none}.compare-table td:first-child{font-weight:600;color:var(--bk)}
+    .cta-card{margin:48px 0;padding:40px;background:var(--bk3);border-radius:20px;text-align:center;position:relative;overflow:hidden}
+    .cta-card::before{content:'';position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,102,255,.08) 0%,transparent 70%);pointer-events:none}
+    .cta-card-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px}
+    .cta-card h3{font-family:'Outfit',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;color:var(--pure);letter-spacing:-.5px;margin-bottom:8px}
+    .cta-card p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:380px;margin:0 auto 24px}
+    .cta-card .btn-p{background:var(--pure);color:var(--bk)}.cta-card .btn-p:hover{box-shadow:0 8px 30px rgba(255,255,255,.15)}
+    .faq-sec{padding:80px 48px 100px;background:var(--g4)}
+    .faq-list{max-width:680px;margin:40px auto 0}.fi{border-bottom:1px solid rgba(0,0,0,.06)}
+    .fq{width:100%;text-align:left;padding:18px 0;background:none;border:none;font-size:.85rem;font-weight:600;font-family:'DM Sans',sans-serif;color:var(--bk);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px;transition:color .3s}.fq:hover{color:var(--g1)}
+    .fq-icon{width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.04);display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:all .4s;flex-shrink:0;color:var(--g2)}
+    .fa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}.fa.open{max-height:280px;padding-bottom:14px}
+    .fa p{font-size:.8rem;color:var(--g1);line-height:1.7;margin-bottom:0}.fi.active .fq-icon{background:var(--bk);color:var(--pure);transform:rotate(45deg)}
+    .related-sec{padding:80px 48px;background:var(--pure);border-top:1px solid var(--g4)}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1060px;margin:40px auto 0}
+    .related-card{display:block;padding:28px;background:var(--g4);border-radius:16px;transition:all .4s;text-decoration:none;color:var(--bk)}
+    .related-card:hover{background:var(--pure);box-shadow:0 8px 30px rgba(0,0,0,.06);transform:translateY(-2px)}
+    .related-cat{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+    .related-card h3{font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;line-height:1.3;letter-spacing:-.3px;margin-bottom:8px}
+    .related-card p{font-size:.78rem;color:var(--g1);line-height:1.6;margin-bottom:14px}
+    .related-link{font-size:.72rem;font-weight:600;color:var(--blue);letter-spacing:.3px}
+    .footer{background:var(--bk3);color:var(--pure);padding:56px 48px 28px}
+    .ft-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:48px;flex-wrap:wrap;gap:32px}
+    .ft-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:5px;text-transform:uppercase}
+    .ft-cols{display:flex;gap:80px}
+    .ft-col-title{font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:12px}
+    .ft-col a{display:block;font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .3s}.ft-col a:hover{color:var(--pure)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:.6rem;color:rgba(255,255,255,.2)}
+    .ft-bottom a{color:rgba(255,255,255,.2);transition:color .3s;margin-left:20px}.ft-bottom a:hover{color:rgba(255,255,255,.5)}
+    .disclaimer{padding:12px 48px;background:var(--bk3);font-size:.58rem;color:rgba(255,255,255,.12);text-align:center;line-height:1.6;border-top:1px solid rgba(255,255,255,.03)}
+    .sec-center{text-align:center;max-width:680px;margin:0 auto}
+    .sec-label{font-size:.55rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--g2);margin-bottom:10px}
+    .sec-title{font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px;color:var(--bk);margin-bottom:16px}
+    .btn-p{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--bk);color:var(--pure);border-radius:980px;font-size:.85rem;font-weight:600;transition:all .3s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;text-decoration:none}
+    .btn-p:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+    .btn-p svg{width:13px;height:13px;transition:transform .3s}.btn-p:hover svg{transform:translateX(3px)}
+    .reading-progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9999;width:0;transition:width .1s linear}
+    @media(max-width:900px){.nav{padding:14px 20px}.nav-links{display:none}.blog-hero{padding:120px 20px 60px}.article-wrap{grid-template-columns:1fr;padding:40px 20px 80px}.article-sidebar{display:none}.related-grid{grid-template-columns:1fr}.related-sec,.faq-sec{padding:60px 20px}.ft-cols{flex-direction:column;gap:28px}.footer{padding:40px 20px 20px}.disclaimer{padding:10px 16px}.cta-card{padding:28px 20px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .article-body a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500}.article-body a:hover{text-decoration-thickness:2px}
+</style>
+<style>/* 28/10/2026 : débordement mobile (colonne de grille sans min-width) */.article-wrap>*,.article-layout>*{min-width:0}.article-body table,.compare-table{display:block;overflow-x:auto;max-width:100%}.article-body pre{overflow-x:auto}.article-body img{max-width:100%;height:auto}</style>
+<style>/* 25/11/2026 : h4 passés en h3 (niveaux de titres sans saut), même rendu */.article-body h3.hh4{font-family:inherit;font-size:1em;font-weight:700;color:inherit;margin:0;line-height:inherit}.key-concept h3.hh4{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}</style>
+<style>
+.yt{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;cursor:pointer}
+.yt::after{content:"";position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/30px no-repeat}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt:has(iframe)::after{display:none}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "@id": "https://basstrading.fr/blog/footprint-chart-trading/#video", "name": "La formation Footprint", "description": "Bass explique le footprint sur sa chaîne YouTube : la différence avec le carnet d'ordres, la lecture en diagonale, le delta, les stacked imbalances et la checklist.", "thumbnailUrl": "https://i.ytimg.com/vi/FLBONXJWCoM/hqdefault.jpg", "uploadDate": "2026-07-05T16:00:11Z", "duration": "PT1H19M30S", "embedUrl": "https://www.youtube-nocookie.com/embed/FLBONXJWCoM", "contentUrl": "https://www.youtube.com/watch?v=FLBONXJWCoM", "inLanguage": "fr", "author": {"@id": "https://basstrading.fr/#sebastien-constant"}, "hasPart": [{"@type": "Clip", "name": "Quelle différence entre le carnet d'ordres et le footprint ?", "startOffset": 189, "endOffset": 210, "url": "https://www.youtube.com/watch?v=FLBONXJWCoM&t=189s"}, {"@type": "Clip", "name": "Pourquoi un footprint se lit-il en diagonale ?", "startOffset": 832, "endOffset": 873, "url": "https://www.youtube.com/watch?v=FLBONXJWCoM&t=832s"}, {"@type": "Clip", "name": "C'est quoi le delta d'une bougie ?", "startOffset": 1117, "endOffset": 1223, "url": "https://www.youtube.com/watch?v=FLBONXJWCoM&t=1117s"}, {"@type": "Clip", "name": "C'est quoi une stacked imbalance ?", "startOffset": 3059, "endOffset": 3184, "url": "https://www.youtube.com/watch?v=FLBONXJWCoM&t=3059s"}, {"@type": "Clip", "name": "Faut-il regarder le footprint en permanence ?", "startOffset": 4554, "endOffset": 4615, "url": "https://www.youtube.com/watch?v=FLBONXJWCoM&t=4554s"}]}</script>
+</head>
+<body>
+
+<div class="preloader" id="preloader"><div style="text-align:center"><div class="pre-word"><span>B</span><span>A</span><span>S</span><span>S</span></div><div class="pre-line" id="preLine"></div></div></div>
+<div class="reading-progress" id="readingProgress"></div>
+
+<nav class="nav" id="nav">
+  <a href="https://basstrading.fr" class="nav-logo">BASS</a>
+  <ul class="nav-links">
+    <li><a href="https://basstrading.fr/#methode">Méthode</a></li>
+    <li><a href="https://basstrading.fr#resultats">Résultats</a></li>
+    <li><a href="https://basstrading.fr#avis">Avis</a></li>
+    <li><a href="https://basstrading.fr#faq">FAQ</a></li>
+    <li><a href="/formations/">Formations</a></li>
+    <li><a href="https://basstrading.fr/blog/">Blog</a></li>
+  </ul>
+  <a href="https://basstrading.fr/p/formation-offerte/?src=blog-market-maker-menu" class="nav-cta">Formation offerte</a>
+</nav>
+<main id="contenu">
+
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="https://basstrading.fr">Accueil</a><span class="sep">/</span>
+      <a href="https://basstrading.fr/blog/">Blog</a><span class="sep">/</span>
+      <span>Market maker</span>
+    </nav>
+    <div class="blog-hero-cat">Order Flow</div>
+    <h1 class="blog-hero-title">Market maker : définition, rôle et ce qu&#39;il fait au carnet</h1>
+    <p class="blog-hero-desc">Un market maker, ou teneur de marché, est un acteur qui affiche en permanence un prix d&#39;achat et un prix de vente sur un marché, avec son propre argent. Il vit de l&#39;écart entre les deux (le spread) et des incitations de la bourse, et il prend un risque : garder une position quand le prix bouge. Je te montre qui il est, comment il gagne sa vie et ce que j&#39;en vois dans le carnet d&#39;ordres du Nasdaq.</p>
+    <div class="blog-meta">
+      <div class="blog-meta-author">
+        <div class="blog-meta-avatar"><img src="../../images/bass-presenting.jpg" alt="Sébastien Constant" loading="lazy"></div>
+        <div><div class="blog-meta-name"><a href="/auteur/sebastien-constant/" rel="author" style="color:inherit;text-decoration:none">Sébastien Constant</a></div><div class="blog-meta-role">Trader & Formateur Order Flow</div></div>
+      </div>
+      <div class="blog-meta-sep"></div>
+      <div class="blog-meta-info"><span>Janvier 2027</span><span>20 min de lecture</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="article-wrap">
+  <aside class="article-sidebar">
+    <div class="toc">
+      <div class="toc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg> Sommaire</div>
+      <ol>
+        <li><a href="#market-maker-c-est-quoi-exactement">Market maker : c&#39;est quoi exactement ?</a></li>
+        <li><a href="#quel-est-le-role-d-un-market-maker-sur-u">Quel est le rôle d&#39;un market maker sur un marché ?</a></li>
+        <li><a href="#comment-un-market-maker-gagne-t-il-sa-vi">Comment un market maker gagne-t-il sa vie ?</a></li>
+        <li><a href="#qui-sont-les-teneurs-de-marche-aujourd-h">Qui sont les teneurs de marché aujourd&#39;hui ?</a></li>
+        <li><a href="#teneur-de-marche-ou-animateur-de-marche-">Teneur de marché ou animateur de marché : quelle différence en France ?</a></li>
+        <li><a href="#y-a-t-il-des-market-makers-sur-les-futur">Y a-t-il des market makers sur les futures du CME ?</a></li>
+        <li><a href="#ce-que-je-vois-des-market-makers-dans-le">Ce que je vois des market makers dans le carnet d&#39;ordres du Nasdaq</a></li>
+        <li><a href="#market-maker-ou-courtier-market-maker-en">Market maker ou courtier « market maker » en CFD : ne confonds pas</a></li>
+        <li><a href="#market-maker-ou-taker-de-quel-cote-es-tu">Market maker ou taker : de quel côté es-tu, y compris en crypto ?</a></li>
+        <li><a href="#les-market-makers-chassent-mon-stop-pour">« Les market makers chassent mon stop » : pourquoi je ne raisonne pas comme ça</a></li>
+        <li><a href="#ce-qu-il-faut-retenir-sur-les-market-mak">Ce qu&#39;il faut retenir sur les market makers</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <article class="article-body">
+    <h2 id="market-maker-c-est-quoi-exactement">Market maker : c&#39;est quoi exactement ?</h2>
+    <p>Un market maker (teneur de marché en français) est un intervenant qui se tient prêt, en continu, à acheter et à vendre un même instrument financier, pour son propre compte et avec son propre capital, aux prix qu&#39;il fixe lui-même.</p>
+<p>Tu croises ce mot partout : sur YouTube, dans les forums, dans les pubs des courtiers. Souvent avec une pointe de mystère, comme si une main invisible tirait les ficelles. La réalité est plus simple et bien plus utile pour ton trading. À la fin de cet article, tu sauras ce qu&#39;est un teneur de marché, comment il gagne sa vie, et surtout ce que tu peux en voir sur ton écran.</p>
+<h3>La définition légale européenne</h3>
+<p>Le texte de référence est la directive européenne MiFID II. Son article 4 définit le teneur de marché comme une personne qui se présente sur les marchés financiers « on a continuous basis as being willing to deal on own account by buying and selling financial instruments against that person&#39;s proprietary capital at prices defined by that person » (<a href="https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifid-ii/article-4-definitions">article 4 de MiFID II, version consolidée publiée par l&#39;ESMA, consultée le 04/12/2026</a>).</p>
+<p><b>Traduit simplement : il est là tout le temps, des deux côtés, avec son argent, à ses prix.</b> Ces quatre éléments comptent. Un trader qui achète une fois par jour n&#39;est pas un teneur de marché. Un courtier qui transmet ton ordre à la bourse non plus : il agit pour toi, pas pour lui.</p>
+<h3>Market maker, teneur de marché, fournisseur de liquidité : le vocabulaire</h3>
+<ul><li><b>Market maker</b> : le terme anglais, le plus recherché, y compris en France.</li><li><b>Teneur de marché</b> : la traduction officielle utilisée par les textes français et européens.</li><li><b>Fournisseur de liquidité</b> (liquidity provider) : terme plus large. Tout acteur qui laisse des ordres en attente dans le carnet fournit de la liquidité, sans forcément être un teneur de marché au sens légal.</li><li><b>Maker</b> : sur une plateforme, l&#39;ordre qui s&#39;ajoute au carnet sans être exécuté tout de suite. Toi aussi, tu es maker quand tu poses un ordre limite.</li></ul>
+<p>Ce dernier point est capital : <b>la tenue de marché est d&#39;abord une façon de passer ses ordres, pas une caste à part.</b> Ce qui distingue le teneur de marché professionnel, c&#39;est qu&#39;il le fait en continu, des deux côtés, souvent avec des engagements écrits envers la bourse.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/market-maker/blog-market-maker-1.webp" alt="Écran de cotation de la Bourse de Francfort : prix acheteur et vendeur affichés pour chaque action" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Un prix acheteur, un prix vendeur pour chaque titre : c&#39;est exactement ce que le teneur de marché alimente en continu.<br><span style="font-size:.85em">Photo : <a href="https://commons.wikimedia.org/wiki/File:Frankfurt_Stock_Exchange_(Ank_Kumar)_04.jpg" rel="noopener" target="_blank">Ank Kumar</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a></span></figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="quel-est-le-role-d-un-market-maker-sur-u">Quel est le rôle d&#39;un market maker sur un marché ?</h2>
+    <p>Le rôle d&#39;un market maker est de rendre l&#39;échange possible à tout moment : il affiche un prix d&#39;achat (bid) et un prix de vente (ask), ce qui permet à quelqu&#39;un de pressé d&#39;acheter ou de vendre tout de suite, sans attendre qu&#39;un autre particulier ait exactement l&#39;envie inverse.</p>
+<h3>Coter des deux côtés</h3>
+<p>Imagine un carnet d&#39;ordres vide. Tu veux vendre un contrat maintenant. Personne n&#39;est là pour te l&#39;acheter : tu attends. Le teneur de marché comble ce vide. Il laisse en permanence des ordres limites à l&#39;achat sous le prix et à la vente au-dessus. L&#39;offre et la demande ne se rencontrent pas toujours au même instant : il fait le pont entre les deux, et les transactions peuvent avoir lieu sans attente.</p>
+<p>Dans <a href="https://www.youtube.com/watch?v=R4Mu52hCJTg&amp;t=485">ma vidéo sur le carnet d&#39;ordres, à la 8e minute</a>, j&#39;explique que ces ordres qui attendent dans le carnet sont des ordres limites, qu&#39;on appelle aussi ordres passifs. <b>C&#39;est exactement la matière première d&#39;un teneur de marché : des ordres qui attendent qu&#39;un autre vienne les prendre.</b></p>
+<h3>Réduire le spread</h3>
+<p>Le spread, c&#39;est l&#39;écart entre le meilleur acheteur et le meilleur vendeur. Plus il y a de teneurs de marché en concurrence, plus ils se battent pour être devant, et plus cet écart se resserre.</p>
+<p>Comme je le dis <a href="https://www.youtube.com/watch?v=R4Mu52hCJTg&amp;t=901">à la 15e minute de la même vidéo</a> : « Au plus, il y a de liquidité et au plus, le spread est rétréci. » Un spread serré, c&#39;est un coût caché plus faible pour toi à chaque aller-retour.</p>
+<h3>Apporter de la liquidité et de la continuité</h3>
+<p>La liquidité, c&#39;est la quantité de contrats disponibles à chaque prix. Un marché liquide te laisse entrer et sortir sans faire bouger le prix contre toi. Le teneur de marché garantit aussi une continuité : le prix avance tick par tick au lieu de sauter de trou en trou.</p>
+<h3>Ce que le market maker n&#39;est pas</h3>
+<ul><li><b>Ce n&#39;est pas un arbitre</b> : il ne fixe pas le prix du marché, il propose des prix que d&#39;autres acceptent ou non.</li><li><b>Ce n&#39;est pas ton courtier</b> : sur un marché organisé, ton courtier transmet ton ordre ; le teneur de marché, lui, est une contrepartie parmi d&#39;autres dans le carnet.</li><li><b>Ce n&#39;est pas un devin</b> : il ne sait pas où va le marché. Son métier est justement de gagner sans avoir à le savoir.</li></ul>
+<h3>À retenir</h3>
+<ul><li>Un market maker cote un prix d&#39;achat et un prix de vente en continu.</li><li>Il agit pour son compte, avec son capital.</li><li>Il resserre le spread et rend le marché plus liquide.</li><li>Il ne fixe pas le prix : il propose des prix.</li></ul>
+
+    <hr>
+
+    <h2 id="comment-un-market-maker-gagne-t-il-sa-vi">Comment un market maker gagne-t-il sa vie ?</h2>
+    <p>Un teneur de marché gagne sa vie de trois façons : il encaisse le spread en achetant au bid et en revendant à l&#39;ask, il touche des incitations de la bourse quand il respecte ses engagements de cotation, et il gère son stock de positions pour ne pas perdre plus que ce que le spread lui rapporte.</p>
+<h3>1. Capturer le spread</h3>
+<p>Prenons un exemple d&#39;école sur le future du Nasdaq (NQ), prix ronds, pas un relevé de séance. Le teneur de marché affiche 20 000,00 à l&#39;achat et 20 000,25 à la vente : un tick d&#39;écart.</p>
+<ul><li>Un vendeur pressé lui vend 1 contrat à 20 000,00.</li><li>Quelques secondes plus tard, un acheteur pressé lui achète 1 contrat à 20 000,25.</li><li>Il a gagné un tick, soit 5 dollars par contrat NQ avant frais (un tick de 0,25 point vaut 5 $ d&#39;après la <a href="https://www.cmegroup.com/markets/equities/nasdaq/e-mini-nasdaq-100.contractSpecs.html">fiche officielle du contrat sur le site du CME Group</a>, consultée le 03/12/2026).</li></ul>
+<p>Cinq dollars, c&#39;est peu. <b>Le modèle ne marche que répété des milliers de fois, sur des volumes énormes, avec des frais très bas.</b> C&#39;est pour ça que ce métier est fait par des firmes très équipées, pas par des particuliers devant un écran.</p>
+<h3>2. Les incitations de la bourse</h3>
+<p>Les bourses ont besoin de carnets bien garnis : un marché sans liquidité n&#39;attire personne. Elles signent donc des accords avec des teneurs de marché. En échange d&#39;engagements (coter en continu, avec un écart maximum et une taille minimum), ces firmes reçoivent des avantages, souvent des frais réduits ou des remises. En Europe, MiFID II impose d&#39;ailleurs ce type d&#39;accord écrit aux firmes algorithmiques qui suivent une stratégie de tenue de marché, comme je le détaille plus bas.</p>
+<p>Sur les plateformes crypto, la logique passe par les frais : l&#39;ordre maker, qui n&#39;est pas exécuté tout de suite et s&#39;ajoute au carnet, n&#39;a pas le même barème que l&#39;ordre taker, qui prend un ordre déjà présent (<a href="https://support.kraken.com/articles/360000526126-what-are-maker-and-taker-fees-">définition de Kraken, consultée le 04/12/2026</a>).</p>
+<h3>3. Gérer son inventaire</h3>
+<p>C&#39;est la partie que les articles grand public oublient. Reprends l&#39;exemple : le teneur de marché vient d&#39;acheter à 20 000,00. Si, au lieu d&#39;un acheteur, ce sont dix autres vendeurs qui arrivent, il accumule des contrats pendant que le prix baisse. Quatre ticks de baisse sur un contrat, c&#39;est 20 dollars de perte : quatre fois ce que le spread lui rapportait.</p>
+<p>Pour survivre, il doit donc en permanence :</p>
+<ul><li>décaler ses prix : s&#39;il a trop acheté, il baisse un peu ses deux prix pour attirer les acheteurs et décourager les vendeurs ;</li><li>réduire sa taille quand le marché devient nerveux ;</li><li>se couvrir sur un marché lié (un autre contrat, l&#39;indice, les actions) ;</li><li>se retirer un instant quand il pense que l&#39;autre côté sait quelque chose qu&#39;il ignore, par exemple juste avant une statistique économique.</li></ul>
+<p>Ce dernier risque a un nom : l&#39;antisélection. Le teneur de marché perd surtout contre ceux qui sont mieux informés que lui. <b>Son vrai métier, c&#39;est la gestion du risque, pas la prédiction.</b></p>
+<h3>À retenir</h3>
+<ul><li>Le spread est son revenu de base, minuscule par transaction.</li><li>La bourse le rémunère s&#39;il respecte des obligations de cotation.</li><li>Son risque principal : rester coincé avec un stock quand le prix part.</li><li>Il ajuste ses prix et sa taille en permanence pour limiter ce risque.</li></ul>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/market-maker/blog-market-maker-2.webp" alt="Les trois sources de revenu d&#39;un market maker : capter le spread, toucher les incitations de la bourse, gérer son inventaire" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Le spread paie peu par transaction : c&#39;est la gestion du stock qui fait survivre un teneur de marché.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="qui-sont-les-teneurs-de-marche-aujourd-h">Qui sont les teneurs de marché aujourd&#39;hui ?</h2>
+    <p>Les teneurs de marché sont aujourd&#39;hui surtout des sociétés de trading pour compte propre et des banques, qui cotent avec des algorithmes, souvent membres de la bourse et liées à elle par un accord écrit. Le spécialiste à la criée a presque disparu.</p>
+<h3>De la criée aux algorithmes</h3>
+<p>Pendant longtemps, la tenue de marché se faisait à la voix, sur le parquet des bourses. Aujourd&#39;hui, la quasi-totalité des cotations des marchés électroniques passe par des programmes. Les ordres arrivent, sont modifiés et annulés en une fraction de seconde.</p>
+<p>L&#39;Europe a encadré cette évolution. L&#39;article 17 de MiFID II prévoit qu&#39;une entreprise qui fait du trading algorithmique pour poursuivre une stratégie de tenue de marché doit coter en continu pendant une proportion définie des heures de cotation, signer un accord écrit contraignant avec la plateforme et disposer de contrôles pour tenir ses engagements. Le même article précise qu&#39;une stratégie de tenue de marché consiste à afficher des cotations fermes, simultanées, des deux côtés, d&#39;une taille comparable et à des prix compétitifs (<a href="https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifid-ii/article-17-algorithmic-trading">article 17 de MiFID II sur le site de l&#39;ESMA, consulté le 04/12/2026</a>).</p>
+<h3>Pourquoi je ne te donne pas de noms</h3>
+<p>Tu trouveras sur Internet des listes de « plus grands market makers du monde ». Je ne les recopie pas : la plupart ne citent aucune source vérifiable, et les accords entre une bourse et ses teneurs de marché ne sont pas toujours publics. <b>Dans le carnet, de toute façon, tu ne vois jamais de nom : seulement des quantités à des prix.</b></p>
+<h3>Les « services de tenue de marché »</h3>
+<p>Tu verras aussi cette expression dans la finance et la crypto : des firmes vendent la tenue de marché comme un service. Un émetteur (une société cotée, un émetteur de produits structurés, un projet crypto) paie ou mandate un prestataire pour qu&#39;il cote son instrument et assure un minimum de liquidité. En France, la version la plus encadrée de ce service est le contrat de liquidité, que je détaille juste après. Si tu tombes sur une offre de ce type, la question à poser est toujours la même : qui paie, pour quelles obligations, et sur quelle plateforme ?</p>
+<h3>Un particulier peut-il être market maker ?</h3>
+<p>Au sens de la loi et des programmes officiels, non : il faut en général être membre de la bourse, candidater et tenir des obligations chiffrées. Au sens pratique, chaque fois que tu poses un ordre limite qui attend dans le carnet, tu fais une petite part du même travail : tu fournis de la liquidité. La différence, c&#39;est l&#39;échelle, la vitesse et l&#39;obligation d&#39;être là tout le temps.</p>
+
+    <hr>
+
+    <h2 id="teneur-de-marche-ou-animateur-de-marche-">Teneur de marché ou animateur de marché : quelle différence en France ?</h2>
+    <p>En France, on confond souvent le teneur de marché, qui cote pour son compte sur un marché, et l&#39;animateur de marché, qui intervient sur l&#39;action d&#39;une société cotée dans le cadre d&#39;un contrat de liquidité signé avec cette société et encadré par l&#39;AMF.</p>
+<h3>Le contrat de liquidité, version AMF</h3>
+<p>Une petite ou moyenne entreprise cotée peut avoir peu d&#39;échanges sur son action. Pour éviter des cotations erratiques, elle peut signer un contrat de liquidité avec un intermédiaire financier. D&#39;après l&#39;AMF, ces contrats, « conclus entre un émetteur et un intermédiaire financier », ont vocation à permettre à cet intermédiaire d&#39;effectuer des achats et ventes de titres « afin d&#39;améliorer, au bénéfice des investisseurs, la régularité des cotations journalières » (<a href="https://www.amf-france.org/fr/actualites-publications/communiques/communiques-de-lamf/lamf-actualise-la-pratique-de-marche-admise-sur-les-contrats-de-liquidite">communiqué de l&#39;AMF du 23 juin 2021 sur la décision n° 2021-01, consulté le 04/12/2026</a>).</p>
+<p>Cette pratique est une pratique de marché admise : tant que l&#39;intermédiaire respecte des limites de volume, de prix et de moyens, ses interventions ne sont pas qualifiées de manipulation. La décision en vigueur s&#39;applique depuis le 1er juillet 2021.</p>
+<h3>Le tableau pour ne plus confondre</h3>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600"></th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Teneur de marché</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Animateur (contrat de liquidité)</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Pour qui agit-il ?</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Pour son propre compte</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Pour le compte d&#39;une société cotée, avec ses moyens</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Sur quoi ?</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Actions, futures, options, obligations, ETF, crypto</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">L&#39;action (ou l&#39;obligation) de la société signataire</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Pourquoi ?</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Gagner le spread et les incitations</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Régulariser la cotation du titre</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Cadre</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">MiFID II, règles de la bourse, accords de cotation</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Pratique de marché admise de l&#39;AMF</td></tr></tbody></table></div>
+<p>Sur les futures du Nasdaq que je trade, la notion d&#39;animateur de marché n&#39;existe pas : il n&#39;y a pas de société émettrice derrière un contrat à terme sur indice. Il y a des participants qui cotent, dont certains dans le cadre de programmes de la bourse.</p>
+
+    <hr>
+
+    <h2 id="y-a-t-il-des-market-makers-sur-les-futur">Y a-t-il des market makers sur les futures du CME ?</h2>
+    <p>Oui : le CME Group, qui cote les futures du Nasdaq, du S&amp;P 500 ou de l&#39;or, a lui aussi besoin de carnets garnis et passe des accords d&#39;incitation avec des firmes de cotation, surtout pour lancer de nouveaux contrats. Mais il n&#39;y a pas de spécialiste unique qui fixe le prix : la liquidité vient d&#39;une foule de participants.</p>
+<h3>Pourquoi surtout sur les nouveaux contrats ?</h3>
+<p>Un contrat qui démarre n&#39;a pas encore d&#39;acheteurs et de vendeurs naturels. Sans quelqu&#39;un pour coter, personne ne vient, et sans personne, personne ne cote : c&#39;est l&#39;œuf et la poule. <b>Un programme de teneurs de marché sert à amorcer la pompe.</b> Les obligations ressemblent toujours à celles que décrit MiFID II : coter des deux côtés, avec un écart maximum et une taille minimum, une partie définie du temps.</p>
+<p>Sur un contrat déjà très échangé comme le NQ, ce n&#39;est plus le cœur du sujet. La liquidité vient de fonds, de banques, de firmes algorithmiques, de traders indépendants. C&#39;est ce qui rend ce marché si intéressant à lire : des milliers d&#39;intentions différentes se croisent dans le même carnet.</p>
+<h3>Être devant dans la file</h3>
+<p>Dans un carnet électronique, à un même prix, plusieurs ordres attendent les uns derrière les autres. La règle de priorité dépend de chaque contrat et elle est publiée par la bourse. Pour un teneur de marché, la place dans cette file est décisive : il doit être servi au bon prix, avant les autres.</p>
+<p>Pour toi, c&#39;est une leçon utile : <b>un ordre limite posé tôt à un niveau clé a plus de chances d&#39;être exécuté qu&#39;un ordre posé au dernier moment.</b> Je détaille le fonctionnement complet du carnet dans mon guide sur <a href="https://basstrading.fr/blog/carnet-ordres-dom-futures/">le carnet d&#39;ordres et le DOM des futures</a>.</p>
+
+    <hr>
+
+    <h2 id="ce-que-je-vois-des-market-makers-dans-le">Ce que je vois des market makers dans le carnet d&#39;ordres du Nasdaq</h2>
+    <p>Dans le carnet d&#39;ordres (DOM), je ne vois jamais qui est un teneur de marché. Je vois des comportements typiques de la tenue de marché : des ordres limites des deux côtés du prix, qui se déplacent avec lui, se rechargent quand on les consomme et s&#39;écartent quand le risque monte.</p>
+<p>C&#39;est mon angle de trader : je trade les futures du Nasdaq (NQ et MNQ) en lisant le carnet et l&#39;order flow en direct, sur Sierra Chart. Voici ce que j&#39;apprends à mes élèves à reconnaître.</p>
+<h3>1. Les ordres qui collent au prix</h3>
+<p>Autour du prix, les premières lignes du carnet sont garnies des deux côtés. Quand le prix monte d&#39;un tick, ces quantités se déplacent avec lui, presque instantanément. Ce sont des ordres qui suivent le marché au lieu d&#39;attendre à un niveau précis : la signature d&#39;une cotation automatique.</p>
+<h3>2. Le rechargement</h3>
+<p>C&#39;est le comportement le plus instructif. Des vendeurs frappent un prix acheteur, la quantité affichée baisse… puis remonte, alors que le prix ne bouge pas. Je l&#39;explique <a href="https://www.youtube.com/watch?v=R4Mu52hCJTg&amp;t=2294">à la 38e minute de ma vidéo sur le carnet d&#39;ordres</a> : « au fur et à mesure que les vendeurs frappent les acheteurs et bien de l&#39;autre côté on pourrait avoir des acheteurs qui rajoutent des contrats on appelle ça reloader ».</p>
+<p>Un rechargement peut venir d&#39;un teneur de marché, d&#39;un ordre iceberg ou d&#39;un gros acheteur patient. Je ne cherche pas à savoir qui c&#39;est ; je regarde si le prix tient. <b>Quand le prix ne passe pas malgré l&#39;agressivité en face, c&#39;est de l&#39;absorption</b>, que je détaille dans mon article sur <a href="https://basstrading.fr/blog/absorption-order-flow/">l&#39;absorption en order flow</a>.</p>
+<h3>3. Le carnet qui se vide avant une annonce</h3>
+<p>Quelques secondes avant une statistique américaine importante, les premières lignes s&#39;amincissent. C&#39;est logique : un teneur de marché qui craint l&#39;antisélection retire ou réduit ses cotations. Résultat : le spread s&#39;écarte, le prix peut sauter plusieurs ticks d&#39;un coup. Ce n&#39;est pas un piège tendu contre toi, c&#39;est de la gestion de risque. C&#39;est aussi pour ça que je ne pose jamais un ordre au marché pile sur une annonce.</p>
+<h3>4. Le spread de la nuit</h3>
+<p>La nuit, heure de Paris, moins de participants sont actifs, donc moins de cotations. Le carnet du NQ est plus fin et les écarts plus larges qu&#39;à l&#39;ouverture de New York. Si tu trades à ces heures, regarde d&#39;abord mon article sur <a href="https://basstrading.fr/blog/horaires-futures-nasdaq-heure-paris/">les horaires des futures Nasdaq à l&#39;heure de Paris</a>.</p>
+<p>Certains logiciels affichent cette liquidité dans le temps sous forme de carte de chaleur : on voit les ordres apparaître, se déplacer et disparaître. Je compare cet outil au DOM classique dans mon article sur <a href="https://basstrading.fr/blog/bookmap-heatmap/">Bookmap et la heatmap</a>.</p>
+<h3>5. Ce qui s&#39;imprime vraiment</h3>
+<p>Le carnet montre des intentions ; le time and sales montre ce qui s&#39;est réellement échangé. Un gros ordre affiché ne veut rien dire tant qu&#39;il n&#39;a pas été touché. <b>Je fais confiance aux exécutions, pas aux affichages.</b> C&#39;est tout le sujet du <a href="https://basstrading.fr/blog/tape-reading-flux-ordres/">tape reading</a> et, plus largement, de l&#39;<a href="https://basstrading.fr/blog/order-flow-trading-france/">order flow</a>.</p>
+<h3>À retenir</h3>
+<ul><li>Le DOM ne donne aucun nom : on lit des comportements.</li><li>Ordres qui suivent le prix et rechargements : signatures de cotation automatique.</li><li>Carnet qui se vide avant une annonce : gestion de risque, pas complot.</li><li>Les exécutions comptent plus que les quantités affichées.</li></ul>
+
+    <hr>
+
+    <h2 id="market-maker-ou-courtier-market-maker-en">Market maker ou courtier « market maker » en CFD : ne confonds pas</h2>
+    <p>Quand un courtier CFD se dit « market maker », il ne parle pas de la même chose qu&#39;un teneur de marché en bourse : il veut dire qu&#39;il est lui-même ta contrepartie, sur un contrat qu&#39;il crée, en dehors d&#39;un carnet central. Cela peut créer un conflit d&#39;intérêts, que le régulateur européen a décrit noir sur blanc.</p>
+<h3>Pas le même marché</h3>
+<p>Un CFD n&#39;est pas coté sur une bourse centrale. Comme je l&#39;explique <a href="https://www.youtube.com/watch?v=maUJP-BZ4fY&amp;t=302">dans ma vidéo sur les CFD, à la 5e minute</a>, c&#39;est un contrat passé entre toi et ton courtier, un contrat synthétique qui réplique le vrai marché. Je le redis dans <a href="https://www.youtube.com/watch?v=R4Mu52hCJTg&amp;t=62">ma vidéo sur le carnet d&#39;ordres</a> : « les CFD qui, eux, sont une réplique du vrai marché ».</p>
+<p><b>Sur un future, ton ordre entre dans le carnet de la bourse et rencontre celui de n&#39;importe quel autre participant. Sur un CFD avec un courtier contrepartie, ton ordre s&#39;arrête chez lui.</b></p>
+<h3>Ce qu&#39;en dit l&#39;ESMA</h3>
+<p>Dans ses questions-réponses sur les CFD, l&#39;ESMA écrit qu&#39;une firme qui est la contrepartie d&#39;un client particulier sans couverture « has no incentive to execute orders in the best interest of the client, because if the client “wins”, the firm “loses.” », et qu&#39;un tel conflit d&#39;intérêts « in all likelihood cannot be managed and should therefore be avoided » (<a href="https://www.esma.europa.eu/sites/default/files/library/esma35-36-794_qa_on_cfds_and_other_speculative_products_mifid.pdf">Q&amp;R ESMA35-36-794 du 31 mars 2017, consultées le 04/12/2026</a>). L&#39;ESMA demande aussi que le client soit informé que la firme est sa contrepartie. Le même document vise le forex au comptant reconductible (rolling spot forex) proposé aux particuliers : chez beaucoup de courtiers forex grand public, c&#39;est le même schéma, avec le courtier comme « market maker » de ses propres cours, hors bourse.</p>
+<h3>La vraie différence</h3>
+<div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600"></th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Teneur de marché en bourse</th><th style="text-align:left;padding:10px;border-bottom:2px solid #ffd600">Courtier CFD contrepartie</th></tr></thead><tbody><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Où ?</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Dans le carnet central de la bourse</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Sur sa propre plateforme</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Contre qui ?</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">N&#39;importe quel participant</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Ses propres clients</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Ce qu&#39;il gagne</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Spread et incitations, en tournant son stock</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Spread, frais, et la perte du client s&#39;il ne se couvre pas</td></tr><tr><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Transparence</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Carnet et volumes visibles</td><td style="padding:10px;border-bottom:1px solid rgba(128,128,128,.25)">Pas de carnet central</td></tr></tbody></table></div>
+<p>Je ne dis pas que tous les courtiers CFD trichent : beaucoup se couvrent, et l&#39;Europe impose des protections. Je dis que la structure n&#39;est pas la même. Je compare les deux produits en détail dans mon article sur <a href="https://basstrading.fr/blog/cfd-trading/">le trading de CFD</a>.</p>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/market-maker/blog-market-maker-3.webp" alt="Comparaison entre un teneur de marché en bourse et un courtier CFD qui est la contrepartie de ses clients" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Même mot, deux structures : un carnet central d&#39;un côté, une contrepartie unique de l&#39;autre.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="market-maker-ou-taker-de-quel-cote-es-tu">Market maker ou taker : de quel côté es-tu, y compris en crypto ?</h2>
+    <p>Le maker ajoute un ordre au carnet et attend ; le taker prend un ordre déjà présent et est exécuté tout de suite. Le market maker professionnel est maker presque tout le temps ; la plupart des traders particuliers sont takers sans le savoir.</p>
+<h3>La différence en une phrase</h3>
+<ul><li><b>Maker</b> : tu poses un ordre limite qui n&#39;est pas exécuté immédiatement. Tu fournis de la liquidité et tu attends que quelqu&#39;un vienne à toi.</li><li><b>Taker</b> : tu envoies un ordre au marché (ou un ordre limite qui croise le prix). Tu consommes de la liquidité et tu paies le spread.</li></ul>
+<h3>Ce que ça change pour toi</h3>
+<p>Quand tu es taker, tu acceptes le prix d&#39;en face : tu paies au moins l&#39;écart entre achat et vente à chaque entrée et à chaque sortie. Quand tu es maker, tu peux économiser cet écart, mais tu risques de ne pas être exécuté, ou de l&#39;être justement quand le prix part contre toi. <b>Aucun des deux n&#39;est meilleur dans l&#39;absolu : c&#39;est un arbitrage entre certitude d&#39;exécution et prix.</b></p>
+<h3>Et en crypto ?</h3>
+<p>Les plateformes crypto rendent la distinction visible dans leurs barèmes : un ordre est maker s&#39;il n&#39;est pas immédiatement associé à un ordre déjà présent dans le carnet, taker s&#39;il l&#39;est (<a href="https://support.kraken.com/articles/360000526126-what-are-maker-and-taker-fees-">page d&#39;aide de Kraken, consultée le 04/12/2026</a>). Le métier de teneur de marché y est le même : coter des deux côtés et vivre du spread. Une différence importante : une plateforme crypto n&#39;est pas une bourse de futures régulée comme le CME, et les règles, la transparence et la protection du client varient d&#39;un acteur à l&#39;autre. Vérifie toujours le statut de la plateforme avant d&#39;y déposer de l&#39;argent.</p>
+
+    <hr>
+
+    <h2 id="les-market-makers-chassent-mon-stop-pour">« Les market makers chassent mon stop » : pourquoi je ne raisonne pas comme ça</h2>
+    <p>Ma règle est simple : la liquidité, c&#39;est de la contrepartie, pas un complot. Un gros ordre a besoin de trouver des contrats en face, et les stops posés au même endroit en sont une source. Le prix y va parce que l&#39;échange y est possible, pas parce que quelqu&#39;un t&#39;a choisi.</p>
+<h3>Pourquoi le prix va là où sont les ordres</h3>
+<p>Un fonds qui doit acheter des milliers de contrats ne peut pas le faire dans un carnet vide. Il a besoin de vendeurs. Or, sous un plus bas évident, des centaines de stops de vente attendent : autant de contrats à acheter. Le marché va chercher l&#39;échange, comme le décrit la théorie des enchères. Je développe ce point dans mon article sur la <a href="https://basstrading.fr/blog/chasse-aux-stops-trading/">chasse aux stops</a> et dans celui sur l&#39;<a href="https://basstrading.fr/blog/auction-market-theory/">auction market theory</a>.</p>
+<h3>La manipulation existe, et elle est interdite</h3>
+<p>Je ne dis pas que rien ne se passe jamais. Afficher des ordres qu&#39;on n&#39;a pas l&#39;intention d&#39;exécuter pour tromper les autres a un nom, le spoofing. Aux États-Unis, la loi le définit comme le fait de « bidding or offering with the intent to cancel the bid or offer before execution », et la CFTC a publié ses lignes directrices sur ces pratiques perturbatrices (<a href="https://www.cftc.gov/LawRegulation/FederalRegister/FinalRules/2013-12365.html">CFTC, Federal Register du 28 mai 2013, consulté le 04/12/2026</a>). Le CME surveille ses marchés et sanctionne.</p>
+<p><b>La bonne réaction n&#39;est donc pas la paranoïa, c&#39;est la méthode</b> : ne pas croire un ordre affiché tant qu&#39;il n&#39;est pas exécuté, et regarder ce qui s&#39;imprime vraiment.</p>
+<h3>L&#39;erreur fréquente, et comment l&#39;éviter</h3>
+<p>L&#39;erreur : mettre son stop exactement sous le plus bas que tout le monde voit, puis accuser « le market maker » quand il saute.</p>
+<p>Comment l&#39;éviter :</p>
+<ul><li>place ton stop à l&#39;endroit où ton idée est fausse, pas là où tout le monde met le sien ;</li><li>calcule ta taille de position à partir de ce stop, pas l&#39;inverse ;</li><li>regarde comment le flux réagit au niveau : si le prix passe le plus bas, est absorbé et revient, c&#39;est de la liquidité consommée, pas un signal que le marché est contre toi.</li></ul>
+<h3>À retenir</h3>
+<ul><li>Les gros ordres ont besoin de contrepartie : ils vont là où elle se trouve.</li><li>Le spoofing est interdit et surveillé ; il ne justifie pas de voir un complot partout.</li><li>Un stop mal placé est une erreur de méthode, pas une attaque personnelle.</li></ul>
+    <figure style="margin:28px 0;text-align:center">
+      <img src="/blog/market-maker/blog-market-maker-4.webp" alt="Règle de trading : la liquidité est de la contrepartie, pas un complot ; stop placé où l&#39;idée est fausse" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      <figcaption style="font-size:.9em;opacity:.75;margin-top:8px">Les gros ordres vont là où ils trouvent des contrats en face : place ton stop en conséquence.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="ce-qu-il-faut-retenir-sur-les-market-mak">Ce qu&#39;il faut retenir sur les market makers</h2>
+    <ul><li>Un market maker (teneur de marché) cote en continu un prix d&#39;achat et un prix de vente, pour son compte, avec son capital, à ses prix : c&#39;est la définition de MiFID II.</li><li>Il vit du spread, des incitations de la bourse, et survit en gérant son stock ; son ennemi est l&#39;antisélection, pas le petit trader.</li><li>En France, ne le confonds pas avec l&#39;animateur de marché d&#39;un contrat de liquidité encadré par l&#39;AMF.</li><li>Sur les futures du CME, la liquidité vient d&#39;une foule de participants ; dans le carnet, tu vois des comportements, jamais des noms.</li><li>Un courtier CFD « market maker » est ta contrepartie directe : ce n&#39;est pas la même structure qu&#39;un carnet central.</li></ul>
+<h3>Ton action pour ce soir</h3>
+<p>Ouvre le carnet d&#39;ordres du MNQ ou du NQ en simulation (ou en replay) pendant les quinze premières minutes de la séance de New York. Ne trade pas. Observe trois choses : les quantités des premières lignes de chaque côté, le moment où une quantité se recharge sans que le prix bouge, et ce qui arrive au spread juste avant une annonce. Note ce que tu vois. En une séance, tu comprendras mieux le rôle des teneurs de marché qu&#39;en dix vidéos de théorie.</p>
+<p>Le trading de contrats à terme comporte un risque de perte en capital, qui peut dépasser ta mise de départ avec l&#39;effet de levier. Cet article est éducatif : ce n&#39;est ni un conseil en investissement, ni une promesse de gain.</p>
+<p>Si tu veux aller plus loin, la méthode complète, avec mes séances commentées dans le carnet du Nasdaq, est dans ma <a href="https://basstrading.fr/l/Ha1jPQ">formation gratuite</a>.</p>
+
+    <p><a href="https://www.youtube.com/watch?v=R4Mu52hCJTg" target="_blank" rel="noopener">▶ Voir la vidéo de Sébastien sur ce sujet</a></p>
+
+    <div class="cta-card cta-aimant">
+      <div class="cta-card-label">Gratuit</div>
+      <h3>Tu viens de lire la théorie. Regarde-⁠la en vrai.</h3>
+      <p>Je trade une séance complète sur le Nasdaq et je dis à voix haute ce que je regarde. 35 minutes, gratuit.</p>
+      <a href="https://basstrading.fr/p/formation-offerte/?src=blog-market-maker" class="btn-p">Je regarde la séance →</a>
+    </div>
+    
+  </article>
+</div>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="sec-center"><div class="sec-label">FAQ</div><h2 class="sec-title">Questions fréquentes</h2></div>
+  <div class="faq-list">
+    <div class="fi"><button class="fq" onclick="tf(this)">Qui sont les teneurs de marché et quel est leur rôle ? <span class="fq-icon">+</span></button><div class="fa"><p>Les teneurs de marché sont surtout des sociétés de trading pour compte propre et des banques, qui cotent avec des algorithmes et sont souvent liées à la bourse par un accord écrit. Leur rôle est d&#39;afficher en permanence un prix d&#39;achat et un prix de vente, ce qui rend le marché plus liquide et le spread plus serré. En Europe, MiFID II les définit comme des personnes prêtes, en continu, à acheter et vendre pour leur propre compte, avec leur capital, aux prix qu&#39;elles fixent.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quel est le rôle d&#39;un market maker ? <span class="fq-icon">+</span></button><div class="fa"><p>Permettre l&#39;échange à tout moment. Il laisse des ordres limites des deux côtés du prix, ce qui permet à un acheteur ou un vendeur pressé d&#39;être servi tout de suite. Il resserre ainsi l&#39;écart entre achat et vente, apporte de la liquidité et assure la continuité des cotations. Il ne fixe pas le prix du marché : il propose des prix que les autres acceptent ou non.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Comment un market maker gagne-t-il de l&#39;argent ? <span class="fq-icon">+</span></button><div class="fa"><p>Il achète au prix acheteur et revend au prix vendeur : il encaisse le spread, minuscule par transaction mais répété des milliers de fois. Il peut aussi recevoir des incitations de la bourse s&#39;il respecte des obligations de cotation (écart maximum, taille minimum, temps de présence). Son risque est de garder un stock de positions quand le prix part dans un sens : il ajuste donc ses prix et sa taille en permanence.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Le market maker est-il contre moi quand je trade des futures ? <span class="fq-icon">+</span></button><div class="fa"><p>Non. Sur un marché à carnet central comme le CME, le teneur de marché est une contrepartie parmi des milliers d&#39;autres ; il ne voit pas ton nom et gagne sa vie sur le spread et la rotation de son stock, pas sur ta perte. Le cas est différent chez un courtier CFD qui est lui-même ta contrepartie : l&#39;ESMA y décrit un conflit d&#39;intérêts possible si la firme ne se couvre pas.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Un particulier peut-il devenir market maker ? <span class="fq-icon">+</span></button><div class="fa"><p>Pas au sens des programmes officiels : il faut en général être membre de la bourse, candidater et tenir des obligations chiffrées de cotation. En revanche, chaque ordre limite que tu poses et qui attend dans le carnet fournit de la liquidité : tu es alors maker. La différence avec un professionnel tient à l&#39;échelle, à la vitesse et à l&#39;obligation d&#39;être présent en continu.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Quelle différence entre market maker et market taker ? <span class="fq-icon">+</span></button><div class="fa"><p>Le maker ajoute un ordre au carnet qui n&#39;est pas exécuté tout de suite : il fournit de la liquidité. Le taker prend un ordre déjà présent, par exemple avec un ordre au marché : il consomme de la liquidité et paie le spread. Sur beaucoup de plateformes, notamment en crypto, les deux n&#39;ont pas le même barème de frais.</p></div></div>
+    <div class="fi"><button class="fq" onclick="tf(this)">Qu&#39;est-ce qu&#39;un market maker en crypto ? <span class="fq-icon">+</span></button><div class="fa"><p>Le même métier que sur les autres marchés : coter des deux côtés d&#39;un carnet et vivre du spread, parfois dans le cadre d&#39;accords avec la plateforme ou avec le projet qui émet le jeton. Le cadre est en revanche moins homogène que sur une bourse de futures régulée comme le CME : vérifie toujours le statut de la plateforme et la profondeur réelle de son carnet avant d&#39;y trader.</p></div></div>
+  </div>
+</section>
+
+<!-- Related -->
+<section class="related-sec">
+  <div class="sec-center"><div class="sec-label">Continuer la lecture</div><h2 class="sec-title">Articles connexes</h2></div>
+  <div class="related-grid">
+    <a href="/blog/market-profile-guide-complet/" class="related-card"><div class="related-cat">Guide</div><h3>Market Profile : le guide complet pour débutants</h3><p>Value Area, POC, types de journées — tout pour commencer.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/order-flow-trading-france/" class="related-card"><div class="related-cat">Méthode</div><h3>Order Flow Trading : pourquoi personne ne l'enseigne en France</h3><p>Le carnet d'ordres et le flux institutionnel décryptés.</p><span class="related-link">Lire &rarr;</span></a>
+    <a href="/blog/sierra-chart-configuration/" class="related-card"><div class="related-cat">Tutoriel</div><h3>Sierra Chart : configuration complète</h3><p>Le setup pas à pas pour le Market Profile et le Footprint.</p><span class="related-link">Lire &rarr;</span></a>
+  </div>
+</section>
+
+</main>
+<!-- serie:debut --><style>.serie-w{background:#FFF;color:#1D1D1F;border-top:1px solid #F5F5F7}.serie{max-width:1060px;margin:0 auto;padding:56px 24px;font-family:inherit;box-sizing:border-box}.serie-l{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:8px}.serie-w .serie h2{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:#1D1D1F!important;margin:0 0 18px;font-family:inherit}.serie ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}.serie-w .serie li a{color:#1D1D1F!important;font-size:.9rem;line-height:1.45;text-decoration:none;border-bottom:1px solid #D2D2D7}.serie li a:hover{color:#0066FF}.serie li.pil a{font-weight:700}.serie-o{background:#F5F5F7;border-radius:14px;padding:18px 20px;font-size:.88rem;line-height:1.55;color:#1D1D1F}.serie-w .serie-o a{color:#0066FF!important;font-weight:700}@media(max-width:700px){.serie ul{grid-template-columns:1fr}}</style><div class="serie-w"><aside class="serie" aria-label="Dans la même série"><div class="serie-l">Dans la même série</div><h2>Trouver sa méthode de trading</h2><ul><li class="pil"><a href="/blog/methode-de-trading/">Méthode de trading : 4 profils pour trouver celle qui te va</a></li><li class=""><a href="/blog/types-trading-differences/">Les Types de Trading : Lequel Choisir Selon Ton Profil ? (2026)</a></li><li class=""><a href="/blog/debuter-trading-zero-guide/">Débuter le trading de zéro : par où commencer (guide 2026)</a></li><li class=""><a href="/blog/devenir-trader-sans-diplome/">Devenir trader sans formation ni diplôme : est-ce possible ?</a></li><li class=""><a href="/blog/livre-trading/">Livre trading : les meilleurs pour apprendre (et l'ordre)</a></li><li class=""><a href="/blog/formation-trading/">Formation trading : prix réels, CPF, pièges + cours offert</a></li><li class=""><a href="/blog/formation-trading-gratuite/">Formation trading gratuite : le parcours en 8 semaines</a></li><li class=""><a href="/blog/quelle-formation-trading-choisir/">Meilleure formation trading 2026 : 13 formations comparées</a></li><li class=""><a href="/blog/arnaque-trading/">Arnaque au trading : 7 pièges et que faire si tu es victime</a></li><li class=""><a href="/blog/apex-trader-funding/">Apex Trader Funding avis : règles 4.0, drawdown et payouts (2027)</a></li><li class=""><a href="/blog/arreter-le-trading/">Faut-il arrêter le trading ? Les vrais signaux pour décider</a></li><li class=""><a href="/blog/barchart-avis/">Barchart : mon avis de trader Nasdaq (options, COT, futures)</a></li><li class=""><a href="/blog/bookmap-heatmap/">Bookmap : lire la heatmap, prix réels et avis de trader</a></li><li class=""><a href="/blog/calendrier-fomc/">FOMC : calendrier 2027 des réunions de la Fed et heure à Paris</a></li><li class=""><a href="/blog/cfd-trading/">CFD trading : définition, exemples, coûts et CFD ou futures</a></li><li class=""><a href="/blog/copy-trading/">Copy trading : comment ça marche et pourquoi ça échoue souvent</a></li><li class=""><a href="/blog/couper-ses-gains-trop-tot/">Couper ses gains trop tôt : ce n'est pas ta discipline</a></li><li class=""><a href="/blog/deepcharts-avis/">DeepCharts avis : prix, Mac, MBO et limites (2026)</a></li><li class=""><a href="/blog/effet-de-levier-trading/">Effet de levier en trading : quel levier pour un débutant ?</a></li><li class=""><a href="/blog/erreurs-trading-debutant/">Erreurs de trading à éviter : les 11 qui coûtent le plus cher</a></li><li class=""><a href="/blog/fibonacci-trading/">Fibonacci trading : niveaux, tracé et ce qui tient vraiment</a></li><li class=""><a href="/blog/flux-ordres-tradingview/">Order flow sur TradingView : ce qu'on voit et ses limites</a></li><li class=""><a href="/blog/formation-trading-arnaque/">Formation trading arnaque ? 10 signaux pour faire le tri</a></li><li class=""><a href="/blog/ftmo/">FTMO avis : règles futures, drawdown et payouts (2027)</a></li><li class=""><a href="/blog/future-bund/">Bund allemand : comprendre son taux et trader le future FGBL</a></li><li class=""><a href="/blog/gocharting-avis/">GoCharting : mon avis sur l'order flow dans le navigateur</a></li><li class=""><a href="/blog/ichimoku-trading/">Ichimoku : comment lire le nuage, ses signaux et ses limites</a></li><li class=""><a href="/blog/indicateurs-techniques-trading/">Indicateurs techniques : les meilleurs pour débuter (guide)</a></li><li class=""><a href="/blog/interactive-brokers/">Interactive Brokers : mon avis pour trader les futures</a></li><li class=""><a href="/blog/jerome-kerviel/">Jérôme Kerviel : l'affaire racontée par un trader, et les 3 règles de risque qui l'auraient arrêté</a></li><li class=""><a href="/blog/krach-boursier/">Krach boursier : comment ça se passe et que faire en trading</a></li><li class=""><a href="/blog/lucid-trading/">Lucid Trading avis : règles, drawdown et payout (2027)</a></li><li class=""><a href="/blog/metatrader-5/">MetaTrader 5 : mon avis de trader futures, ses limites et pour qui il est fait</a></li><li class=""><a href="/blog/methode-wyckoff/">Méthode Wyckoff : accumulation, distribution et spring</a></li><li class=""><a href="/blog/motivewave-avis/">MotiveWave avis : prix, version gratuite, Mac et order flow</a></li><li class=""><a href="/blog/nfp-trading/">NFP trading : trader le Non Farm Payroll sur le Nasdaq futures</a></li><li class=""><a href="/blog/nick-leeson/">Nick Leeson : l'affaire Barings racontée par un trader, et les règles qui l'auraient arrêté</a></li><li class=""><a href="/blog/perdre-plus-que-son-capital-trading/">Perdre plus que son capital en trading : est-ce possible ?</a></li><li class=""><a href="/blog/pourquoi-je-perds-en-trading/">Pourquoi je perds en trading : 7 causes et comment arrêter</a></li><li class=""><a href="/blog/price-action-trading/">Price action : ce que c'est, ce que la bougie ne montre pas</a></li><li class=""><a href="/blog/prorealtime-avis/">ProRealTime avis : ce qu'il vaut pour trader les futures</a></li><li class=""><a href="/blog/psychologie-des-grands-traders/">Psychologie des grands traders : ce qu'ils ont en commun</a></li><li class=""><a href="/blog/psychologie-trading/">Psychologie du trader : biais, émotions et discipline</a></li><li class=""><a href="/blog/quantower-avis/">Quantower avis 2027 : Mac, version gratuite, footprint et prix</a></li><li class=""><a href="/blog/regle-3-5-7-trading/">Règle 3-5-7 en trading : ce qu'elle vaut sur les futures</a></li><li class=""><a href="/blog/revenge-trading/">Revenge trading : comment arrêter de vouloir se refaire</a></li><li class=""><a href="/blog/rsi-trading/">RSI trading : réglages, divergences et limites (guide)</a></li><li class=""><a href="/blog/stochastique-trading/">Stochastique : calcul, réglages, divergences et limites</a></li><li class=""><a href="/blog/take-profit-trading/">Take profit : où placer ton objectif (exemples sur MNQ)</a></li><li class=""><a href="/blog/topstep/">Topstep avis : règles, drawdown et payout expliqués (2026)</a></li><li class=""><a href="/blog/tqqq-etf-levier/">TQQQ : l'ETF x3 sur le Nasdaq-100 expliqué simplement</a></li><li class=""><a href="/blog/tradeify/">Tradeify avis 2027 : prix, règles et payouts vus de France</a></li><li class=""><a href="/blog/trader-apres-le-travail/">Trader après le travail : quel créneau sur le Nasdaq ?</a></li><li class=""><a href="/blog/trader-rentable/">Trader rentable : la vraie définition, et combien de temps</a></li><li class=""><a href="/blog/trading-jeu-d-argent/">Le trading est-il un jeu d'argent ? Les 4 signes du trading casino</a></li><li class=""><a href="/blog/tradingview/">TradingView : gratuit ou payant pour trader les futures ?</a></li><li class=""><a href="/blog/vivre-du-trading/">Vivre du trading : vrais chiffres, capital et méthode</a></li></ul><div class="serie-o"><a href="/formations/">Toutes les formations de Bass</a> : plus de 250 leçons vidéo, du débutant au Market Profile avancé. Pour commencer sans payer : <a href="/p/formation-offerte/?src=serie-market-maker">la formation offerte</a> (7 leçons vidéo).</div></aside></div><!-- serie:fin -->
+<footer class="footer">
+  <div class="ft-top"><div class="ft-logo">BASS</div><div class="ft-cols">
+    <div class="ft-col"><div class="ft-col-title">Programme</div><a href="/formations/">Toutes les formations</a><a href="https://basstrading.fr/#methode">Méthode</a><a href="https://basstrading.fr/#programme">Programme</a><a href="https://basstrading.fr/p/formation-offerte/?src=blog-market-maker-pied">Formation offerte</a></div>
+    <div class="ft-col"><div class="ft-col-title">Ressources</div><a href="/blog/market-profile-guide-complet/">Market Profile</a><a href="/blog/footprint-chart-trading/">Footprint Chart</a><a href="/blog/order-flow-trading-france/">Order Flow</a></div>
+  </div></div>
+  <div class="ft-bottom"><span>&copy; 2026 BASS — Sébastien Constant</span><div><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/cgv/">CGV</a><a href="mailto:contact@basstrading.fr">Contact</a></div></div>
+</footer>
+<div class="disclaimer">Le trading comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Ce site ne constitue pas un conseil en investissement.</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+const tl=gsap.timeline();
+tl.to('.pre-word span',{y:0,opacity:1,duration:.5,stagger:.1,ease:'power3.out',delay:.3}).to('#preLine',{width:'80px',duration:.7,ease:'power2.inOut'},'<+.2').to('.preloader',{yPercent:-100,duration:.8,ease:'power3.inOut',delay:.4}).set('.preloader',{display:'none'}).to('#nav',{opacity:1,y:0,duration:.5},'<+.1');
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('readingProgress').style.width=(window.scrollY/h*100)+'%'});
+const tocLinks=document.querySelectorAll('.toc a');const sections=Array.from(tocLinks).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});tocLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+function tf(b){const i=b.closest('.fi'),a=b.nextElementSibling,o=i.classList.contains('active');document.querySelectorAll('.fi').forEach(x=>{x.classList.remove('active');x.querySelector('.fa').classList.remove('open')});if(!o){i.classList.add('active');a.classList.add('open')}}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})});
+</script>
+<script>
+// Vidéos YouTube : chargées au clic seulement (page légère sur mobile).
+document.querySelectorAll('.yt').forEach((el) => el.addEventListener('click', () => {
+  el.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1" title="${el.dataset.titre || 'Vidéo'}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+}, { once: true }));
+document.querySelectorAll('.yt').forEach((el) => el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } }));
+</script>
+<script src="/v.js" defer></script>
+</body>
+</html>
