@@ -9,6 +9,22 @@
   <updated>2027-01-02T00:00:00Z</updated>
   <author><name>Sébastien Constant (Bass)</name><uri>https://basstrading.fr/auteur/sebastien-constant/</uri></author>
   <entry>
+    <title>Market maker : définition, rôle et ce qu&#x27;il fait au carnet</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/market-maker/"/>
+    <id>https://basstrading.fr/blog/market-maker/</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Market maker (teneur de marché) : définition légale, rôle, comment il gagne sa vie, futures du CME, CFD, crypto, et ce qu&#x27;un trader en voit au carnet.</summary>
+  </entry>
+  <entry>
+    <title>S&amp;P 500 futures (ES, MES) : 50 $ ou 5 $ le point, horaires</title>
+    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/sp-500-futures-es-mes/"/>
+    <id>https://basstrading.fr/blog/sp-500-futures-es-mes/</id>
+    <published>2026-11-16T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>L&#x27;ES vaut 50 $ le point, le MES 5 $ (CME). Valeur du tick, horaires en heure de Paris, marge et échéances : lequel choisir avec un petit compte.</summary>
+  </entry>
+  <entry>
     <title>Quantower avis 2027 : Mac, version gratuite, footprint et prix</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/quantower-avis/"/>
     <id>https://basstrading.fr/blog/quantower-avis/</id>
@@ -47,14 +63,6 @@
     <published>2026-11-23T00:00:00Z</published>
     <updated>2027-01-01T00:00:00Z</updated>
     <summary>Apex Trader Funding en 2027 : règles 4.0 en vigueur au 17/12/2026, drawdown EOD ou intraday, cohérence 50 %, payouts, France et ma méthode.</summary>
-  </entry>
-  <entry>
-    <title>S&amp;P 500 futures (ES, MES) : 50 $ ou 5 $ le point, horaires</title>
-    <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/sp-500-futures-es-mes/"/>
-    <id>https://basstrading.fr/blog/sp-500-futures-es-mes/</id>
-    <published>2026-11-16T00:00:00Z</published>
-    <updated>2027-01-01T00:00:00Z</updated>
-    <summary>L&#x27;ES vaut 50 $ le point, le MES 5 $ (CME). Valeur du tick, horaires en heure de Paris, marge et échéances : lequel choisir avec un petit compte.</summary>
   </entry>
   <entry>
     <title>Lucid Trading avis : règles, drawdown et payout (2027)</title>
@@ -313,12 +321,12 @@
     <summary>Jérôme Kerviel : ce qu&#x27;il a fait, les 4,9 milliards perdus par la Société Générale, la prison, la dette, et les 3 règles de risque à en tirer.</summary>
   </entry>
   <entry>
-    <title>Rithmic et R Trader Pro : connexion, Mac, web et erreurs</title>
+    <title>Rithmic, c&#x27;est quoi ? R Trader Pro, connexion et Mac (2027)</title>
     <link rel="alternate" type="text/html" href="https://basstrading.fr/blog/rithmic-futures/"/>
     <id>https://basstrading.fr/blog/rithmic-futures/</id>
     <published>2026-11-11T00:00:00Z</published>
     <updated>2026-12-18T00:00:00Z</updated>
-    <summary>Rithmic expliqué : R Trader Pro en bureau, web et mobile, connexion à Sierra Chart, NinjaTrader ou ATAS, Mac, prop firms et erreurs de connexion.</summary>
+    <summary>Rithmic en clair : ce que fait ce flux de données, R Trader Pro (bureau, web, mobile), la connexion à Sierra Chart, NinjaTrader ou ATAS, et les erreurs courantes.</summary>
   </entry>
   <entry>
     <title>Nick Leeson : l&#x27;affaire Barings racontée par un trader, et les règles qui l&#x27;auraient arrêté</title>
